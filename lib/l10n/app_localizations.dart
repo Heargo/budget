@@ -943,6 +943,42 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'tous les {n} {unit}'**
   String scheduledFreqEveryN(int n, String unit);
+
+  /// No description provided for @balanceTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde prévu · {account}'**
+  String balanceTitle(String account);
+
+  /// No description provided for @balanceIn30.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans 30 jours'**
+  String get balanceIn30;
+
+  /// No description provided for @balanceLow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point bas · {date}'**
+  String balanceLow(String date);
+
+  /// No description provided for @balanceIncludeVariable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inclure les dépenses variables estimées ({amount}/jour)'**
+  String balanceIncludeVariable(String amount);
+
+  /// No description provided for @habitSeen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Habitude annuelle · vue en {years}'**
+  String habitSeen(String years);
+
+  /// No description provided for @habitYearsAnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'{head} et {last}'**
+  String habitYearsAnd(String head, String last);
 }
 
 class _AppLocalizationsDelegate

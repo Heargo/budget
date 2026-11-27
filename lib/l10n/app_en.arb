@@ -252,5 +252,49 @@
         "type": "String"
       }
     }
+  },
+  "balanceTitle": "Forecast balance · {account}",
+  "@balanceTitle": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceIn30": "In 30 days",
+  "balanceLow": "Low point · {date}",
+  "@balanceLow": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceIncludeVariable": "Include estimated variable spending ({amount}/day)",
+  "@balanceIncludeVariable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "habitSeen": "Yearly habit · seen in {years}",
+  "@habitSeen": {
+    "placeholders": {
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "habitYearsAnd": "{head} and {last}",
+  "@habitYearsAnd": {
+    "placeholders": {
+      "head": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
   }
 }

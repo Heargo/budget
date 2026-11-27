@@ -466,4 +466,32 @@ class AppLocalizationsFr extends AppLocalizations {
   String scheduledFreqEveryN(int n, String unit) {
     return 'tous les $n $unit';
   }
+
+  @override
+  String balanceTitle(String account) {
+    return 'Solde prévu · $account';
+  }
+
+  @override
+  String get balanceIn30 => 'Dans 30 jours';
+
+  @override
+  String balanceLow(String date) {
+    return 'Point bas · $date';
+  }
+
+  @override
+  String balanceIncludeVariable(String amount) {
+    return 'Inclure les dépenses variables estimées ($amount/jour)';
+  }
+
+  @override
+  String habitSeen(String years) {
+    return 'Habitude annuelle · vue en $years';
+  }
+
+  @override
+  String habitYearsAnd(String head, String last) {
+    return '$head et $last';
+  }
 }

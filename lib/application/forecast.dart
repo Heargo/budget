@@ -2,9 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/forecast/account_filter.dart';
 import '../domain/forecast/annual_habits.dart';
+import '../domain/forecast/balance_forecast.dart';
 import '../domain/forecast/month_forecast.dart';
 import '../domain/forecast/seasonality.dart';
 import '../domain/model/transaction.dart';
+import '../domain/money.dart';
 import 'entry.dart';
 import 'providers.dart';
 import 'scheduled.dart';
@@ -86,6 +88,97 @@ final monthForecastProvider =
           transactions: transactions,
           today: today,
           accountFilter: filter,
+        ),
+      );
+    });
+
+/// Whether the balance forecast counts the estimated variable spending.
+final includeVariableProvider = NotifierProvider<IncludeVariableNotifier, bool>(
+  IncludeVariableNotifier.new,
+);
+
+class IncludeVariableNotifier extends Notifier<bool> {
+  @override
+  bool build() => true;
+
+  void set(bool value) => state = value;
+}
+
+/// The balance forecast of one account over the next 30 days, with the
+/// estimated variable spending per day it was computed with.
+class AccountBalanceForecast {
+  const AccountBalanceForecast({
+    required this.forecast,
+    required this.dailyVariable,
+  });
+
+  final BalanceForecast forecast;
+  final Money dailyVariable;
+}
+
+final balanceForecastProvider = FutureProvider.autoDispose
+    .family<AccountBalanceForecast, String>((ref, accountId) async {
+      final today = ref.watch(clockProvider).now();
+      final day = DateTime(today.year, today.month, today.day);
+      final includeVariable = ref.watch(includeVariableProvider);
+      final launched = ref.watch(launchMaterializationProvider.future);
+      final scheduledNow = ref.watch(scheduledPaymentsProvider);
+      final transactionsFuture = _history(ref);
+      final disabledFuture = _disabledHabits(ref);
+      final accounts = await valueOrFirst(
+        ref.watch(accountsProvider),
+        ref.read(accountRepositoryProvider).watchAll,
+      );
+      final balance = await ref.watch(accountBalanceProvider(accountId).future);
+      final month = await ref.watch(
+        monthForecastProvider(AccountFilter.account(accountId)).future,
+      );
+      await launched;
+      final (transactions, scheduled) = await (
+        transactionsFuture,
+        valueOrFirst(
+          scheduledNow,
+          ref.read(scheduledPaymentRepositoryProvider).watchAll,
+        ),
+      ).wait;
+      final disabled = await disabledFuture;
+      final account = accounts.firstWhere((a) => a.id == accountId);
+      final monthStart = DateTime(day.year, day.month);
+      final coefficients = seasonalCoefficients([
+        for (final t in transactions)
+          if (t.date.isBefore(monthStart)) t,
+      ]);
+      final habits = [
+        for (final h in detectAnnualHabits(transactions, day))
+          if (!disabled.contains(h.key)) h,
+      ];
+      final filter = AccountFilter.account(accountId);
+      final nextMonth = DateTime(day.year, day.month + 1, 1);
+      final occurrences = [
+        ...upcomingHabitOccurrences(
+          habits: habits,
+          transactions: transactions,
+          today: day,
+          accountFilter: filter,
+        ),
+        ...upcomingHabitOccurrences(
+          habits: habits,
+          transactions: transactions,
+          today: nextMonth,
+          accountFilter: filter,
+        ),
+      ];
+      return AccountBalanceForecast(
+        dailyVariable: month.variableDailyAverage,
+        forecast: forecastBalance(
+          account: account,
+          balance: balance,
+          today: day,
+          scheduled: scheduled,
+          habits: occurrences,
+          dailyVariable: month.variableDailyAverage,
+          coefficients: coefficients,
+          includeVariable: includeVariable,
         ),
       );
     });

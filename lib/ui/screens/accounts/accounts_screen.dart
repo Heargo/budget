@@ -10,6 +10,7 @@ import '../../widgets/dark_card.dart';
 import '../../widgets/dashed_border_painter.dart';
 import '../add/add_screen.dart';
 import 'account_sheet.dart';
+import 'balance_forecast_card.dart';
 import 'scheduled_section.dart';
 
 /// The Comptes tab: total, one card per account, add button.
@@ -113,6 +114,8 @@ class AccountsScreen extends ConsumerWidget {
               onPressed: () => showAccountSheet(context),
             ),
             if (selectedAccount != null) ...[
+              const SizedBox(height: 24),
+              BalanceForecastCard(account: selectedAccount),
               const SizedBox(height: 24),
               ScheduledSection(account: selectedAccount),
             ],

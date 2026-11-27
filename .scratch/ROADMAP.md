@@ -46,7 +46,7 @@ Le prochain ticket est la première ligne non cochée dont tous les bloquants so
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
 | ✓ | 13 | **P02** Saisonnalité et habitudes annuelles | Les mêmes mois des années précédentes. | P01 |
-|   | 14 | **P03** Solde prévu sur 30 jours | **Jalon C : la prévision de l'argent sur un compte.** | P02, A02 |
+| ✓ | 14 | **P03** Solde prévu sur 30 jours | **Jalon C : la prévision de l'argent sur un compte.** | P02, A02 |
 |   | 15 | **T01** Statistiques : écran et onglet Évolution | | P02, D01 |
 |   | 16 | **T02** Statistiques : onglet Catégories | | T01 |
 |   | 17 | **T03** Statistiques : onglet Saison | | T01 |

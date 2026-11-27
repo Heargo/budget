@@ -252,5 +252,49 @@
         "type": "String"
       }
     }
+  },
+  "balanceTitle": "Solde prévu · {account}",
+  "@balanceTitle": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceIn30": "Dans 30 jours",
+  "balanceLow": "Point bas · {date}",
+  "@balanceLow": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceIncludeVariable": "Inclure les dépenses variables estimées ({amount}/jour)",
+  "@balanceIncludeVariable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "habitSeen": "Habitude annuelle · vue en {years}",
+  "@habitSeen": {
+    "placeholders": {
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "habitYearsAnd": "{head} et {last}",
+  "@habitYearsAnd": {
+    "placeholders": {
+      "head": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -3,7 +3,9 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart' hide Interval;
 
 import '../../../application/entry.dart';
+import '../../../application/forecast.dart';
 import '../../../application/providers.dart';
+import '../../../domain/forecast/annual_habits.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/scheduled_payment.dart';
 import '../../../domain/recurrence/recurrence.dart';
@@ -30,6 +32,12 @@ class ScheduledSection extends ConsumerWidget {
       for (final (i, s) in all.indexed)
         if (s.accountId == account.id) (i, s),
     ]..sort((a, b) => _compare(a, b));
+    final habits = [
+      for (final h
+          in ref.watch(annualHabitsProvider).value ??
+              const <AnnualHabitState>[])
+        if (h.habit.accountId == account.id) h.habit,
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -42,7 +50,7 @@ class ScheduledSection extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 12),
-        if (entries.isNotEmpty)
+        if (entries.isNotEmpty || habits.isNotEmpty)
           Container(
             decoration: BoxDecoration(
               color: p.card,
@@ -62,10 +70,21 @@ class ScheduledSection extends ConsumerWidget {
                     ),
                   _ScheduledRow(payment: s),
                 ],
+                for (final (n, h) in habits.indexed) ...[
+                  if (n > 0 || entries.isNotEmpty)
+                    Divider(
+                      height: 1,
+                      thickness: 1,
+                      indent: 16,
+                      endIndent: 16,
+                      color: p.bg,
+                    ),
+                  _HabitRow(habit: h),
+                ],
               ],
             ),
           ),
-        if (entries.isNotEmpty) const SizedBox(height: 12),
+        if (entries.isNotEmpty || habits.isNotEmpty) const SizedBox(height: 12),
         _AddScheduledButton(
           label: l10n.scheduledAddButton,
           onPressed: () => Navigator.of(context).push(
@@ -88,6 +107,83 @@ class ScheduledSection extends ConsumerWidget {
     }
     final c = da.compareTo(db);
     return c != 0 ? c : a.$1.compareTo(b.$1);
+  }
+}
+
+/// An annual habit in the scheduled list, keyed `habit.<AnnualHabit.key>`.
+class _HabitRow extends StatelessWidget {
+  const _HabitRow({required this.habit});
+
+  final AnnualHabit habit;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    final years = [
+      for (final y in habit.occurrences.keys.toList()..sort()) '$y',
+    ];
+    final seen = years.length < 2
+        ? years.join()
+        : l10n.habitYearsAnd(
+            years.sublist(0, years.length - 1).join(', '),
+            years.last,
+          );
+    final start = DateTime(2001, habit.window.month, habit.window.startDay);
+    return Container(
+      key: Key('habit.${habit.key}'),
+      color: p.card,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(color: p.a3, shape: BoxShape.circle),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  '${start.day}',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    height: 1,
+                    color: p.ink,
+                  ),
+                ),
+                Text(
+                  DateFormat.MMM(locale).format(start),
+                  style: TextStyle(fontSize: 9, height: 1.1, color: p.ink),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(habit.label, style: TextStyle(fontSize: 14, color: p.ink)),
+                Text(
+                  l10n.habitSeen(seen),
+                  style: TextStyle(fontSize: 11, color: p.textSecondary),
+                ),
+              ],
+            ),
+          ),
+          Text(
+            (-habit.estimate).format(locale, signed: true),
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: p.ink,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 
