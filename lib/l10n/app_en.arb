@@ -512,5 +512,66 @@
   "backupCountRules": "Learned rules",
   "backupNoSecrets": "Without the bank secrets",
   "backupSave": "Save the file",
-  "backupSaved": "Backup saved"
+  "backupSaved": "Backup saved",
+  "backupRestoreTitle": "Restore a backup",
+  "backupRestoreExportedAt": "Exported on {date}",
+  "@backupRestoreExportedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupRestoreWarning": "Replaces the current data ({count, plural, one{{count} operation} other{{count} operations}})",
+  "@backupRestoreWarning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreAction": "Restore",
+  "backupRestored": "Backup restored",
+  "backupRestoreUnreadable": "This file could not be read",
+  "backupErrorNotABackup": "This file is not a backup",
+  "backupErrorUnreadable": "Unreadable backup version",
+  "backupErrorNewer": "Backup from a newer version of the app",
+  "backupErrorInvalid": "Invalid backup: bad “{field}” in {section}",
+  "@backupErrorInvalid": {
+    "placeholders": {
+      "field": {"type": "String"},
+      "section": {"type": "String"}
+    }
+  },
+  "backupErrorDup": "Invalid backup: duplicate id “{id}” in {section}",
+  "@backupErrorDup": {
+    "placeholders": {
+      "id": {"type": "String"},
+      "section": {"type": "String"}
+    }
+  },
+  "backupErrorMissingAccount": "Invalid backup: account “{id}” not found",
+  "@backupErrorMissingAccount": {
+    "placeholders": {
+      "id": {"type": "String"}
+    }
+  },
+  "backupErrorMissingCategory": "Invalid backup: category “{id}” not found",
+  "@backupErrorMissingCategory": {
+    "placeholders": {
+      "id": {"type": "String"}
+    }
+  },
+  "backupErrorTransfer": "Invalid backup: transfer “{id}” is incomplete",
+  "@backupErrorTransfer": {
+    "placeholders": {
+      "id": {"type": "String"}
+    }
+  },
+  "backupErrorDate": "Invalid backup: bad date “{value}”",
+  "@backupErrorDate": {
+    "placeholders": {
+      "value": {"type": "String"}
+    }
+  }
 }

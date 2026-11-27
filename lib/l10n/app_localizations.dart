@@ -1579,6 +1579,96 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Sauvegarde enregistrée'**
   String get backupSaved;
+
+  /// No description provided for @backupRestoreTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restaurer une sauvegarde'**
+  String get backupRestoreTitle;
+
+  /// No description provided for @backupRestoreExportedAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exportée le {date}'**
+  String backupRestoreExportedAt(String date);
+
+  /// No description provided for @backupRestoreWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remplace les données actuelles ({count, plural, one{{count} opération} other{{count} opérations}})'**
+  String backupRestoreWarning(int count);
+
+  /// No description provided for @backupRestoreAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restaurer'**
+  String get backupRestoreAction;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde restaurée'**
+  String get backupRestored;
+
+  /// No description provided for @backupRestoreUnreadable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier n\'a pas pu être lu'**
+  String get backupRestoreUnreadable;
+
+  /// No description provided for @backupErrorNotABackup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier n\'est pas une sauvegarde'**
+  String get backupErrorNotABackup;
+
+  /// No description provided for @backupErrorUnreadable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version de sauvegarde illisible'**
+  String get backupErrorUnreadable;
+
+  /// No description provided for @backupErrorNewer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde d\'une version plus récente de l\'app'**
+  String get backupErrorNewer;
+
+  /// No description provided for @backupErrorInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde invalide : « {field} » incorrect dans {section}'**
+  String backupErrorInvalid(String field, String section);
+
+  /// No description provided for @backupErrorDup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde invalide : identifiant « {id} » en double dans {section}'**
+  String backupErrorDup(String id, String section);
+
+  /// No description provided for @backupErrorMissingAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde invalide : le compte « {id} » est introuvable'**
+  String backupErrorMissingAccount(String id);
+
+  /// No description provided for @backupErrorMissingCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde invalide : la catégorie « {id} » est introuvable'**
+  String backupErrorMissingCategory(String id);
+
+  /// No description provided for @backupErrorTransfer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde invalide : le virement « {id} » est incomplet'**
+  String backupErrorTransfer(String id);
+
+  /// No description provided for @backupErrorDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde invalide : date « {value} » incorrecte'**
+  String backupErrorDate(String value);
 }
 
 class _AppLocalizationsDelegate

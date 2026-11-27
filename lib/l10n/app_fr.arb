@@ -512,5 +512,66 @@
   "backupCountRules": "Règles apprises",
   "backupNoSecrets": "Sans les secrets bancaires",
   "backupSave": "Enregistrer le fichier",
-  "backupSaved": "Sauvegarde enregistrée"
+  "backupSaved": "Sauvegarde enregistrée",
+  "backupRestoreTitle": "Restaurer une sauvegarde",
+  "backupRestoreExportedAt": "Exportée le {date}",
+  "@backupRestoreExportedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupRestoreWarning": "Remplace les données actuelles ({count, plural, one{{count} opération} other{{count} opérations}})",
+  "@backupRestoreWarning": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreAction": "Restaurer",
+  "backupRestored": "Sauvegarde restaurée",
+  "backupRestoreUnreadable": "Ce fichier n'a pas pu être lu",
+  "backupErrorNotABackup": "Ce fichier n'est pas une sauvegarde",
+  "backupErrorUnreadable": "Version de sauvegarde illisible",
+  "backupErrorNewer": "Sauvegarde d'une version plus récente de l'app",
+  "backupErrorInvalid": "Sauvegarde invalide : « {field} » incorrect dans {section}",
+  "@backupErrorInvalid": {
+    "placeholders": {
+      "field": {"type": "String"},
+      "section": {"type": "String"}
+    }
+  },
+  "backupErrorDup": "Sauvegarde invalide : identifiant « {id} » en double dans {section}",
+  "@backupErrorDup": {
+    "placeholders": {
+      "id": {"type": "String"},
+      "section": {"type": "String"}
+    }
+  },
+  "backupErrorMissingAccount": "Sauvegarde invalide : le compte « {id} » est introuvable",
+  "@backupErrorMissingAccount": {
+    "placeholders": {
+      "id": {"type": "String"}
+    }
+  },
+  "backupErrorMissingCategory": "Sauvegarde invalide : la catégorie « {id} » est introuvable",
+  "@backupErrorMissingCategory": {
+    "placeholders": {
+      "id": {"type": "String"}
+    }
+  },
+  "backupErrorTransfer": "Sauvegarde invalide : le virement « {id} » est incomplet",
+  "@backupErrorTransfer": {
+    "placeholders": {
+      "id": {"type": "String"}
+    }
+  },
+  "backupErrorDate": "Sauvegarde invalide : date « {value} » incorrecte",
+  "@backupErrorDate": {
+    "placeholders": {
+      "value": {"type": "String"}
+    }
+  }
 }

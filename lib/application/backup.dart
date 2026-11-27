@@ -1,10 +1,23 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart' show Value;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/db/database.dart';
 import '../domain/backup/backup_codec.dart';
+import '../domain/budget_error.dart';
+import '../domain/model/scheduled_payment.dart';
+import '../domain/money.dart';
+import '../domain/recurrence/recurrence.dart';
+import 'accounts.dart';
+import 'dashboard/account_filter.dart';
+import 'dashboard/month_summary.dart';
+import 'forecast.dart';
+import 'palette.dart';
 import 'providers.dart';
+import 'settings.dart';
+import 'stats.dart';
+import 'sync.dart';
 
 /// Version of the app written in the file (keep in step with `pubspec.yaml`).
 const appVersion = '0.1.0';
@@ -204,3 +217,247 @@ Future<bool> saveBackup(Ref ref, BackupExport export) => ref
       bytes: utf8.encode(export.json),
       mimeType: 'application/json',
     );
+
+/// What the restore sheet shows: the chosen file and what it would replace.
+class RestorePreview {
+  const RestorePreview({required this.data, required this.currentOperations});
+
+  final BackupData data;
+  final int currentOperations;
+}
+
+/// Lets the user pick a backup and validates it; null when cancelled, a
+/// [BackupError] when the file cannot be restored. Writes nothing.
+final restorePreviewProvider = FutureProvider.autoDispose<RestorePreview?>((
+  ref,
+) async {
+  final file = await ref
+      .read(fileGatewayProvider)
+      .pickFile(extensions: const ['json']);
+  if (file == null) return null;
+  final String text;
+  try {
+    text = utf8.decode(file.bytes);
+  } on FormatException {
+    throw const NotABackup();
+  }
+  final data = BackupCodec.decode(text);
+  final db = ref.read(databaseProvider);
+  final operations = await db.select(db.transactions).get();
+  return RestorePreview(data: data, currentOperations: operations.length);
+});
+
+Value<int?> _index(Object? color) =>
+    Value((color! as Map<String, Object?>)['palette'] as int?);
+
+Value<int?> _argb(Object? color) =>
+    Value((color! as Map<String, Object?>)['argb'] as int?);
+
+DateTime? _optDay(Object? s) =>
+    s == null ? null : BackupCodec.parseDay(s as String);
+
+/// Replaces every table with [data] in one transaction: all or nothing.
+Future<void> restoreBackup(Ref ref, BackupData data) async {
+  final db = ref.read(databaseProvider);
+  await db.transaction(() async {
+    await db.delete(db.transactions).go();
+    await db.delete(db.scheduledPayments).go();
+    await db.delete(db.bankTransactions).go();
+    await db.delete(db.reconciliationItems).go();
+    await db.delete(db.learnedRules).go();
+    await db.delete(db.annualHabits).go();
+    await db.delete(db.settings).go();
+    await db.delete(db.syncState).go();
+    await db.delete(db.categories).go();
+    await db.delete(db.accounts).go();
+
+    for (final a in data.accounts) {
+      await db
+          .into(db.accounts)
+          .insert(
+            AccountsCompanion.insert(
+              id: a['id']! as String,
+              name: a['name']! as String,
+              shortName: a['shortName']! as String,
+              number: a['number']! as String,
+              kind: a['kind']! as String,
+              colorIndex: _index(a['color']),
+              colorArgb: _argb(a['color']),
+              openingBalance: a['openingBalanceCents']! as int,
+              bankAccountUid: Value(a['bankAccountUid'] as String?),
+            ),
+          );
+    }
+    for (final c in data.categories) {
+      await db
+          .into(db.categories)
+          .insert(
+            CategoriesCompanion.insert(
+              id: c['id']! as String,
+              type: c['type']! as String,
+              name: c['name']! as String,
+              iconId: c['icon']! as String,
+              colorIndex: _index(c['color']),
+              colorArgb: _argb(c['color']),
+              monthlyBudget: Value(c['monthlyBudgetCents'] as int?),
+              archived: Value(c['archived']! as bool),
+            ),
+          );
+    }
+    for (final t in data.transactions) {
+      await db
+          .into(db.transactions)
+          .insert(
+            TransactionsCompanion.insert(
+              id: t['id']! as String,
+              accountId: t['accountId']! as String,
+              date: BackupCodec.parseDay(t['date']! as String),
+              amount: t['amountCents']! as int,
+              categoryId: Value(t['categoryId'] as String?),
+              label: t['label']! as String,
+              source: t['source']! as String,
+              transferId: Value(t['transferId'] as String?),
+              scheduledPaymentId: Value(t['scheduledPaymentId'] as String?),
+              bankReference: Value(t['bankReference'] as String?),
+            ),
+          );
+    }
+    for (final p in data.scheduledPayments) {
+      final r = p['recurrence']! as Map<String, Object?>;
+      final end = r['end']! as Map<String, Object?>;
+      final start = BackupCodec.parseDay(r['start']! as String);
+      final through = _optDay(p['materializedThrough']);
+      final recurrence = Recurrence(
+        start: start,
+        interval: Interval(
+          r['every']! as int,
+          IntervalUnit.values.byName(r['unit']! as String),
+        ),
+        end: switch (end['kind']) {
+          'until' => RecurrenceEnd.until(
+            BackupCodec.parseDay(end['date']! as String),
+          ),
+          'count' => RecurrenceEnd.count(end['count']! as int),
+          _ => const RecurrenceEnd.never(),
+        },
+      );
+      // Same split as the repository: once materialized, `startDate` holds
+      // the next due date and `anchorDate` the recurrence start.
+      final nextDue = through == null
+          ? null
+          : ScheduledPayment(
+              id: p['id']! as String,
+              accountId: p['accountId']! as String,
+              amount: Money(p['amountCents']! as int),
+              label: p['label']! as String,
+              kind: ScheduledPaymentKind.values.byName(p['kind']! as String),
+              recurrence: recurrence,
+              materializedThrough: through,
+            ).nextDue;
+      await db
+          .into(db.scheduledPayments)
+          .insert(
+            ScheduledPaymentsCompanion.insert(
+              id: p['id']! as String,
+              accountId: p['accountId']! as String,
+              amount: p['amountCents']! as int,
+              categoryId: Value(p['categoryId'] as String?),
+              label: p['label']! as String,
+              kind: p['kind']! as String,
+              startDate: through == null ? start : (nextDue ?? start),
+              anchorDate: Value(through == null ? null : start),
+              materializedThrough: Value(through),
+              intervalN: r['every']! as int,
+              intervalUnit: r['unit']! as String,
+              endKind: end['kind']! as String,
+              endUntil: Value(_optDay(end['date'])),
+              endCount: Value(end['count'] as int?),
+              toAccountId: Value(p['toAccountId'] as String?),
+            ),
+          );
+    }
+    for (final h in data.annualHabits) {
+      await db
+          .into(db.annualHabits)
+          .insert(
+            AnnualHabitsCompanion.insert(
+              key: h['key']! as String,
+              enabled: h['enabled']! as bool,
+            ),
+          );
+    }
+    for (final e in data.settings.entries) {
+      await db
+          .into(db.settings)
+          .insert(SettingsCompanion.insert(key: e.key, value: e.value));
+    }
+    for (final r in data.learnedRules) {
+      await db
+          .into(db.learnedRules)
+          .insert(
+            LearnedRulesCompanion.insert(
+              pattern: r['pattern']! as String,
+              categoryId: r['categoryId']! as String,
+            ),
+          );
+    }
+    for (final b in data.bankTransactions) {
+      await db
+          .into(db.bankTransactions)
+          .insert(
+            BankTransactionsCompanion.insert(
+              id: b['id']! as String,
+              accountId: b['accountId']! as String,
+              reference: b['reference']! as String,
+              bookingDate: BackupCodec.parseDay(b['bookingDate']! as String),
+              amount: b['amountCents']! as int,
+              rawLabel: b['rawLabel']! as String,
+              status: Value(b['status']! as String),
+            ),
+          );
+    }
+    for (final i in data.reconciliationItems) {
+      await db
+          .into(db.reconciliationItems)
+          .insert(
+            ReconciliationItemsCompanion.insert(
+              key: i['key']! as String,
+              kind: i['kind']! as String,
+              bankId: Value(i['bankId'] as String?),
+              bankId2: Value(i['bankId2'] as String?),
+              manualId: Value(i['manualId'] as String?),
+              candidateIds: Value(
+                (i['candidateIds'] as List<Object?>?)?.join(','),
+              ),
+              suggestedCategoryId: Value(i['suggestedCategoryId'] as String?),
+              status: i['status']! as String,
+              decision: Value(i['decision'] as String?),
+            ),
+          );
+    }
+    for (final e in data.syncState.entries) {
+      await db
+          .into(db.syncState)
+          .insert(SyncStateCompanion.insert(key: e.key, value: e.value));
+    }
+  });
+
+  ref
+    ..invalidate(openItemsProvider)
+    ..invalidate(lastSyncProvider)
+    ..invalidate(rulesProvider)
+    ..invalidate(resolvedItemsProvider)
+    ..invalidate(annualHabitsProvider)
+    ..invalidate(monthForecastProvider)
+    ..invalidate(monthSummaryProvider)
+    ..invalidate(evolutionProvider)
+    ..invalidate(categoryBreakdownProvider)
+    ..invalidate(seasonProvider)
+    ..invalidate(trendProvider)
+    ..invalidate(paletteProvider)
+    ..invalidate(dailySyncProvider)
+    ..invalidate(syncOnLaunchProvider)
+    ..invalidate(biometricLockProvider)
+    ..invalidate(selectedAccountProvider)
+    ..invalidate(accountFilterProvider);
+}

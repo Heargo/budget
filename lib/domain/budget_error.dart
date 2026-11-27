@@ -52,3 +52,65 @@ final class CategoryNotFound extends BudgetError {
   @override
   String toString() => 'CategoryNotFound($id)';
 }
+
+/// What a backup reference points at.
+enum BackupEntity { account, category }
+
+/// A backup file that cannot be restored.
+sealed class BackupError extends BudgetError {
+  const BackupError();
+}
+
+/// Not a JSON file, or not a budget backup.
+final class NotABackup extends BackupError {
+  const NotABackup();
+}
+
+/// The `version` field is missing or not a positive integer.
+final class UnreadableVersion extends BackupError {
+  const UnreadableVersion();
+}
+
+/// The file was written by a newer version of the app.
+final class NewerVersion extends BackupError {
+  const NewerVersion();
+}
+
+/// A field of [section] (the [index]th entry, from 1) is missing or invalid.
+final class InvalidField extends BackupError {
+  const InvalidField(this.section, this.index, this.field);
+
+  final String section;
+  final int? index;
+  final String field;
+}
+
+/// Two entries of [section] share the same [id].
+final class DuplicateId extends BackupError {
+  const DuplicateId(this.section, this.id);
+
+  final String section;
+  final String id;
+}
+
+/// An entry points at a [what] with this [id] that the file does not hold.
+final class MissingReference extends BackupError {
+  const MissingReference(this.what, this.id);
+
+  final BackupEntity what;
+  final String id;
+}
+
+/// A transfer that does not have exactly two legs.
+final class IncompleteTransfer extends BackupError {
+  const IncompleteTransfer(this.transferId);
+
+  final String transferId;
+}
+
+/// A date that is not `AAAA-MM-JJ`.
+final class InvalidDate extends BackupError {
+  const InvalidDate(this.value);
+
+  final String value;
+}

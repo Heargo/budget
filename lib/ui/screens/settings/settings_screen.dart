@@ -11,6 +11,7 @@ import '../../widgets/category_icons.dart';
 import '../../widgets/icon_circle.dart';
 import '../../widgets/new_category_sheet.dart';
 import 'export_backup_sheet.dart';
+import 'restore_backup_sheet.dart';
 
 String _paletteName(AppLocalizations l10n, PaletteId id) => switch (id) {
   PaletteId.pastel => l10n.settingsPaletteName_pastel,
@@ -145,6 +146,7 @@ class SettingsScreen extends ConsumerWidget {
                           rowKey: const Key('settings.data.restore'),
                           icon: Icons.settings_backup_restore_rounded,
                           label: l10n.settingsRestoreBackup,
+                          onTap: () => showRestoreBackupSheet(context),
                         ),
                         _ActionRow(
                           rowKey: const Key('settings.data.import'),

@@ -837,4 +837,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupSaved => 'Backup saved';
+
+  @override
+  String get backupRestoreTitle => 'Restore a backup';
+
+  @override
+  String backupRestoreExportedAt(String date) {
+    return 'Exported on $date';
+  }
+
+  @override
+  String backupRestoreWarning(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count operations',
+      one: '$count operation',
+    );
+    return 'Replaces the current data ($_temp0)';
+  }
+
+  @override
+  String get backupRestoreAction => 'Restore';
+
+  @override
+  String get backupRestored => 'Backup restored';
+
+  @override
+  String get backupRestoreUnreadable => 'This file could not be read';
+
+  @override
+  String get backupErrorNotABackup => 'This file is not a backup';
+
+  @override
+  String get backupErrorUnreadable => 'Unreadable backup version';
+
+  @override
+  String get backupErrorNewer => 'Backup from a newer version of the app';
+
+  @override
+  String backupErrorInvalid(String field, String section) {
+    return 'Invalid backup: bad “$field” in $section';
+  }
+
+  @override
+  String backupErrorDup(String id, String section) {
+    return 'Invalid backup: duplicate id “$id” in $section';
+  }
+
+  @override
+  String backupErrorMissingAccount(String id) {
+    return 'Invalid backup: account “$id” not found';
+  }
+
+  @override
+  String backupErrorMissingCategory(String id) {
+    return 'Invalid backup: category “$id” not found';
+  }
+
+  @override
+  String backupErrorTransfer(String id) {
+    return 'Invalid backup: transfer “$id” is incomplete';
+  }
+
+  @override
+  String backupErrorDate(String value) {
+    return 'Invalid backup: bad date “$value”';
+  }
 }

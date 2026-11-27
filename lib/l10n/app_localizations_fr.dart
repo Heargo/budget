@@ -829,4 +829,72 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get backupSaved => 'Sauvegarde enregistrée';
+
+  @override
+  String get backupRestoreTitle => 'Restaurer une sauvegarde';
+
+  @override
+  String backupRestoreExportedAt(String date) {
+    return 'Exportée le $date';
+  }
+
+  @override
+  String backupRestoreWarning(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opérations',
+      one: '$count opération',
+    );
+    return 'Remplace les données actuelles ($_temp0)';
+  }
+
+  @override
+  String get backupRestoreAction => 'Restaurer';
+
+  @override
+  String get backupRestored => 'Sauvegarde restaurée';
+
+  @override
+  String get backupRestoreUnreadable => 'Ce fichier n\'a pas pu être lu';
+
+  @override
+  String get backupErrorNotABackup => 'Ce fichier n\'est pas une sauvegarde';
+
+  @override
+  String get backupErrorUnreadable => 'Version de sauvegarde illisible';
+
+  @override
+  String get backupErrorNewer =>
+      'Sauvegarde d\'une version plus récente de l\'app';
+
+  @override
+  String backupErrorInvalid(String field, String section) {
+    return 'Sauvegarde invalide : « $field » incorrect dans $section';
+  }
+
+  @override
+  String backupErrorDup(String id, String section) {
+    return 'Sauvegarde invalide : identifiant « $id » en double dans $section';
+  }
+
+  @override
+  String backupErrorMissingAccount(String id) {
+    return 'Sauvegarde invalide : le compte « $id » est introuvable';
+  }
+
+  @override
+  String backupErrorMissingCategory(String id) {
+    return 'Sauvegarde invalide : la catégorie « $id » est introuvable';
+  }
+
+  @override
+  String backupErrorTransfer(String id) {
+    return 'Sauvegarde invalide : le virement « $id » est incomplet';
+  }
+
+  @override
+  String backupErrorDate(String value) {
+    return 'Sauvegarde invalide : date « $value » incorrecte';
+  }
 }
