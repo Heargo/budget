@@ -1,0 +1,72 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
+
+import '../domain/model/scheduled_payment.dart';
+import '../domain/model/transaction.dart';
+import '../domain/model/transaction_source.dart';
+import '../domain/money.dart';
+import 'providers.dart';
+
+const _uuid = Uuid();
+
+/// Materializes what is due, once, when the app starts (the daily run is B05).
+///
+/// Errors stay in the provider's state; anything that needs up-to-date
+/// occurrences (the forecast) awaits it and so sees them.
+final launchMaterializationProvider = FutureProvider<void>((ref) {
+  final now = ref.read(clockProvider).now();
+  return materializeDueOccurrences(ref, DateTime(now.year, now.month, now.day));
+});
+
+/// Turns every occurrence that came due up to [today] (a day, no time) into
+/// transactions, once: each payment is covered in
+/// `(materializedThrough ?? today − 1 day, today]`, then marked materialized
+/// through [today], even when nothing was created. A payment's transactions
+/// and its `materializedThrough` are written together, all or nothing.
+Future<void> materializeDueOccurrences(Ref ref, DateTime today) async {
+  final payments = ref.read(scheduledPaymentRepositoryProvider);
+  final all = await payments.getAll();
+  for (final p in all) {
+    // A transfer without a destination cannot be made into transactions
+    // (the app never creates one): leave it untouched rather than fail the
+    // whole run.
+    if (p.kind == ScheduledPaymentKind.transfer && p.toAccountId == null) {
+      continue;
+    }
+    final done = p.materializedThrough;
+    if (done != null && !done.isBefore(today)) continue;
+    final from = done == null
+        ? today
+        : DateTime(done.year, done.month, done.day + 1);
+    final to = DateTime(today.year, today.month, today.day + 1);
+    final created = [
+      for (final date in p.recurrence.occurrences(from: from, to: to))
+        ..._transactionsFor(p, date),
+    ];
+    await payments.materialize(p, created, today);
+  }
+}
+
+List<Transaction> _transactionsFor(ScheduledPayment p, DateTime date) {
+  Transaction make(String account, Money amount, {String? transferId}) =>
+      Transaction(
+        id: _uuid.v4(),
+        accountId: account,
+        date: date,
+        amount: amount,
+        categoryId: transferId == null ? p.categoryId : null,
+        label: p.label,
+        source: TransactionSource.manual,
+        transferId: transferId,
+        scheduledPaymentId: p.id,
+      );
+  final to = p.toAccountId;
+  if (p.kind == ScheduledPaymentKind.transfer && to != null) {
+    final transferId = _uuid.v4();
+    return [
+      make(p.accountId, -p.amount.abs(), transferId: transferId),
+      make(to, p.amount.abs(), transferId: transferId),
+    ];
+  }
+  return [make(p.accountId, p.amount)];
+}

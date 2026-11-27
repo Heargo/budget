@@ -28,5 +28,6 @@ abstract interface class TransactionRepository {
     required Money amount,
     required DateTime date,
     required String label,
+    String? scheduledPaymentId,
   });
 }

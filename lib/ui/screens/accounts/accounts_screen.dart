@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,8 +7,10 @@ import '../../../domain/model/account.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/dark_card.dart';
+import '../../widgets/dashed_border_painter.dart';
 import '../add/add_screen.dart';
 import 'account_sheet.dart';
+import 'scheduled_section.dart';
 
 /// The Comptes tab: total, one card per account, add button.
 class AccountsScreen extends ConsumerWidget {
@@ -24,91 +24,100 @@ class AccountsScreen extends ConsumerWidget {
     final accounts = ref.watch(accountsProvider).value ?? const <Account>[];
     final total = ref.watch(accountsTotalProvider);
     final selected = ref.watch(selectedAccountProvider);
+    final selectedAccount = accounts.where((a) => a.id == selected).firstOrNull;
     return SafeArea(
       bottom: false,
-      child: ListView(
+      // Not a lazy ListView: every row of the page exists in the tree.
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 112),
-        children: [
-          Row(
-            children: [
-              _RoundBack(
-                tooltip: l10n.backTooltip,
-                onPressed: () {
-                  final navigator = Navigator.of(context);
-                  if (navigator.canPop()) navigator.pop();
-                },
-              ),
-              const Spacer(),
-              _TransferPill(
-                label: l10n.transferButton,
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const AddScreen(startAsTransfer: true),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 18),
-          Text(
-            l10n.accountsTitle,
-            style: TextStyle(
-              fontSize: 31,
-              fontWeight: FontWeight.w700,
-              color: p.ink,
-            ),
-          ),
-          const SizedBox(height: 16),
-          DarkCard(
-            padding: const EdgeInsets.all(22),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
               children: [
-                Text(
-                  l10n.accountsTotal(accounts.length),
-                  style: const TextStyle(fontSize: 13),
+                _RoundBack(
+                  tooltip: l10n.backTooltip,
+                  onPressed: () {
+                    final navigator = Navigator.of(context);
+                    if (navigator.canPop()) navigator.pop();
+                  },
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  total?.format(locale) ?? '',
-                  style: const TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: p.a2,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    l10n.syncOkPill,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: p.ink,
+                const Spacer(),
+                _TransferPill(
+                  label: l10n.transferButton,
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const AddScreen(startAsTransfer: true),
                     ),
                   ),
                 ),
               ],
             ),
-          ),
-          const SizedBox(height: 14),
-          for (final account in accounts) ...[
-            _AccountCard(account: account, selected: account.id == selected),
-            const SizedBox(height: 10),
+            const SizedBox(height: 18),
+            Text(
+              l10n.accountsTitle,
+              style: TextStyle(
+                fontSize: 31,
+                fontWeight: FontWeight.w700,
+                color: p.ink,
+              ),
+            ),
+            const SizedBox(height: 16),
+            DarkCard(
+              padding: const EdgeInsets.all(22),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.accountsTotal(accounts.length),
+                    style: const TextStyle(fontSize: 13),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    total?.format(locale) ?? '',
+                    style: const TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: p.a2,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      l10n.syncOkPill,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: p.ink,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            for (final account in accounts) ...[
+              _AccountCard(account: account, selected: account.id == selected),
+              const SizedBox(height: 10),
+            ],
+            const SizedBox(height: 4),
+            _AddAccountButton(
+              label: l10n.addAccountButton,
+              onPressed: () => showAccountSheet(context),
+            ),
+            if (selectedAccount != null) ...[
+              const SizedBox(height: 24),
+              ScheduledSection(account: selectedAccount),
+            ],
           ],
-          const SizedBox(height: 4),
-          _AddAccountButton(
-            label: l10n.addAccountButton,
-            onPressed: () => showAccountSheet(context),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -271,7 +280,7 @@ class _AddAccountButton extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onPressed,
       child: CustomPaint(
-        painter: _DashedBorderPainter(color: p.textSecondary, radius: 22),
+        painter: DashedBorderPainter(color: p.textSecondary, radius: 22),
         child: Container(
           height: 56,
           alignment: Alignment.center,
@@ -294,35 +303,4 @@ class _AddAccountButton extends StatelessWidget {
       ),
     );
   }
-}
-
-class _DashedBorderPainter extends CustomPainter {
-  const _DashedBorderPainter({required this.color, required this.radius});
-
-  final Color color;
-  final double radius;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
-    final path = Path()
-      ..addRRect(
-        RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(radius)),
-      );
-    for (final metric in path.computeMetrics()) {
-      for (var d = 0.0; d < metric.length; d += 10) {
-        canvas.drawPath(
-          metric.extractPath(d, math.min(d + 5, metric.length)),
-          paint,
-        );
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_DashedBorderPainter old) =>
-      old.color != color || old.radius != radius;
 }

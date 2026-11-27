@@ -394,4 +394,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountNameRequired => 'Enter a name';
+
+  @override
+  String scheduledTitle(String account) {
+    return 'Scheduled · $account';
+  }
+
+  @override
+  String get scheduledAddButton => '+ Add a scheduled payment';
+
+  @override
+  String get scheduledKindBill => 'Direct debit';
+
+  @override
+  String get scheduledKindIncome => 'Income';
+
+  @override
+  String get scheduledKindTransfer => 'Scheduled transfer';
+
+  @override
+  String get scheduledKindSubscription => 'Subscription';
+
+  @override
+  String scheduledTypeFrequency(String type, String frequency) {
+    return '$type · $frequency';
+  }
+
+  @override
+  String get scheduledDeleteTitle => 'Delete this scheduled payment?';
+
+  @override
+  String get scheduledDeleteMessage => 'Transactions already created are kept.';
+
+  @override
+  String get deleteButton => 'Delete';
+
+  @override
+  String get scheduledFreqDaily => 'every day';
+
+  @override
+  String get scheduledFreqWeekly => 'every week';
+
+  @override
+  String get scheduledFreqBiweekly => 'every 2 weeks';
+
+  @override
+  String get scheduledFreqMonthly => 'every month';
+
+  @override
+  String get scheduledFreqQuarterly => 'every quarter';
+
+  @override
+  String get scheduledFreqSemiannual => 'every 6 months';
+
+  @override
+  String get scheduledFreqYearly => 'every year';
+
+  @override
+  String scheduledFreqEveryN(int n, String unit) {
+    return 'every $n $unit';
+  }
 }

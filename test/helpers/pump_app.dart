@@ -22,12 +22,13 @@ Future<AppDatabase> demoDatabase() async {
 /// Mounts the whole app for a widget test.
 ///
 /// By default: in-memory database with [DemoData], clock fixed at [testNow],
-/// French locale. [overrides] come after the defaults and win.
+/// French locale ([now] sets another day). [overrides] come after the defaults and win.
 Future<AppDatabase> pumpApp(
   WidgetTester tester, {
   List<Override> overrides = const [],
   Locale locale = const Locale('fr'),
   AppDatabase? database,
+  DateTime? now,
 }) async {
   final db = database ?? await tester.runAsync(demoDatabase);
   addTearDown(() => db!.close());
@@ -35,7 +36,7 @@ Future<AppDatabase> pumpApp(
     ProviderScope(
       overrides: [
         databaseProvider.overrideWithValue(db!),
-        clockProvider.overrideWithValue(FixedClock(testNow)),
+        clockProvider.overrideWithValue(FixedClock(now ?? testNow)),
         ...overrides,
       ],
       child: BudgetApp(locale: locale),

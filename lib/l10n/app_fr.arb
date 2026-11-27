@@ -200,5 +200,50 @@
   "accountKindCurrent": "Courant",
   "accountKindJoint": "Joint",
   "accountKindSavings": "Épargne",
-  "accountNameRequired": "Saisissez un nom"
+  "accountNameRequired": "Saisissez un nom",
+  "scheduledTitle": "Programmés · {account}",
+  "@scheduledTitle": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAddButton": "+ Ajouter un paiement programmé",
+  "scheduledKindBill": "Prélèvement",
+  "scheduledKindIncome": "Revenu",
+  "scheduledKindTransfer": "Virement programmé",
+  "scheduledKindSubscription": "Abonnement",
+  "scheduledTypeFrequency": "{type} · {frequency}",
+  "@scheduledTypeFrequency": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "frequency": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledDeleteTitle": "Supprimer ce paiement programmé ?",
+  "scheduledDeleteMessage": "Les opérations déjà créées sont conservées.",
+  "deleteButton": "Supprimer",
+  "scheduledFreqDaily": "chaque jour",
+  "scheduledFreqWeekly": "chaque semaine",
+  "scheduledFreqBiweekly": "toutes les 2 semaines",
+  "scheduledFreqMonthly": "chaque mois",
+  "scheduledFreqQuarterly": "chaque trimestre",
+  "scheduledFreqSemiannual": "chaque semestre",
+  "scheduledFreqYearly": "chaque année",
+  "scheduledFreqEveryN": "tous les {n} {unit}",
+  "@scheduledFreqEveryN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

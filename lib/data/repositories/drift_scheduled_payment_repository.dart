@@ -1,27 +1,35 @@
 import 'package:drift/drift.dart';
 
 import '../../domain/model/scheduled_payment.dart';
+import '../../domain/model/transaction.dart';
 import '../../domain/money.dart';
 import '../../domain/recurrence/recurrence.dart';
 import '../../domain/scheduled_payment_repository.dart';
 import '../db/database.dart';
+import 'drift_transaction_repository.dart';
 
 class DriftScheduledPaymentRepository implements ScheduledPaymentRepository {
   DriftScheduledPaymentRepository(this._db);
 
   final AppDatabase _db;
 
+  SimpleSelectStatement<$ScheduledPaymentsTable, ScheduledPaymentRow> _query(
+    String? accountId,
+  ) => _db.select(_db.scheduledPayments)
+    ..where(
+      (p) => accountId == null
+          ? const Constant(true)
+          : p.accountId.equals(accountId),
+    )
+    ..orderBy([(p) => OrderingTerm.asc(p.id)]);
+
   @override
-  Stream<List<ScheduledPayment>> watchAll({String? accountId}) {
-    final query = _db.select(_db.scheduledPayments)
-      ..where(
-        (p) => accountId == null
-            ? const Constant(true)
-            : p.accountId.equals(accountId),
-      )
-      ..orderBy([(p) => OrderingTerm.asc(p.id)]);
-    return query.watch().map((rows) => rows.map(_toDomain).toList());
-  }
+  Stream<List<ScheduledPayment>> watchAll({String? accountId}) =>
+      _query(accountId).watch().map((rows) => rows.map(_toDomain).toList());
+
+  @override
+  Future<List<ScheduledPayment>> getAll({String? accountId}) async =>
+      (await _query(accountId).get()).map(_toDomain).toList();
 
   @override
   Future<void> upsert(ScheduledPayment p) {
@@ -56,6 +64,23 @@ class DriftScheduledPaymentRepository implements ScheduledPaymentRepository {
           ),
         );
   }
+
+  @override
+  Future<void> materialize(
+    ScheduledPayment payment,
+    List<Transaction> transactions,
+    DateTime through,
+  ) => _db.transaction(() async {
+    final repository = DriftTransactionRepository(_db);
+    for (final t in transactions) {
+      await repository.add(t);
+    }
+    await upsert(payment.copyWith(materializedThrough: through));
+  });
+
+  @override
+  Future<void> delete(String id) =>
+      (_db.delete(_db.scheduledPayments)..where((p) => p.id.equals(id))).go();
 
   ScheduledPayment _toDomain(ScheduledPaymentRow r) => ScheduledPayment(
     id: r.id,

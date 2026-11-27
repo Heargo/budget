@@ -383,4 +383,65 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accountNameRequired => 'Saisissez un nom';
+
+  @override
+  String scheduledTitle(String account) {
+    return 'Programmés · $account';
+  }
+
+  @override
+  String get scheduledAddButton => '+ Ajouter un paiement programmé';
+
+  @override
+  String get scheduledKindBill => 'Prélèvement';
+
+  @override
+  String get scheduledKindIncome => 'Revenu';
+
+  @override
+  String get scheduledKindTransfer => 'Virement programmé';
+
+  @override
+  String get scheduledKindSubscription => 'Abonnement';
+
+  @override
+  String scheduledTypeFrequency(String type, String frequency) {
+    return '$type · $frequency';
+  }
+
+  @override
+  String get scheduledDeleteTitle => 'Supprimer ce paiement programmé ?';
+
+  @override
+  String get scheduledDeleteMessage =>
+      'Les opérations déjà créées sont conservées.';
+
+  @override
+  String get deleteButton => 'Supprimer';
+
+  @override
+  String get scheduledFreqDaily => 'chaque jour';
+
+  @override
+  String get scheduledFreqWeekly => 'chaque semaine';
+
+  @override
+  String get scheduledFreqBiweekly => 'toutes les 2 semaines';
+
+  @override
+  String get scheduledFreqMonthly => 'chaque mois';
+
+  @override
+  String get scheduledFreqQuarterly => 'chaque trimestre';
+
+  @override
+  String get scheduledFreqSemiannual => 'chaque semestre';
+
+  @override
+  String get scheduledFreqYearly => 'chaque année';
+
+  @override
+  String scheduledFreqEveryN(int n, String unit) {
+    return 'tous les $n $unit';
+  }
 }

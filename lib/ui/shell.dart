@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../application/entry.dart';
+import '../application/scheduled.dart';
 
 import '../l10n/app_localizations.dart';
 import 'screens/accounts/accounts_screen.dart';
@@ -22,6 +23,12 @@ class Shell extends ConsumerStatefulWidget {
 
 class _ShellState extends ConsumerState<Shell> {
   _Tab _tab = _Tab.home;
+
+  @override
+  void initState() {
+    super.initState();
+    ref.read(launchMaterializationProvider);
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -793,6 +793,114 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Saisissez un nom'**
   String get accountNameRequired;
+
+  /// No description provided for @scheduledTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programmés · {account}'**
+  String scheduledTitle(String account);
+
+  /// No description provided for @scheduledAddButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'+ Ajouter un paiement programmé'**
+  String get scheduledAddButton;
+
+  /// No description provided for @scheduledKindBill.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prélèvement'**
+  String get scheduledKindBill;
+
+  /// No description provided for @scheduledKindIncome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenu'**
+  String get scheduledKindIncome;
+
+  /// No description provided for @scheduledKindTransfer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Virement programmé'**
+  String get scheduledKindTransfer;
+
+  /// No description provided for @scheduledKindSubscription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnement'**
+  String get scheduledKindSubscription;
+
+  /// No description provided for @scheduledTypeFrequency.
+  ///
+  /// In fr, this message translates to:
+  /// **'{type} · {frequency}'**
+  String scheduledTypeFrequency(String type, String frequency);
+
+  /// No description provided for @scheduledDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce paiement programmé ?'**
+  String get scheduledDeleteTitle;
+
+  /// No description provided for @scheduledDeleteMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les opérations déjà créées sont conservées.'**
+  String get scheduledDeleteMessage;
+
+  /// No description provided for @deleteButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get deleteButton;
+
+  /// No description provided for @scheduledFreqDaily.
+  ///
+  /// In fr, this message translates to:
+  /// **'chaque jour'**
+  String get scheduledFreqDaily;
+
+  /// No description provided for @scheduledFreqWeekly.
+  ///
+  /// In fr, this message translates to:
+  /// **'chaque semaine'**
+  String get scheduledFreqWeekly;
+
+  /// No description provided for @scheduledFreqBiweekly.
+  ///
+  /// In fr, this message translates to:
+  /// **'toutes les 2 semaines'**
+  String get scheduledFreqBiweekly;
+
+  /// No description provided for @scheduledFreqMonthly.
+  ///
+  /// In fr, this message translates to:
+  /// **'chaque mois'**
+  String get scheduledFreqMonthly;
+
+  /// No description provided for @scheduledFreqQuarterly.
+  ///
+  /// In fr, this message translates to:
+  /// **'chaque trimestre'**
+  String get scheduledFreqQuarterly;
+
+  /// No description provided for @scheduledFreqSemiannual.
+  ///
+  /// In fr, this message translates to:
+  /// **'chaque semestre'**
+  String get scheduledFreqSemiannual;
+
+  /// No description provided for @scheduledFreqYearly.
+  ///
+  /// In fr, this message translates to:
+  /// **'chaque année'**
+  String get scheduledFreqYearly;
+
+  /// No description provided for @scheduledFreqEveryN.
+  ///
+  /// In fr, this message translates to:
+  /// **'tous les {n} {unit}'**
+  String scheduledFreqEveryN(int n, String unit);
 }
 
 class _AppLocalizationsDelegate

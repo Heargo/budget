@@ -200,5 +200,50 @@
   "accountKindCurrent": "Current",
   "accountKindJoint": "Joint",
   "accountKindSavings": "Savings",
-  "accountNameRequired": "Enter a name"
+  "accountNameRequired": "Enter a name",
+  "scheduledTitle": "Scheduled · {account}",
+  "@scheduledTitle": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAddButton": "+ Add a scheduled payment",
+  "scheduledKindBill": "Direct debit",
+  "scheduledKindIncome": "Income",
+  "scheduledKindTransfer": "Scheduled transfer",
+  "scheduledKindSubscription": "Subscription",
+  "scheduledTypeFrequency": "{type} · {frequency}",
+  "@scheduledTypeFrequency": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "frequency": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledDeleteTitle": "Delete this scheduled payment?",
+  "scheduledDeleteMessage": "Transactions already created are kept.",
+  "deleteButton": "Delete",
+  "scheduledFreqDaily": "every day",
+  "scheduledFreqWeekly": "every week",
+  "scheduledFreqBiweekly": "every 2 weeks",
+  "scheduledFreqMonthly": "every month",
+  "scheduledFreqQuarterly": "every quarter",
+  "scheduledFreqSemiannual": "every 6 months",
+  "scheduledFreqYearly": "every year",
+  "scheduledFreqEveryN": "every {n} {unit}",
+  "@scheduledFreqEveryN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

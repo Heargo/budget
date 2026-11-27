@@ -20,7 +20,18 @@ enum _EntryType { expense, income, transfer }
 
 /// "Nouvelle opération": expense, income or transfer entry.
 class AddScreen extends ConsumerStatefulWidget {
-  const AddScreen({super.key, this.startAsTransfer = false});
+  const AddScreen({
+    super.key,
+    this.startAsTransfer = false,
+    this.startRepeating = false,
+    this.accountId,
+  });
+
+  /// Opens with Répétition set to "Chaque mois" (adding a scheduled payment).
+  final bool startRepeating;
+
+  /// Preselected account.
+  final String? accountId;
 
   /// Opens in transfer mode (Depuis / Vers).
   final bool startAsTransfer;
@@ -35,9 +46,11 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       : _EntryType.expense;
   String _amount = '';
   String? _categoryId;
-  String? _accountId;
+  late String? _accountId = widget.accountId;
   String? _toAccountId;
-  Recurrence? _repeat;
+  late Recurrence? _repeat = widget.startRepeating
+      ? RecurrencePreset.monthly.toRecurrence(start: _today)
+      : null;
 
   CategoryType get _categoryType =>
       _type == _EntryType.income ? CategoryType.income : CategoryType.expense;
