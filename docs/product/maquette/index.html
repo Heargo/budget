@@ -1,0 +1,1713 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget · maquette</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#141416}a:hover{color:#000000}
+button{font-family:inherit;cursor:pointer}
+.hs{scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+</style>
+<style>
+  html, body { margin: 0; min-height: 100%; }
+  body { background: #E9E9EC; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 16px 40px; box-sizing: border-box; font-family: 'Poppins', system-ui, sans-serif; color: #141416; }
+  .frame { width: 390px; height: 844px; border-radius: 44px; overflow: hidden; box-shadow: 0 30px 80px rgba(20,20,22,0.25); background: #fff; flex: none; }
+  .meta { max-width: 390px; font-size: 12px; color: #55555D; text-align: center; line-height: 1.5; }
+  .meta h1 { font-size: 16px; margin: 0 0 4px; color: #141416; }
+  @media (max-width: 430px) { body { padding: 0; } .frame { border-radius: 0; width: 100vw; height: 100vh; box-shadow: none; } .meta { display: none; } }
+</style>
+</head>
+<body>
+<div class="meta">
+  <h1>Budget · maquette interactive</h1>
+  Navigation par la barre du bas ; palette dans Réglages (icône curseurs). Données fictives, date figée au 27/11/2026.
+  Source : <code>docs/product/maquette/index.html</code> (généré depuis le canevas de design, logique d'origine conservée).
+</div>
+<div class="frame"><div id="app"></div></div>
+<template id="tpl">
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: {{p.bg}}; color: #141416; font-family: 'Poppins', system-ui, sans-serif;">
+
+<!-- ================= ACCUEIL ================= -->
+<sc-if value="{{show.dash}}" hint-placeholder-val="{{true}}">
+<div class="hs" style="position: absolute; inset: 0; overflow-y: auto; padding: 22px 20px 112px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px;">
+  <div style="display: flex; align-items: center; justify-content: space-between;">
+    <button aria-label="Changer de mois" style="height: 44px; padding: 0 16px; border-radius: 22px; border: none; background: #FFFFFF; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #141416;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg>
+      Novembre 2026
+    </button>
+    <div style="display: flex; gap: 8px;">
+      <button onClick="{{go.sync}}" aria-label="Synchronisation" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #141416;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.sync}}"></path></svg>
+      </button>
+      <button onClick="{{go.settings}}" aria-label="Réglages" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: {{p.a3}}; display: flex; align-items: center; justify-content: center; color: #141416;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.sliders}}"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <h1 style="margin: 0; font-size: 31px; line-height: 1.12; font-weight: 700; letter-spacing: -0.6px;">Dépenses<br>du mois</h1>
+
+  <div class="hs" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px;">
+    <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+      <button onClick="{{c.pick}}" style="flex: none; height: 44px; padding: 0 18px; border-radius: 22px; border: none; font-size: 13px; font-weight: 500; background: {{c.bg}}; color: {{c.fg}};">{{c.label}}</button>
+    </sc-for>
+  </div>
+
+  <div style="background: #141416; color: #FFFFFF; border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 16px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+      <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0;">
+        <span style="font-size: 12px; color: #B4B4BC;">Dépensé en novembre</span>
+        <span style="font-size: 32px; font-weight: 600; letter-spacing: -1px; white-space: nowrap;">{{m.spentTxt}}</span>
+        <span style="font-size: 12px; color: #B4B4BC;">sur {{m.budgetTxt}} de budget</span>
+      </div>
+      <div style="position: relative; width: 88px; height: 88px; flex: none;">
+        <svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true" style="transform: rotate(-90deg);">
+          <circle cx="44" cy="44" r="36" fill="none" stroke="#2C2C31" stroke-width="9"></circle>
+          <circle cx="44" cy="44" r="36" fill="none" stroke="{{p.a1}}" stroke-width="9" stroke-linecap="round" style="stroke-dasharray: {{m.ringDash}};"></circle>
+        </svg>
+        <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600;">{{m.pctTxt}}</span>
+      </div>
+    </div>
+    <div style="height: 1px; background: #2C2C31;"></div>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;">
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 12px; color: #B4B4BC;">Prévision fin de mois</span>
+        <span style="font-size: 21px; font-weight: 600;">{{m.predTxt}}</span>
+        <span style="font-size: 10px; color: #B4B4BC;">{{m.predNote}}</span>
+      </div>
+      <span style="padding: 7px 12px; border-radius: 14px; font-size: 11px; font-weight: 600; background: {{m.statusBg}}; color: #141416;">{{m.statusTxt}}</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+      <div style="background: #232327; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 11px; color: #B4B4BC;">Reste à dépenser</span>
+        <span style="font-size: 14px; font-weight: 600;">{{m.leftTxt}}</span>
+      </div>
+      <div style="background: #232327; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 11px; color: #B4B4BC;">Soit par jour (3 j)</span>
+        <span style="font-size: 14px; font-weight: 600;">{{m.perDayTxt}}</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h2 style="margin: 0; font-size: 17px; font-weight: 600;">Par catégorie</h2>
+    <button onClick="{{go.statsCats}}" style="border: none; background: none; font-size: 12px; color: #55555D; height: 44px; padding: 0;">Tout voir</button>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: -8px;">
+    <sc-for list="{{catCards}}" as="c" hint-placeholder-count="4">
+      <div style="background: {{c.bg}}; border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="width: 36px; height: 36px; border-radius: 18px; background: #FFFFFF; display: flex; align-items: center; justify-content: center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg>
+          </span>
+          <span style="font-size: 11px; color: #45454D;">{{c.pctTxt}}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 1px;">
+          <span style="font-size: 12px; color: #45454D;">{{c.name}}</span>
+          <span style="font-size: 16px; font-weight: 600;">{{c.amtTxt}}</span>
+        </div>
+        <div style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.75); overflow: hidden;">
+          <div style="height: 6px; border-radius: 3px; background: #141416; width: {{c.barW}};"></div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h2 style="margin: 0; font-size: 17px; font-weight: 600;">À venir ce mois</h2>
+    <button onClick="{{go.accts}}" style="border: none; background: none; font-size: 12px; color: #55555D; height: 44px; padding: 0;">Programmés</button>
+  </div>
+  <div style="background: #FFFFFF; border-radius: 22px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; margin-top: -8px;">
+    <span style="width: 40px; height: 40px; border-radius: 20px; background: {{p.a3}}; display: flex; align-items: center; justify-content: center; flex: none;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.car}}"></path></svg>
+    </span>
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 1px;">
+      <span style="font-size: 14px; font-weight: 500;">Assurance auto</span>
+      <span style="font-size: 11px; color: #66666E;">Prélèvement · 30 nov. · Courant</span>
+    </div>
+    <span style="font-size: 14px; font-weight: 600;">−54,20 €</span>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h2 style="margin: 0; font-size: 17px; font-weight: 600;">Dernières opérations</h2>
+    <span style="font-size: 12px; color: #55555D;">Synchro {{lastSync}}</span>
+  </div>
+  <div style="background: #FFFFFF; border-radius: 24px; padding: 4px 16px; margin-top: -8px;">
+    <sc-for list="{{recent}}" as="t" hint-placeholder-count="5">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: {{t.border}};">
+        <span style="width: 40px; height: 40px; border-radius: 20px; background: {{t.bg}}; flex: none; display: flex; align-items: center; justify-content: center;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+        </span>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.label}}</span>
+          <span style="font-size: 11px; color: #66666E;">{{t.sub}}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+          <span style="font-size: 14px; font-weight: 600; color: {{t.color}}; white-space: nowrap;">{{t.amtTxt}}</span>
+          <span style="font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 8px; background: {{t.srcBg}}; color: #141416;">{{t.src}}</span>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<!-- ================= STATS ================= -->
+<sc-if value="{{show.stats}}" hint-placeholder-val="{{false}}">
+<div class="hs" style="position: absolute; inset: 0; overflow-y: auto; background: #141416; display: flex; flex-direction: column;">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 22px 20px 18px;">
+    <button onClick="{{go.dash}}" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #141416;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </button>
+    <span style="font-size: 13px; color: #B4B4BC;">{{acctLabel}} · nov. 2026</span>
+    <button onClick="{{go.settings}}" aria-label="Réglages" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: {{p.a3}}; display: flex; align-items: center; justify-content: center; color: #141416;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.sliders}}"></path></svg>
+    </button>
+  </div>
+  <div style="flex: 1; background: {{p.bg}}; border-radius: 32px 32px 0 0; padding: 12px 20px 112px; display: flex; flex-direction: column; gap: 16px;">
+    <div style="width: 40px; height: 4px; border-radius: 2px; background: #CFCFD5; align-self: center;"></div>
+    <h1 style="margin: 0; font-size: 22px; font-weight: 600; text-align: center;">Statistiques</h1>
+    <div style="display: flex; background: #FFFFFF; border-radius: 24px; padding: 4px; gap: 4px;">
+      <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3">
+        <button onClick="{{tb.pick}}" aria-pressed="{{tb.on}}" style="flex: 1; height: 44px; border-radius: 20px; border: none; font-size: 12px; font-weight: 500; padding: 0 4px; background: {{tb.bg}}; color: {{tb.fg}};">{{tb.label}}</button>
+      </sc-for>
+    </div>
+    <div class="hs" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px;">
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+        <button onClick="{{c.pick}}" style="flex: none; height: 36px; padding: 0 14px; border-radius: 18px; border: none; font-size: 12px; font-weight: 500; background: {{c.bg}}; color: {{c.fg}};">{{c.label}}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{tab.evo}}" hint-placeholder-val="{{true}}">
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="background: {{p.a1}}; border-radius: 26px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 12px; font-weight: 500;">Cumul des dépenses</span>
+            <span style="font-size: 11px; color: #45454D;">27 nov.</span>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 8px;">
+            <span style="font-size: 30px; font-weight: 600; letter-spacing: -0.8px;">{{m.spentTxt}}</span>
+            <span style="font-size: 12px; color: #45454D;">→ {{m.predTxt}} prévu</span>
+          </div>
+          <svg width="100%" viewBox="0 0 300 150" aria-hidden="true" style="display: block;">
+            <path d="{{ch.grid}}" stroke="rgba(20,20,22,0.12)" stroke-width="1" fill="none"></path>
+            <path d="{{ch.budget}}" stroke="#141416" stroke-width="1" fill="none" style="stroke-dasharray: 2 3;"></path>
+            <path d="{{ch.area}}" fill="rgba(255,255,255,0.55)"></path>
+            <path d="{{ch.avg}}" fill="none" stroke="#7A7A83" stroke-width="1.5" style="stroke-dasharray: 3 4;"></path>
+            <path d="{{ch.ly}}" fill="none" stroke="{{p.accent}}" stroke-width="2" style="stroke-dasharray: 6 4;"></path>
+            <path d="{{ch.actual}}" fill="none" stroke="#141416" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
+            <path d="{{ch.proj}}" fill="none" stroke="#141416" stroke-width="2.5" stroke-linecap="round" style="stroke-dasharray: 1 5;"></path>
+            <circle cx="{{ch.tx}}" cy="{{ch.ty}}" r="5" fill="#141416" stroke="#FFFFFF" stroke-width="2"></circle>
+          </svg>
+          <div style="display: flex; justify-content: space-between; font-size: 10px; color: #45454D;"><span>1 nov.</span><span>10</span><span>20</span><span>30 nov.</span></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; color: #2E2E34;">
+            <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 3px; background: #141416; border-radius: 2px;"></span>Ce mois</span>
+            <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 0; border-top: 3px dotted #141416;"></span>Projection</span>
+            <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 0; border-top: 2px dashed #7A7A83;"></span>Moyenne 3 mois</span>
+            <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 0; border-top: 2px dashed {{p.accent}};"></span>Nov. 2025</span>
+            <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 0; border-top: 1px dashed #141416;"></span>Budget</span>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+          <div style="background: #FFFFFF; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-size: 11px; color: #66666E;">vs moyenne 3 mois</span>
+            <span style="font-size: 18px; font-weight: 600;">{{m.vsAvgTxt}}</span>
+          </div>
+          <div style="background: #FFFFFF; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-size: 11px; color: #66666E;">vs novembre 2025</span>
+            <span style="font-size: 18px; font-weight: 600;">{{m.vsLyTxt}}</span>
+          </div>
+        </div>
+        <div style="background: {{p.a2}}; border-radius: 26px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 12px; font-weight: 500;">Dépenses par jour</span>
+            <span style="font-size: 11px; color: #45454D;">7 derniers jours</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; height: 120px; gap: 8px;">
+            <sc-for list="{{dayBars}}" as="b" hint-placeholder-count="7">
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+                <span style="font-size: 9px; color: #2E2E34;">{{b.val}}</span>
+                <div style="width: 10px; height: 80px; border-radius: 5px; background: rgba(255,255,255,0.65); display: flex; align-items: flex-end;">
+                  <div style="width: 10px; border-radius: 5px; background: {{b.bg}}; height: {{b.h}};"></div>
+                </div>
+                <span style="font-size: 10px; color: #45454D;">{{b.label}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{tab.cats}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="background: #FFFFFF; border-radius: 26px; padding: 18px; display: flex; align-items: center; gap: 18px;">
+          <div style="position: relative; width: 132px; height: 132px; flex: none;">
+            <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true" style="transform: rotate(-90deg);">
+              <circle cx="66" cy="66" r="52" fill="none" stroke="#EFEFF2" stroke-width="18"></circle>
+              <sc-for list="{{donut}}" as="s" hint-placeholder-count="5">
+                <circle cx="66" cy="66" r="52" fill="none" stroke="{{s.color}}" stroke-width="18" style="stroke-dasharray: {{s.dash}}; stroke-dashoffset: {{s.off}};"></circle>
+              </sc-for>
+            </svg>
+            <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+              <span style="font-size: 10px; color: #66666E;">Total</span>
+              <span style="font-size: 15px; font-weight: 600;">{{m.spentShort}}</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+            <sc-for list="{{donut}}" as="s" hint-placeholder-count="5">
+              <span style="display: flex; align-items: center; gap: 8px; font-size: 11px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{s.color}}; flex: none;"></span>{{s.name}} · {{s.pct}}</span>
+            </sc-for>
+          </div>
+        </div>
+        <div style="background: #FFFFFF; border-radius: 24px; padding: 4px 16px;">
+          <sc-for list="{{catRows}}" as="c" hint-placeholder-count="6">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: {{c.border}};">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="width: 34px; height: 34px; border-radius: 17px; background: {{c.bg}}; display: flex; align-items: center; justify-content: center; flex: none;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg>
+                </span>
+                <span style="flex: 1; font-size: 13px; font-weight: 500;">{{c.name}}</span>
+                <span style="font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 8px; background: {{c.deltaBg}};">{{c.delta}}</span>
+                <span style="font-size: 13px; font-weight: 600; min-width: 74px; text-align: right;">{{c.amtTxt}}</span>
+              </div>
+              <div style="height: 6px; border-radius: 3px; background: #EFEFF2; overflow: hidden;">
+                <div style="height: 6px; border-radius: 3px; background: #141416; width: {{c.barW}};"></div>
+              </div>
+              <span style="font-size: 10px; color: #66666E;">{{c.budgetTxt}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{tab.season}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="background: {{p.a2}}; border-radius: 26px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 12px; font-weight: 500;">Saisonnalité · 2024 → 2026</span>
+            <span style="font-size: 11px; color: #45454D;">Nov. ×1,06 · Déc. ×1,34</span>
+          </div>
+          <div style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 4px; height: 130px;">
+            <div style="position: absolute; left: 0; right: 0; bottom: {{seasonBaseY}}; border-top: 1px dashed #141416;"></div>
+            <sc-for list="{{seasonBars}}" as="b" hint-placeholder-count="12">
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+                <div style="width: 100%; max-width: 16px; border-radius: 6px; background: {{b.bg}}; height: {{b.h}};"></div>
+                <span style="font-size: 10px; height: 14px; color: #45454D; font-weight: {{b.weight}};">{{b.label}}</span>
+              </div>
+            </sc-for>
+          </div>
+          <span style="font-size: 11px; color: #2E2E34; line-height: 1.45;">Chaque barre compare un mois à un mois moyen de la même année (pointillés). Pics : janvier (soldes), février (ski), juillet–août (vacances), décembre (Noël).</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+          <div style="background: #FFFFFF; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-size: 11px; color: #66666E;">Décembre prévu</span>
+            <span style="font-size: 18px; font-weight: 600;">{{decPredTxt}}</span>
+          </div>
+          <div style="background: #FFFFFF; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-size: 11px; color: #66666E;">Décembre 2025</span>
+            <span style="font-size: 18px; font-weight: 600;">{{decLyTxt}}</span>
+          </div>
+        </div>
+        <h2 style="margin: 4px 0 0; font-size: 15px; font-weight: 600;">Habitudes annuelles détectées</h2>
+        <div style="background: #FFFFFF; border-radius: 24px; padding: 4px 16px;">
+          <sc-for list="{{annual}}" as="e" hint-placeholder-count="5">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: {{e.border}};">
+              <span style="width: 40px; height: 40px; border-radius: 20px; background: {{e.bg}}; display: flex; align-items: center; justify-content: center; flex: none;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg>
+              </span>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+                <span style="font-size: 13px; font-weight: 600;">{{e.label}} · {{e.estTxt}}</span>
+                <span style="font-size: 11px; color: #45454D;">{{e.when}} · {{e.acctName}}</span>
+                <span style="font-size: 10px; color: #66666E;">{{e.hist}}</span>
+              </div>
+              <button onClick="{{e.t.flip}}" aria-pressed="{{e.t.on}}" aria-label="Inclure dans les prévisions" style="width: 52px; height: 32px; border-radius: 16px; border: none; padding: 3px; background: {{e.t.bg}}; display: flex; justify-content: {{e.t.just}}; flex: none;">
+                <span style="width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF;"></span>
+              </button>
+            </div>
+          </sc-for>
+        </div>
+        <span style="font-size: 11px; color: #55555D; line-height: 1.45;">Repérées automatiquement quand une dépense similaire revient à la même période deux années de suite. Activées, elles s'ajoutent à la prévision du mois et au solde prévu des comptes.</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{tab.trend}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="background: {{p.a3}}; border-radius: 26px; padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 12px; font-weight: 500;">6 derniers mois</span>
+            <span style="font-size: 11px; color: #45454D;">Budget {{m.budgetTxt}}</span>
+          </div>
+          <div style="position: relative; height: 170px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;">
+            <div style="position: absolute; left: 0; right: 0; bottom: {{trendBudgetY}}; border-top: 1px dashed #141416;"></div>
+            <sc-for list="{{trend}}" as="b" hint-placeholder-count="6">
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative;">
+                <span style="font-size: 9px; color: #2E2E34;">{{b.val}}</span>
+                <div style="width: 100%; max-width: 30px; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden;">
+                  <div style="height: {{b.hPred}}; background: repeating-linear-gradient(45deg, #141416 0 2px, rgba(255,255,255,0.7) 2px 6px);"></div>
+                  <div style="height: {{b.h}}; background: {{b.bg}};"></div>
+                </div>
+                <span style="font-size: 10px; color: #45454D;">{{b.label}}</span>
+              </div>
+            </sc-for>
+          </div>
+          <span style="font-size: 11px; color: #2E2E34;">Partie hachurée : prévision des 3 derniers jours de novembre.</span>
+        </div>
+        <div style="background: #141416; color: #FFFFFF; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 12px; color: #B4B4BC;">Comment est calculée la prévision ?</span>
+          <span style="font-size: 13px; line-height: 1.5;">Dépenses déjà passées + moyenne journalière des dépenses variables (3 derniers mois) × jours restants × coefficient saisonnier du mois (mêmes mois des années précédentes) + habitudes annuelles détectées + prélèvements et virements programmés.</span>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<!-- ================= COMPTES ================= -->
+<sc-if value="{{show.accts}}" hint-placeholder-val="{{false}}">
+<div class="hs" style="position: absolute; inset: 0; overflow-y: auto; padding: 22px 20px 112px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px;">
+  <div style="display: flex; align-items: center; justify-content: space-between;">
+    <button onClick="{{go.dash}}" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #141416;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </button>
+    <button onClick="{{go.add}}" style="height: 44px; padding: 0 16px; border-radius: 22px; border: none; background: #FFFFFF; font-size: 13px; font-weight: 500; color: #141416; display: flex; align-items: center; gap: 6px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      Virement
+    </button>
+  </div>
+  <h1 style="margin: 0; font-size: 31px; line-height: 1.12; font-weight: 700; letter-spacing: -0.6px;">Mes comptes</h1>
+
+  <div style="background: #141416; color: #FFFFFF; border-radius: 28px; padding: 20px 22px; display: flex; justify-content: space-between; align-items: center;">
+    <div style="display: flex; flex-direction: column; gap: 4px;">
+      <span style="font-size: 12px; color: #B4B4BC;">Total sur 3 comptes</span>
+      <span style="font-size: 28px; font-weight: 600; letter-spacing: -0.8px;">{{totalTxt}}</span>
+    </div>
+    <span style="padding: 7px 12px; border-radius: 14px; font-size: 11px; font-weight: 600; background: {{p.a2}}; color: #141416;">Synchro OK</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px;">
+    <sc-for list="{{acctCards}}" as="a" hint-placeholder-count="3">
+      <button onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="text-align: left; border: 2px solid {{a.border}}; background: {{a.bg}}; border-radius: 22px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; color: #141416;">
+        <span style="width: 42px; height: 42px; border-radius: 21px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.bank}}"></path></svg>
+        </span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 1px;">
+          <span style="font-size: 14px; font-weight: 600;">{{a.name}}</span>
+          <span style="font-size: 11px; color: #45454D;">{{a.num}} · prévu fin déc. {{a.endTxt}}</span>
+        </span>
+        <span style="font-size: 15px; font-weight: 600;">{{a.balTxt}}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="background: #FFFFFF; border-radius: 26px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span style="font-size: 13px; font-weight: 600;">Solde prévu · {{fc.name}}</span>
+      <span style="font-size: 11px; color: #66666E;">30 jours</span>
+    </div>
+    <svg width="100%" viewBox="0 0 300 140" aria-hidden="true" style="display: block;">
+      <path d="{{fc.grid}}" stroke="rgba(20,20,22,0.08)" stroke-width="1" fill="none"></path>
+      <path d="{{fc.area}}" fill="{{p.a1}}"></path>
+      <path d="{{fc.line}}" fill="none" stroke="#141416" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
+      <sc-for list="{{fc.dots}}" as="d" hint-placeholder-count="4">
+        <circle cx="{{d.x}}" cy="{{d.y}}" r="4" fill="{{d.fill}}" stroke="#141416" stroke-width="1.5"></circle>
+      </sc-for>
+    </svg>
+    <div style="display: flex; justify-content: space-between; font-size: 10px; color: #66666E;"><span>27 nov.</span><span>7 déc.</span><span>17 déc.</span><span>27 déc.</span></div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+      <div style="background: {{p.bg}}; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 11px; color: #66666E;">Dans 30 jours</span>
+        <span style="font-size: 15px; font-weight: 600;">{{fc.endTxt}}</span>
+      </div>
+      <div style="background: {{p.bg}}; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 11px; color: #66666E;">Point bas · {{fc.lowDate}}</span>
+        <span style="font-size: 15px; font-weight: 600;">{{fc.lowTxt}}</span>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="flex: 1; font-size: 12px; color: #45454D;">Inclure les dépenses variables estimées ({{fc.dailyTxt}}/jour)</span>
+      <button onClick="{{tg.inclVar.flip}}" aria-pressed="{{tg.inclVar.on}}" aria-label="Inclure les dépenses variables" style="width: 52px; height: 32px; border-radius: 16px; border: none; padding: 3px; background: {{tg.inclVar.bg}}; display: flex; justify-content: {{tg.inclVar.just}};">
+        <span style="width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF;"></span>
+      </button>
+    </div>
+  </div>
+
+  <h2 style="margin: 4px 0 0; font-size: 17px; font-weight: 600;">Programmés · {{fc.name}}</h2>
+  <div style="background: #FFFFFF; border-radius: 24px; padding: 4px 16px;">
+    <sc-for list="{{fc.events}}" as="e" hint-placeholder-count="5">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: {{e.border}};">
+        <span style="width: 40px; height: 40px; border-radius: 20px; background: {{e.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; line-height: 1;">
+          <span style="font-size: 14px; font-weight: 600;">{{e.day}}</span>
+          <span style="font-size: 9px;">{{e.mon}}</span>
+        </span>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 14px; font-weight: 500;">{{e.label}}</span>
+          <span style="font-size: 11px; color: #66666E;">{{e.kind}} · {{e.freq}}</span>
+        </div>
+        <span style="font-size: 14px; font-weight: 600; color: {{e.color}}; white-space: nowrap;">{{e.amtTxt}}</span>
+      </div>
+    </sc-for>
+  </div>
+  <button onClick="{{addSched}}" style="height: 52px; border-radius: 26px; border: 1.5px dashed #9A9AA2; background: transparent; font-size: 13px; font-weight: 500; color: #141416;">+ Ajouter un paiement programmé</button>
+</div>
+</sc-if>
+
+<!-- ================= SYNCHRO / RÉGULARISATION ================= -->
+<sc-if value="{{show.sync}}" hint-placeholder-val="{{false}}">
+<div class="hs" style="position: absolute; inset: 0; overflow-y: auto; padding: 22px 20px 112px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px;">
+  <div style="display: flex; align-items: center; justify-content: space-between;">
+    <button onClick="{{go.dash}}" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #141416;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </button>
+    <span style="height: 32px; padding: 0 12px; border-radius: 16px; background: {{p.a3}}; font-size: 12px; font-weight: 600; display: flex; align-items: center;">{{pendingTxt}}</span>
+  </div>
+  <h1 style="margin: 0; font-size: 31px; line-height: 1.12; font-weight: 700; letter-spacing: -0.6px;">Régularisation</h1>
+
+  <div style="background: #141416; color: #FFFFFF; border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="width: 44px; height: 44px; border-radius: 22px; background: {{p.a2}}; display: flex; align-items: center; justify-content: center; flex: none;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.bank}}"></path></svg>
+      </span>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 14px; font-weight: 600;">Open banking · 3 comptes</span>
+        <span style="font-size: 11px; color: #B4B4BC;">Dernière synchro {{lastSync}}</span>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
+      <div style="background: #232327; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 18px; font-weight: 600;">{{syncStats.auto}}</span>
+        <span style="font-size: 10px; color: #B4B4BC;">Rapprochées auto</span>
+      </div>
+      <div style="background: #232327; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 18px; font-weight: 600;">{{syncStats.pending}}</span>
+        <span style="font-size: 10px; color: #B4B4BC;">À vérifier</span>
+      </div>
+      <div style="background: #232327; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 18px; font-weight: 600;">{{syncStats.rules}}</span>
+        <span style="font-size: 10px; color: #B4B4BC;">Règles</span>
+      </div>
+    </div>
+    <button onClick="{{syncNow}}" style="height: 48px; border-radius: 24px; border: none; background: {{p.a2}}; color: #141416; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.sync}}"></path></svg>
+      {{syncBtn}}
+    </button>
+    <span style="font-size: 10px; color: #B4B4BC; text-align: center;">Auto chaque jour à 06:00 et au lancement si &gt; 24 h · accès valide jusqu'au 26 mai 2027</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px;">
+    <sc-for list="{{syncItems}}" as="it" hint-placeholder-count="4">
+      <div style="background: #FFFFFF; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 12px; opacity: {{it.opacity}};">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <span style="font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 10px; background: {{it.kindBg}};">{{it.kindLabel}}</span>
+          <span style="font-size: 11px; color: #66666E;">{{it.date}} · {{it.acctName}}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <sc-if value="{{it.hasBank}}" hint-placeholder-val="{{true}}">
+            <div style="display: flex; align-items: center; gap: 10px; background: {{p.bg}}; border-radius: 14px; padding: 10px 12px;">
+              <span style="font-size: 10px; font-weight: 600; color: #55555D; width: 46px;">BANQUE</span>
+              <span style="flex: 1; font-size: 12px; font-weight: 500; font-family: ui-monospace, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{it.bank}}</span>
+              <span style="font-size: 13px; font-weight: 600;">{{it.bankAmt}}</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{it.hasManual}}" hint-placeholder-val="{{true}}">
+            <div style="display: flex; align-items: center; gap: 10px; background: {{p.soft}}; border-radius: 14px; padding: 10px 12px;">
+              <span style="font-size: 10px; font-weight: 600; color: #55555D; width: 46px;">SAISIE</span>
+              <span style="flex: 1; font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{it.manual}}</span>
+              <span style="font-size: 13px; font-weight: 600;">{{it.manAmt}}</span>
+            </div>
+          </sc-if>
+        </div>
+        <span style="font-size: 12px; color: #45454D; line-height: 1.45;">{{it.hint}}</span>
+        <sc-if value="{{it.open}}" hint-placeholder-val="{{true}}">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <sc-for list="{{it.actions}}" as="a" hint-placeholder-count="2">
+              <button onClick="{{a.run}}" style="flex: 1 1 auto; height: 44px; padding: 0 14px; border-radius: 22px; font-size: 12px; font-weight: 600; border: {{a.border}}; background: {{a.bg}}; color: {{a.fg}};">{{a.label}}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{it.done}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600;">
+            <span style="width: 24px; height: 24px; border-radius: 12px; background: {{p.a2}}; display: flex; align-items: center; justify-content: center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+            </span>
+            {{it.doneTxt}}
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+
+  <h2 style="margin: 4px 0 0; font-size: 17px; font-weight: 600;">Règles apprises</h2>
+  <div style="background: #FFFFFF; border-radius: 24px; padding: 4px 16px;">
+    <sc-for list="{{rules}}" as="r" hint-placeholder-count="3">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: {{r.border}};">
+        <span style="flex: 1; font-size: 12px; font-family: ui-monospace, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.from}}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#66666E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        <span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 10px; background: {{p.a1}};">{{r.to}}</span>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<!-- ================= RÉGLAGES ================= -->
+<sc-if value="{{show.settings}}" hint-placeholder-val="{{false}}">
+<div class="hs" style="position: absolute; inset: 0; overflow-y: auto; padding: 22px 20px 112px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px;">
+  <div style="display: flex; align-items: center; justify-content: space-between;">
+    <button onClick="{{go.dash}}" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #141416;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </button>
+  </div>
+  <h1 style="margin: 0; font-size: 31px; line-height: 1.12; font-weight: 700; letter-spacing: -0.6px;">Réglages</h1>
+
+  <h2 style="margin: 0; font-size: 15px; font-weight: 600;">Palette de couleurs</h2>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: -6px;">
+    <sc-for list="{{palettes}}" as="pl" hint-placeholder-count="4">
+      <button onClick="{{pl.pick}}" aria-pressed="{{pl.on}}" style="text-align: left; border: 2px solid {{pl.border}}; background: #FFFFFF; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 10px; color: #141416;">
+        <span style="display: flex; gap: 4px;">
+          <sc-for list="{{pl.sw}}" as="sw" hint-placeholder-count="4">
+            <span style="width: 24px; height: 24px; border-radius: 12px; background: {{sw.c}}; border: 1px solid rgba(20,20,22,0.08);"></span>
+          </sc-for>
+        </span>
+        <span style="font-size: 13px; font-weight: 600;">{{pl.name}}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <h2 style="margin: 4px 0 0; font-size: 15px; font-weight: 600;">Catégories</h2>
+  <div style="background: #FFFFFF; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 16px; margin-top: -6px;">
+    <sc-for list="{{catGroups}}" as="g" hint-placeholder-count="2">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 12px; font-weight: 600; color: #45454D;">{{g.title}}</span>
+          <button onClick="{{g.add}}" style="height: 32px; padding: 0 12px; border-radius: 16px; border: none; background: {{p.soft}}; font-size: 12px; font-weight: 600; color: #141416;">+ Ajouter</button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+          <sc-for list="{{g.items}}" as="c" hint-placeholder-count="5">
+            <span style="height: 32px; padding: 0 12px 0 4px; border-radius: 16px; background: {{c.bg}}; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500;">
+              <span style="width: 24px; height: 24px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg>
+              </span>
+              {{c.name}}
+            </span>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <h2 style="margin: 4px 0 0; font-size: 15px; font-weight: 600;">Synchronisation</h2>
+  <div style="background: #FFFFFF; border-radius: 24px; padding: 4px 16px; margin-top: -6px;">
+    <sc-for list="{{settingRows}}" as="s" hint-placeholder-count="3">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: {{s.border}};">
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 13px; font-weight: 500;">{{s.label}}</span>
+          <span style="font-size: 11px; color: #66666E;">{{s.sub}}</span>
+        </div>
+        <button onClick="{{s.t.flip}}" aria-pressed="{{s.t.on}}" aria-label="{{s.label}}" style="width: 52px; height: 32px; border-radius: 16px; border: none; padding: 3px; background: {{s.t.bg}}; display: flex; justify-content: {{s.t.just}}; flex: none;">
+          <span style="width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF;"></span>
+        </button>
+      </div>
+    </sc-for>
+  </div>
+
+  <h2 style="margin: 4px 0 0; font-size: 15px; font-weight: 600;">Connexion bancaire</h2>
+  <div style="background: #141416; color: #FFFFFF; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 12px; margin-top: -6px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="width: 40px; height: 40px; border-radius: 20px; background: {{p.a1}}; display: flex; align-items: center; justify-content: center; flex: none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>
+      </span>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 13px; font-weight: 600;">Enable Banking · accès actif</span>
+        <span style="font-size: 11px; color: #B4B4BC;">Renouveler avant le 26 mai 2027</span>
+      </div>
+    </div>
+    <span style="font-size: 11px; color: #B4B4BC; line-height: 1.5;">Clé privée et identifiant d'application chiffrés par une clé Android Keystore non exportable, déverrouillée par biométrie.</span>
+    <div style="display: flex; gap: 8px;">
+      <button onClick="{{renew}}" style="flex: 1; height: 44px; border-radius: 22px; border: none; background: {{p.a1}}; color: #141416; font-size: 12px; font-weight: 600;">Renouveler l'accès</button>
+      <button onClick="{{addBank}}" style="flex: 1; height: 44px; border-radius: 22px; border: 1px solid #45454D; background: transparent; color: #FFFFFF; font-size: 12px; font-weight: 600;">Ajouter une banque</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ================= AJOUT ================= -->
+<sc-if value="{{show.add}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; background: #FFFFFF; padding: 20px 20px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px;">
+  <div style="display: flex; align-items: center; justify-content: space-between;">
+    <button onClick="{{go.dash}}" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: {{p.bg}}; display: flex; align-items: center; justify-content: center; color: #141416;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+    <span style="font-size: 15px; font-weight: 600;">Nouvelle opération</span>
+    <span style="width: 44px;"></span>
+  </div>
+  <div style="display: flex; background: {{p.bg}}; border-radius: 24px; padding: 4px; gap: 4px;">
+    <sc-for list="{{types}}" as="ty" hint-placeholder-count="3">
+      <button onClick="{{ty.pick}}" aria-pressed="{{ty.on}}" style="flex: 1; height: 40px; border-radius: 20px; border: none; font-size: 13px; font-weight: 500; background: {{ty.bg}}; color: {{ty.fg}};">{{ty.label}}</button>
+    </sc-for>
+  </div>
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0;">
+    <span style="font-size: 34px; font-weight: 600; letter-spacing: -1px;">{{form.amtTxt}}</span>
+    <span style="font-size: 11px; color: #66666E;">Aujourd'hui · {{form.hint}}</span>
+  </div>
+  <sc-if value="{{form.hasCats}}" hint-placeholder-val="{{true}}">
+  <div style="display: flex; flex-direction: column; gap: 6px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; height: 32px;">
+    <span style="font-size: 12px; font-weight: 600;">{{form.catTitle}}</span>
+    <sc-if value="{{form.canNew}}" hint-placeholder-val="{{true}}">
+      <button onClick="{{newCat}}" style="height: 32px; padding: 0 12px; border-radius: 16px; border: none; background: {{p.soft}}; font-size: 12px; font-weight: 600; color: #141416;">+ Nouvelle</button>
+    </sc-if>
+  </div>
+  <div class="hs" style="display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, 58px); grid-auto-columns: calc((100% - 18px) / 4); gap: 6px; overflow-x: auto;">
+    <sc-for list="{{form.cats}}" as="c" hint-placeholder-count="8">
+      <button onClick="{{c.pick}}" aria-pressed="{{c.on}}" aria-label="{{c.name}}" style="height: 58px; border-radius: 16px; border: 2px solid {{c.border}}; background: {{c.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0 2px; color: #141416; min-width: 0;">
+        <span style="width: 26px; height: 26px; border-radius: 13px; background: {{c.dot}}; display: flex; align-items: center; justify-content: center;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{c.stroke}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg>
+        </span>
+        <span style="font-size: 10px; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{c.short}}</span>
+      </button>
+    </sc-for>
+  </div>
+  </div>
+  </sc-if>
+  <div style="background: {{p.bg}}; border-radius: 20px; padding: 0 6px;">
+    <sc-for list="{{form.rows}}" as="r" hint-placeholder-count="2">
+      <button onClick="{{r.open}}" style="width: 100%; height: 58px; border: none; border-bottom: {{r.border}}; background: transparent; display: flex; align-items: center; gap: 10px; padding: 0 8px; text-align: left; color: #141416;">
+        <span style="width: 38px; height: 38px; border-radius: 19px; background: {{r.bg}}; display: flex; align-items: center; justify-content: center; flex: none;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg>
+        </span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;">
+          <span style="font-size: 10px; font-weight: 500; color: #66666E;">{{r.label}}</span>
+          <span style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.value}}</span>
+        </span>
+        <span style="font-size: 12px; font-weight: 500; color: #45454D; white-space: nowrap;">{{r.side}}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#66666E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="M9 6l6 6-6 6"></path></svg>
+      </button>
+    </sc-for>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: auto;">
+    <sc-for list="{{keys}}" as="k" hint-placeholder-count="12">
+      <button onClick="{{k.press}}" aria-label="{{k.aria}}" style="height: 46px; border-radius: 16px; border: none; background: {{p.bg}}; font-size: 20px; font-weight: 500; color: #141416; display: flex; align-items: center; justify-content: center;">
+        <sc-if value="{{k.isDel}}" hint-placeholder-val="{{false}}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11v14H9l-6-7zM12 9l5 6M17 9l-5 6"></path></svg>
+        </sc-if>
+        {{k.label}}
+      </button>
+    </sc-for>
+  </div>
+  <button onClick="{{save}}" style="height: 56px; border-radius: 28px; border: none; background: #141416; color: #FFFFFF; font-size: 15px; font-weight: 600;">Enregistrer</button>
+</div>
+</sc-if>
+
+<!-- ================= NAV ================= -->
+<sc-if value="{{showNav}}" hint-placeholder-val="{{true}}">
+<nav aria-label="Navigation principale" style="position: absolute; left: 16px; right: 16px; bottom: 16px; height: 68px; border-radius: 34px; background: #141416; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; box-shadow: 0 10px 30px rgba(20,20,22,0.25);">
+  <sc-for list="{{nav}}" as="n" hint-placeholder-count="5">
+    <button onClick="{{n.pick}}" aria-label="{{n.label}}" style="width: 52px; height: 52px; border-radius: 26px; border: none; background: {{n.bg}}; color: {{n.fg}}; display: flex; align-items: center; justify-content: center; position: relative;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"></path></svg>
+      <sc-if value="{{n.hasBadge}}" hint-placeholder-val="{{false}}">
+        <span style="position: absolute; top: 6px; right: 6px; min-width: 18px; height: 18px; border-radius: 9px; background: {{p.a3}}; color: #141416; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{n.badge}}</span>
+      </sc-if>
+    </button>
+  </sc-for>
+</nav>
+</sc-if>
+
+<!-- ================= NOUVELLE CATÉGORIE ================= -->
+<sc-if value="{{cs.open}}" hint-placeholder-val="{{false}}">
+  <div style="position: absolute; inset: 0; background: rgba(20,20,22,0.45); display: flex; flex-direction: column; justify-content: flex-end;">
+    <button onClick="{{cs.close}}" aria-label="Fermer" style="flex: 1; border: none; background: transparent;"></button>
+    <div style="background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 12px 20px 22px; display: flex; flex-direction: column; gap: 14px;">
+      <div style="width: 40px; height: 4px; border-radius: 2px; background: #CFCFD5; align-self: center;"></div>
+      <span style="font-size: 18px; font-weight: 600;">Nouvelle catégorie</span>
+      <div style="display: flex; background: {{p.bg}}; border-radius: 24px; padding: 4px; gap: 4px;">
+        <sc-for list="{{cs.types}}" as="t" hint-placeholder-count="2">
+          <button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="flex: 1; height: 40px; border-radius: 20px; border: none; font-size: 13px; font-weight: 500; background: {{t.bg}}; color: {{t.fg}};">{{t.label}}</button>
+        </sc-for>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600;">
+        Nom
+        <input value="{{cs.name}}" onChange="{{cs.onName}}" placeholder="{{cs.placeholder}}" style="height: 48px; border-radius: 16px; border: 1px solid #D5D5DB; padding: 0 14px; font-family: inherit; font-size: 14px; background: {{p.bg}}; color: #141416;">
+      </label>
+      <span style="font-size: 12px; font-weight: 600; margin-bottom: -6px;">Icône</span>
+      <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px;">
+        <sc-for list="{{cs.icons}}" as="i" hint-placeholder-count="12">
+          <button onClick="{{i.pick}}" aria-pressed="{{i.on}}" aria-label="{{i.name}}" style="height: 44px; border-radius: 14px; border: none; background: {{i.bg}}; color: {{i.fg}}; display: flex; align-items: center; justify-content: center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{i.d}}"></path></svg>
+          </button>
+        </sc-for>
+      </div>
+      <span style="font-size: 12px; font-weight: 600; margin-bottom: -6px;">Couleur</span>
+      <div style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; justify-items: center;">
+        <sc-for list="{{cs.tones}}" as="t" hint-placeholder-count="8">
+          <button onClick="{{t.pick}}" aria-pressed="{{t.on}}" aria-label="{{t.label}}" style="width: 34px; height: 34px; border-radius: 17px; background: {{t.c}}; border: 2px solid {{t.border}}; padding: 0;"></button>
+        </sc-for>
+        <label aria-label="Couleur personnalisée" style="position: relative; width: 34px; height: 34px; border-radius: 17px; background: {{cs.customBg}}; border: 2px solid {{cs.customBorder}}; box-sizing: border-box; overflow: hidden; display: block;">
+          <input type="color" value="{{cs.customVal}}" onChange="{{cs.onColor}}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: none; padding: 0; cursor: pointer;">
+        </label>
+      </div>
+      <sc-if value="{{cs.isExp}}" hint-placeholder-val="{{true}}">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 600;">
+          Budget mensuel
+          <div style="display: flex; align-items: center; gap: 8px; height: 48px; border-radius: 16px; border: 1px solid #D5D5DB; background: {{p.bg}}; padding: 0 14px;">
+            <input type="text" inputmode="decimal" value="{{cs.budget}}" onChange="{{cs.onBudget}}" placeholder="Aucun budget" style="flex: 1; min-width: 0; border: none; background: transparent; font-family: inherit; font-size: 14px; color: #141416; outline: none;">
+            <span style="font-size: 13px; color: #66666E;">€ / mois</span>
+          </div>
+        </label>
+      </sc-if>
+      <button onClick="{{cs.save}}" style="height: 54px; border-radius: 27px; border: none; background: #141416; color: #FFFFFF; font-size: 15px; font-weight: 600;">Créer la catégorie</button>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ================= FEUILLE : COMPTE ================= -->
+<sc-if value="{{sh.acct}}" hint-placeholder-val="{{false}}">
+  <div style="position: absolute; inset: 0; background: rgba(20,20,22,0.45); display: flex; flex-direction: column; justify-content: flex-end;">
+    <button onClick="{{sh.close}}" aria-label="Fermer" style="flex: 1; border: none; background: transparent;"></button>
+    <div style="background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 12px;">
+      <div style="width: 40px; height: 4px; border-radius: 2px; background: #CFCFD5; align-self: center;"></div>
+      <span style="font-size: 18px; font-weight: 600;">{{sh.acctTitle}}</span>
+      <sc-for list="{{sh.accts}}" as="a" hint-placeholder-count="3">
+        <button onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="height: 76px; border-radius: 22px; border: 2px solid {{a.border}}; background: {{a.bg}}; display: flex; align-items: center; gap: 12px; padding: 0 16px; text-align: left; color: #141416;">
+          <span style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.bank}}"></path></svg>
+          </span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-size: 14px; font-weight: 600;">{{a.name}}</span>
+            <span style="font-size: 11px; color: #45454D;">{{a.num}}</span>
+          </span>
+          <span style="font-size: 15px; font-weight: 600;">{{a.balTxt}}</span>
+          <span style="width: 24px; height: 24px; border-radius: 12px; background: {{a.checkBg}}; border: 1.5px solid #141416; display: flex; align-items: center; justify-content: center; flex: none;">
+            <sc-if value="{{a.on}}" hint-placeholder-val="{{false}}">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+            </sc-if>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ================= FEUILLE : RÉPÉTITION ================= -->
+<sc-if value="{{sh.rec}}" hint-placeholder-val="{{false}}">
+  <div style="position: absolute; inset: 0; background: rgba(20,20,22,0.45); display: flex; flex-direction: column; justify-content: flex-end;">
+    <button onClick="{{sh.close}}" aria-label="Fermer" style="flex: 1; min-height: 24px; border: none; background: transparent;"></button>
+    <div style="background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 12px 20px 22px; display: flex; flex-direction: column; gap: 12px;">
+      <div style="width: 40px; height: 4px; border-radius: 2px; background: #CFCFD5; align-self: center;"></div>
+      <span style="font-size: 18px; font-weight: 600;">Répétition</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;">
+        <sc-for list="{{form.freqs}}" as="r" hint-placeholder-count="8">
+          <button onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="height: 42px; border-radius: 14px; border: 1px solid {{r.border}}; background: {{r.bg}}; color: {{r.fg}}; font-size: 12px; font-weight: 500;">{{r.label}}</button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{form.isCustom}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-direction: column; gap: 8px; background: {{p.bg}}; border-radius: 18px; padding: 12px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="flex: 1; font-size: 13px; font-weight: 600;">Tous les</span>
+            <button onClick="{{form.dec}}" aria-label="Moins" style="width: 40px; height: 40px; border-radius: 20px; border: none; background: #FFFFFF; font-size: 18px; color: #141416;">−</button>
+            <span style="min-width: 36px; text-align: center; font-size: 20px; font-weight: 600;">{{form.every}}</span>
+            <button onClick="{{form.inc}}" aria-label="Plus" style="width: 40px; height: 40px; border-radius: 20px; border: none; background: #FFFFFF; font-size: 18px; color: #141416;">+</button>
+          </div>
+          <div style="display: flex; background: #FFFFFF; border-radius: 20px; padding: 3px; gap: 3px;">
+            <sc-for list="{{form.units}}" as="u" hint-placeholder-count="3">
+              <button onClick="{{u.pick}}" aria-pressed="{{u.on}}" style="flex: 1; height: 36px; border-radius: 17px; border: none; font-size: 12px; font-weight: 500; background: {{u.bg}}; color: {{u.fg}};">{{u.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{form.isRec}}" hint-placeholder-val="{{true}}">
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <span style="font-size: 12px; font-weight: 600;">Fin</span>
+          <div style="display: flex; background: {{p.bg}}; border-radius: 22px; padding: 4px; gap: 4px;">
+            <sc-for list="{{form.endModes}}" as="e" hint-placeholder-count="3">
+              <button onClick="{{e.pick}}" aria-pressed="{{e.on}}" style="flex: 1; height: 38px; border-radius: 19px; border: none; font-size: 12px; font-weight: 500; background: {{e.bg}}; color: {{e.fg}};">{{e.label}}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{form.endIsDate}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; align-items: center; gap: 8px; border: 1px solid #E2E2E7; border-radius: 18px; padding: 6px 6px 6px 14px;">
+              <span style="flex: 1; display: flex; flex-direction: column; gap: 1px;">
+                <span style="font-size: 10px; color: #66666E;">Jusqu'au</span>
+                <span style="font-size: 14px; font-weight: 600;">{{form.endDateTxt}}</span>
+              </span>
+              <button onClick="{{form.dateDec}}" aria-label="Un mois plus tôt" style="width: 40px; height: 40px; border-radius: 20px; border: none; background: {{p.bg}}; font-size: 18px; color: #141416;">−</button>
+              <button onClick="{{form.dateInc}}" aria-label="Un mois plus tard" style="width: 40px; height: 40px; border-radius: 20px; border: none; background: {{p.bg}}; font-size: 18px; color: #141416;">+</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{form.endIsCount}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; align-items: center; gap: 8px; border: 1px solid #E2E2E7; border-radius: 18px; padding: 6px 6px 6px 14px;">
+              <span style="flex: 1; display: flex; flex-direction: column; gap: 1px;">
+                <span style="font-size: 10px; color: #66666E;">Nombre d'échéances</span>
+                <span style="font-size: 14px; font-weight: 600;">{{form.endCountTxt}}</span>
+              </span>
+              <button onClick="{{form.countDec}}" aria-label="Une de moins" style="width: 40px; height: 40px; border-radius: 20px; border: none; background: {{p.bg}}; font-size: 18px; color: #141416;">−</button>
+              <button onClick="{{form.countInc}}" aria-label="Une de plus" style="width: 40px; height: 40px; border-radius: 20px; border: none; background: {{p.bg}}; font-size: 18px; color: #141416;">+</button>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <div style="background: {{p.soft}}; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px;">
+        <span style="font-size: 13px; font-weight: 600;">{{form.summary}}</span>
+        <span style="font-size: 11px; color: #45454D;">{{form.nextTxt}}</span>
+      </div>
+      <button onClick="{{sh.close}}" style="height: 52px; border-radius: 26px; border: none; background: #141416; color: #FFFFFF; font-size: 15px; font-weight: 600;">Valider</button>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
+  <div role="status" style="position: absolute; left: 24px; right: 24px; bottom: 100px; background: #141416; color: #FFFFFF; border-radius: 18px; padding: 14px 16px; font-size: 12px; line-height: 1.4; display: flex; align-items: center; gap: 10px;">
+    <span style="width: 22px; height: 22px; border-radius: 11px; background: {{p.a2}}; flex: none; display: flex; align-items: center; justify-content: center;">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+    </span>
+    {{toast}}
+  </div>
+</sc-if>
+
+</div>
+</template>
+<script>
+
+// ---- Mini runtime for the Design-canvas template format -------------------
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(patch) {
+    Object.assign(this.state, typeof patch === 'function' ? patch(this.state) : patch);
+    scheduleRender();
+  }
+  forceUpdate() { scheduleRender(); }
+}
+
+const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+const WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+
+function lookup(path, scope) {
+  path = path.trim();
+  if (path === 'true') return true;
+  if (path === 'false') return false;
+  if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+  let v = scope;
+  for (const part of path.split('.')) {
+    if (v == null) return undefined;
+    v = v[part];
+  }
+  return v;
+}
+
+function interpolate(text, scope) {
+  return text.replace(HOLE, (_, p) => { const v = lookup(p, scope); return v == null ? '' : String(v); });
+}
+
+function evalAttr(el, name, scope) {
+  const raw = el.getAttribute(name);
+  const m = raw && raw.match(WHOLE);
+  return m ? lookup(m[1], scope) : raw;
+}
+
+function processChildren(node, scope, out) {
+  for (const child of node.childNodes) processNode(child, scope, out);
+}
+
+function processNode(node, scope, out) {
+  if (node.nodeType === Node.TEXT_NODE) {
+    out.appendChild(document.createTextNode(interpolate(node.nodeValue, scope)));
+    return;
+  }
+  if (node.nodeType !== Node.ELEMENT_NODE) return;
+  const tag = node.localName;
+  if (tag === 'sc-if') {
+    if (evalAttr(node, 'value', scope)) processChildren(node, scope, out);
+    return;
+  }
+  if (tag === 'sc-for') {
+    const list = evalAttr(node, 'list', scope) || [];
+    const as = node.getAttribute('as') || 'item';
+    list.forEach((item, i) => {
+      const inner = Object.create(scope);
+      inner[as] = item;
+      inner.$index = i;
+      processChildren(node, inner, out);
+    });
+    return;
+  }
+  const el = node.cloneNode(false);
+  for (const attr of [...node.attributes]) {
+    const name = attr.name;
+    if (name.startsWith('hint-')) { el.removeAttribute(name); continue; }
+    if (!attr.value.includes('{{')) continue;
+    const whole = attr.value.match(WHOLE);
+    if (name.startsWith('on') && whole) {
+      el.removeAttribute(name);
+      const fn = lookup(whole[1], scope);
+      let type = name.slice(2).toLowerCase();
+      if (type === 'change' && (tag === 'input' || tag === 'textarea')) type = 'input';
+      if (typeof fn === 'function') el.addEventListener(type, fn);
+      continue;
+    }
+    const value = whole ? lookup(whole[1], scope) : interpolate(attr.value, scope);
+    el.setAttribute(name, value == null ? '' : String(value));
+    if (name === 'value' && 'value' in el) el.value = value == null ? '' : String(value);
+  }
+  if (tag === 'template') { out.appendChild(el); return; }
+  processChildren(node.content || node, scope, el);
+  if (tag === 'input' && el.hasAttribute('value')) el.value = el.getAttribute('value');
+  out.appendChild(el);
+}
+
+let component;
+let pending = false;
+const root = document.getElementById('app');
+const tpl = document.getElementById('tpl');
+
+function scheduleRender() {
+  if (pending) return;
+  pending = true;
+  queueMicrotask(() => { pending = false; render(); });
+}
+
+function render() {
+  // Keep focus, caret and scroll positions across re-renders.
+  const inputs = [...root.querySelectorAll('input')];
+  const focusIndex = inputs.indexOf(document.activeElement);
+  const caret = focusIndex >= 0 ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
+  const scrollers = [...root.querySelectorAll('*')].filter(e => e.scrollTop || e.scrollLeft)
+    .map(e => [pathOf(e), e.scrollTop, e.scrollLeft]);
+
+  const frag = document.createDocumentFragment();
+  processChildren(tpl.content, component.renderVals(), frag);
+  root.replaceChildren(frag);
+
+  for (const [path, top, left] of scrollers) {
+    const e = byPath(path);
+    if (e) { e.scrollTop = top; e.scrollLeft = left; }
+  }
+  if (focusIndex >= 0) {
+    const el = root.querySelectorAll('input')[focusIndex];
+    if (el) { el.focus(); try { if (caret && el.type === 'text') el.setSelectionRange(caret[0], caret[1]); } catch (_) {} }
+  }
+}
+
+function pathOf(el) {
+  const path = [];
+  while (el && el !== root) { path.unshift([...el.parentNode.children].indexOf(el)); el = el.parentNode; }
+  return path;
+}
+function byPath(path) {
+  let el = root;
+  for (const i of path) { el = el && el.children[i]; }
+  return el;
+}
+
+function start(props) {
+  component = new Component(props);
+  render();
+}
+
+var IC = {
+  home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
+  stats: 'M5 20V11M12 20V5M19 20v-6',
+  wallet: 'M3 7a2 2 0 0 1 2-2h13v4M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2zM16 14h.01',
+  sync: 'M20 12a8 8 0 0 1-14.9 4M4 12a8 8 0 0 1 14.9-4M19 3v5h-5M5 21v-5h5',
+  plus: 'M12 5v14M5 12h14',
+  sliders: 'M4 7h10M18 7h2M4 17h4M12 17h8M14 5v4M8 15v4',
+  bank: 'M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 21h18',
+  cart: 'M3 4h2l2.5 11h11L21 8H6.5M9 20h.01M18 20h.01',
+  car: 'M5 16v-5l2-5h10l2 5v5M3 16h18v3H3zM7 13h.01M17 13h.01',
+  star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',
+  fork: 'M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2-3 5s1 4 3 4M17 3v18',
+  heart: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
+  repeat: 'M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5',
+  up: 'M12 19V5M6 11l6-6 6 6',
+  swap: 'M4 8h14l-3-3M20 16H6l3 3',
+  gift: 'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0'
+};
+var PAL = {
+  pastel: { name: 'Pastel', bg: '#F2F2F4', a1: '#E3D8F6', a2: '#CDE8DF', a3: '#FBE2C4', accent: '#9F7AE0', soft: '#F1ECFA',
+    cats: ['#E3D8F6', '#CDE8DF', '#FBE2C4', '#F7D4DE', '#D3E4F7', '#F3EDC2', '#D9EEC9', '#E6E1DA'] },
+  ocean:  { name: 'Océan',  bg: '#F0F3F7', a1: '#D3E3F8', a2: '#CBECEA', a3: '#E4E0F8', accent: '#4E7FE0', soft: '#E9F1FC',
+    cats: ['#D3E3F8', '#CBECEA', '#E4E0F8', '#D6F0F7', '#DDE6EE', '#E2F1DB', '#F2E3EC', '#F6ECD5'] },
+  sunset: { name: 'Sunset', bg: '#F6F2F0', a1: '#F9D6CE', a2: '#FCE8C2', a3: '#E7DAF3', accent: '#E0704F', soft: '#FCEEEA',
+    cats: ['#F9D6CE', '#FCE8C2', '#E7DAF3', '#F8D9E6', '#FBE0C9', '#E5E9CF', '#D8E6F0', '#F1DCD3'] },
+  sauge:  { name: 'Sauge',  bg: '#F1F3EE', a1: '#DAE6CF', a2: '#F0E5CC', a3: '#D0E2E6', accent: '#5E8E4A', soft: '#ECF2E6',
+    cats: ['#DAE6CF', '#F0E5CC', '#D0E2E6', '#E8DCCB', '#DDE3F0', '#EAE2D3', '#D5EADF', '#F0D9D3'] }
+};
+var CATS = [
+  { id: 'courses', name: 'Courses', icon: IC.cart, tone: 'a1', budget: 650, last: 1.08 },
+  { id: 'logement', name: 'Logement', icon: IC.home, tone: 'a2', budget: 900, last: 1.0 },
+  { id: 'transport', name: 'Transport', icon: IC.car, tone: 'a3', budget: 200, last: 0.82 },
+  { id: 'resto', name: 'Restaurants', icon: IC.fork, tone: 'a1', budget: 250, last: 1.22 },
+  { id: 'loisirs', name: 'Loisirs', icon: IC.star, tone: 'a2', budget: 200, last: 0.9 },
+  { id: 'abos', name: 'Abonnements', icon: IC.repeat, tone: 'a3', budget: 70, last: 1.0 },
+  { id: 'sante', name: 'Santé', icon: IC.heart, tone: 'a1', budget: 80, last: 1.35 }
+];
+var INC = [
+  { id: 'salaire', name: 'Salaire', icon: IC.up, tone: 'a2' },
+  { id: 'remb', name: 'Remboursement', icon: IC.heart, tone: 'a1' },
+  { id: 'autre', name: 'Autre revenu', icon: IC.gift, tone: 'a3' }
+];
+CATS.push({ id: 'divers', name: 'Divers', icon: 'M20 12l-8 8-9-9V3h8zM7.5 7.5h.01', tone: 'a3', budget: 100, last: 1.0 });
+var SHORT = { resto: 'Restos', abos: 'Abos', remb: 'Rembours.', autre: 'Autre' };
+var FREQS = [
+  { id: 'once', label: 'Une seule fois' },
+  { id: 'week', label: 'Chaque semaine' },
+  { id: '2week', label: 'Toutes les 2 semaines' },
+  { id: 'month', label: 'Chaque mois' },
+  { id: 'quarter', label: 'Chaque trimestre' },
+  { id: 'semester', label: 'Chaque semestre' },
+  { id: 'year', label: 'Chaque année' },
+  { id: 'custom', label: 'Tous les X jours…' }
+];
+var UNITS = [['jour', 'jours'], ['semaine', 'semaines'], ['mois', 'mois']];
+var ENDS = ['jamais', 'après 12 fois', '31 déc. 2027'];
+var ICONSET = [
+  ['Courses', IC.cart], ['Restaurant', IC.fork], ['Transport', IC.car], ['Maison', IC.home],
+  ['Vacances', 'M12 4V2M12 22v-2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'],
+  ['Voyage', 'M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'],
+  ['Cadeau', IC.gift],
+  ['Vêtements', 'M8 3L3 6l2 5 3-1v11h8V10l3 1 2-5-5-3c0 2-2 3-4 3S8 5 8 3z'],
+  ['Énergie', 'M13 2L3 14h9l-1 8 10-12h-9z'],
+  ['Éducation', 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'],
+  ['Travail', 'M3 7h18v13H3zM8 7V4h8v3M3 13h18'],
+  ['Loisirs', IC.star]
+];
+// coefficient saisonnier par mois (moyenne 2024–2026 : dépenses du mois / mois moyen de l'année)
+var SEAS = [1.12, 1.18, 0.95, 0.97, 0.98, 1.02, 1.22, 1.28, 1.08, 0.96, 1.06, 1.34];
+var LASTYEAR = { all: 2395, cc: 1960, joint: 435, la: 0 };
+var ANNUAL = [
+  { id: 'bf', label: 'Black Friday', when: '27–30 nov.', est: 120, hist: '2024 : 95 € · 2025 : 140 €', acct: 'cc', d: 1 },
+  { id: 'anniv', label: 'Anniversaire (cadeau)', when: 'vers le 14 déc.', est: 60, hist: '2024 : 55 € · 2025 : 65 €', acct: 'cc', d: 17 },
+  { id: 'noel', label: 'Cadeaux de Noël', when: '10–20 déc.', est: 420, hist: '2024 : 380 € · 2025 : 455 €', acct: 'cc', d: 19 },
+  { id: 'soldes', label: "Soldes d'hiver", when: 'mi-janvier', est: 180, hist: '2025 : 150 € · 2026 : 210 €', acct: 'cc', d: null },
+  { id: 'ski', label: "Vacances d'hiver", when: 'février', est: 650, hist: '2025 : 610 € · 2026 : 690 €', acct: 'joint', d: null }
+];
+var ACCTS = [
+  { id: 'cc', name: 'Compte courant', short: 'Courant', num: '•• 4821', tone: 'a1' },
+  { id: 'joint', name: 'Compte joint', short: 'Joint', num: '•• 1307', tone: 'a2' },
+  { id: 'la', name: 'Livret A', short: 'Livret A', num: '•• 0954', tone: 'a3' }
+];
+var BUDGET = { all: 2600, cc: 2000, joint: 600, la: 0 };
+var DAILY = { cc: 38, joint: 12, la: 0 };
+var PREV = { all: [2210, 2405, 2290, 2180, 2330], cc: [1790, 1950, 1860, 1770, 1905], joint: [420, 455, 430, 410, 425], la: [0, 0, 0, 0, 0] };
+var NOV_SCHED = { cc: 54.2, joint: 0, la: 0 };
+var FUTURE = {
+  cc: [
+    { d: 3, label: 'Assurance auto', amt: -54.2, kind: 'Prélèvement', freq: 'trimestriel' },
+    { d: 4, label: 'Salaire', amt: 2650, kind: 'Revenu', freq: 'le 1er du mois' },
+    { d: 4, label: 'Virement → Joint', amt: -400, kind: 'Virement programmé', freq: 'mensuel' },
+    { d: 5, label: 'Loyer', amt: -890, kind: 'Prélèvement', freq: 'mensuel' },
+    { d: 6, label: 'Virement → Livret A', amt: -300, kind: 'Virement programmé', freq: 'mensuel · fin juin 2027' },
+    { d: 8, label: 'Électricité', amt: -78, kind: 'Facture', freq: 'tous les 2 mois' },
+    { d: 15, label: 'Streaming vidéo', amt: -13.49, kind: 'Abonnement', freq: 'mensuel' },
+    { d: 18, label: 'Box internet', amt: -29.99, kind: 'Abonnement', freq: 'mensuel' },
+    { d: 21, label: 'Forfait mobile', amt: -9.99, kind: 'Abonnement', freq: 'mensuel' }
+  ],
+  joint: [
+    { d: 4, label: 'Virement ← Courant', amt: 400, kind: 'Virement programmé', freq: 'mensuel' },
+    { d: 7, label: 'Panier bio', amt: -32, kind: 'Abonnement', freq: 'chaque jeudi', every: 7 },
+    { d: 10, label: 'Assurance habitation', amt: -21.5, kind: 'Prélèvement', freq: 'annuel · 10 déc.' }
+  ],
+  la: [
+    { d: 6, label: 'Virement ← Courant', amt: 300, kind: 'Virement programmé', freq: 'mensuel' },
+    { d: 9, label: 'Épargne auto', amt: 25, kind: 'Virement programmé', freq: 'toutes les 2 semaines', every: 14 }
+  ]
+};
+var MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+
+function fmt(n, dec) {
+  if (dec === undefined) dec = 2;
+  var s = Math.abs(n).toFixed(dec);
+  var parts = s.split('.');
+  var i = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return (n < 0 ? '−' : '') + i + (parts[1] ? ',' + parts[1] : '') + ' €';
+}
+function sgn(n) { return (n > 0 ? '+' : '') + fmt(n); }
+function dayDate(i) { var d = new Date(2026, 10, 27 + i); return { day: d.getDate(), mon: MONTHS[d.getMonth()] }; }
+function sum(o) { var t = 0; for (var k in o) t += o[k]; return t; }
+function catById(id) {
+  for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i];
+  for (var j = 0; j < INC.length; j++) if (INC[j].id === id) return INC[j];
+  return { id: 'transfer', name: 'Virement', icon: IC.swap, tone: 'a2' };
+}
+function acctById(id) { for (var i = 0; i < ACCTS.length; i++) if (ACCTS[i].id === id) return ACCTS[i]; return ACCTS[0]; }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function pathOf(pts) { return pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(''); }
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      screen: null, palette: null, acct: 'all', statsTab: 'evo', fAcct: 'cc',
+      toast: null, syncing: false, lastSync: "aujourd'hui 06:02", autoCount: 14,
+      tg: { inclVar: true, daily: true, launch: true, bio: true, recurring: false },
+      bal: { cc: 2148.62, joint: 964.10, la: 8420 },
+      spent: {
+        cc: { courses: 312.4, logement: 890, transport: 148.6, resto: 184.3, loisirs: 96, abos: 58.97, sante: 42 },
+        joint: { courses: 214.5, resto: 62, loisirs: 21, sante: 12.8 },
+        la: {}
+      },
+      txs: [
+        { id: 1, label: 'Boulangerie', cat: 'courses', acct: 'cc', amt: -4.2, date: "Aujourd'hui", src: 'manual' },
+        { id: 2, label: 'Carrefour City', cat: 'courses', acct: 'cc', amt: -23.4, date: 'Hier', src: 'matched' },
+        { id: 3, label: 'Le Petit Bistrot', cat: 'resto', acct: 'cc', amt: -45, date: 'Hier', src: 'manual' },
+        { id: 4, label: 'Pharmacie du Marché', cat: 'sante', acct: 'joint', amt: -12.8, date: '25 nov.', src: 'bank' },
+        { id: 5, label: 'Spotify', cat: 'abos', acct: 'cc', amt: -10.99, date: '25 nov.', src: 'manual' },
+        { id: 6, label: 'Remboursement santé', cat: 'remb', acct: 'cc', amt: 18.5, date: '24 nov.', src: 'bank' },
+        { id: 7, label: 'Cinéma', cat: 'loisirs', acct: 'joint', amt: -21, date: '23 nov.', src: 'matched' }
+      ],
+      sync: [
+        { id: 's1', kind: 'missing', bank: 'CB SNCF CONNECT PARIS', date: '27 nov.', acct: 'cc', amt: -67, hint: "Aucune saisie correspondante. Catégorie proposée par la règle SNCF* → Transport." },
+        { id: 's2', kind: 'diff', bank: 'CB SUMUP *LE PETIT BIS', manual: 'Le Petit Bistrot', date: '26 nov.', acct: 'cc', amt: -54, mamt: -45, hint: 'Même jour, même commerçant, montant différent (+9,00 €). Pourboire ?' },
+        { id: 's3', kind: 'link', bank: 'PAYPAL *SPOTIFY 35314', manual: 'Spotify', date: '25 nov.', acct: 'cc', amt: -10.99, mamt: -10.99, hint: "Même montant, libellé différent. Lier et mémoriser pour que les prochaines synchros le fassent seules." },
+        { id: 's4', kind: 'transfer', bank: 'VIR SEPA VERS LIVRET A', manual: '+300,00 € reçu sur Livret A', date: '24 nov.', acct: 'cc', amt: -300, mamt: 300, hint: 'Deux mouvements opposés le même jour entre vos comptes : virement interne, exclu des dépenses.' },
+        { id: 's5', kind: 'orphan', manual: 'Coiffeur', date: '22 nov.', acct: 'cc', mamt: -25, hint: 'Saisie manuelle sans transaction bancaire après 5 jours.' }
+      ],
+      done: {},
+      season: { bf: true, anniv: true, noel: true, soldes: true, ski: true },
+      catSheet: null, sheet: null,
+      rules: [
+        { from: 'CB CARREFOUR*', to: 'Courses' },
+        { from: 'PRLV SEPA *LOYER*', to: 'Logement' },
+        { from: 'CB SNCF*', to: 'Transport' }
+      ],
+      form: { type: 'exp', amt: '', cat: 'courses', acct: 'cc', to: 'la', freq: 'once', every: 10, unit: 0, endMode: 'never', endCount: 12, endMonths: 12 },
+      nextId: 100
+    };
+  }
+
+  toastMsg(msg) {
+    var self = this;
+    this.setState({ toast: msg });
+    clearTimeout(this._t);
+    this._t = setTimeout(function () { self.setState({ toast: null }); }, 2600);
+  }
+  go(screen, extra) {
+    var s = { screen: screen };
+    if (extra) for (var k in extra) s[k] = extra[k];
+    this.setState(s);
+  }
+  flip(key) { var tg = clone(this.state.tg); tg[key] = !tg[key]; this.setState({ tg: tg }); }
+  setForm(patch) { var f = clone(this.state.form); for (var k in patch) f[k] = patch[k]; this.setState({ form: f }); }
+
+  press(k) {
+    var a = this.state.form.amt;
+    if (k === 'del') a = a.slice(0, -1);
+    else if (k === ',') { if (a.indexOf(',') < 0) a = (a || '0') + ','; }
+    else {
+      var dec = a.indexOf(',') >= 0 ? a.split(',')[1].length : 0;
+      if (dec >= 2 || a.length >= 8) return;
+      a = (a === '0' ? '' : a) + k;
+    }
+    this.setForm({ amt: a });
+  }
+
+  save() {
+    var st = this.state, f = st.form;
+    var v = parseFloat((f.amt || '0').replace(',', '.'));
+    if (!v) { this.toastMsg('Saisissez un montant'); return; }
+    var spent = clone(st.spent), bal = clone(st.bal), tx;
+    var id = st.nextId;
+    if (f.type === 'exp') {
+      spent[f.acct][f.cat] = (spent[f.acct][f.cat] || 0) + v; bal[f.acct] -= v;
+      tx = { id: id, label: catById(f.cat).name, cat: f.cat, acct: f.acct, amt: -v, date: "Aujourd'hui", src: 'manual' };
+    } else if (f.type === 'inc') {
+      bal[f.acct] += v;
+      tx = { id: id, label: catById(f.cat).name, cat: f.cat, acct: f.acct, amt: v, date: "Aujourd'hui", src: 'manual' };
+    } else {
+      bal[f.acct] -= v; bal[f.to] += v;
+      tx = { id: id, label: 'Virement → ' + acctById(f.to).short, cat: 'transfer', acct: f.acct, amt: -v, date: "Aujourd'hui", src: 'manual' };
+    }
+    var msg = f.freq !== 'once' ? 'Programmé : ' + this.recText(f).toLowerCase() + (f.endMode === 'count' ? ' · ' + f.endCount + ' fois' : f.endMode === 'date' ? ' · avec date de fin' : ' · sans fin') :'Enregistré · sera rapproché à la prochaine synchro';
+    this.setState({ spent: spent, bal: bal, txs: [tx].concat(st.txs), nextId: id + 1, screen: 'dash', form: { type: 'exp', amt: '', cat: 'courses', acct: 'cc', to: 'la', freq: 'once', every: 10, unit: 0, endMode: 'never', endCount: 12, endMonths: 12 } });
+    this.toastMsg(msg);
+  }
+
+  openCat(type) { this.setState({ catSheet: { type: type, name: '', icon: type === 'inc' ? 10 : 4, tone: 'k3', budget: '' } }); }
+  setCs(patch) { var c = clone(this.state.catSheet); for (var k in patch) c[k] = patch[k]; this.setState({ catSheet: c }); }
+  saveCat() {
+    var st = this.state, cs = st.catSheet, name = (cs.name || '').trim();
+    if (!name) { this.toastMsg('Donnez un nom à la catégorie'); return; }
+    var id = 'c' + st.nextId;
+    (cs.type === 'inc' ? INC : CATS).push({ id: id, name: name, icon: ICONSET[cs.icon][1], tone: cs.tone, budget: parseFloat(String(cs.budget).replace(',', '.')) || 0, last: 1 });
+    var patch = { catSheet: null, nextId: st.nextId + 1 };
+    if ((st.screen || this.props.start) === 'add') { var f = clone(st.form); f.type = cs.type; f.cat = id; patch.form = f; }
+    this.setState(patch);
+    this.toastMsg('Catégorie « ' + name + ' » créée (' + (cs.type === 'inc' ? 'revenu' : 'dépense') + ')');
+  }
+  flipSeason(id) { var s = clone(this.state.season); s[id] = !s[id]; this.setState({ season: s }); }
+
+  recText(f) {
+    switch (f.freq) {
+      case 'week': return 'Chaque vendredi';
+      case '2week': return 'Un vendredi sur deux';
+      case 'month': return 'Le 27 de chaque mois';
+      case 'quarter': return 'Le 27, tous les 3 mois';
+      case 'semester': return 'Le 27, tous les 6 mois';
+      case 'year': return 'Chaque année le 27 nov.';
+      case 'custom': return f.every === 1 ? 'Chaque ' + UNITS[f.unit][0] : 'Tous les ' + f.every + ' ' + UNITS[f.unit][1];
+      default: return 'Une fois';
+    }
+  }
+
+  resolve(item, how) {
+    var st = this.state, done = clone(st.done), txs = clone(st.txs), spent = clone(st.spent), rules = clone(st.rules), msg = '';
+    if (item.kind === 'missing' && how === 'add') {
+      txs.unshift({ id: st.nextId, label: 'SNCF Connect', cat: 'transport', acct: 'cc', amt: -67, date: '27 nov.', src: 'bank' });
+      spent.cc.transport += 67; msg = 'Ajoutée dans Transport';
+    } else if (item.kind === 'diff' && how === 'fix') {
+      txs = txs.map(function (t) { if (t.id === 3) { t.amt = -54; t.src = 'matched'; } return t; });
+      spent.cc.resto += 9; msg = 'Montant corrigé à 54,00 € et lié';
+    } else if (item.kind === 'link') {
+      txs = txs.map(function (t) { if (t.id === 5) t.src = 'matched'; return t; });
+      if (how === 'rule') { rules.push({ from: 'PAYPAL *SPOTIFY*', to: 'Abonnements' }); msg = 'Lié · règle créée pour les prochaines synchros'; }
+      else msg = 'Lié à la saisie « Spotify »';
+    } else if (how === 'ignore') msg = 'Ignorée';
+    else if (how === 'keep') msg = 'Saisie conservée à 45,00 €, écart noté';
+    else if (how === 'transfer') msg = 'Marqué comme virement interne';
+    else if (how === 'split') msg = 'Gardés comme deux opérations distinctes';
+    else if (how === 'cash') msg = 'Marquée « payé en espèces »';
+    else if (how === 'delete') msg = 'Saisie supprimée';
+    done[item.id] = msg;
+    this.setState({ done: done, txs: txs, spent: spent, rules: rules, nextId: st.nextId + 1 });
+  }
+
+  syncNow() {
+    var self = this;
+    if (this.state.syncing) return;
+    this.setState({ syncing: true });
+    setTimeout(function () {
+      self.setState({ syncing: false, lastSync: "à l'instant", autoCount: self.state.autoCount + 2 });
+      self.toastMsg('2 nouvelles transactions rapprochées automatiquement');
+    }, 1400);
+  }
+
+  monthFor(acct) {
+    var st = this.state;
+    var ids = acct === 'all' ? ['cc', 'joint', 'la'] : [acct];
+    var byCat = {};
+    ids.forEach(function (id) { var o = st.spent[id]; for (var k in o) byCat[k] = (byCat[k] || 0) + o[k]; });
+    var spent = sum(byCat);
+    var daily = 0, sched = 0, prev = PREV[acct];
+    ids.forEach(function (id) { daily += DAILY[id]; sched += NOV_SCHED[id]; });
+    var bf = (acct === 'all' || acct === 'cc') && st.season.bf ? ANNUAL[0].est : 0;
+    var pred = spent + daily * 3 * SEAS[10] + sched + bf;
+    var avg = (prev[2] + prev[3] + prev[4]) / 3;
+    return { byCat: byCat, spent: spent, pred: pred, budget: BUDGET[acct], avg: avg, sched: sched, prev: prev, daily: daily, bf: bf, ly: LASTYEAR[acct] };
+  }
+
+  forecast(acctId, inclVar) {
+    var bal = this.state.bal[acctId], pts = [bal], ev = FUTURE[acctId], season = this.state.season;
+    for (var i = 1; i <= 30; i++) {
+      ev.forEach(function (e) { if (e.d === i || (e.every && i > e.d && (i - e.d) % e.every === 0)) bal += e.amt; });
+      ANNUAL.forEach(function (e) { if (e.d === i && e.acct === acctId && season[e.id]) bal -= e.est; });
+      if (inclVar) bal -= DAILY[acctId] * SEAS[new Date(2026, 10, 27 + i).getMonth()];
+      pts.push(bal);
+    }
+    return pts;
+  }
+
+  renderVals() {
+    var self = this, st = this.state;
+    var palKey = st.palette || this.props.palette || 'pastel';
+    var p = PAL[palKey] || PAL.pastel;
+    var screen = st.screen || this.props.start || 'dash';
+    var INK = '#141416';
+    var tone = function (t) {
+      if (!t) return p.a1;
+      if (t.charAt(0) === '#') return t;
+      if (t.charAt(0) === 'k') return p.cats[+t.slice(1)] || p.a1;
+      return p[t];
+    };
+    var M = this.monthFor(st.acct);
+
+    var go = {};
+    ['dash', 'stats', 'accts', 'sync', 'settings', 'add'].forEach(function (s) { go[s] = function () { self.go(s); }; });
+    go.statsCats = function () { self.go('stats', { statsTab: 'cats' }); };
+
+    var pending = st.sync.filter(function (s) { return !st.done[s.id]; }).length;
+
+    // ---- month summary
+    var pct = M.budget ? M.spent / M.budget : 0;
+    var C = 2 * Math.PI * 36;
+    var status = M.budget === 0 ? ['Pas de budget', '#FFFFFF'] : M.pred <= M.budget * 0.95 ? ['Dans le budget', p.a2] : M.pred <= M.budget ? ['Serré', p.a3] : ['Dépassement prévu', p.a1];
+    var left = Math.max(0, M.budget - M.spent);
+    var m = {
+      spentTxt: fmt(M.spent), spentShort: fmt(M.spent, 0), budgetTxt: fmt(M.budget, 0), predTxt: fmt(M.pred, 0),
+      pctTxt: Math.round(pct * 100) + ' %', ringDash: (Math.min(pct, 1) * C).toFixed(1) + ' ' + C.toFixed(1),
+      statusTxt: status[0], statusBg: status[1], leftTxt: fmt(left), perDayTxt: fmt(left / 3),
+      vsAvgTxt: (M.avg ? (M.pred >= M.avg ? '+' : '−') + Math.abs(Math.round((M.pred / M.avg - 1) * 100)) + ' %' : '—'),
+      schedTxt: fmt(M.sched),
+      vsLyTxt: M.ly ? (M.pred >= M.ly ? '+' : '−') + Math.abs(Math.round((M.pred / M.ly - 1) * 100)) + ' %' : '—',
+      predNote: M.bf ? 'dont ~' + fmt(M.bf, 0) + ' Black Friday (habitude annuelle)' : 'saisonnalité de novembre incluse'
+    };
+
+    var chipsSrc = [{ id: 'all', label: 'Tous les comptes' }].concat(ACCTS.map(function (a) { return { id: a.id, label: a.short }; }));
+    var chips = chipsSrc.map(function (c) {
+      var on = st.acct === c.id;
+      return { label: c.label, bg: on ? INK : '#FFFFFF', fg: on ? '#FFFFFF' : INK, pick: function () { self.setState({ acct: c.id }); } };
+    });
+    var acctLabel = st.acct === 'all' ? 'Tous les comptes' : acctById(st.acct).name;
+
+    var ratio = st.acct === 'all' ? 1 : (M.budget / BUDGET.all);
+    var cats = CATS.map(function (c) {
+      var amt = M.byCat[c.id] || 0, b = c.budget * ratio;
+      return { c: c, amt: amt, b: b };
+    }).sort(function (x, y) { return y.amt - x.amt; });
+    var catCards = cats.slice(0, 4).map(function (x, i) {
+      return {
+        name: x.c.name, icon: x.c.icon, bg: tone(['a1', 'a2', 'a3', 'a1'][i]), amtTxt: fmt(x.amt),
+        pctTxt: x.b ? Math.round(x.amt / x.b * 100) + ' % du budget' : '—',
+        barW: (x.b ? Math.min(100, x.amt / x.b * 100) : 0).toFixed(0) + '%'
+      };
+    });
+    var catRows = cats.map(function (x, i, arr) {
+      var last = x.amt / x.c.last, d = x.amt ? Math.round((x.amt / last - 1) * 100) : 0;
+      return {
+        name: x.c.name, icon: x.c.icon, bg: tone(x.c.tone), amtTxt: fmt(x.amt),
+        barW: (x.b ? Math.min(100, x.amt / x.b * 100) : 0).toFixed(0) + '%',
+        budgetTxt: x.b ? 'Budget ' + fmt(x.b, 0) + ' · reste ' + fmt(Math.max(0, x.b - x.amt)) : 'Pas de budget',
+        delta: (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d) + ' % vs oct.',
+        deltaBg: d > 5 ? p.a3 : d < -5 ? p.a2 : '#EFEFF2',
+        border: i === arr.length - 1 ? 'none' : '1px solid #EFEFF2'
+      };
+    });
+    var dcols = [INK, p.accent, '#7A7A83', '#B9B9C0', p.a1, p.a2, p.a3];
+    var Cd = 2 * Math.PI * 52, off = 0;
+    var donut = cats.filter(function (x) { return x.amt > 0; }).map(function (x, i) {
+      var len = M.spent ? x.amt / M.spent * Cd : 0;
+      var s = { name: x.c.name, color: dcols[i % dcols.length], dash: Math.max(0, len - 2).toFixed(1) + ' ' + Cd.toFixed(1), off: (-off).toFixed(1), pct: Math.round(x.amt / M.spent * 100) + ' %' };
+      off += len; return s;
+    });
+
+    // ---- cumulative chart
+    var W = 300, H = 150;
+    var fixed = (st.acct === 'cc' || st.acct === 'all') ? 890 : 0;
+    var variable = Math.max(0, M.spent - fixed), ws = [], wt = 0;
+    for (var d = 1; d <= 27; d++) { var w = 0.6 + ((d * 37) % 11) / 8 + ((d % 7 === 6 || d % 7 === 0) ? 0.8 : 0); ws.push(w); wt += w; }
+    var cum = [], acc = 0, dayVals = [];
+    for (var j = 0; j < 27; j++) { var dv = wt ? variable * ws[j] / wt : 0; if (j === 1) dv += fixed; dayVals.push(dv); acc += dv; cum.push(acc); }
+    var maxV = Math.max(M.pred, M.avg, M.budget, M.ly, 100) * 1.08;
+    var X = function (day) { return (day - 1) / 29 * W; };
+    var Y = function (v) { return H - 6 - v / maxV * (H - 12); };
+    var actPts = cum.map(function (v, i) { return [X(i + 1), Y(v)]; });
+    var avgPts = [];
+    for (var a2 = 1; a2 <= 30; a2++) avgPts.push([X(a2), Y((a2 >= 2 ? fixed : 0) + (M.avg - fixed) * a2 / 30)]);
+    var gridD = '';
+    [0.25, 0.5, 0.75].forEach(function (f) { var y = (H * f).toFixed(1); gridD += 'M0 ' + y + 'H' + W; });
+    var ch = {
+      actual: pathOf(actPts),
+      area: pathOf(actPts) + 'L' + X(27).toFixed(1) + ' ' + H + 'L0 ' + H + 'Z',
+      proj: 'M' + X(27).toFixed(1) + ' ' + Y(M.spent).toFixed(1) + 'L' + X(30).toFixed(1) + ' ' + Y(M.pred).toFixed(1),
+      avg: pathOf(avgPts), grid: gridD,
+      ly: (function () { var pts = []; for (var d2 = 1; d2 <= 30; d2++) pts.push([X(d2), Y((d2 >= 2 ? fixed : 0) + (M.ly - fixed) * Math.pow(d2 / 30, 1.25))]); return M.ly ? pathOf(pts) : ''; })(),
+      budget: M.budget ? 'M0 ' + Y(M.budget).toFixed(1) + 'H' + W : '',
+      tx: X(27).toFixed(1), ty: Y(M.spent).toFixed(1)
+    };
+    var last7 = dayVals.slice(20).map(function (v, i) { return v; });
+    var max7 = Math.max.apply(null, last7.concat([1]));
+    var dayBars = last7.map(function (v, i) {
+      return { label: String(21 + i), val: Math.round(v) + '€', h: Math.max(4, v / max7 * 80).toFixed(0) + 'px', bg: i === 6 ? p.accent : INK };
+    });
+
+    // ---- trend
+    var tvals = M.prev.concat([M.spent]);
+    var tmax = Math.max.apply(null, tvals.concat([M.pred, M.budget, 100])) * 1.1;
+    var labels = ['Juin', 'Juil.', 'Août', 'Sept.', 'Oct.', 'Nov.'];
+    var trend = tvals.map(function (v, i) {
+      var isNow = i === 5;
+      return {
+        label: labels[i], val: (Math.round((isNow ? M.pred : v) / 100) / 10).toString().replace('.', ',') + 'k',
+        h: (v / tmax * 140).toFixed(0) + 'px', hPred: isNow ? ((M.pred - v) / tmax * 140).toFixed(0) + 'px' : '0px',
+        bg: isNow ? INK : 'rgba(20,20,22,0.35)'
+      };
+    });
+    var trendBudgetY = (M.budget / tmax * 140 + 26).toFixed(0) + 'px';
+
+    var tabs = [['evo', 'Évolution'], ['cats', 'Catégories'], ['season', 'Saison'], ['trend', 'Tendance']].map(function (t) {
+      var on = st.statsTab === t[0];
+      return { label: t[1], on: on, bg: on ? INK : 'transparent', fg: on ? '#FFFFFF' : INK, pick: function () { self.setState({ statsTab: t[0] }); } };
+    });
+
+    // ---- recent
+    var recent = st.txs.filter(function (t) { return st.acct === 'all' || t.acct === st.acct; }).slice(0, 6);
+    var SRC = { manual: ['Manuel', '#EDEDF0'], bank: ['Banque', p.a2], matched: ['Rapproché', p.a1] };
+    recent = recent.map(function (t, i, arr) {
+      var c = catById(t.cat);
+      return {
+        label: t.label, sub: t.date + ' · ' + acctById(t.acct).short, icon: c.icon, bg: tone(c.tone),
+        amtTxt: sgn(t.amt), color: t.amt > 0 ? '#1F7A55' : INK, src: SRC[t.src][0], srcBg: SRC[t.src][1],
+        border: i === arr.length - 1 ? 'none' : '1px solid #EFEFF2'
+      };
+    });
+
+    // ---- accounts
+    var total = st.bal.cc + st.bal.joint + st.bal.la;
+    var acctCards = ACCTS.map(function (a) {
+      var on = st.fAcct === a.id, fpts = self.forecast(a.id, st.tg.inclVar);
+      return {
+        name: a.name, num: a.num, balTxt: fmt(st.bal[a.id]), endTxt: fmt(fpts[30], 0), on: on,
+        bg: tone(a.tone), border: on ? INK : 'transparent',
+        pick: function () { self.setState({ fAcct: a.id }); }
+      };
+    });
+    var fpts = this.forecast(st.fAcct, st.tg.inclVar);
+    var fmin = Math.min.apply(null, fpts), fmax = Math.max.apply(null, fpts);
+    var lo = Math.min(0, fmin - (fmax - fmin) * 0.15), hi = fmax + (fmax - fmin) * 0.15 + 1;
+    var FH = 140, FX = function (i) { return i / 30 * W; }, FY = function (v) { return FH - 4 - (v - lo) / (hi - lo) * (FH - 8); };
+    var fLine = fpts.map(function (v, i) { return [FX(i), FY(v)]; });
+    var lowI = fpts.indexOf(fmin), lowD = dayDate(lowI);
+    var evs = FUTURE[st.fAcct].concat(ANNUAL.filter(function (e) { return e.acct === st.fAcct && e.d !== null && st.season[e.id]; }).map(function (e) {
+      return { d: e.d, label: e.label, amt: -e.est, kind: 'Habitude annuelle', freq: 'vue en 2024 et 2025' };
+    })).sort(function (a, b) { return a.d - b.d; });
+    var fGrid = '';
+    [0.25, 0.5, 0.75].forEach(function (f) { var y = (FH * f).toFixed(1); fGrid += 'M0 ' + y + 'H' + W; });
+    var fc = {
+      name: acctById(st.fAcct).name,
+      line: pathOf(fLine), area: pathOf(fLine) + 'L' + W + ' ' + FH + 'L0 ' + FH + 'Z', grid: fGrid,
+      endTxt: fmt(fpts[30]), lowTxt: fmt(fmin), lowDate: lowD.day + ' ' + lowD.mon,
+      dailyTxt: fmt(DAILY[st.fAcct], 0),
+      dots: evs.map(function (e) { return { x: FX(e.d).toFixed(1), y: FY(fpts[e.d]).toFixed(1), fill: e.amt > 0 ? p.a2 : '#FFFFFF' }; }),
+      events: evs.map(function (e, i) {
+        var dd = dayDate(e.d);
+        return {
+          label: e.label, kind: e.kind, freq: e.freq, day: dd.day, mon: dd.mon, amtTxt: sgn(e.amt), color: e.amt > 0 ? '#1F7A55' : INK,
+          bg: e.kind.indexOf('Virement') === 0 ? p.a2 : e.amt > 0 ? p.a2 : e.kind === 'Abonnement' ? p.a3 : p.a1,
+          border: i === evs.length - 1 ? 'none' : '1px solid #EFEFF2'
+        };
+      })
+    };
+
+    // ---- toggles
+    var tg = {};
+    ['inclVar', 'daily', 'launch', 'bio', 'recurring'].forEach(function (k) {
+      var on = !!st.tg[k];
+      tg[k] = { on: on, bg: on ? INK : '#D5D5DB', just: on ? 'flex-end' : 'flex-start', flip: function () { self.flip(k); } };
+    });
+    var settingRows = [
+      { label: 'Synchro quotidienne', sub: 'Chaque jour à 06:00, en arrière-plan', t: tg.daily },
+      { label: 'Synchro au lancement', sub: 'Si la dernière date de plus de 24 h', t: tg.launch },
+      { label: 'Verrouillage biométrique', sub: "À l'ouverture et pour accéder aux secrets", t: tg.bio }
+    ].map(function (r, i, arr) { r.border = i === arr.length - 1 ? 'none' : '1px solid #EFEFF2'; return r; });
+
+    var palettes = Object.keys(PAL).map(function (k) {
+      var q = PAL[k], on = k === palKey;
+      return { name: q.name, on: on, border: on ? INK : 'transparent', sw: [{ c: q.a1 }, { c: q.a2 }, { c: q.a3 }, { c: q.accent }], pick: function () { self.setState({ palette: k }); } };
+    });
+
+    // ---- sync items
+    var KIND = {
+      missing: ['Nouvelle transaction', 'a3'], diff: ['Écart de montant', 'a1'], link: ['Libellé à lier', 'a2'],
+      transfer: ['Virement interne', 'a2'], orphan: ['Saisie non trouvée', 'a1']
+    };
+    var ACT = {
+      missing: [['Ajouter', 'add', 1], ['Ignorer', 'ignore', 0]],
+      diff: [['Corriger à 54,00 €', 'fix', 1], ['Garder 45,00 €', 'keep', 0]],
+      link: [['Lier + créer une règle', 'rule', 1], ['Lier', 'link', 0]],
+      transfer: [['Lier en virement', 'transfer', 1], ['Séparer', 'split', 0]],
+      orphan: [['Payé en espèces', 'cash', 1], ['Supprimer', 'delete', 0]]
+    };
+    var syncItems = st.sync.map(function (it) {
+      var dn = st.done[it.id];
+      return {
+        kindLabel: KIND[it.kind][0], kindBg: tone(KIND[it.kind][1]), date: it.date, acctName: acctById(it.acct).short,
+        hasBank: !!it.bank, bank: it.bank || '', bankAmt: it.amt !== undefined ? sgn(it.amt) : '',
+        hasManual: !!it.manual, manual: it.manual || '', manAmt: it.mamt !== undefined ? sgn(it.mamt) : '',
+        hint: it.hint, open: !dn, done: !!dn, doneTxt: dn || '', opacity: dn ? '0.75' : '1',
+        actions: ACT[it.kind].map(function (a) {
+          return { label: a[0], bg: a[2] ? INK : '#FFFFFF', fg: a[2] ? '#FFFFFF' : INK, border: a[2] ? 'none' : '1px solid #D5D5DB', run: function () { self.resolve(it, a[1]); } };
+        })
+      };
+    }).sort(function (a, b) { return (a.done ? 1 : 0) - (b.done ? 1 : 0); });
+    var rules = st.rules.map(function (r, i, arr) { return { from: r.from, to: r.to, border: i === arr.length - 1 ? 'none' : '1px solid #EFEFF2' }; });
+
+    // ---- saisonnalité
+    var ML = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+    var seasonBars = SEAS.map(function (c, i) {
+      var hot = i === 10 || i === 11;
+      return { label: ML[i], h: ((c - 0.8) / 0.6 * 96 + 8).toFixed(0) + 'px', bg: hot ? INK : 'rgba(20,20,22,0.28)', weight: hot ? 700 : 400 };
+    });
+    var seasonBaseY = ((1 - 0.8) / 0.6 * 96 + 8 + 20).toFixed(0) + 'px';
+    var decEvents = ANNUAL.filter(function (e) { return st.season[e.id] && (e.id === 'noel' || e.id === 'anniv') && (st.acct === 'all' || st.acct === e.acct); }).reduce(function (s, e) { return s + e.est; }, 0);
+    var decBase = st.acct === 'all' ? 2390 : st.acct === 'cc' ? 1930 : st.acct === 'joint' ? 460 : 0;
+    var decPredTxt = fmt(decBase * SEAS[11] / 1.06 * 0.88 + decEvents, 0);
+    var decLyTxt = fmt(st.acct === 'all' ? 2960 : st.acct === 'cc' ? 2390 : st.acct === 'joint' ? 570 : 0, 0);
+    var annual = ANNUAL.map(function (e, i, arr) {
+      var on = !!st.season[e.id];
+      return {
+        label: e.label, estTxt: '~' + fmt(e.est, 0), when: e.when, hist: e.hist, acctName: acctById(e.acct).short,
+        bg: on ? p.a3 : '#EFEFF2', border: i === arr.length - 1 ? 'none' : '1px solid #EFEFF2',
+        t: { on: on, bg: on ? INK : '#D5D5DB', just: on ? 'flex-end' : 'flex-start', flip: function () { self.flipSeason(e.id); } }
+      };
+    });
+
+    // ---- catégories (création + réglages)
+    var csd = st.catSheet;
+    var cs = { open: !!csd, name: '', placeholder: '', isExp: false, types: [], icons: [], tones: [], budget: '', customBg: '', customBorder: 'transparent', customVal: '#C8B6F0', onColor: function () {}, onBudget: function () {}, onName: function () {}, close: function () {}, save: function () {} };
+    if (csd) {
+      cs.name = csd.name; cs.isExp = csd.type === 'exp';
+      cs.placeholder = csd.type === 'inc' ? 'Ex. Freelance, Loyer perçu…' : 'Ex. Vacances, Animaux…';
+      cs.onName = function (e) { self.setCs({ name: e.target.value }); };
+      cs.close = function () { self.setState({ catSheet: null }); };
+      cs.save = function () { self.saveCat(); };
+      cs.types = [['exp', 'Dépense'], ['inc', 'Revenu']].map(function (t) {
+        var on = csd.type === t[0];
+        return { label: t[1], on: on, bg: on ? INK : 'transparent', fg: on ? '#FFFFFF' : INK, pick: function () { self.setCs({ type: t[0] }); } };
+      });
+      cs.icons = ICONSET.map(function (ic, i) {
+        var on = csd.icon === i;
+        return { name: ic[0], d: ic[1], on: on, bg: on ? INK : p.bg, fg: on ? '#FFFFFF' : INK, pick: function () { self.setCs({ icon: i }); } };
+      });
+      cs.tones = p.cats.map(function (c, i) {
+        var t = 'k' + i, on = csd.tone === t;
+        return { c: c, on: on, label: 'Couleur ' + (i + 1), border: on ? INK : 'transparent', pick: function () { self.setCs({ tone: t }); } };
+      });
+      var isCustom = csd.tone.charAt(0) === '#';
+      cs.customBg = isCustom ? csd.tone : 'conic-gradient(#F7B2B2, #F9E3A6, #B8E6C9, #AFCFF5, #D6B8F2, #F7B2B2)';
+      cs.customBorder = isCustom ? INK : 'transparent';
+      cs.customVal = isCustom ? csd.tone : '#C8B6F0';
+      cs.onColor = function (e) { self.setCs({ tone: e.target.value }); };
+      cs.budget = csd.budget;
+      cs.onBudget = function (e) { self.setCs({ budget: e.target.value.replace(/[^0-9,.]/g, '') }); };
+    }
+    var catGroups = [['exp', 'Dépenses', CATS], ['inc', 'Revenus', INC]].map(function (g) {
+      return {
+        title: g[1] + ' · ' + g[2].length, add: function () { self.openCat(g[0]); },
+        items: g[2].map(function (c) { return { name: c.name, icon: c.icon, bg: tone(c.tone) }; })
+      };
+    });
+
+    // ---- nav
+    var navDef = [['dash', 'Accueil', IC.home], ['stats', 'Statistiques', IC.stats], ['add', 'Ajouter une opération', IC.plus], ['accts', 'Comptes', IC.wallet], ['sync', 'Synchro', IC.sync]];
+    var nav = navDef.map(function (n) {
+      var on = screen === n[0], isAdd = n[0] === 'add';
+      return {
+        label: n[1], icon: n[2], pick: function () { self.go(n[0]); },
+        bg: isAdd ? p.a2 : on ? '#FFFFFF' : 'transparent', fg: isAdd || on ? INK : '#B4B4BC',
+        hasBadge: n[0] === 'sync' && pending > 0, badge: String(pending)
+      };
+    });
+
+    // ---- add form
+    var f = st.form;
+    var types = [['exp', 'Dépense'], ['inc', 'Revenu'], ['tr', 'Virement']].map(function (t) {
+      var on = f.type === t[0];
+      return { label: t[1], on: on, bg: on ? INK : 'transparent', fg: on ? '#FFFFFF' : INK, pick: function () { self.setForm({ type: t[0], cat: t[0] === 'inc' ? 'salaire' : 'courses' }); } };
+    });
+    var formCats;
+    if (f.type === 'tr') {
+      formCats = ACCTS.filter(function (a) { return a.id !== f.acct; }).map(function (a) {
+        var on = f.to === a.id;
+        return { name: 'Vers ' + a.name, short: 'Vers ' + a.short, icon: IC.swap, on: on, bg: tone(a.tone), border: on ? INK : 'transparent', dot: on ? INK : '#FFFFFF', stroke: on ? '#FFFFFF' : INK, pick: function () { self.setForm({ to: a.id }); } };
+      });
+    } else {
+      formCats = (f.type === 'inc' ? INC : CATS).map(function (c) {
+        var on = f.cat === c.id;
+        return { name: c.name, short: SHORT[c.id] || c.name, icon: c.icon, on: on, bg: tone(c.tone), border: on ? INK : 'transparent', dot: on ? INK : '#FFFFFF', stroke: on ? '#FFFFFF' : INK, pick: function () { self.setForm({ cat: c.id }); } };
+      });
+    }
+    var freqs = FREQS.map(function (r) {
+      var on = f.freq === r.id;
+      return { label: r.label, on: on, bg: on ? INK : '#FFFFFF', fg: on ? '#FFFFFF' : INK, border: on ? INK : '#D5D5DB', pick: function () { self.setForm({ freq: r.id }); } };
+    });
+    // échéances : [pas, 'd' jours | 'm' mois]
+    var STEP = { week: [7, 'd'], '2week': [14, 'd'], month: [1, 'm'], quarter: [3, 'm'], semester: [6, 'm'], year: [12, 'm'] };
+    var step = f.freq === 'custom' ? (f.unit === 2 ? [f.every, 'm'] : [f.every * (f.unit === 1 ? 7 : 1), 'd']) : (STEP[f.freq] || [1, 'm']);
+    var occ = function (k) { return step[1] === 'm' ? new Date(2026, 10 + step[0] * k, 27) : new Date(2026, 10, 27 + step[0] * k); };
+    var dLong = function (d) { return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); };
+    var dShort = function (d) { return d.getDate() + ' ' + MONTHS[d.getMonth()]; };
+    var isRec = f.freq !== 'once';
+    var endDate = new Date(2026, 10 + f.endMonths, 27);
+    var nByDate = 0; while (nByDate < 999 && occ(nByDate) <= endDate) nByDate++;
+    var endShort = f.endMode === 'count' ? f.endCount + ' fois' : f.endMode === 'date' ? "jusqu'au " + dShort(endDate) + ' ' + endDate.getFullYear() : 'sans fin';
+    var summary = !isRec ? "Une seule fois, aujourd'hui" : this.recText(f) + ' · ' + (
+      f.endMode === 'count' ? f.endCount + ' fois, dernière le ' + dLong(occ(f.endCount - 1)) :
+      f.endMode === 'date' ? "jusqu'au " + dLong(endDate) + ' (' + nByDate + ' fois)' : 'sans date de fin');
+    var nextTxt = isRec ? 'Prochaines : ' + [0, 1, 2, 3].map(function (k) { return dShort(occ(k)); }).join(' · ') : 'Pas de répétition';
+    var units = ['jours', 'semaines', 'mois'].map(function (u, i) {
+      var on = f.unit === i;
+      return { label: u, on: on, bg: on ? INK : 'transparent', fg: on ? '#FFFFFF' : INK, pick: function () { self.setForm({ unit: i }); } };
+    });
+    var endModes = [['never', 'Jamais'], ['date', 'À une date'], ['count', 'Après N fois']].map(function (e) {
+      var on = f.endMode === e[0];
+      return { label: e[1], on: on, bg: on ? INK : 'transparent', fg: on ? '#FFFFFF' : INK, pick: function () { self.setForm({ endMode: e[0] }); } };
+    });
+    var accRow = function (label, id, which) {
+      var a = acctById(id);
+      return { label: label, value: a.name, side: fmt(st.bal[id], 0), icon: IC.bank, bg: tone(a.tone), open: function () { self.setState({ sheet: which }); } };
+    };
+    var rows = f.type === 'tr' ? [accRow('Depuis', f.acct, 'acct'), accRow('Vers', f.to, 'acct_to')] : [accRow('Compte', f.acct, 'acct')];
+    rows.push({ label: 'Répétition', value: isRec ? this.recText(f) + ' · ' + endShort : 'Une seule fois', side: '', icon: IC.repeat, bg: isRec ? p.a2 : '#FFFFFF', open: function () { self.setState({ sheet: 'rec' }); } });
+    rows.forEach(function (r, i) { r.border = i === rows.length - 1 ? 'none' : '1px solid rgba(20,20,22,0.08)'; });
+    var sheetTo = st.sheet === 'acct_to';
+    var sh = {
+      acct: st.sheet === 'acct' || sheetTo, rec: st.sheet === 'rec',
+      acctTitle: f.type === 'tr' ? (sheetTo ? 'Vers quel compte ?' : 'Depuis quel compte ?') : 'Sur quel compte ?',
+      close: function () { self.setState({ sheet: null }); },
+      accts: ACCTS.filter(function (a) { return !(f.type === 'tr' && a.id === (sheetTo ? f.acct : f.to)); }).map(function (a) {
+        var on = (sheetTo ? f.to : f.acct) === a.id;
+        return {
+          name: a.name, num: a.num, balTxt: fmt(st.bal[a.id]), bg: tone(a.tone), on: on,
+          border: on ? INK : 'transparent', checkBg: on ? INK : '#FFFFFF',
+          pick: function () { var nf = clone(f); if (sheetTo) nf.to = a.id; else nf.acct = a.id; self.setState({ form: nf, sheet: null }); }
+        };
+      })
+    };
+    var form = {
+      amtTxt: (f.type === 'exp' ? '−' : f.type === 'inc' ? '+' : '') + (f.amt || '0') + ' €',
+      hint: f.type === 'tr' ? 'exclu des dépenses' : f.freq !== 'once' ? 'paiement programmé, pris en compte dans les prévisions' : 'saisie manuelle, rapprochée à la synchro',
+      freqs: freqs, isRec: isRec, isCustom: f.freq === 'custom', every: f.every, units: units, endModes: endModes,
+      endIsDate: f.endMode === 'date', endIsCount: f.endMode === 'count',
+      endDateTxt: dLong(endDate), endCountTxt: f.endCount + ' fois · dernière le ' + dShort(occ(f.endCount - 1)) + ' ' + occ(f.endCount - 1).getFullYear(),
+      summary: summary, nextTxt: nextTxt, rows: rows, hasCats: f.type !== 'tr',
+      dec: function () { self.setForm({ every: Math.max(1, f.every - 1) }); },
+      inc: function () { self.setForm({ every: Math.min(365, f.every + 1) }); },
+      dateDec: function () { self.setForm({ endMonths: Math.max(1, f.endMonths - 1) }); },
+      dateInc: function () { self.setForm({ endMonths: Math.min(120, f.endMonths + 1) }); },
+      countDec: function () { self.setForm({ endCount: Math.max(1, f.endCount - 1) }); },
+      countInc: function () { self.setForm({ endCount: Math.min(240, f.endCount + 1) }); },
+      cats: formCats, fromLbl: f.type === 'tr' ? 'De' : 'Compte',
+      catTitle: f.type === 'tr' ? 'Compte de destination' : f.type === 'inc' ? 'Catégorie de revenu' : 'Catégorie de dépense',
+      canNew: f.type !== 'tr',
+      accts: ACCTS.map(function (a) {
+        var on = f.acct === a.id;
+        return { label: a.short, bg: on ? tone(a.tone) : '#FFFFFF', border: on ? INK : '#D5D5DB', pick: function () { self.setForm({ acct: a.id, to: a.id === f.to ? (a.id === 'la' ? 'cc' : 'la') : f.to }); } };
+      })
+    };
+    var keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '0', 'del'].map(function (k) {
+      return { label: k === 'del' ? '' : k, isDel: k === 'del', aria: k === 'del' ? 'Effacer' : k, press: function () { self.press(k); } };
+    });
+
+    return {
+      p: p, ic: IC, go: go,
+      show: { dash: screen === 'dash', stats: screen === 'stats', accts: screen === 'accts', sync: screen === 'sync', settings: screen === 'settings', add: screen === 'add' },
+      tab: { evo: st.statsTab === 'evo', cats: st.statsTab === 'cats', season: st.statsTab === 'season', trend: st.statsTab === 'trend' },
+      seasonBars: seasonBars, seasonBaseY: seasonBaseY, annual: annual, decPredTxt: decPredTxt, decLyTxt: decLyTxt,
+      cs: cs, catGroups: catGroups, newCat: function () { self.openCat(f.type === 'inc' ? 'inc' : 'exp'); },
+      showNav: screen !== 'add',
+      m: m, chips: chips, acctLabel: acctLabel, catCards: catCards, catRows: catRows, donut: donut,
+      ch: ch, dayBars: dayBars, trend: trend, trendBudgetY: trendBudgetY, tabs: tabs,
+      recent: recent, lastSync: st.lastSync,
+      totalTxt: fmt(total), acctCards: acctCards, fc: fc, tg: tg,
+      addSched: function () { var nf = clone(st.form); nf.freq = 'month'; nf.acct = st.fAcct; self.setState({ form: nf, screen: 'add' }); },
+      settingRows: settingRows, palettes: palettes,
+      renew: function () { self.toastMsg("Redirection vers votre banque pour renouveler l'accès"); },
+      addBank: function () { self.toastMsg('Choix de la banque (liste Enable Banking)'); },
+      syncItems: syncItems, rules: rules,
+      syncStats: { auto: st.autoCount, pending: pending, rules: st.rules.length },
+      pendingTxt: pending ? pending + ' à vérifier' : 'Tout est à jour',
+      syncNow: function () { self.syncNow(); }, syncBtn: st.syncing ? 'Synchronisation…' : 'Synchroniser maintenant',
+      nav: nav, types: types, form: form, keys: keys, sh: sh,
+      save: function () { self.save(); },
+      hasToast: !!st.toast, toast: st.toast || ''
+    };
+  }
+}
+start({ palette: new URLSearchParams(location.search).get('palette') || 'pastel',
+         start: new URLSearchParams(location.search).get('screen') || 'dash' });
+</script>
+</body>
+</html>

@@ -16,7 +16,7 @@ Une app Android personnelle pour suivre son budget :
 
 ## Maquette
 
-Maquette interactive validée : https://claude.ai/artifact/Uy7DkY5KM89t3f7wUg4pks (6 écrans : Accueil, Statistiques, Comptes, Régularisation, Ajout, Réglages). Points validés en itération :
+Maquette interactive validée : [docs/product/maquette/index.html](maquette/index.html), page autonome à ouvrir dans un navigateur (ou `preview_start maquette`, port 4400) ; `?screen=stats|accts|sync|add|settings` et `?palette=ocean|sunset|sauge` ouvrent un écran ou une palette. Elle est générée par `scripts/build_maquette.py` depuis le canevas de design https://claude.ai/artifact/Uy7DkY5KM89t3f7wUg4pks (6 écrans : Accueil, Statistiques, Comptes, Régularisation, Ajout, Réglages). Points validés en itération :
 
 - **Accueil** : mois courant, filtre par compte (pastilles), carte noire (dépensé, anneau % du budget, prévision fin de mois avec la part due aux habitudes annuelles, reste à dépenser, par jour), 4 catégories principales en cartes pastel, prélèvements à venir, dernières opérations avec badge de source (Manuel, Banque, Rapproché).
 - **Ajout** : Dépense / Revenu / Virement, montant au pavé numérique, grille de catégories sur 2 lignes (défilement horizontal au-delà de 8) avec « + Nouvelle », ligne **Compte** (ou **Depuis** / **Vers** pour un virement) qui ouvre une feuille de cartes de comptes, ligne **Répétition** qui ouvre une feuille : une seule fois, chaque semaine, toutes les 2 semaines, chaque mois, trimestre, semestre, année, « tous les X jours/semaines/mois » ; fin jamais, à une date, ou après N fois ; résumé et prochaines dates.
