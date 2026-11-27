@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../domain/budget_error.dart';
 import '../domain/clock.dart';
 import '../domain/model/account.dart';
 import '../domain/model/category.dart';
@@ -97,6 +98,59 @@ Future<void> addTransfer({
   date: _today(clock),
   label: label,
 );
+
+/// Replaces the transaction having [transaction]'s id. Amount and date of a
+/// `bank` or `matched` entry are fixed by the bank ([FixedByBank]). On a
+/// transfer, the other movement follows (opposite amount, same date, label).
+Future<void> updateTransaction({
+  required TransactionRepository repository,
+  required Transaction transaction,
+}) => repository.inTransaction(() async {
+  final existing = await repository.getById(transaction.id);
+  if (existing == null) throw TransactionNotFound(transaction.id);
+  if (existing.source != TransactionSource.manual &&
+      (existing.amount != transaction.amount ||
+          existing.date != transaction.date)) {
+    throw FixedByBank(existing.id);
+  }
+  await repository.update(transaction);
+  final transferId = existing.transferId;
+  if (transferId == null) return;
+  for (final other in await repository.getByTransferId(transferId)) {
+    if (other.id == transaction.id) continue;
+    await repository.update(
+      Transaction(
+        id: other.id,
+        accountId: other.accountId,
+        date: transaction.date,
+        amount: -transaction.amount,
+        categoryId: other.categoryId,
+        label: transaction.label,
+        source: other.source,
+        transferId: other.transferId,
+        scheduledPaymentId: other.scheduledPaymentId,
+        bankReference: other.bankReference,
+      ),
+    );
+  }
+});
+
+/// Deletes the transaction [id]; a transfer loses both movements.
+Future<void> deleteTransaction({
+  required TransactionRepository repository,
+  required String id,
+}) => repository.inTransaction(() async {
+  final existing = await repository.getById(id);
+  if (existing == null) return;
+  final transferId = existing.transferId;
+  if (transferId == null) {
+    await repository.delete(id);
+    return;
+  }
+  for (final movement in await repository.getByTransferId(transferId)) {
+    await repository.delete(movement.id);
+  }
+});
 
 /// Programs the repetition of an entry made today: a scheduled payment whose
 /// [recurrence] starts today (that occurrence is today's entry, already

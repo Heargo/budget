@@ -242,6 +242,36 @@ abstract class AppLocalizations {
   /// **'Une seule fois'**
   String get repeatOnce;
 
+  /// No description provided for @editTransactionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier l\'opération'**
+  String get editTransactionTitle;
+
+  /// No description provided for @deleteConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette opération ?'**
+  String get deleteConfirmTitle;
+
+  /// No description provided for @fixedByBankHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant et date fixés par la banque'**
+  String get fixedByBankHint;
+
+  /// No description provided for @transferNeedsTwoAccounts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un virement a besoin de deux comptes différents'**
+  String get transferNeedsTwoAccounts;
+
+  /// No description provided for @transactionLocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette opération ne peut pas être modifiée'**
+  String get transactionLocked;
+
   /// No description provided for @saveButton.
   ///
   /// In fr, this message translates to:

@@ -83,6 +83,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get repeatOnce => 'Une seule fois';
 
   @override
+  String get editTransactionTitle => 'Modifier l\'opération';
+
+  @override
+  String get deleteConfirmTitle => 'Supprimer cette opération ?';
+
+  @override
+  String get fixedByBankHint => 'Montant et date fixés par la banque';
+
+  @override
+  String get transferNeedsTwoAccounts =>
+      'Un virement a besoin de deux comptes différents';
+
+  @override
+  String get transactionLocked => 'Cette opération ne peut pas être modifiée';
+
+  @override
   String get saveButton => 'Enregistrer';
 
   @override

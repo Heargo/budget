@@ -82,6 +82,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get repeatOnce => 'Only once';
 
   @override
+  String get editTransactionTitle => 'Edit transaction';
+
+  @override
+  String get deleteConfirmTitle => 'Delete this transaction?';
+
+  @override
+  String get fixedByBankHint => 'Amount and date are set by the bank';
+
+  @override
+  String get transferNeedsTwoAccounts =>
+      'A transfer needs two different accounts';
+
+  @override
+  String get transactionLocked => 'This transaction cannot be changed';
+
+  @override
   String get saveButton => 'Save';
 
   @override

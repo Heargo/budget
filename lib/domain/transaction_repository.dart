@@ -30,4 +30,17 @@ abstract interface class TransactionRepository {
     required String label,
     String? scheduledPaymentId,
   });
+
+  Future<Transaction?> getById(String id);
+
+  /// The movements sharing [transferId].
+  Future<List<Transaction>> getByTransferId(String transferId);
+
+  /// Replaces the transaction having the same id.
+  Future<void> update(Transaction transaction);
+
+  Future<void> delete(String id);
+
+  /// Runs [action] atomically: its reads and writes commit together.
+  Future<T> inTransaction<T>(Future<T> Function() action);
 }

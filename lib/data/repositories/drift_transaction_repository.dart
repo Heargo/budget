@@ -97,6 +97,35 @@ class DriftTransactionRepository implements TransactionRepository {
     );
   });
 
+  @override
+  Future<Transaction?> getById(String id) async {
+    final row = await (_db.select(
+      _db.transactions,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
+    return row == null ? null : _toDomain(row);
+  }
+
+  @override
+  Future<List<Transaction>> getByTransferId(String transferId) async {
+    final rows = await (_db.select(
+      _db.transactions,
+    )..where((t) => t.transferId.equals(transferId))).get();
+    return rows.map(_toDomain).toList();
+  }
+
+  @override
+  Future<void> update(Transaction t) => (_db.update(
+    _db.transactions,
+  )..where((r) => r.id.equals(t.id))).write(_toCompanion(t));
+
+  @override
+  Future<void> delete(String id) =>
+      (_db.delete(_db.transactions)..where((t) => t.id.equals(id))).go();
+
+  @override
+  Future<T> inTransaction<T>(Future<T> Function() action) =>
+      _db.transaction(action);
+
   TransactionsCompanion _toCompanion(Transaction t) =>
       TransactionsCompanion.insert(
         id: t.id,

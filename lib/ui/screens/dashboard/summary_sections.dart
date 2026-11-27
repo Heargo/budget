@@ -10,6 +10,7 @@ import '../../theme/palettes.dart';
 import '../../widgets/category_icons.dart';
 import '../../widgets/icon_circle.dart';
 import '../../widgets/pastel_card.dart';
+import '../add/add_screen.dart';
 
 /// Pastel cards, two per row, for the most spent categories.
 class CategoryGrid extends StatelessWidget {
@@ -209,68 +210,76 @@ class RecentOperations extends StatelessWidget {
                   TransactionSource.bank => (l10n.sourceBank, p.a2),
                   TransactionSource.matched => (l10n.sourceMatched, p.a1),
                 };
-                return Row(
-                  children: [
-                    IconCircle(
-                      icon: category == null
-                          ? Icons.swap_horiz_rounded
-                          : categoryIcon(category.iconId),
-                      color: category == null
-                          ? p.a3
-                          : p.resolve(category.colorRef),
+                return GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => AddScreen(editing: t),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                  ),
+                  child: Row(
+                    children: [
+                      IconCircle(
+                        icon: category == null
+                            ? Icons.swap_horiz_rounded
+                            : categoryIcon(category.iconId),
+                        color: category == null
+                            ? p.a3
+                            : p.resolve(category.colorRef),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              t.label,
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            Text(
+                              '${dateFormat.format(t.date)} · '
+                              '${accountNames[t.accountId] ?? ''}',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: p.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text(
-                            t.label,
-                            style: const TextStyle(
+                            t.amount.format(locale, signed: true),
+                            style: TextStyle(
                               fontSize: 15,
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w700,
+                              color: t.amount.cents > 0 ? p.positive : p.ink,
                             ),
                           ),
-                          Text(
-                            '${dateFormat.format(t.date)} · '
-                            '${accountNames[t.accountId] ?? ''}',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: p.textSecondary,
+                          const SizedBox(height: 2),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: badgeColor,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              badge,
+                              style: TextStyle(fontSize: 11, color: p.ink),
                             ),
                           ),
                         ],
                       ),
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(
-                          t.amount.format(locale, signed: true),
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                            color: t.amount.cents > 0 ? p.positive : p.ink,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: badgeColor,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Text(
-                            badge,
-                            style: TextStyle(fontSize: 11, color: p.ink),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+                    ],
+                  ),
                 );
               },
             ),
