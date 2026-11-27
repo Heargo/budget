@@ -798,4 +798,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncRulesEmpty => 'No rules yet';
+
+  @override
+  String get settingsDataTitle => 'Data';
+
+  @override
+  String get settingsExportBackup => 'Export a backup';
+
+  @override
+  String get settingsRestoreBackup => 'Restore a backup';
+
+  @override
+  String get settingsImportSpreadsheet => 'Import a spreadsheet';
+
+  @override
+  String get backupExportTitle => 'Export a backup';
+
+  @override
+  String get backupCountAccounts => 'Accounts';
+
+  @override
+  String get backupCountCategories => 'Categories';
+
+  @override
+  String get backupCountTransactions => 'Transactions';
+
+  @override
+  String get backupCountScheduled => 'Scheduled payments';
+
+  @override
+  String get backupCountRules => 'Learned rules';
+
+  @override
+  String get backupNoSecrets => 'Without the bank secrets';
+
+  @override
+  String get backupSave => 'Save the file';
+
+  @override
+  String get backupSaved => 'Backup saved';
 }

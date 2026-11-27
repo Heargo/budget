@@ -499,5 +499,18 @@
   "syncDoneCash": "Marked as paid in cash",
   "syncDoneDelete": "Entry deleted",
   "syncRulesTitle": "Learned rules",
-  "syncRulesEmpty": "No rules yet"
+  "syncRulesEmpty": "No rules yet",
+  "settingsDataTitle": "Data",
+  "settingsExportBackup": "Export a backup",
+  "settingsRestoreBackup": "Restore a backup",
+  "settingsImportSpreadsheet": "Import a spreadsheet",
+  "backupExportTitle": "Export a backup",
+  "backupCountAccounts": "Accounts",
+  "backupCountCategories": "Categories",
+  "backupCountTransactions": "Transactions",
+  "backupCountScheduled": "Scheduled payments",
+  "backupCountRules": "Learned rules",
+  "backupNoSecrets": "Without the bank secrets",
+  "backupSave": "Save the file",
+  "backupSaved": "Backup saved"
 }

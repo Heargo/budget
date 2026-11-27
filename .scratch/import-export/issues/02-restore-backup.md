@@ -22,3 +22,9 @@ Spec: `../spec.md`, ADR 0007
 - [ ] Opération pointant un compte absent → erreur, base inchangée (aucune écriture partielle).
 - [ ] Feuille : avertissement avec le nombre d'opérations actuelles ; « Annuler » ne touche à rien.
 - [ ] E2E : restaurer une sauvegarde de 2 opérations → l'accueil ne montre plus que ces 2 opérations.
+
+## Comments
+
+- (review E01, 2026-11-27) À couvrir par un test d'aller-retour export → restauration → export identique :
+  - paiement programmé matérialisé : l'export écrit `start` = `anchorDate ?? startDate` (`lib/application/backup.dart` ~l. 119) ; si `anchorDate` est non nul, `startDate` (prochaine échéance) n'est pas exporté. La restauration doit le recalculer depuis `materializedThrough`, ou l'export doit l'ajouter.
+  - `reconciliationItems.candidateIds` exporté par `split(',')` : une chaîne vide donne `['']` ; la restauration doit refaire le `join` à l'identique.

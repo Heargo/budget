@@ -10,6 +10,7 @@ import '../../theme/palettes.dart';
 import '../../widgets/category_icons.dart';
 import '../../widgets/icon_circle.dart';
 import '../../widgets/new_category_sheet.dart';
+import 'export_backup_sheet.dart';
 
 String _paletteName(AppLocalizations l10n, PaletteId id) => switch (id) {
   PaletteId.pastel => l10n.settingsPaletteName_pastel,
@@ -125,6 +126,30 @@ class SettingsScreen extends ConsumerWidget {
                             fontSize: 13,
                             color: p.textSecondary,
                           ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 22),
+                  _Title(l10n.settingsDataTitle),
+                  _Card(
+                    child: Column(
+                      children: [
+                        _ActionRow(
+                          rowKey: const Key('settings.data.export'),
+                          icon: Icons.upload_file_rounded,
+                          label: l10n.settingsExportBackup,
+                          onTap: () => showExportBackupSheet(context),
+                        ),
+                        _ActionRow(
+                          rowKey: const Key('settings.data.restore'),
+                          icon: Icons.settings_backup_restore_rounded,
+                          label: l10n.settingsRestoreBackup,
+                        ),
+                        _ActionRow(
+                          rowKey: const Key('settings.data.import'),
+                          icon: Icons.table_chart_rounded,
+                          label: l10n.settingsImportSpreadsheet,
                         ),
                       ],
                     ),
@@ -387,6 +412,49 @@ class _SwitchRow extends ConsumerWidget {
           onChanged: (v) => ref.read(provider.notifier).set(v),
         ),
       ],
+    );
+  }
+}
+
+/// A tappable row of the Données section; no [onTap] means not available yet.
+class _ActionRow extends StatelessWidget {
+  const _ActionRow({
+    required this.rowKey,
+    required this.icon,
+    required this.label,
+    this.onTap,
+  });
+
+  final Key rowKey;
+  final IconData icon;
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return InkWell(
+      key: rowKey,
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Row(
+          children: [
+            IconCircle(icon: icon, color: p.a2),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: 15,
+                  color: onTap == null ? p.textSecondary : p.ink,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

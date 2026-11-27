@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/banking/fake_bank_source.dart';
 import '../data/db/database.dart';
+import '../data/files/system_file_gateway.dart';
 import '../data/repositories/drift_account_repository.dart';
 import '../data/repositories/drift_annual_habit_repository.dart';
 import '../data/repositories/drift_bank_sync_repository.dart';
@@ -15,6 +16,7 @@ import '../domain/bank_source.dart';
 import '../domain/bank_sync_repository.dart';
 import '../domain/category_repository.dart';
 import '../domain/clock.dart';
+import '../domain/file_gateway.dart';
 import '../domain/scheduled_payment_repository.dart';
 import '../domain/settings_repository.dart';
 import '../domain/transaction_repository.dart';
@@ -57,3 +59,8 @@ final bankSyncRepositoryProvider = Provider<BankSyncRepository>(
 /// The bank behind the sync. Until the Enable Banking client exists, an empty
 /// in-memory source; overridden in tests.
 final bankSourceProvider = Provider<BankSource>((ref) => FakeBankSource());
+
+/// The system file picker; overridden in tests.
+final fileGatewayProvider = Provider<FileGateway>(
+  (ref) => const SystemFileGateway(),
+);

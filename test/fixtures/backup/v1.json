@@ -1,0 +1,562 @@
+{
+  "format": "budget-backup",
+  "version": 1,
+  "exportedAt": "2026-11-27T10:00:00+00:00",
+  "app": "0.1.0",
+  "accounts": [
+    {
+      "id": "acc-current",
+      "name": "Compte courant",
+      "shortName": "Courant",
+      "number": "4821",
+      "kind": "current",
+      "color": {
+        "palette": 0
+      },
+      "openingBalanceCents": 148089,
+      "bankAccountUid": null
+    },
+    {
+      "id": "acc-joint",
+      "name": "Compte joint",
+      "shortName": "Joint",
+      "number": "1307",
+      "kind": "joint",
+      "color": {
+        "palette": 1
+      },
+      "openingBalanceCents": 127440,
+      "bankAccountUid": null
+    },
+    {
+      "id": "acc-savings",
+      "name": "Livret A",
+      "shortName": "Livret",
+      "number": "0954",
+      "kind": "savings",
+      "color": {
+        "palette": 2
+      },
+      "openingBalanceCents": 842000,
+      "bankAccountUid": null
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-groceries",
+      "type": "expense",
+      "name": "Courses",
+      "icon": "cart",
+      "color": {
+        "palette": 0
+      },
+      "monthlyBudgetCents": 65000,
+      "archived": false
+    },
+    {
+      "id": "cat-health",
+      "type": "expense",
+      "name": "Santé",
+      "icon": "heart",
+      "color": {
+        "palette": 6
+      },
+      "monthlyBudgetCents": 8000,
+      "archived": false
+    },
+    {
+      "id": "cat-housing",
+      "type": "expense",
+      "name": "Logement",
+      "icon": "home",
+      "color": {
+        "palette": 1
+      },
+      "monthlyBudgetCents": 90000,
+      "archived": false
+    },
+    {
+      "id": "cat-leisure",
+      "type": "expense",
+      "name": "Loisirs",
+      "icon": "ticket",
+      "color": {
+        "palette": 4
+      },
+      "monthlyBudgetCents": 20000,
+      "archived": false
+    },
+    {
+      "id": "cat-misc",
+      "type": "expense",
+      "name": "Divers",
+      "icon": "dots",
+      "color": {
+        "palette": 7
+      },
+      "monthlyBudgetCents": 10000,
+      "archived": false
+    },
+    {
+      "id": "cat-other-income",
+      "type": "income",
+      "name": "Autre revenu",
+      "icon": "plus",
+      "color": {
+        "palette": 2
+      },
+      "monthlyBudgetCents": null,
+      "archived": false
+    },
+    {
+      "id": "cat-refund",
+      "type": "income",
+      "name": "Remboursement",
+      "icon": "undo",
+      "color": {
+        "palette": 1
+      },
+      "monthlyBudgetCents": null,
+      "archived": false
+    },
+    {
+      "id": "cat-restaurants",
+      "type": "expense",
+      "name": "Restaurants",
+      "icon": "fork",
+      "color": {
+        "palette": 3
+      },
+      "monthlyBudgetCents": 25000,
+      "archived": false
+    },
+    {
+      "id": "cat-salary",
+      "type": "income",
+      "name": "Salaire",
+      "icon": "wallet",
+      "color": {
+        "palette": 0
+      },
+      "monthlyBudgetCents": null,
+      "archived": false
+    },
+    {
+      "id": "cat-subscriptions",
+      "type": "expense",
+      "name": "Abonnements",
+      "icon": "repeat",
+      "color": {
+        "palette": 5
+      },
+      "monthlyBudgetCents": 7000,
+      "archived": false
+    },
+    {
+      "id": "cat-transport",
+      "type": "expense",
+      "name": "Transport",
+      "icon": "car",
+      "color": {
+        "palette": 2
+      },
+      "monthlyBudgetCents": 20000,
+      "archived": false
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx-01",
+      "accountId": "acc-current",
+      "date": "2026-11-02",
+      "amountCents": 240000,
+      "categoryId": "cat-salary",
+      "label": "Salaire",
+      "source": "bank",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": null
+    },
+    {
+      "id": "tx-02",
+      "accountId": "acc-current",
+      "date": "2026-11-03",
+      "amountCents": -89000,
+      "categoryId": "cat-housing",
+      "label": "Loyer",
+      "source": "bank",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": null
+    },
+    {
+      "id": "tx-03",
+      "accountId": "acc-current",
+      "date": "2026-11-05",
+      "amountCents": -28480,
+      "categoryId": "cat-groceries",
+      "label": "Auchan",
+      "source": "bank",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": null
+    },
+    {
+      "id": "tx-04",
+      "accountId": "acc-current",
+      "date": "2026-11-08",
+      "amountCents": -14860,
+      "categoryId": "cat-transport",
+      "label": "Navigo",
+      "source": "bank",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": null
+    },
+    {
+      "id": "tx-05",
+      "accountId": "acc-current",
+      "date": "2026-11-12",
+      "amountCents": -18430,
+      "categoryId": "cat-restaurants",
+      "label": "Restaurants",
+      "source": "bank",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": null
+    },
+    {
+      "id": "tx-06",
+      "accountId": "acc-current",
+      "date": "2026-11-15",
+      "amountCents": -9600,
+      "categoryId": "cat-leisure",
+      "label": "Cinéma et concert",
+      "source": "bank",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": null
+    },
+    {
+      "id": "tx-07",
+      "accountId": "acc-current",
+      "date": "2026-11-17",
+      "amountCents": -5897,
+      "categoryId": "cat-subscriptions",
+      "label": "Abonnements",
+      "source": "bank",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": null
+    },
+    {
+      "id": "tx-08",
+      "accountId": "acc-current",
+      "date": "2026-11-20",
+      "amountCents": -4200,
+      "categoryId": "cat-health",
+      "label": "Pharmacie",
+      "source": "bank",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": null
+    },
+    {
+      "id": "tx-09",
+      "accountId": "acc-current",
+      "date": "2026-11-26",
+      "amountCents": -2340,
+      "categoryId": "cat-groceries",
+      "label": "Carrefour City",
+      "source": "matched",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": null
+    },
+    {
+      "id": "tx-10",
+      "accountId": "acc-current",
+      "date": "2026-11-27",
+      "amountCents": -420,
+      "categoryId": "cat-groceries",
+      "label": "Boulangerie",
+      "source": "manual",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": null
+    },
+    {
+      "id": "tx-11",
+      "accountId": "acc-joint",
+      "date": "2026-11-06",
+      "amountCents": -21450,
+      "categoryId": "cat-groceries",
+      "label": "Courses du mois",
+      "source": "bank",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": null
+    },
+    {
+      "id": "tx-12",
+      "accountId": "acc-joint",
+      "date": "2026-11-14",
+      "amountCents": -6200,
+      "categoryId": "cat-restaurants",
+      "label": "Restaurant",
+      "source": "bank",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": null
+    },
+    {
+      "id": "tx-13",
+      "accountId": "acc-joint",
+      "date": "2026-11-18",
+      "amountCents": -2100,
+      "categoryId": "cat-leisure",
+      "label": "Loisirs",
+      "source": "bank",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": null
+    },
+    {
+      "id": "tx-14",
+      "accountId": "acc-joint",
+      "date": "2026-11-22",
+      "amountCents": -1280,
+      "categoryId": "cat-health",
+      "label": "Pharmacie",
+      "source": "bank",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": null
+    }
+  ],
+  "scheduledPayments": [
+    {
+      "id": "sp-01",
+      "accountId": "acc-current",
+      "amountCents": -5420,
+      "categoryId": "cat-transport",
+      "label": "Assurance auto",
+      "kind": "bill",
+      "recurrence": {
+        "start": "2026-11-30",
+        "every": 3,
+        "unit": "month",
+        "end": {
+          "kind": "never"
+        }
+      },
+      "toAccountId": null,
+      "materializedThrough": null
+    },
+    {
+      "id": "sp-02",
+      "accountId": "acc-current",
+      "amountCents": 265000,
+      "categoryId": "cat-salary",
+      "label": "Salaire",
+      "kind": "income",
+      "recurrence": {
+        "start": "2026-12-01",
+        "every": 1,
+        "unit": "month",
+        "end": {
+          "kind": "never"
+        }
+      },
+      "toAccountId": null,
+      "materializedThrough": null
+    },
+    {
+      "id": "sp-03",
+      "accountId": "acc-current",
+      "amountCents": -40000,
+      "categoryId": null,
+      "label": "Virement → Joint",
+      "kind": "transfer",
+      "recurrence": {
+        "start": "2026-12-01",
+        "every": 1,
+        "unit": "month",
+        "end": {
+          "kind": "never"
+        }
+      },
+      "toAccountId": "acc-joint",
+      "materializedThrough": null
+    },
+    {
+      "id": "sp-04",
+      "accountId": "acc-current",
+      "amountCents": -89000,
+      "categoryId": "cat-housing",
+      "label": "Loyer",
+      "kind": "bill",
+      "recurrence": {
+        "start": "2026-12-02",
+        "every": 1,
+        "unit": "month",
+        "end": {
+          "kind": "never"
+        }
+      },
+      "toAccountId": null,
+      "materializedThrough": null
+    },
+    {
+      "id": "sp-05",
+      "accountId": "acc-current",
+      "amountCents": -30000,
+      "categoryId": null,
+      "label": "Virement → Livret A",
+      "kind": "transfer",
+      "recurrence": {
+        "start": "2026-12-03",
+        "every": 1,
+        "unit": "month",
+        "end": {
+          "kind": "until",
+          "date": "2027-06-03"
+        }
+      },
+      "toAccountId": "acc-savings",
+      "materializedThrough": null
+    },
+    {
+      "id": "sp-06",
+      "accountId": "acc-current",
+      "amountCents": -7800,
+      "categoryId": "cat-housing",
+      "label": "Électricité",
+      "kind": "bill",
+      "recurrence": {
+        "start": "2026-12-05",
+        "every": 2,
+        "unit": "month",
+        "end": {
+          "kind": "never"
+        }
+      },
+      "toAccountId": null,
+      "materializedThrough": null
+    },
+    {
+      "id": "sp-07",
+      "accountId": "acc-current",
+      "amountCents": -1349,
+      "categoryId": "cat-subscriptions",
+      "label": "Streaming",
+      "kind": "subscription",
+      "recurrence": {
+        "start": "2026-12-12",
+        "every": 1,
+        "unit": "month",
+        "end": {
+          "kind": "never"
+        }
+      },
+      "toAccountId": null,
+      "materializedThrough": null
+    },
+    {
+      "id": "sp-08",
+      "accountId": "acc-current",
+      "amountCents": -2999,
+      "categoryId": "cat-subscriptions",
+      "label": "Box",
+      "kind": "subscription",
+      "recurrence": {
+        "start": "2026-12-15",
+        "every": 1,
+        "unit": "month",
+        "end": {
+          "kind": "never"
+        }
+      },
+      "toAccountId": null,
+      "materializedThrough": null
+    },
+    {
+      "id": "sp-09",
+      "accountId": "acc-current",
+      "amountCents": -999,
+      "categoryId": "cat-subscriptions",
+      "label": "Mobile",
+      "kind": "subscription",
+      "recurrence": {
+        "start": "2026-12-18",
+        "every": 1,
+        "unit": "month",
+        "end": {
+          "kind": "never"
+        }
+      },
+      "toAccountId": null,
+      "materializedThrough": null
+    },
+    {
+      "id": "sp-10",
+      "accountId": "acc-joint",
+      "amountCents": -3200,
+      "categoryId": "cat-groceries",
+      "label": "Panier bio",
+      "kind": "bill",
+      "recurrence": {
+        "start": "2026-12-03",
+        "every": 1,
+        "unit": "week",
+        "end": {
+          "kind": "never"
+        }
+      },
+      "toAccountId": null,
+      "materializedThrough": null
+    },
+    {
+      "id": "sp-11",
+      "accountId": "acc-joint",
+      "amountCents": -2150,
+      "categoryId": "cat-housing",
+      "label": "Assurance habitation",
+      "kind": "bill",
+      "recurrence": {
+        "start": "2026-12-10",
+        "every": 12,
+        "unit": "month",
+        "end": {
+          "kind": "never"
+        }
+      },
+      "toAccountId": null,
+      "materializedThrough": null
+    },
+    {
+      "id": "sp-12",
+      "accountId": "acc-savings",
+      "amountCents": 2500,
+      "categoryId": null,
+      "label": "Épargne auto",
+      "kind": "income",
+      "recurrence": {
+        "start": "2026-12-04",
+        "every": 2,
+        "unit": "week",
+        "end": {
+          "kind": "never"
+        }
+      },
+      "toAccountId": null,
+      "materializedThrough": null
+    }
+  ],
+  "annualHabits": [],
+  "settings": {},
+  "learnedRules": [],
+  "bankTransactions": [],
+  "reconciliationItems": [],
+  "syncState": {}
+}

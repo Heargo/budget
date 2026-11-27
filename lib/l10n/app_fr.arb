@@ -499,5 +499,18 @@
   "syncDoneCash": "Marquée payée en espèces",
   "syncDoneDelete": "Saisie supprimée",
   "syncRulesTitle": "Règles apprises",
-  "syncRulesEmpty": "Aucune règle pour l'instant"
+  "syncRulesEmpty": "Aucune règle pour l'instant",
+  "settingsDataTitle": "Données",
+  "settingsExportBackup": "Exporter une sauvegarde",
+  "settingsRestoreBackup": "Restaurer une sauvegarde",
+  "settingsImportSpreadsheet": "Importer un tableur",
+  "backupExportTitle": "Exporter une sauvegarde",
+  "backupCountAccounts": "Comptes",
+  "backupCountCategories": "Catégories",
+  "backupCountTransactions": "Opérations",
+  "backupCountScheduled": "Paiements programmés",
+  "backupCountRules": "Règles apprises",
+  "backupNoSecrets": "Sans les secrets bancaires",
+  "backupSave": "Enregistrer le fichier",
+  "backupSaved": "Sauvegarde enregistrée"
 }

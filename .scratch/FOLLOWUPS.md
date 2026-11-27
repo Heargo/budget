@@ -11,6 +11,9 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - [ ] **Z02** `resolveItem` n'a pas de garde sur un item déjà fermé : un double appel `add` / `linkAsTransfer` / `separate` crée des doublons (`lib/application/sync.dart`).
 - [ ] **Z02** `linkAndLearn` sur une saisie sans catégorie ne crée pas de règle, sans le signaler.
 - [ ] **Z02** Première synchro sur 30 jours : valeur choisie au green, à confirmer.
+- [ ] **E01** Erreur d'enregistrement (`PlatformException`, écriture) non attrapée : la feuille d'export (`export_backup_sheet.dart`) n'a ni `try` ni message d'erreur.
+- [ ] **E01** `settings` et `syncState` sont exportés en entier, sans liste blanche : un futur secret rangé par erreur dans `settings` partirait dans la sauvegarde. Liste blanche ou test sur les clés (`lib/application/backup.dart`).
+- [ ] **E01** `syncState.lastSync` est écrit sans fuseau (`toIso8601String()` d'une date locale, `drift_bank_sync_repository.dart`) et recopié tel quel ; l'ADR 0007 demande l'ISO 8601 avec fuseau. L'heure est lue deux fois à l'export (`exportedAt`, nom du fichier).
 - [ ] **Z03** « Synchroniser maintenant » (`_sync`, `lib/ui/screens/sync/sync_screen.dart`) n'attrape pas les erreurs de `runSync` : aucun message à l'utilisateur. Nécessaire avant le vrai client bancaire (B04).
 - [ ] **Z03** `_resolve` fait `ref.read` après un `await` sans `if (!mounted) return;` : peut lever si on change d'onglet pendant la résolution.
 - [ ] **Z03** Le compteur « Rapprochées auto » compte toutes les opérations `matched` de la base, pas celles de la dernière synchro ; les cartes résolues (`resolvedItemsProvider`) s'accumulent jusqu'au redémarrage.

@@ -790,4 +790,43 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get syncRulesEmpty => 'Aucune règle pour l\'instant';
+
+  @override
+  String get settingsDataTitle => 'Données';
+
+  @override
+  String get settingsExportBackup => 'Exporter une sauvegarde';
+
+  @override
+  String get settingsRestoreBackup => 'Restaurer une sauvegarde';
+
+  @override
+  String get settingsImportSpreadsheet => 'Importer un tableur';
+
+  @override
+  String get backupExportTitle => 'Exporter une sauvegarde';
+
+  @override
+  String get backupCountAccounts => 'Comptes';
+
+  @override
+  String get backupCountCategories => 'Catégories';
+
+  @override
+  String get backupCountTransactions => 'Opérations';
+
+  @override
+  String get backupCountScheduled => 'Paiements programmés';
+
+  @override
+  String get backupCountRules => 'Règles apprises';
+
+  @override
+  String get backupNoSecrets => 'Sans les secrets bancaires';
+
+  @override
+  String get backupSave => 'Enregistrer le fichier';
+
+  @override
+  String get backupSaved => 'Sauvegarde enregistrée';
 }

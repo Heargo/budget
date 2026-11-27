@@ -1501,6 +1501,84 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aucune règle pour l\'instant'**
   String get syncRulesEmpty;
+
+  /// No description provided for @settingsDataTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Données'**
+  String get settingsDataTitle;
+
+  /// No description provided for @settingsExportBackup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter une sauvegarde'**
+  String get settingsExportBackup;
+
+  /// No description provided for @settingsRestoreBackup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restaurer une sauvegarde'**
+  String get settingsRestoreBackup;
+
+  /// No description provided for @settingsImportSpreadsheet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer un tableur'**
+  String get settingsImportSpreadsheet;
+
+  /// No description provided for @backupExportTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter une sauvegarde'**
+  String get backupExportTitle;
+
+  /// No description provided for @backupCountAccounts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes'**
+  String get backupCountAccounts;
+
+  /// No description provided for @backupCountCategories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégories'**
+  String get backupCountCategories;
+
+  /// No description provided for @backupCountTransactions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Opérations'**
+  String get backupCountTransactions;
+
+  /// No description provided for @backupCountScheduled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiements programmés'**
+  String get backupCountScheduled;
+
+  /// No description provided for @backupCountRules.
+  ///
+  /// In fr, this message translates to:
+  /// **'Règles apprises'**
+  String get backupCountRules;
+
+  /// No description provided for @backupNoSecrets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans les secrets bancaires'**
+  String get backupNoSecrets;
+
+  /// No description provided for @backupSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer le fichier'**
+  String get backupSave;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde enregistrée'**
+  String get backupSaved;
 }
 
 class _AppLocalizationsDelegate
