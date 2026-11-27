@@ -2811,6 +2811,219 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
   }
 }
 
+class $AnnualHabitsTable extends AnnualHabits
+    with TableInfo<$AnnualHabitsTable, AnnualHabitRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AnnualHabitsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _enabledMeta = const VerificationMeta(
+    'enabled',
+  );
+  @override
+  late final GeneratedColumn<bool> enabled = GeneratedColumn<bool>(
+    'enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("enabled" IN (0, 1))',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [key, enabled];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'annual_habits';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AnnualHabitRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('key')) {
+      context.handle(
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('enabled')) {
+      context.handle(
+        _enabledMeta,
+        enabled.isAcceptableOrUnknown(data['enabled']!, _enabledMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_enabledMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {key};
+  @override
+  AnnualHabitRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AnnualHabitRow(
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      enabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}enabled'],
+      )!,
+    );
+  }
+
+  @override
+  $AnnualHabitsTable createAlias(String alias) {
+    return $AnnualHabitsTable(attachedDatabase, alias);
+  }
+}
+
+class AnnualHabitRow extends DataClass implements Insertable<AnnualHabitRow> {
+  final String key;
+  final bool enabled;
+  const AnnualHabitRow({required this.key, required this.enabled});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['key'] = Variable<String>(key);
+    map['enabled'] = Variable<bool>(enabled);
+    return map;
+  }
+
+  AnnualHabitsCompanion toCompanion(bool nullToAbsent) {
+    return AnnualHabitsCompanion(key: Value(key), enabled: Value(enabled));
+  }
+
+  factory AnnualHabitRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AnnualHabitRow(
+      key: serializer.fromJson<String>(json['key']),
+      enabled: serializer.fromJson<bool>(json['enabled']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'key': serializer.toJson<String>(key),
+      'enabled': serializer.toJson<bool>(enabled),
+    };
+  }
+
+  AnnualHabitRow copyWith({String? key, bool? enabled}) =>
+      AnnualHabitRow(key: key ?? this.key, enabled: enabled ?? this.enabled);
+  AnnualHabitRow copyWithCompanion(AnnualHabitsCompanion data) {
+    return AnnualHabitRow(
+      key: data.key.present ? data.key.value : this.key,
+      enabled: data.enabled.present ? data.enabled.value : this.enabled,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AnnualHabitRow(')
+          ..write('key: $key, ')
+          ..write('enabled: $enabled')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(key, enabled);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AnnualHabitRow &&
+          other.key == this.key &&
+          other.enabled == this.enabled);
+}
+
+class AnnualHabitsCompanion extends UpdateCompanion<AnnualHabitRow> {
+  final Value<String> key;
+  final Value<bool> enabled;
+  final Value<int> rowid;
+  const AnnualHabitsCompanion({
+    this.key = const Value.absent(),
+    this.enabled = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AnnualHabitsCompanion.insert({
+    required String key,
+    required bool enabled,
+    this.rowid = const Value.absent(),
+  }) : key = Value(key),
+       enabled = Value(enabled);
+  static Insertable<AnnualHabitRow> custom({
+    Expression<String>? key,
+    Expression<bool>? enabled,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (key != null) 'key': key,
+      if (enabled != null) 'enabled': enabled,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AnnualHabitsCompanion copyWith({
+    Value<String>? key,
+    Value<bool>? enabled,
+    Value<int>? rowid,
+  }) {
+    return AnnualHabitsCompanion(
+      key: key ?? this.key,
+      enabled: enabled ?? this.enabled,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (enabled.present) {
+      map['enabled'] = Variable<bool>(enabled.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AnnualHabitsCompanion(')
+          ..write('key: $key, ')
+          ..write('enabled: $enabled, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2820,6 +3033,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SettingsTable settings = $SettingsTable(this);
   late final $ScheduledPaymentsTable scheduledPayments =
       $ScheduledPaymentsTable(this);
+  late final $AnnualHabitsTable annualHabits = $AnnualHabitsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2830,6 +3044,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     transactions,
     settings,
     scheduledPayments,
+    annualHabits,
   ];
 }
 
@@ -4671,6 +4886,153 @@ typedef $$ScheduledPaymentsTableProcessedTableManager =
       ScheduledPaymentRow,
       PrefetchHooks Function({bool accountId})
     >;
+typedef $$AnnualHabitsTableCreateCompanionBuilder =
+    AnnualHabitsCompanion Function({
+      required String key,
+      required bool enabled,
+      Value<int> rowid,
+    });
+typedef $$AnnualHabitsTableUpdateCompanionBuilder =
+    AnnualHabitsCompanion Function({
+      Value<String> key,
+      Value<bool> enabled,
+      Value<int> rowid,
+    });
+
+class $$AnnualHabitsTableFilterComposer
+    extends Composer<_$AppDatabase, $AnnualHabitsTable> {
+  $$AnnualHabitsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AnnualHabitsTableOrderingComposer
+    extends Composer<_$AppDatabase, $AnnualHabitsTable> {
+  $$AnnualHabitsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AnnualHabitsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AnnualHabitsTable> {
+  $$AnnualHabitsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<bool> get enabled =>
+      $composableBuilder(column: $table.enabled, builder: (column) => column);
+}
+
+class $$AnnualHabitsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AnnualHabitsTable,
+          AnnualHabitRow,
+          $$AnnualHabitsTableFilterComposer,
+          $$AnnualHabitsTableOrderingComposer,
+          $$AnnualHabitsTableAnnotationComposer,
+          $$AnnualHabitsTableCreateCompanionBuilder,
+          $$AnnualHabitsTableUpdateCompanionBuilder,
+          (
+            AnnualHabitRow,
+            BaseReferences<_$AppDatabase, $AnnualHabitsTable, AnnualHabitRow>,
+          ),
+          AnnualHabitRow,
+          PrefetchHooks Function()
+        > {
+  $$AnnualHabitsTableTableManager(_$AppDatabase db, $AnnualHabitsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AnnualHabitsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AnnualHabitsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AnnualHabitsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> key = const Value.absent(),
+            Value<bool> enabled = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => AnnualHabitsCompanion(key: key, enabled: enabled, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String key,
+                required bool enabled,
+                Value<int> rowid = const Value.absent(),
+              }) => AnnualHabitsCompanion.insert(
+                key: key,
+                enabled: enabled,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AnnualHabitsTable, AnnualHabitRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $AnnualHabitsTable,
+                    AnnualHabitRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AnnualHabitsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AnnualHabitsTable,
+      AnnualHabitRow,
+      $$AnnualHabitsTableFilterComposer,
+      $$AnnualHabitsTableOrderingComposer,
+      $$AnnualHabitsTableAnnotationComposer,
+      $$AnnualHabitsTableCreateCompanionBuilder,
+      $$AnnualHabitsTableUpdateCompanionBuilder,
+      (
+        AnnualHabitRow,
+        BaseReferences<_$AppDatabase, $AnnualHabitsTable, AnnualHabitRow>,
+      ),
+      AnnualHabitRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -4685,4 +5047,6 @@ class $AppDatabaseManager {
       $$SettingsTableTableManager(_db, _db.settings);
   $$ScheduledPaymentsTableTableManager get scheduledPayments =>
       $$ScheduledPaymentsTableTableManager(_db, _db.scheduledPayments);
+  $$AnnualHabitsTableTableManager get annualHabits =>
+      $$AnnualHabitsTableTableManager(_db, _db.annualHabits);
 }

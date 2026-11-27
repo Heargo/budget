@@ -85,8 +85,25 @@ class ScheduledPayments extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// Yearly habits the user switched off or on (absent row: enabled).
+@DataClassName('AnnualHabitRow')
+class AnnualHabits extends Table {
+  TextColumn get key => text()();
+  BoolColumn get enabled => boolean()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}
+
 @DriftDatabase(
-  tables: [Accounts, Categories, Transactions, Settings, ScheduledPayments],
+  tables: [
+    Accounts,
+    Categories,
+    Transactions,
+    Settings,
+    ScheduledPayments,
+    AnnualHabits,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   /// Streams stop as soon as their last listener detaches: no pending timer
@@ -95,7 +112,7 @@ class AppDatabase extends _$AppDatabase {
     : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -109,6 +126,7 @@ class AppDatabase extends _$AppDatabase {
         );
         await m.addColumn(scheduledPayments, scheduledPayments.anchorDate);
       }
+      if (from < 4) await m.createTable(annualHabits);
     },
   );
 }

@@ -2,11 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/db/database.dart';
 import '../data/repositories/drift_account_repository.dart';
+import '../data/repositories/drift_annual_habit_repository.dart';
 import '../data/repositories/drift_category_repository.dart';
 import '../data/repositories/drift_scheduled_payment_repository.dart';
 import '../data/repositories/drift_settings_repository.dart';
 import '../data/repositories/drift_transaction_repository.dart';
 import '../domain/account_repository.dart';
+import '../domain/annual_habit_repository.dart';
 import '../domain/category_repository.dart';
 import '../domain/clock.dart';
 import '../domain/scheduled_payment_repository.dart';
@@ -38,4 +40,8 @@ final settingsRepositoryProvider = Provider<SettingsRepository>(
 
 final scheduledPaymentRepositoryProvider = Provider<ScheduledPaymentRepository>(
   (ref) => DriftScheduledPaymentRepository(ref.watch(databaseProvider)),
+);
+
+final annualHabitRepositoryProvider = Provider<AnnualHabitRepository>(
+  (ref) => DriftAnnualHabitRepository(ref.watch(databaseProvider)),
 );
