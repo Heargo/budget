@@ -1,23 +1,46 @@
+import 'package:budget/application/providers.dart';
+import 'package:budget/data/db/database.dart';
+import 'package:budget/data/demo/demo_data.dart';
+import 'package:budget/domain/clock.dart';
 import 'package:budget/ui/app.dart';
+import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// The date of the mockup: every widget and E2E test runs on this day.
+final testNow = DateTime(2026, 11, 27, 10);
+
+/// An in-memory database loaded with the mockup's demo data.
+Future<AppDatabase> demoDatabase() async {
+  final db = AppDatabase(NativeDatabase.memory());
+  await DemoData.seed(db);
+  return db;
+}
+
 /// Mounts the whole app for a widget test.
 ///
-/// [overrides] replace providers (in-memory database, fixed clock…);
-/// [locale] defaults to French, the template locale.
-Future<void> pumpApp(
+/// By default: in-memory database with [DemoData], clock fixed at [testNow],
+/// French locale. [overrides] come after the defaults and win.
+Future<AppDatabase> pumpApp(
   WidgetTester tester, {
   List<Override> overrides = const [],
   Locale locale = const Locale('fr'),
+  AppDatabase? database,
 }) async {
+  final db = database ?? await tester.runAsync(demoDatabase);
+  addTearDown(() => db!.close());
   await tester.pumpWidget(
     ProviderScope(
-      overrides: overrides,
+      overrides: [
+        databaseProvider.overrideWithValue(db!),
+        clockProvider.overrideWithValue(FixedClock(testNow)),
+        ...overrides,
+      ],
       child: BudgetApp(locale: locale),
     ),
   );
   await tester.pumpAndSettle();
+  return db;
 }

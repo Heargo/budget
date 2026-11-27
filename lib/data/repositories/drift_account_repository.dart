@@ -1,0 +1,68 @@
+import 'package:drift/drift.dart';
+
+import '../../domain/account_repository.dart';
+import '../../domain/model/account.dart';
+import '../../domain/model/color_ref.dart';
+import '../../domain/money.dart';
+import '../db/database.dart';
+
+class DriftAccountRepository implements AccountRepository {
+  DriftAccountRepository(this._db);
+
+  final AppDatabase _db;
+
+  @override
+  Stream<List<Account>> watchAll() => _db
+      .select(_db.accounts)
+      .watch()
+      .map((rows) => rows.map(_toDomain).toList());
+
+  @override
+  Stream<Money> watchBalance(String accountId) {
+    return _db
+        .customSelect(
+          'SELECT a.opening_balance + COALESCE('
+          '(SELECT SUM(t.amount) FROM transactions t '
+          'WHERE t.account_id = a.id), 0) AS balance '
+          'FROM accounts a WHERE a.id = ?1',
+          variables: [Variable<String>(accountId)],
+          readsFrom: {_db.accounts, _db.transactions},
+        )
+        .watch()
+        .map(
+          (rows) => rows.isEmpty
+              ? const Money(0)
+              : Money(rows.first.read<int>('balance')),
+        );
+  }
+
+  @override
+  Future<void> add(Account a) => _db
+      .into(_db.accounts)
+      .insert(
+        AccountsCompanion.insert(
+          id: a.id,
+          name: a.name,
+          shortName: a.shortName,
+          number: a.number,
+          kind: a.kind.name,
+          colorIndex: Value(a.colorRef.paletteIndex),
+          colorArgb: Value(a.colorRef.argb),
+          openingBalance: a.openingBalance.cents,
+          bankAccountUid: Value(a.bankAccountUid),
+        ),
+      );
+
+  Account _toDomain(AccountRow r) => Account(
+    id: r.id,
+    name: r.name,
+    shortName: r.shortName,
+    number: r.number,
+    kind: AccountKind.values.byName(r.kind),
+    colorRef: r.colorArgb != null
+        ? ColorRef.custom(r.colorArgb!)
+        : ColorRef.palette(r.colorIndex ?? 0),
+    openingBalance: Money(r.openingBalance),
+    bankAccountUid: r.bankAccountUid,
+  );
+}
