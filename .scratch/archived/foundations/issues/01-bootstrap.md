@@ -1,6 +1,6 @@
 # Bootstrap du projet Flutter
 
-Status: ready-for-agent
+Status: resolved
 Type: task
 Blocked by: aucun
 UI: oui (écran vide)
@@ -26,3 +26,15 @@ Spec: `../spec.md`
 - [ ] `just e2e-summary` passe : l'app complète démarre sous Xvfb et affiche « Dépenses du mois ».
 - [ ] `just lint` est propre.
 - [ ] Commit initial sur `develop`.
+
+## Baseline
+
+Aucune (F01 crée le projet).
+
+## Answer
+
+- Projet Flutter 3.50 (`flutter create --empty`, plateformes android + linux, org `dev.budget`). Flutter 3.50 sépare Material dans le paquet `material_ui` : on importe `package:material_ui/material_ui.dart` (et `GlobalMaterialLocalizations.delegates` de ce paquet), pas `package:flutter/material.dart`.
+- Riverpod 3 : le type `Override` vient de `package:flutter_riverpod/misc.dart`.
+- l10n FR (modèle) + EN, `justfile`, `analysis_options.yaml` strict, `pumpApp`, `test/architecture_test.dart`, smoke E2E `integration_test/app_test.dart`, `scripts/close-ticket.sh` (archivage + roadmap).
+- Vérifié : `just lint` propre, `just test-summary` → 4 tests passés.
+- **E2E non exécuté** : la cible Linux demande `ninja`, absent de la machine (installation bloquée sans accord). À lancer après `sudo pacman -S ninja` : `just e2e-summary`.

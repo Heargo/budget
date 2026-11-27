@@ -1,0 +1,49 @@
+# budget : tâches de développement (docs/dev/rules.md, Commandes)
+
+export PATH := env_var('HOME') + "/.local/share/flutter/bin:" + env_var('PATH')
+
+default:
+    @just --list
+
+# Dépendances et code généré
+setup:
+    flutter pub get
+    just gen
+
+# Régénère Drift (build_runner) et l10n
+gen:
+    flutter gen-l10n
+    if grep -q "drift" pubspec.yaml && ls lib/data/db/*.dart >/dev/null 2>&1; then dart run build_runner build --delete-conflicting-outputs; fi
+
+# L'app sur Linux desktop, avec les données de démo
+run:
+    flutter run -d linux --dart-define=DEMO=true
+
+# Tests unitaires et widget
+test:
+    flutter test
+
+# Ligne de résultat des tests unitaires et widget
+test-summary:
+    @flutter test --reporter expanded 2>&1 | grep -E "All tests passed|Some tests failed|Test failed|error" | tail -3
+
+# Tests E2E (app complète, Linux desktop, Xvfb)
+e2e:
+    xvfb-run -a flutter test integration_test -d linux
+
+# Ligne de résultat des tests E2E
+e2e-summary:
+    @xvfb-run -a flutter test integration_test -d linux --reporter expanded 2>&1 | grep -E "All tests passed|Some tests failed|Test failed|Error" | tail -3
+
+# Capture d'écran d'un test E2E
+shot file:
+    xvfb-run -a flutter test integration_test/{{file}}_test.dart -d linux --dart-define=SHOTS=true
+
+# Format et analyse
+lint:
+    dart format --output=none --set-exit-if-changed lib test integration_test
+    flutter analyze --fatal-infos
+
+# APK Android release (X01)
+apk:
+    flutter build apk --release --obfuscate --split-debug-info=build/symbols

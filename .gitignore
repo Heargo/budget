@@ -3,3 +3,16 @@ build/
 secrets.json
 *.pem
 .env
+# Flutter / Dart
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+*.iml
+.idea/
+# Secrets (ADR 0004)
+android/key.properties
+*.jks
+*.keystore
+secrets.*.json
