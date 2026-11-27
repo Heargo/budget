@@ -1,6 +1,6 @@
 # budget : règles
 
-budget est une app Android de gestion de budget, écrite en Flutter : saisie des dépenses, revenus et virements par catégorie, plusieurs comptes, un tableau de bord centré sur les dépenses du mois, des statistiques, la prévision des dépenses du mois et du solde de chaque compte, et une synchro quotidienne avec la banque via l'API Enable Banking (open banking, offre gratuite), suivie d'une régularisation des saisies manuelles. Tout tourne sur le téléphone : pas de serveur à nous, pas de compte, pas d'IA. Les prévisions sont calculées de façon déterministe (`docs/adr/0006-previsions-deterministes.md`). Le cadrage est dans `docs/product/BRAINSTORM.md` ; l'UX validée est la maquette interactive (lien dans le BRAINSTORM).
+budget est une app Android de gestion de budget, écrite en Flutter : saisie des dépenses, revenus et virements par catégorie, plusieurs comptes, un tableau de bord centré sur les dépenses du mois, des statistiques, la prévision des dépenses du mois et du solde de chaque compte, et une synchro avec la banque à l'ouverture de l'app via l'API Enable Banking (open banking, offre gratuite), suivie d'une régularisation des saisies manuelles. Tout tourne sur le téléphone : pas de serveur à nous, pas de compte, pas d'IA. Les prévisions sont calculées de façon déterministe (`docs/adr/0006-previsions-deterministes.md`). Le cadrage est dans `docs/product/BRAINSTORM.md` ; l'UX validée est la maquette interactive (lien dans le BRAINSTORM).
 
 Langues : le code, les identifiants et les messages de commit sont en anglais ; les specs, tickets et docs internes en français ; l'UI est en français et en anglais.
 
@@ -20,7 +20,7 @@ lib/
     db/                     schéma Drift et DAOs
     repositories/           implémentations des interfaces de dépôt
     banking/                client Enable Banking (HTTP + JWT), mapping vers le domaine
-    secure/                 secrets (flutter_secure_storage + local_auth)
+    secure/                 clé de signature Keystore (platform channel) et secrets (flutter_secure_storage)
   application/              cas d'usage et providers Riverpod (état de l'app)
   ui/
     theme/                  palettes, tokens, ThemeExtension
@@ -78,7 +78,7 @@ Le flux va dans un seul sens : **data → domaine → application → UI**, l'ap
 ## Données et sécurité
 
 - Base Drift (SQLite) dans le dossier de l'app. Migrations versionnées, testées (`drift_dev` schema dumps).
-- Secrets Enable Banking (id d'application, clé privée RSA) : jamais commités, jamais en clair sur le disque. Stockés par `flutter_secure_storage` (Android Keystore), lecture protégée par biométrie (`local_auth`). Voir ADR 0004.
+- Clé privée Enable Banking : générée dans l'Android Keystore, non exportable, signature soumise à l'empreinte ou au code du téléphone ; aucun code n'y accède autrement que par `BankingKey.sign`. Id d'application et jetons de session dans `flutter_secure_storage`. Voir ADR 0004.
 - Aucun secret ni fichier `.env`/`secrets.json`/`*.pem` dans git (`.gitignore`).
 - Les logs n'affichent jamais un montant avec un libellé bancaire complet ni un jeton.
 
@@ -102,7 +102,7 @@ Les tâches passent par [`just`](https://github.com/casey/just). Flutter est att
 - **Application** : `ProviderContainer` avec overrides (base en mémoire, `Clock` fixe).
 - **Widget** : `testWidgets` avec `pumpApp(tester, overrides: …)` (`test/helpers/pump_app.dart` : thème, l10n FR, base en mémoire chargée avec `DemoData`, `Clock` fixe au 2026-11-27).
 - **E2E** : `integration_test/*_test.dart`, l'app complète (`app.main` avec overrides de test), sur Linux desktop sous Xvfb. Un test par parcours principal de ticket d'UI ; on trouve les éléments par texte, par `Semantics` ou par `Key`, jamais par type de widget interne.
-- **Frontières mockées** (et seulement elles) : HTTP vers Enable Banking (`MockClient`), stockage sécurisé et biométrie (fakes en mémoire), `Clock`, lancement du navigateur pour le consentement bancaire. La base est toujours une vraie base Drift (en mémoire).
+- **Frontières mockées** (et seulement elles) : HTTP vers Enable Banking (`MockClient`), stockage sécurisé, clé de signature Keystore et biométrie (fakes en mémoire), `Clock`, lancement du navigateur pour le consentement bancaire. La base est toujours une vraie base Drift (en mémoire).
 - Commandes d'un fichier : `flutter test test/<chemin>_test.dart`, `just e2e-file <fichier>` (jamais `flutter test integration_test` nu : sous Wayland, la fenêtre s'ouvre sur le bureau).
 - Pas d'aléatoire ni d'horloge réelle dans le code testé ; les ids des données de test sont fixes.
 

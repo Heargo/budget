@@ -22,7 +22,7 @@ Le vocabulaire de budget. Les décisions qui le fondent sont dans `docs/adr/`.
 
 - **Enable Banking** : l'API d'open banking utilisée (offre gratuite, comptes de l'utilisateur seulement).
 - **Accès bancaire** : le consentement donné à la banque via Enable Banking, valable une durée limitée (jusqu'à 180 jours) ; il faut le **renouveler**.
-- **Synchro** : récupération des transactions bancaires, chaque jour et au lancement si la dernière a plus de 24 h.
+- **Synchro** : récupération des transactions bancaires, au lancement si la dernière a plus de 24 h et à la demande ; jamais en arrière-plan (ADR 0005).
 - **Transaction bancaire** : un mouvement tel que la banque le rapporte (libellé brut, montant, date, référence).
 - **Rapprochement** : lier une transaction bancaire à une saisie manuelle. Une opération rapprochée a la source **rapprochée**.
 - **Régularisation** : l'écran où l'utilisateur traite ce que le rapprochement automatique n'a pas su décider : nouvelle transaction, écart de montant, libellé à lier, virement interne, saisie non trouvée.

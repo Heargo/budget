@@ -1,6 +1,6 @@
 # budget
 
-App Android de gestion de budget en Flutter : dépenses, revenus et virements par catégorie, plusieurs comptes, tableau de bord des dépenses du mois, statistiques, prévision des dépenses du mois et du solde des comptes, synchro quotidienne avec la banque (Enable Banking) et régularisation des saisies. Le cadrage est dans [docs/product/BRAINSTORM.md](docs/product/BRAINSTORM.md). Structure, couches, tests et commandes sont dans [docs/dev/rules.md](docs/dev/rules.md) : lis-le avant de toucher au code.
+App Android de gestion de budget en Flutter : dépenses, revenus et virements par catégorie, plusieurs comptes, tableau de bord des dépenses du mois, statistiques, prévision des dépenses du mois et du solde des comptes, synchro avec la banque à l'ouverture (Enable Banking) et régularisation des saisies. Le cadrage est dans [docs/product/BRAINSTORM.md](docs/product/BRAINSTORM.md). Structure, couches, tests et commandes sont dans [docs/dev/rules.md](docs/dev/rules.md) : lis-le avant de toucher au code.
 
 ## Branches
 

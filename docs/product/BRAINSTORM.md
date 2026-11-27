@@ -11,7 +11,7 @@ Une app Android personnelle pour suivre son budget :
 - tableau de bord principal : **les dépenses du mois** ;
 - plusieurs tableaux de bord et graphiques, notamment la **prévision des dépenses du mois** et la **prévision de l'argent sur un compte**, qui tiennent compte des mois précédents, des **mêmes mois des années précédentes** (vacances, anniversaires, soldes…), des factures et paiements réguliers et des virements programmés entre comptes ;
 - une UI propre et ergonomique dans l'esprit de la référence (cartes noires et pastel, gros chiffres, pastilles arrondies), avec une **palette de couleurs facile à changer** ;
-- connexion à la banque via l'**API Enable Banking** (offre gratuite) ; secrets de l'API stockés de la façon la plus sûre possible ;
+- connexion à la banque via l'**API Enable Banking** (offre gratuite) ; secrets de l'API stockés de la façon la plus sûre possible (clé générée dans le Keystore, jamais exportée : ADR 0004) ;
 - une **synchro** chaque soir, ou au moins une fois par jour au lancement, qui ajoute les oublis et rectifie les erreurs de saisie manuelle, avec un **écran de régularisation** pour lier et corriger, et qui apprend pour faciliter les synchros suivantes.
 
 ## Maquette
@@ -24,7 +24,7 @@ Maquette interactive validée : [docs/product/maquette/index.html](maquette/inde
 - **Statistiques** : onglets Évolution (cumul du mois, projection, moyenne 3 mois, même mois N-1, budget ; dépenses par jour), Catégories (donut, barres, écart au mois précédent), Saison (coefficients mensuels, habitudes annuelles activables), Tendance (6 mois, part prévue hachurée).
 - **Comptes** : total, cartes de comptes avec solde prévu fin de période, courbe du solde prévu sur 30 jours (point bas, solde à J+30, dépenses variables incluses ou non), liste des paiements programmés avec leur fréquence, « + Ajouter un paiement programmé ».
 - **Régularisation** : état de la synchro (dernière synchro, accès valable jusqu'au…), compteurs, bouton synchroniser, cartes à traiter (nouvelle transaction, écart de montant, libellé à lier, virement interne, saisie non trouvée) avec actions, règles apprises.
-- **Réglages** : palette (Pastel, Océan, Sunset, Sauge), catégories de dépenses et de revenus (+ Ajouter), synchro quotidienne / au lancement, verrouillage biométrique, accès bancaire (renouveler, ajouter une banque).
+- **Réglages** : palette (Pastel, Océan, Sunset, Sauge), catégories de dépenses et de revenus (+ Ajouter), synchro au lancement, verrouillage biométrique, accès bancaire (renouveler, ajouter une banque).
 
 ## Hors périmètre pour l'instant
 

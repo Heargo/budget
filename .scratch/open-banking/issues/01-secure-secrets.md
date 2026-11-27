@@ -24,4 +24,4 @@ Spec: `../spec.md`, ADR 0004
 - [ ] Clé invalidée → la carte affiche « Clé à régénérer ».
 - [ ] `git grep -I "BEGIN PRIVATE KEY"` ne trouve que la clé de test.
 - [ ] E2E (fakes) : configurer l'accès → « Accès configuré ».
-- [ ] (humain) Sur le téléphone : la signature demande l'empreinte, le code du téléphone est accepté en secours ; noté dans `## Comments`.
+- [ ] (humain) Sur le téléphone : la signature demande l'empreinte, le code du téléphone est accepté en secours ; `KeyInfo` de la clé indique `isUserAuthenticationRequired` vrai et `securityLevel` TEE ou StrongBox ; noté dans `## Comments`.

@@ -53,7 +53,7 @@ Puis valide-les toi-même, sans demander à l'utilisateur. Les seams passent qua
 - Chaque comportement de l'étape 1 est atteint par au moins un seam.
 - Chaque seam est une interface publique : une fonction ou un type exporté, un provider, ce que voit un utilisateur sur l'écran (texte, `Semantics`, `Key` documentée). Jamais un membre privé ni l'arbre interne d'un widget.
 - Chaque seam est d'un des types ci-dessus, ou le ticket ou `spec.md` le nomme.
-- À eux tous, ils ne mockent que les frontières listées dans `docs/dev/rules.md` (HTTP Enable Banking, stockage sécurisé, biométrie, `Clock`, navigateur). La base n'est jamais mockée : Drift en mémoire.
+- À eux tous, ils ne mockent que les frontières listées dans `docs/dev/rules.md` (HTTP Enable Banking, stockage sécurisé, clé Keystore, biométrie, `Clock`, navigateur). La base n'est jamais mockée : Drift en mémoire.
 - Il y en a au plus 3. Plus, c'est que le ticket est trop gros : propose un découpage et arrête-toi.
 
 Si une vérification échoue, corrige les seams et revalide. Ne demande à l'utilisateur que si aucun ensemble de seams ne passe, en nommant la vérification qui échoue.
