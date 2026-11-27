@@ -181,4 +181,93 @@ class AppLocalizationsFr extends AppLocalizations {
   String colorTooltip(int n) {
     return 'Couleur $n';
   }
+
+  @override
+  String get repeatWeekly => 'Chaque semaine';
+
+  @override
+  String get repeatBiweekly => 'Toutes les 2 semaines';
+
+  @override
+  String get repeatMonthly => 'Chaque mois';
+
+  @override
+  String get repeatQuarterly => 'Chaque trimestre';
+
+  @override
+  String get repeatSemiannual => 'Chaque semestre';
+
+  @override
+  String get repeatYearly => 'Chaque année';
+
+  @override
+  String get repeatDaily => 'Chaque jour';
+
+  @override
+  String get repeatCustomChoice => 'Tous les X jours…';
+
+  @override
+  String get repeatEveryLabel => 'Tous les';
+
+  @override
+  String repeatEveryN(int n, String unit) {
+    return 'Tous les $n $unit';
+  }
+
+  @override
+  String get unitDays => 'jours';
+
+  @override
+  String get unitWeeks => 'semaines';
+
+  @override
+  String get unitMonths => 'mois';
+
+  @override
+  String get repeatEndLabel => 'Fin';
+
+  @override
+  String get repeatEndNever => 'Jamais';
+
+  @override
+  String get repeatEndOnDate => 'À une date';
+
+  @override
+  String get repeatEndAfterCount => 'Après N fois';
+
+  @override
+  String get repeatMinusTooltip => 'Moins';
+
+  @override
+  String get repeatPlusTooltip => 'Plus';
+
+  @override
+  String get repeatMonthEarlierTooltip => 'Un mois plus tôt';
+
+  @override
+  String get repeatMonthLaterTooltip => 'Un mois plus tard';
+
+  @override
+  String get repeatFewerTooltip => 'Une de moins';
+
+  @override
+  String get repeatMoreTooltip => 'Une de plus';
+
+  @override
+  String repeatSummaryCount(String base, int n, String date) {
+    return '$base · $n fois, dernière le $date';
+  }
+
+  @override
+  String repeatSummaryUntil(String base, String date, int n) {
+    return '$base · jusqu\'au $date ($n fois)';
+  }
+
+  @override
+  String repeatNextDates(String dates) {
+    return 'Prochaines : $dates';
+  }
+
+  @override
+  String get validateButton => 'Valider';
 }

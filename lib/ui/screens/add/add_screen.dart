@@ -6,12 +6,15 @@ import '../../../application/providers.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/category.dart';
 import '../../../domain/money.dart';
+import '../../../domain/recurrence/recurrence.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/category_icons.dart';
 import 'account_sheet.dart';
 import 'amount_input_logic.dart';
 import 'new_category_sheet.dart';
+import 'repeat_sheet.dart';
+import 'repeat_summary_logic.dart';
 
 enum _EntryType { expense, income, transfer }
 
@@ -29,6 +32,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   String? _categoryId;
   String? _accountId;
   String? _toAccountId;
+  Recurrence? _repeat;
 
   CategoryType get _categoryType =>
       _type == _EntryType.income ? CategoryType.income : CategoryType.expense;
@@ -57,6 +61,21 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       selectedId: selectedId,
     );
     if (id != null) onChosen(id);
+  }
+
+  DateTime get _today {
+    final now = ref.read(clockProvider).now();
+    return DateTime(now.year, now.month, now.day);
+  }
+
+  Future<void> _chooseRepeat() async {
+    final today = _today;
+    final chosen = await showRepeatSheet(
+      context,
+      today: today,
+      initial: _repeat ?? RecurrencePreset.once.toRecurrence(start: today),
+    );
+    if (chosen != null && mounted) setState(() => _repeat = chosen);
   }
 
   Future<void> _newCategory() async {
@@ -90,6 +109,8 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     if (account == null) return;
     final repository = ref.read(transactionRepositoryProvider);
     final clock = ref.read(clockProvider);
+    final repeat = _repeat;
+    final scheduled = ref.read(scheduledPaymentRepositoryProvider);
     if (_type == _EntryType.transfer) {
       if (toAccount == null) return;
       await addTransfer(
@@ -108,6 +129,20 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         amount: Money(_type == _EntryType.expense ? -cents : cents),
         label: categoryName ?? l10n.segmentExpense,
         categoryId: categoryId,
+      );
+    }
+    if (repeat != null) {
+      final isTransfer = _type == _EntryType.transfer;
+      await scheduleRepeat(
+        repository: scheduled,
+        recurrence: repeat,
+        accountId: account.id,
+        toAccountId: isTransfer ? toAccount?.id : null,
+        amount: Money(_type == _EntryType.income ? cents : -cents),
+        label: isTransfer
+            ? l10n.transferLabel
+            : categoryName ?? l10n.segmentExpense,
+        categoryId: isTransfer ? null : categoryId,
       );
     }
     messenger.showSnackBar(SnackBar(content: Text(l10n.transactionSaved)));
@@ -136,6 +171,9 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       selectedCategory: category,
       account: account,
       toAccount: toAccount,
+      repeat: _repeat,
+      today: _today,
+      onRepeat: _chooseRepeat,
       onType: (t) => setState(() => _type = t),
       onCategory: (c) => setState(() => _categoryId = c.id),
       onNewCategory: _newCategory,
@@ -261,6 +299,9 @@ class _TopContent extends StatelessWidget {
     required this.selectedCategory,
     required this.account,
     required this.toAccount,
+    required this.repeat,
+    required this.today,
+    required this.onRepeat,
     required this.onType,
     required this.onCategory,
     required this.onNewCategory,
@@ -274,6 +315,9 @@ class _TopContent extends StatelessWidget {
   final Category? selectedCategory;
   final Account? account;
   final Account? toAccount;
+  final Recurrence? repeat;
+  final DateTime today;
+  final VoidCallback onRepeat;
   final ValueChanged<_EntryType> onType;
   final ValueChanged<Category> onCategory;
   final VoidCallback onNewCategory;
@@ -284,6 +328,7 @@ class _TopContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
+    final repeating = repeat != null && repeat!.occurrence(1) != null;
     final sign = switch (type) {
       _EntryType.expense => '−',
       _EntryType.income => '+',
@@ -378,10 +423,17 @@ class _TopContent extends StatelessWidget {
                 ),
               _OptionRow(
                 leading: Icon(Icons.repeat_rounded, color: p.ink, size: 16),
-                leadingColor: p.card,
+                leadingColor: repeating ? p.a2 : p.card,
                 label: l10n.optionRepeat,
-                value: l10n.repeatOnce,
-                enabled: false,
+                value: repeat == null
+                    ? l10n.repeatOnce
+                    : repeatSummary(
+                        repeat!,
+                        today: today,
+                        l10n: l10n,
+                        locale: Localizations.localeOf(context).languageCode,
+                      ),
+                onTap: onRepeat,
               ),
             ],
           ),
@@ -600,7 +652,6 @@ class _OptionRow extends StatelessWidget {
     required this.value,
     this.trailingText,
     this.onTap,
-    this.enabled = true,
   });
 
   final Widget leading;
@@ -609,63 +660,51 @@ class _OptionRow extends StatelessWidget {
   final String value;
   final String? trailingText;
   final VoidCallback? onTap;
-  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    return Opacity(
-      opacity: enabled ? 1 : 0.6,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: enabled ? onTap : null,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 52),
-          child: Row(
-            children: [
-              Container(
-                width: 28,
-                height: 28,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: leadingColor,
-                  shape: BoxShape.circle,
-                ),
-                child: leading,
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 52),
+        child: Row(
+          children: [
+            Container(
+              width: 28,
+              height: 28,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: leadingColor,
+                shape: BoxShape.circle,
               ),
-              const SizedBox(width: 12),
+              child: leading,
+            ),
+            const SizedBox(width: 12),
+            Text(label, style: TextStyle(fontSize: 13, color: p.textSecondary)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                value,
+                textAlign: TextAlign.end,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: p.ink,
+                ),
+              ),
+            ),
+            if (trailingText != null) ...[
+              const SizedBox(width: 8),
               Text(
-                label,
-                style: TextStyle(fontSize: 13, color: p.textSecondary),
+                trailingText!,
+                style: TextStyle(fontSize: 12, color: p.textSecondary),
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  value,
-                  textAlign: TextAlign.end,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: p.ink,
-                  ),
-                ),
-              ),
-              if (trailingText != null) ...[
-                const SizedBox(width: 8),
-                Text(
-                  trailingText!,
-                  style: TextStyle(fontSize: 12, color: p.textSecondary),
-                ),
-              ],
-              if (enabled)
-                Icon(
-                  Icons.chevron_right_rounded,
-                  color: p.textSecondary,
-                  size: 20,
-                ),
             ],
-          ),
+            Icon(Icons.chevron_right_rounded, color: p.textSecondary, size: 20),
+          ],
         ),
       ),
     );

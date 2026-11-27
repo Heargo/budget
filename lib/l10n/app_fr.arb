@@ -69,5 +69,75 @@
         "type": "int"
       }
     }
-  }
+  },
+  "repeatWeekly": "Chaque semaine",
+  "repeatBiweekly": "Toutes les 2 semaines",
+  "repeatMonthly": "Chaque mois",
+  "repeatQuarterly": "Chaque trimestre",
+  "repeatSemiannual": "Chaque semestre",
+  "repeatYearly": "Chaque année",
+  "repeatDaily": "Chaque jour",
+  "repeatCustomChoice": "Tous les X jours…",
+  "repeatEveryLabel": "Tous les",
+  "repeatEveryN": "Tous les {n} {unit}",
+  "@repeatEveryN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "unitDays": "jours",
+  "unitWeeks": "semaines",
+  "unitMonths": "mois",
+  "repeatEndLabel": "Fin",
+  "repeatEndNever": "Jamais",
+  "repeatEndOnDate": "À une date",
+  "repeatEndAfterCount": "Après N fois",
+  "repeatMinusTooltip": "Moins",
+  "repeatPlusTooltip": "Plus",
+  "repeatMonthEarlierTooltip": "Un mois plus tôt",
+  "repeatMonthLaterTooltip": "Un mois plus tard",
+  "repeatFewerTooltip": "Une de moins",
+  "repeatMoreTooltip": "Une de plus",
+  "repeatSummaryCount": "{base} · {n} fois, dernière le {date}",
+  "@repeatSummaryCount": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatSummaryUntil": "{base} · jusqu'au {date} ({n} fois)",
+  "@repeatSummaryUntil": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatNextDates": "Prochaines : {dates}",
+  "@repeatNextDates": {
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "validateButton": "Valider"
 }

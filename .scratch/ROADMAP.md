@@ -28,7 +28,7 @@ Le prochain ticket est la première ligne non cochée dont tous les bloquants so
 | - | - | --- | --- | --- |
 | ✓ | 5 | **S01** Écran Ajout : dépense, revenu, virement | **Jalon A : on peut saisir ses dépenses.** | F02, M01 |
 | ✓ | 6 | **S03** Feuille Nouvelle catégorie | Les catégories personnelles dès la saisie. | S01 |
-|   | 7 | **S02** Feuille Répétition | Les paiements programmés, base des prévisions. | S01, M02 |
+| ✓ | 7 | **S02** Feuille Répétition | Les paiements programmés, base des prévisions. | S01, M02 |
 
 ## Phase 3 : accueil et comptes
 

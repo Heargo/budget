@@ -433,6 +433,168 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Couleur {n}'**
   String colorTooltip(int n);
+
+  /// No description provided for @repeatWeekly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque semaine'**
+  String get repeatWeekly;
+
+  /// No description provided for @repeatBiweekly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les 2 semaines'**
+  String get repeatBiweekly;
+
+  /// No description provided for @repeatMonthly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque mois'**
+  String get repeatMonthly;
+
+  /// No description provided for @repeatQuarterly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque trimestre'**
+  String get repeatQuarterly;
+
+  /// No description provided for @repeatSemiannual.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque semestre'**
+  String get repeatSemiannual;
+
+  /// No description provided for @repeatYearly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque année'**
+  String get repeatYearly;
+
+  /// No description provided for @repeatDaily.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque jour'**
+  String get repeatDaily;
+
+  /// No description provided for @repeatCustomChoice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les X jours…'**
+  String get repeatCustomChoice;
+
+  /// No description provided for @repeatEveryLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les'**
+  String get repeatEveryLabel;
+
+  /// No description provided for @repeatEveryN.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les {n} {unit}'**
+  String repeatEveryN(int n, String unit);
+
+  /// No description provided for @unitDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'jours'**
+  String get unitDays;
+
+  /// No description provided for @unitWeeks.
+  ///
+  /// In fr, this message translates to:
+  /// **'semaines'**
+  String get unitWeeks;
+
+  /// No description provided for @unitMonths.
+  ///
+  /// In fr, this message translates to:
+  /// **'mois'**
+  String get unitMonths;
+
+  /// No description provided for @repeatEndLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin'**
+  String get repeatEndLabel;
+
+  /// No description provided for @repeatEndNever.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jamais'**
+  String get repeatEndNever;
+
+  /// No description provided for @repeatEndOnDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'À une date'**
+  String get repeatEndOnDate;
+
+  /// No description provided for @repeatEndAfterCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après N fois'**
+  String get repeatEndAfterCount;
+
+  /// No description provided for @repeatMinusTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moins'**
+  String get repeatMinusTooltip;
+
+  /// No description provided for @repeatPlusTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus'**
+  String get repeatPlusTooltip;
+
+  /// No description provided for @repeatMonthEarlierTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un mois plus tôt'**
+  String get repeatMonthEarlierTooltip;
+
+  /// No description provided for @repeatMonthLaterTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un mois plus tard'**
+  String get repeatMonthLaterTooltip;
+
+  /// No description provided for @repeatFewerTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une de moins'**
+  String get repeatFewerTooltip;
+
+  /// No description provided for @repeatMoreTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une de plus'**
+  String get repeatMoreTooltip;
+
+  /// No description provided for @repeatSummaryCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{base} · {n} fois, dernière le {date}'**
+  String repeatSummaryCount(String base, int n, String date);
+
+  /// No description provided for @repeatSummaryUntil.
+  ///
+  /// In fr, this message translates to:
+  /// **'{base} · jusqu\'au {date} ({n} fois)'**
+  String repeatSummaryUntil(String base, String date, int n);
+
+  /// No description provided for @repeatNextDates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prochaines : {dates}'**
+  String repeatNextDates(String dates);
+
+  /// No description provided for @validateButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get validateButton;
 }
 
 class _AppLocalizationsDelegate

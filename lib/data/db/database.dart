@@ -75,6 +75,12 @@ class ScheduledPayments extends Table {
   IntColumn get endCount => integer().nullable()();
   TextColumn get toAccountId => text().nullable()();
 
+  /// Last occurrence already turned into a transaction.
+  DateTimeColumn get materializedThrough => dateTime().nullable()();
+
+  /// Recurrence anchor when [startDate] holds the first due date instead.
+  DateTimeColumn get anchorDate => dateTime().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -89,13 +95,20 @@ class AppDatabase extends _$AppDatabase {
     : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
     onUpgrade: (m, from, to) async {
       if (from < 2) await m.createTable(scheduledPayments);
+      if (from == 2) {
+        await m.addColumn(
+          scheduledPayments,
+          scheduledPayments.materializedThrough,
+        );
+        await m.addColumn(scheduledPayments, scheduledPayments.anchorDate);
+      }
     },
   );
 }

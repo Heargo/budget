@@ -180,4 +180,105 @@ class AppLocalizationsEn extends AppLocalizations {
   String colorTooltip(int n) {
     return 'Colour $n';
   }
+
+  @override
+  String get repeatWeekly => 'Every week';
+
+  @override
+  String get repeatBiweekly => 'Every 2 weeks';
+
+  @override
+  String get repeatMonthly => 'Every month';
+
+  @override
+  String get repeatQuarterly => 'Every quarter';
+
+  @override
+  String get repeatSemiannual => 'Every 6 months';
+
+  @override
+  String get repeatYearly => 'Every year';
+
+  @override
+  String get repeatDaily => 'Every day';
+
+  @override
+  String get repeatCustomChoice => 'Every X days…';
+
+  @override
+  String get repeatEveryLabel => 'Every';
+
+  @override
+  String repeatEveryN(int n, String unit) {
+    return 'Every $n $unit';
+  }
+
+  @override
+  String get unitDays => 'days';
+
+  @override
+  String get unitWeeks => 'weeks';
+
+  @override
+  String get unitMonths => 'months';
+
+  @override
+  String get repeatEndLabel => 'End';
+
+  @override
+  String get repeatEndNever => 'Never';
+
+  @override
+  String get repeatEndOnDate => 'On a date';
+
+  @override
+  String get repeatEndAfterCount => 'After N times';
+
+  @override
+  String get repeatMinusTooltip => 'Less';
+
+  @override
+  String get repeatPlusTooltip => 'More';
+
+  @override
+  String get repeatMonthEarlierTooltip => 'One month earlier';
+
+  @override
+  String get repeatMonthLaterTooltip => 'One month later';
+
+  @override
+  String get repeatFewerTooltip => 'One fewer';
+
+  @override
+  String get repeatMoreTooltip => 'One more';
+
+  @override
+  String repeatSummaryCount(String base, int n, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n times',
+      one: '1 time',
+    );
+    return '$base · $_temp0, last on $date';
+  }
+
+  @override
+  String repeatSummaryUntil(String base, String date, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n times',
+      one: '1 time',
+    );
+    return '$base · until $date ($_temp0)';
+  }
+
+  @override
+  String repeatNextDates(String dates) {
+    return 'Next: $dates';
+  }
+
+  @override
+  String get validateButton => 'Confirm';
 }

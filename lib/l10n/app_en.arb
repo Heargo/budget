@@ -69,5 +69,75 @@
         "type": "int"
       }
     }
-  }
+  },
+  "repeatWeekly": "Every week",
+  "repeatBiweekly": "Every 2 weeks",
+  "repeatMonthly": "Every month",
+  "repeatQuarterly": "Every quarter",
+  "repeatSemiannual": "Every 6 months",
+  "repeatYearly": "Every year",
+  "repeatDaily": "Every day",
+  "repeatCustomChoice": "Every X days…",
+  "repeatEveryLabel": "Every",
+  "repeatEveryN": "Every {n} {unit}",
+  "@repeatEveryN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "unitDays": "days",
+  "unitWeeks": "weeks",
+  "unitMonths": "months",
+  "repeatEndLabel": "End",
+  "repeatEndNever": "Never",
+  "repeatEndOnDate": "On a date",
+  "repeatEndAfterCount": "After N times",
+  "repeatMinusTooltip": "Less",
+  "repeatPlusTooltip": "More",
+  "repeatMonthEarlierTooltip": "One month earlier",
+  "repeatMonthLaterTooltip": "One month later",
+  "repeatFewerTooltip": "One fewer",
+  "repeatMoreTooltip": "One more",
+  "repeatSummaryCount": "{base} · {n, plural, =1{1 time} other{{n} times}}, last on {date}",
+  "@repeatSummaryCount": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatSummaryUntil": "{base} · until {date} ({n, plural, =1{1 time} other{{n} times}})",
+  "@repeatSummaryUntil": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatNextDates": "Next: {dates}",
+  "@repeatNextDates": {
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "validateButton": "Confirm"
 }

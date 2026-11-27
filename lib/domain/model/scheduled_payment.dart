@@ -14,6 +14,7 @@ class ScheduledPayment {
     required this.kind,
     required this.recurrence,
     this.toAccountId,
+    this.materializedThrough,
   });
 
   final String id;
@@ -24,4 +25,17 @@ class ScheduledPayment {
   final ScheduledPaymentKind kind;
   final Recurrence recurrence;
   final String? toAccountId;
+
+  /// Last occurrence already turned into a transaction, if any.
+  final DateTime? materializedThrough;
+
+  /// First occurrence not yet materialized; null once the recurrence is over.
+  DateTime? get nextDue {
+    final done = materializedThrough;
+    for (var k = 0; ; k++) {
+      final date = recurrence.occurrence(k);
+      if (date == null) return null;
+      if (done == null || date.isAfter(done)) return date;
+    }
+  }
 }

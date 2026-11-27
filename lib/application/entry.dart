@@ -4,9 +4,12 @@ import 'package:uuid/uuid.dart';
 import '../domain/clock.dart';
 import '../domain/model/account.dart';
 import '../domain/model/category.dart';
+import '../domain/model/scheduled_payment.dart';
 import '../domain/model/transaction.dart';
 import '../domain/model/transaction_source.dart';
 import '../domain/money.dart';
+import '../domain/recurrence/recurrence.dart';
+import '../domain/scheduled_payment_repository.dart';
 import '../domain/transaction_repository.dart';
 import 'providers.dart';
 
@@ -71,3 +74,36 @@ Future<void> addTransfer({
   date: _today(clock),
   label: label,
 );
+
+/// Programs the repetition of an entry made today: a scheduled payment whose
+/// [recurrence] starts today (that occurrence is today's entry, already
+/// materialized). [amount] is signed; [toAccountId] makes it a transfer.
+/// Does nothing when no occurrence remains.
+Future<void> scheduleRepeat({
+  required ScheduledPaymentRepository repository,
+  required Recurrence recurrence,
+  required String accountId,
+  required Money amount,
+  required String label,
+  String? categoryId,
+  String? toAccountId,
+}) async {
+  if (recurrence.occurrence(1) == null) return;
+  await repository.upsert(
+    ScheduledPayment(
+      id: _uuid.v4(),
+      accountId: accountId,
+      amount: amount,
+      categoryId: categoryId,
+      label: label,
+      kind: toAccountId != null
+          ? ScheduledPaymentKind.transfer
+          : amount.cents < 0
+          ? ScheduledPaymentKind.bill
+          : ScheduledPaymentKind.income,
+      recurrence: recurrence,
+      toAccountId: toAccountId,
+      materializedThrough: recurrence.start,
+    ),
+  );
+}
