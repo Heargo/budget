@@ -281,4 +281,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get validateButton => 'Confirm';
+
+  @override
+  String get settingsTooltip => 'Settings';
+
+  @override
+  String get allAccountsPill => 'All accounts';
+
+  @override
+  String spentInMonth(String month) {
+    return 'Spent in $month';
+  }
+
+  @override
+  String ofBudget(String amount) {
+    return 'of $amount budget';
+  }
+
+  @override
+  String get forecastTitle => 'End-of-month forecast';
+
+  @override
+  String get statusOnTrack => 'On budget';
+
+  @override
+  String get statusTight => 'Tight';
+
+  @override
+  String get statusOverrun => 'Overrun expected';
+
+  @override
+  String get remainingTile => 'Left to spend';
+
+  @override
+  String get perDayTile => 'Per day';
+
+  @override
+  String get byCategoryTitle => 'By category';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String percentOfBudget(int percent) {
+    return '$percent% of budget';
+  }
+
+  @override
+  String get upcomingTitle => 'Coming up this month';
+
+  @override
+  String get directDebit => 'Direct debit';
+
+  @override
+  String get latestOperationsTitle => 'Latest operations';
+
+  @override
+  String get sourceManual => 'Manual';
+
+  @override
+  String get sourceBank => 'Bank';
+
+  @override
+  String get sourceMatched => 'Matched';
 }

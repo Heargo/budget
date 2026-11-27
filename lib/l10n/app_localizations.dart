@@ -595,6 +595,120 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Valider'**
   String get validateButton;
+
+  /// No description provided for @settingsTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages'**
+  String get settingsTooltip;
+
+  /// No description provided for @allAccountsPill.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les comptes'**
+  String get allAccountsPill;
+
+  /// No description provided for @spentInMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépensé en {month}'**
+  String spentInMonth(String month);
+
+  /// No description provided for @ofBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'sur {amount} de budget'**
+  String ofBudget(String amount);
+
+  /// No description provided for @forecastTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prévision fin de mois'**
+  String get forecastTitle;
+
+  /// No description provided for @statusOnTrack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans le budget'**
+  String get statusOnTrack;
+
+  /// No description provided for @statusTight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Serré'**
+  String get statusTight;
+
+  /// No description provided for @statusOverrun.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépassement prévu'**
+  String get statusOverrun;
+
+  /// No description provided for @remainingTile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reste à dépenser'**
+  String get remainingTile;
+
+  /// No description provided for @perDayTile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soit par jour'**
+  String get perDayTile;
+
+  /// No description provided for @byCategoryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par catégorie'**
+  String get byCategoryTitle;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout voir'**
+  String get seeAll;
+
+  /// No description provided for @percentOfBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'{percent} % du budget'**
+  String percentOfBudget(int percent);
+
+  /// No description provided for @upcomingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'À venir ce mois'**
+  String get upcomingTitle;
+
+  /// No description provided for @directDebit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prélèvement'**
+  String get directDebit;
+
+  /// No description provided for @latestOperationsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernières opérations'**
+  String get latestOperationsTitle;
+
+  /// No description provided for @sourceManual.
+  ///
+  /// In fr, this message translates to:
+  /// **'Manuel'**
+  String get sourceManual;
+
+  /// No description provided for @sourceBank.
+  ///
+  /// In fr, this message translates to:
+  /// **'Banque'**
+  String get sourceBank;
+
+  /// No description provided for @sourceMatched.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rapproché'**
+  String get sourceMatched;
 }
 
 class _AppLocalizationsDelegate

@@ -27,7 +27,9 @@ class DriftTransactionRepository implements TransactionRepository {
       })
       ..orderBy([
         (t) => OrderingTerm.desc(t.date),
-        (t) => OrderingTerm.asc(t.id),
+        // Same day: the most recently added first (SQLite's implicit rowid grows
+        // with each insert; the table has no creation timestamp).
+        (t) => OrderingTerm.desc(const CustomExpression<int>('rowid')),
       ]);
     return query.watch().map((rows) => rows.map(_toDomain).toList());
   }

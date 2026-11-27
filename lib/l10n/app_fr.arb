@@ -139,5 +139,45 @@
       }
     }
   },
-  "validateButton": "Valider"
+  "validateButton": "Valider",
+  "settingsTooltip": "Réglages",
+  "allAccountsPill": "Tous les comptes",
+  "spentInMonth": "Dépensé en {month}",
+  "@spentInMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "ofBudget": "sur {amount} de budget",
+  "@ofBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastTitle": "Prévision fin de mois",
+  "statusOnTrack": "Dans le budget",
+  "statusTight": "Serré",
+  "statusOverrun": "Dépassement prévu",
+  "remainingTile": "Reste à dépenser",
+  "perDayTile": "Soit par jour",
+  "byCategoryTitle": "Par catégorie",
+  "seeAll": "Tout voir",
+  "percentOfBudget": "{percent} % du budget",
+  "@percentOfBudget": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "upcomingTitle": "À venir ce mois",
+  "directDebit": "Prélèvement",
+  "latestOperationsTitle": "Dernières opérations",
+  "sourceManual": "Manuel",
+  "sourceBank": "Banque",
+  "sourceMatched": "Rapproché"
 }

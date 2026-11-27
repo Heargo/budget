@@ -5,6 +5,7 @@ import '../application/entry.dart';
 
 import '../l10n/app_localizations.dart';
 import 'screens/add/add_screen.dart';
+import 'screens/dashboard/home_screen.dart';
 import 'screens/placeholder_screen.dart';
 import 'theme/palettes.dart';
 
@@ -28,7 +29,7 @@ class _ShellState extends ConsumerState<Shell> {
     ref.watch(categoriesProvider);
     final l10n = AppLocalizations.of(context);
     final body = switch (_tab) {
-      _Tab.home => PlaceholderScreen(title: l10n.monthSpendingTitle),
+      _Tab.home => const HomeScreen(),
       _Tab.stats => PlaceholderScreen(title: l10n.statsTitle),
       _Tab.accounts => PlaceholderScreen(title: l10n.accountsTitle),
       _Tab.sync => PlaceholderScreen(title: l10n.syncTitle),

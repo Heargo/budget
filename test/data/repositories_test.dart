@@ -106,6 +106,21 @@ void main() {
       expect(carrefour.source, TransactionSource.matched);
     });
 
+    test('same date: the most recently added comes first', () async {
+      await transactions.add(
+        Transaction(
+          id: 'aaa-added-last',
+          accountId: DemoData.currentAccountId,
+          date: DateTime(2026, 11, 27),
+          amount: const Money(-100),
+          label: 'Added last',
+          source: TransactionSource.manual,
+        ),
+      );
+      final all = await transactions.watchAll().first;
+      expect(all.take(2).map((t) => t.label), ['Added last', 'Boulangerie']);
+    });
+
     test('watchAll is sorted newest first', () async {
       final all = await transactions.watchAll().first;
       expect(all.first.label, 'Boulangerie');

@@ -139,5 +139,45 @@
       }
     }
   },
-  "validateButton": "Confirm"
+  "validateButton": "Confirm",
+  "settingsTooltip": "Settings",
+  "allAccountsPill": "All accounts",
+  "spentInMonth": "Spent in {month}",
+  "@spentInMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "ofBudget": "of {amount} budget",
+  "@ofBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastTitle": "End-of-month forecast",
+  "statusOnTrack": "On budget",
+  "statusTight": "Tight",
+  "statusOverrun": "Overrun expected",
+  "remainingTile": "Left to spend",
+  "perDayTile": "Per day",
+  "byCategoryTitle": "By category",
+  "seeAll": "See all",
+  "percentOfBudget": "{percent}% of budget",
+  "@percentOfBudget": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "upcomingTitle": "Coming up this month",
+  "directDebit": "Direct debit",
+  "latestOperationsTitle": "Latest operations",
+  "sourceManual": "Manual",
+  "sourceBank": "Bank",
+  "sourceMatched": "Matched"
 }

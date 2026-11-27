@@ -50,5 +50,21 @@ void main() {
     test('adds without floating point drift', () {
       expect(const Money(10) + const Money(20), const Money(30));
     });
+
+    test('dropZeroCents drops only zero cents', () {
+      expect(
+        const Money(245000).format('fr', dropZeroCents: true),
+        '2\u202f450\u00a0€',
+      );
+      expect(
+        const Money(245050).format('fr', dropZeroCents: true),
+        '2\u202f450,50\u00a0€',
+      );
+      expect(const Money(245000).format('en', dropZeroCents: true), '€2,450');
+      expect(
+        const Money(245050).format('en', dropZeroCents: true),
+        '€2,450.50',
+      );
+    });
   });
 }

@@ -1,0 +1,42 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../domain/dashboard/month_summary.dart';
+import '../../domain/forecast/account_filter.dart';
+import '../entry.dart';
+import '../forecast.dart';
+import '../providers.dart';
+
+export '../../domain/dashboard/month_summary.dart';
+
+final monthSummaryProvider = FutureProvider.family<MonthSummary, AccountFilter>(
+  (ref, filter) async {
+    final today = ref.watch(clockProvider).now();
+    // All reads start together: one wait instead of several.
+    final transactionsNow = ref.watch(transactionsProvider);
+    final scheduledNow = ref.watch(scheduledPaymentsProvider);
+    final categoriesNow = ref.watch(categoriesProvider);
+    final (forecast, transactions, scheduled, categories) = await (
+      ref.watch(monthForecastProvider(filter).future),
+      valueOrFirst(
+        transactionsNow,
+        ref.read(transactionRepositoryProvider).watchAll,
+      ),
+      valueOrFirst(
+        scheduledNow,
+        ref.read(scheduledPaymentRepositoryProvider).watchAll,
+      ),
+      valueOrFirst(
+        categoriesNow,
+        ref.read(categoryRepositoryProvider).watchAll,
+      ),
+    ).wait;
+    return summarizeMonth(
+      today: today,
+      filter: filter,
+      transactions: transactions,
+      scheduled: scheduled,
+      categories: categories,
+      forecast: forecast,
+    );
+  },
+);

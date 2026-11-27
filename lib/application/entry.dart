@@ -25,6 +25,29 @@ final categoriesProvider = StreamProvider.autoDispose<List<Category>>(
   (ref) => ref.watch(categoryRepositoryProvider).watchAll(),
 );
 
+/// Every transaction, newest first.
+final transactionsProvider = StreamProvider.autoDispose<List<Transaction>>(
+  (ref) => ref.watch(transactionRepositoryProvider).watchAll(),
+);
+
+/// Every scheduled payment.
+final scheduledPaymentsProvider =
+    StreamProvider.autoDispose<List<ScheduledPayment>>(
+      (ref) => ref.watch(scheduledPaymentRepositoryProvider).watchAll(),
+    );
+
+/// The value of a watched stream provider when it already has one, else the
+/// first value of [fallback]. Providers that `ref.watch` the stream provider
+/// follow its updates; the fallback covers readers that nobody listens to,
+/// where the stream provider does not emit.
+Future<T> valueOrFirst<T>(
+  AsyncValue<T> watched,
+  Stream<T> Function() fallback,
+) {
+  final value = watched.value;
+  return value != null ? Future.value(value) : fallback().first;
+}
+
 /// Current balance of one account.
 final accountBalanceProvider = StreamProvider.autoDispose.family<Money, String>(
   (ref, accountId) =>
