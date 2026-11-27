@@ -23,6 +23,7 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - [ ] **R01** Accessibilité : `_RoundButton` de l'accueil (`lib/ui/screens/dashboard/home_screen.dart`) est un `GestureDetector` sans `Semantics(button)`, cible de 44 dp (règle : 48 dp). Passer à `IconButton` ou `InkResponse`.
 - [ ] **Z01** Proximité de libellé = simple inclusion de chaînes, sans longueur minimale : une saisie « Pain » correspond à tout libellé banque contenant « PAIN » (`_sameLabel`, `lib/domain/reconciliation/reconciliation.dart`). Ajouter un seuil et un test.
 - [ ] **Z01** Suppression des accents par une `Map` de 16 majuscules (`_accents`) : fragile pour `Œ`, `Ñ`… Envisager une normalisation Unicode.
+- [ ] **E03** Une feuille n'est reconnue que par son nom et l'en-tête `Date et heure` : exiger aussi montant, compte et catégorie, sinon une feuille « Dépenses » mal formée produit une erreur par ligne au lieu d'être ignorée. Les `<t>` phonétiques (`rPh`) des chaînes partagées sont lus avec le texte (`lib/domain/import/spreadsheet_parser.dart`).
 - [ ] **T02** Les dépenses d'une catégorie absente de la liste (archivée, supprimée) disparaissent des parts ; comportement non testé (`lib/domain/stats/category_breakdown.dart`).
 
 ## Tests manquants
