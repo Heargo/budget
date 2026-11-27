@@ -1,0 +1,83 @@
+# Ordre de développement
+
+Status: proposed (2026-11-27)
+
+Tickets répartis en 11 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `android/` (X), `open-banking/` (B). `S02` = `.scratch/entry/issues/02-*.md`.
+
+L'ordre suit les lignes `Blocked by:`, et à l'intérieur :
+
+1. **Une app utilisable tôt, sans banque** : saisie, accueil et comptes d'abord ; l'app sert dès la phase 3 en saisie manuelle.
+2. **Le domaine avant les écrans** : récurrences et prévisions sont des fonctions pures testées avant d'être affichées.
+3. **Les données de démo de la maquette partout** : `DemoData` (M01, complété en P02) sert à `just run`, aux tests widget et aux E2E ; les chiffres des critères d'acceptation en viennent.
+4. **L'open banking à la fin** : le rapprochement est construit et testé avec une source simulée (Z), puis l'APK Android (X01), puis Enable Banking (B), qui dépend de briques propres à Android.
+
+Le prochain ticket est la première ligne non cochée dont tous les bloquants sont cochés. Cocher la ligne fait partie de l'étape 8 de `docs/dev/workflow.md`.
+
+## Phase 1 : fondations
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+|   | 1 | **F01** Bootstrap du projet Flutter | `just`, tests, E2E : sans ça, pas de workflow. | aucun |
+|   | 2 | **M01** Types du domaine, base Drift et données de démo | Le vocabulaire et les données de tous les tickets suivants. | F01 |
+|   | 3 | **F02** Thème, palettes et navigation principale | Le cadre visuel de la maquette et la palette modifiable. | F01, M01 |
+|   | 4 | **M02** Récurrences et paiements programmés | Le cœur des prévisions et de la saisie répétée. | M01 |
+
+## Phase 2 : saisie
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+|   | 5 | **S01** Écran Ajout : dépense, revenu, virement | **Jalon A : on peut saisir ses dépenses.** | F02, M01 |
+|   | 6 | **S03** Feuille Nouvelle catégorie | Les catégories personnelles dès la saisie. | S01 |
+|   | 7 | **S02** Feuille Répétition | Les paiements programmés, base des prévisions. | S01, M02 |
+
+## Phase 3 : accueil et comptes
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+|   | 8 | **P01** Prévision des dépenses du mois | L'accueil l'affiche. | M02 |
+|   | 9 | **D01** Accueil : dépenses du mois | **Jalon B : l'écran principal de la maquette.** | F02, M02, P01 |
+|   | 10 | **A01** Écran Comptes et gestion des comptes | Plusieurs comptes. | F02, M01 |
+|   | 11 | **A02** Paiements programmés : liste, ajout, échéances | Les factures et virements récurrents. | A01, S02 |
+|   | 12 | **S04** Modifier ou supprimer une opération | Corriger une saisie. | D01, S02 |
+
+## Phase 4 : prévisions avancées et statistiques
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+|   | 13 | **P02** Saisonnalité et habitudes annuelles | Les mêmes mois des années précédentes. | P01 |
+|   | 14 | **P03** Solde prévu sur 30 jours | **Jalon C : la prévision de l'argent sur un compte.** | P02, A02 |
+|   | 15 | **T01** Statistiques : écran et onglet Évolution | | P02, D01 |
+|   | 16 | **T02** Statistiques : onglet Catégories | | T01 |
+|   | 17 | **T03** Statistiques : onglet Saison | | T01 |
+|   | 18 | **T04** Statistiques : onglet Tendance | | T01 |
+
+## Phase 5 : réglages
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+|   | 19 | **R01** Écran Réglages : palette et catégories | Choisir sa palette, gérer ses catégories. | F02, S03 |
+|   | 20 | **R02** Modifier ou archiver une catégorie | | R01 |
+
+## Phase 6 : rapprochement (source simulée)
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+|   | 21 | **Z01** Moteur de rapprochement | Le risque fonctionnel de la synchro, testé sans banque. | M01 |
+|   | 22 | **Z02** Synchro : import, déduplication, décisions | | Z01 |
+|   | 23 | **Z03** Écran Régularisation | **Jalon D : toute l'app de la maquette, banque simulée.** | Z02, F02 |
+
+## Phase 7 : Android
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+|   | 24 | **X01** Build Android (APK release) | Les tickets B dépendent du Keystore, de la biométrie et des liens profonds. | Z03 |
+
+## Phase 8 : open banking (Enable Banking)
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+|   | 25 | **B01** Stockage sécurisé des secrets | Rien ne part vers la banque sans ça. | X01, R01 |
+|   | 26 | **B02** Client Enable Banking | | B01 |
+|   | 27 | **B03** Connexion d'une banque | | B02 |
+|   | 28 | **B04** Synchro avec Enable Banking | **Jalon E : synchro réelle.** | B03, Z02 |
+|   | 29 | **B05** Synchro quotidienne et au lancement | | B04 |

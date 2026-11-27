@@ -1,0 +1,29 @@
+# Glossaire
+
+Le vocabulaire de budget. Les décisions qui le fondent sont dans `docs/adr/`.
+
+## Argent
+
+- **Compte** : un compte bancaire suivi par l'app (courant, joint, livret). Il a un solde, éventuellement lié à un compte Enable Banking.
+- **Opération** : un mouvement sur un compte. Trois types : **dépense** (montant négatif, catégorie de dépense), **revenu** (positif, catégorie de revenu), **virement** (paire de mouvements opposés entre deux comptes de l'utilisateur, exclue des dépenses et des revenus).
+- **Catégorie** : classe d'opérations, de type dépense ou revenu, avec une icône, une couleur et un budget mensuel optionnel (dépense seulement).
+- **Budget** : plafond mensuel de dépenses, global, par compte ou par catégorie.
+
+## Récurrence et prévision
+
+- **Paiement programmé** : une opération qui se répète selon une **récurrence** (intervalle de N jours, semaines ou mois ; fin jamais, à une date, ou après N fois). Une **échéance** est une occurrence datée.
+- **Dépenses variables** : les dépenses qui ne viennent pas d'un paiement programmé. Leur **moyenne journalière** est calculée sur les 3 mois précédents.
+- **Coefficient saisonnier** : pour un mois de l'année, le rapport entre ses dépenses et le mois moyen de la même année, moyenné sur les années précédentes.
+- **Habitude annuelle** : une dépense qui revient à la même période deux années de suite au moins (Noël, anniversaire, soldes, vacances). Activée, elle s'ajoute aux prévisions.
+- **Prévision du mois** : dépenses passées + moyenne journalière × jours restants × coefficient saisonnier + échéances restantes + habitudes annuelles du reste du mois.
+- **Solde prévu** : le solde d'un compte jour par jour sur 30 jours, avec échéances, virements, habitudes annuelles et (au choix) dépenses variables estimées.
+
+## Banque
+
+- **Enable Banking** : l'API d'open banking utilisée (offre gratuite, comptes de l'utilisateur seulement).
+- **Accès bancaire** : le consentement donné à la banque via Enable Banking, valable une durée limitée (jusqu'à 180 jours) ; il faut le **renouveler**.
+- **Synchro** : récupération des transactions bancaires, chaque jour et au lancement si la dernière a plus de 24 h.
+- **Transaction bancaire** : un mouvement tel que la banque le rapporte (libellé brut, montant, date, référence).
+- **Rapprochement** : lier une transaction bancaire à une saisie manuelle. Une opération rapprochée a la source **rapprochée**.
+- **Régularisation** : l'écran où l'utilisateur traite ce que le rapprochement automatique n'a pas su décider : nouvelle transaction, écart de montant, libellé à lier, virement interne, saisie non trouvée.
+- **Règle apprise** : un motif de libellé bancaire (`PAYPAL *SPOTIFY*`) associé à une catégorie ou à une saisie récurrente, appliqué automatiquement aux synchros suivantes.

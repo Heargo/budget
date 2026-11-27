@@ -1,0 +1,113 @@
+# budget : règles
+
+budget est une app Android de gestion de budget, écrite en Flutter : saisie des dépenses, revenus et virements par catégorie, plusieurs comptes, un tableau de bord centré sur les dépenses du mois, des statistiques, la prévision des dépenses du mois et du solde de chaque compte, et une synchro quotidienne avec la banque via l'API Enable Banking (open banking, offre gratuite), suivie d'une régularisation des saisies manuelles. Tout tourne sur le téléphone : pas de serveur à nous, pas de compte, pas d'IA. Les prévisions sont calculées de façon déterministe (`docs/adr/0006-previsions-deterministes.md`). Le cadrage est dans `docs/product/BRAINSTORM.md` ; l'UX validée est la maquette interactive (lien dans le BRAINSTORM).
+
+Langues : le code, les identifiants et les messages de commit sont en anglais ; les specs, tickets et docs internes en français ; l'UI est en français et en anglais.
+
+## Structure
+
+```
+lib/
+  main.dart                 point d'entrée : composition root (ProviderScope + overrides)
+  domain/                   Dart pur, sans Flutter ni I/O
+    money.dart              Money (centimes, int), formatage
+    model/                  Account, Category, Transaction, Recurrence, ScheduledPayment…
+    recurrence/             génération d'échéances
+    forecast/               prévision du mois, saisonnalité, solde prévu
+    reconciliation/         rapprochement banque ↔ saisies, règles apprises
+    stats/                  agrégations affichées (cumul, par catégorie, tendance)
+  data/                     I/O : base Drift (SQLite), dépôts, client Enable Banking, stockage sécurisé
+    db/                     schéma Drift et DAOs
+    repositories/           implémentations des interfaces de dépôt
+    banking/                client Enable Banking (HTTP + JWT), mapping vers le domaine
+    secure/                 secrets (flutter_secure_storage + local_auth)
+  application/              cas d'usage et providers Riverpod (état de l'app)
+  ui/
+    theme/                  palettes, tokens, ThemeExtension
+    widgets/                composants partagés (cartes, pastilles, nav, feuilles)
+    screens/<écran>/        dashboard, add, accounts, stats, sync, settings
+  l10n/                     app_fr.arb, app_en.arb
+test/                       tests unitaires et widget, miroir de lib/
+  fixtures/                 jeux de données de test (DemoData, transactions bancaires simulées)
+integration_test/           tests E2E (app complète, Linux desktop sous Xvfb)
+docs/
+  adr/                      décisions d'architecture
+  dev/                      règles (ce fichier), workflow
+  product/                  BRAINSTORM.md
+```
+
+## Couches
+
+Le flux va dans un seul sens : **data → domaine → application → UI**, l'application orchestrant les deux premiers.
+
+| Couche      | Où                 | Fait                                                                                                                                 | Peut utiliser                          |
+| ----------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------- |
+| Domaine     | `lib/domain/`      | Types et règles métier, fonctions pures : récurrences, prévisions, saisonnalité, rapprochement, agrégations. Aucune date « maintenant » : elle est passée en paramètre. | `dart:core`, `collection`, `meta`       |
+| Données     | `lib/data/`        | Lire et écrire : Drift, HTTP Enable Banking, secrets. Mappe vers les types du domaine. Aucune règle métier.                          | domaine, drift, http, secure storage   |
+| Application | `lib/application/` | Cas d'usage (`addTransaction`, `runSync`, `resolveReconciliation`…) et providers Riverpod qui exposent l'état à l'UI.              | domaine, interfaces de dépôt, `Clock`  |
+| UI          | `lib/ui/`          | Afficher et interagir. Ne recalcule jamais ce que le domaine calcule : elle lit des providers.                                     | application (providers), thème, l10n   |
+
+- `lib/domain/` n'importe jamais `package:flutter`, `drift`, `http` ni `lib/data/` : c'est vérifié par `test/architecture_test.dart`. Une dépendance vers une couche du dessus est refusée en review.
+- Les dépôts sont des interfaces (`abstract interface class`) déclarées dans `lib/domain/` ou `lib/application/`, implémentées dans `lib/data/`.
+- Erreurs : exceptions typées (`sealed class BudgetError`) ; pas de `!` non justifié hors des tests.
+
+## Modèle
+
+- **Montants en centimes** (`Money`, `int`), jamais de `double` pour de l'argent (ADR 0002). Dépense négative, revenu positif ; un virement interne est une paire de mouvements opposés liés par `transferId` et n'entre jamais dans les dépenses.
+- **Dates** : le domaine reçoit `today` en paramètre ; l'application lit un `Clock` injecté (provider `clockProvider`). Aucun `DateTime.now()` hors de `lib/main.dart` et du `Clock` système.
+- **Ids** : UUID v4 générés par l'application ; les transactions bancaires gardent l'`entry_reference` (ou l'id de transaction) d'Enable Banking pour dédupliquer.
+- **Catégorie** : type `expense` ou `income`, nom, icône (parmi un jeu fixe), couleur (`ColorRef` : index dans la palette courante, ou ARGB personnalisé), budget mensuel optionnel (`Money?`, saisi librement).
+- **Récurrence** : `Recurrence { start, every: Interval(n, unit: day|week|month), end: never | until(date) | count(n) }`. Les fréquences de l'UI (hebdo, 2 semaines, mensuel, trimestriel, semestriel, annuel, tous les X) sont des raccourcis vers cette forme.
+- **Source d'une transaction** : `manual`, `bank`, `matched` (saisie liée à une transaction bancaire).
+
+## UI
+
+- Flutter, Material 3, thème maison qui reprend la maquette : fond gris clair, cartes noires et pastel, police Poppins (`google_fonts` désactivé au runtime : la police est embarquée dans `assets/fonts/`).
+- **Palette modifiable en un seul endroit** : `lib/ui/theme/palettes.dart` déclare les palettes (Pastel, Océan, Sunset, Sauge) ; chacune fournit `bg`, `a1`, `a2`, `a3`, `accent`, `soft` et 8 couleurs de catégorie. L'UI lit les couleurs via `context.palette` (ThemeExtension), jamais en dur dans un écran.
+- État : Riverpod (`flutter_riverpod`, providers codés à la main, sans génération). Un écran lit des providers ; toute logique non triviale (formatage d'un résumé, construction d'une série de graphique) est une fonction pure testée dans `lib/domain/` ou un `*_logic.dart` à côté de l'écran.
+- Graphiques : `fl_chart` ; le donut et les anneaux simples peuvent être un `CustomPainter`.
+- Cibles tactiles ≥ 48 dp ; chaque bouton icône a un `tooltip` ou un `Semantics(label:)`.
+- Clés de widget (`Key('add.save')`) pour les éléments que pilotent les tests E2E quand le texte ne suffit pas.
+
+## i18n
+
+- `flutter gen-l10n` ; chaînes dans `lib/l10n/app_fr.arb` (modèle) et `app_en.arb`. Toute nouvelle clé va dans les deux fichiers dans le même changement. Jamais de texte affiché en dur.
+- Langue : celle du système si `fr` ou `en`, sinon `fr`.
+- Montants et dates formatés avec `intl` selon la langue (`1 842,30 €` en français).
+
+## Données et sécurité
+
+- Base Drift (SQLite) dans le dossier de l'app. Migrations versionnées, testées (`drift_dev` schema dumps).
+- Secrets Enable Banking (id d'application, clé privée RSA) : jamais commités, jamais en clair sur le disque. Stockés par `flutter_secure_storage` (Android Keystore), lecture protégée par biométrie (`local_auth`). Voir ADR 0004.
+- Aucun secret ni fichier `.env`/`secrets.json`/`*.pem` dans git (`.gitignore`).
+- Les logs n'affichent jamais un montant avec un libellé bancaire complet ni un jeton.
+
+## Commandes
+
+Les tâches passent par [`just`](https://github.com/casey/just). Flutter est attendu dans le `PATH` (ou dans `~/.local/share/flutter/bin`, que le `justfile` ajoute).
+
+- `just setup` : `flutter pub get`, génération (`build_runner`, `gen-l10n`)
+- `just gen` : régénère le code Drift et l10n
+- `just run` : l'app sur Linux desktop (développement)
+- `just test` : `flutter test` (unitaires + widget)
+- `just test-summary` : la même chose réduite à la ligne de résumé
+- `just e2e` / `just e2e-summary` : `flutter test integration_test -d linux` sous `xvfb-run`
+- `just lint` : `dart format --set-exit-if-changed lib test integration_test` et `flutter analyze --fatal-infos`
+- `just apk` : `flutter build apk --release` (demande JDK + Android SDK, ticket X01)
+
+## Tests
+
+- **Domaine** : `test/domain/**`, tests Dart purs, valeurs attendues en littéraux. Aucune horloge réelle : `today` est passé.
+- **Données** : Drift en mémoire (`NativeDatabase.memory()`) ; le client Enable Banking avec `MockClient` de `package:http/testing.dart` et des réponses JSON enregistrées dans `test/fixtures/enable_banking/`.
+- **Application** : `ProviderContainer` avec overrides (base en mémoire, `Clock` fixe).
+- **Widget** : `testWidgets` avec `pumpApp(tester, overrides: …)` (`test/helpers/pump_app.dart` : thème, l10n FR, base en mémoire chargée avec `DemoData`, `Clock` fixe au 2026-11-27).
+- **E2E** : `integration_test/*_test.dart`, l'app complète (`app.main` avec overrides de test), sur Linux desktop sous Xvfb. Un test par parcours principal de ticket d'UI ; on trouve les éléments par texte, par `Semantics` ou par `Key`, jamais par type de widget interne.
+- **Frontières mockées** (et seulement elles) : HTTP vers Enable Banking (`MockClient`), stockage sécurisé et biométrie (fakes en mémoire), `Clock`, lancement du navigateur pour le consentement bancaire. La base est toujours une vraie base Drift (en mémoire).
+- Commandes d'un fichier : `flutter test test/<chemin>_test.dart`, `xvfb-run -a flutter test integration_test/<fichier>_test.dart -d linux`.
+- Pas d'aléatoire ni d'horloge réelle dans le code testé ; les ids des données de test sont fixes.
+
+## Conventions
+
+- `dart format` formate ; `flutter analyze --fatal-infos` est bloquant (`analysis_options.yaml` : `flutter_lints` + règles strictes).
+- Commits `<type>(<scope>): <résumé>` (feat, fix, refactor, test, docs, chore).
+- Jamais de secret commité.
