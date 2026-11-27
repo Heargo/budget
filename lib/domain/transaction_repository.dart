@@ -33,6 +33,9 @@ abstract interface class TransactionRepository {
 
   Future<Transaction?> getById(String id);
 
+  /// Whether any transaction is filed under [categoryId].
+  Future<bool> hasCategory(String categoryId);
+
   /// The movements sharing [transferId].
   Future<List<Transaction>> getByTransferId(String transferId);
 

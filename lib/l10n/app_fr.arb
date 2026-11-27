@@ -43,6 +43,9 @@
       }
     }
   },
+  "editCategoryTitle": "Modifier la catégorie",
+  "archiveCategoryButton": "Archiver",
+  "categoryTypeLocked": "Le type d’une catégorie qui a des opérations ne peut pas être changé",
   "newCategoryTitle": "Nouvelle catégorie",
   "nameLabel": "Nom",
   "iconSection": "Icône",

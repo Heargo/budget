@@ -106,6 +106,16 @@ class DriftTransactionRepository implements TransactionRepository {
   }
 
   @override
+  Future<bool> hasCategory(String categoryId) async {
+    final row =
+        await (_db.select(_db.transactions)
+              ..where((t) => t.categoryId.equals(categoryId))
+              ..limit(1))
+            .getSingleOrNull();
+    return row != null;
+  }
+
+  @override
   Future<List<Transaction>> getByTransferId(String transferId) async {
     final rows = await (_db.select(
       _db.transactions,

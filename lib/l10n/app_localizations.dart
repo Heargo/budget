@@ -314,6 +314,24 @@ abstract class AppLocalizations {
   /// **'•• {number}'**
   String accountNumberMask(String number);
 
+  /// No description provided for @editCategoryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la catégorie'**
+  String get editCategoryTitle;
+
+  /// No description provided for @archiveCategoryButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archiver'**
+  String get archiveCategoryButton;
+
+  /// No description provided for @categoryTypeLocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le type d’une catégorie qui a des opérations ne peut pas être changé'**
+  String get categoryTypeLocked;
+
   /// No description provided for @newCategoryTitle.
   ///
   /// In fr, this message translates to:

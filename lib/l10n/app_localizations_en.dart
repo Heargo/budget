@@ -121,6 +121,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get editCategoryTitle => 'Edit category';
+
+  @override
+  String get archiveCategoryButton => 'Archive';
+
+  @override
+  String get categoryTypeLocked =>
+      'The type of a category that has operations cannot be changed';
+
+  @override
   String get newCategoryTitle => 'New category';
 
   @override

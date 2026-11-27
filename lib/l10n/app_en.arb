@@ -43,6 +43,9 @@
       }
     }
   },
+  "editCategoryTitle": "Edit category",
+  "archiveCategoryButton": "Archive",
+  "categoryTypeLocked": "The type of a category that has operations cannot be changed",
   "newCategoryTitle": "New category",
   "nameLabel": "Name",
   "iconSection": "Icon",

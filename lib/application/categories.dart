@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../domain/budget_error.dart';
 import '../domain/model/category.dart';
 import '../domain/model/color_ref.dart';
 import '../domain/money.dart';
@@ -39,6 +40,62 @@ Future<Category> createCategory(
   );
   await ref.read(categoryRepositoryProvider).upsert(category);
   return category;
+}
+
+Future<Category> _find(Ref ref, String id) async {
+  final c = await ref.read(categoryRepositoryProvider).getById(id);
+  if (c == null) throw CategoryNotFound(id);
+  return c;
+}
+
+/// Rewrites a category. Throws [CategoryTypeLocked] when [type] differs and
+/// the category already has operations; nothing is written then.
+Future<Category> updateCategory(
+  Ref ref, {
+  required String id,
+  required CategoryType type,
+  required String name,
+  required String iconId,
+  required ColorRef colorRef,
+  String? monthlyBudget,
+}) async {
+  final current = await _find(ref, id);
+  if (type != current.type) {
+    final used = await ref.read(transactionRepositoryProvider).hasCategory(id);
+    if (used) throw CategoryTypeLocked(id);
+  }
+  final cents = type == CategoryType.expense
+      ? parseBudgetCents(monthlyBudget)
+      : null;
+  final updated = Category(
+    id: id,
+    type: type,
+    name: name.trim(),
+    iconId: iconId,
+    colorRef: colorRef,
+    monthlyBudget: cents == null ? null : Money(cents),
+    archived: current.archived,
+  );
+  await ref.read(categoryRepositoryProvider).upsert(updated);
+  return updated;
+}
+
+/// Hides a category from the entry list; its operations and statistics stay.
+Future<void> archiveCategory(Ref ref, String id) async {
+  final c = await _find(ref, id);
+  await ref
+      .read(categoryRepositoryProvider)
+      .upsert(
+        Category(
+          id: c.id,
+          type: c.type,
+          name: c.name,
+          iconId: c.iconId,
+          colorRef: c.colorRef,
+          monthlyBudget: c.monthlyBudget,
+          archived: true,
+        ),
+      );
 }
 
 /// Gives the UI a `Ref` to hand to use cases such as [createCategory].

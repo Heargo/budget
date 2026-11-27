@@ -33,6 +33,14 @@ class DriftCategoryRepository implements CategoryRepository {
         ),
       );
 
+  @override
+  Future<Category?> getById(String id) async {
+    final row = await (_db.select(
+      _db.categories,
+    )..where((c) => c.id.equals(id))).getSingleOrNull();
+    return row == null ? null : _toDomain(row);
+  }
+
   Category _toDomain(CategoryRow r) => Category(
     id: r.id,
     type: CategoryType.values.byName(r.type),

@@ -122,6 +122,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get editCategoryTitle => 'Modifier la catégorie';
+
+  @override
+  String get archiveCategoryButton => 'Archiver';
+
+  @override
+  String get categoryTypeLocked =>
+      'Le type d’une catégorie qui a des opérations ne peut pas être changé';
+
+  @override
   String get newCategoryTitle => 'Nouvelle catégorie';
 
   @override

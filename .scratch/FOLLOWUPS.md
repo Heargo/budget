@@ -24,6 +24,7 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 
 - [ ] **S04** Pas de champ libellé dans l'écran Modifier : le libellé est conservé (le cas d'usage sait le changer, le ticket le voulait « modifiable »).
 - [ ] **P02** Incohérence du spec : les coefficients de la maquette ont une moyenne de 1,097, irréproductibles avec la définition de l'ADR 0006 (moyenne 1). Ajuster la maquette ou accepter les valeurs de la démo (nov. ≈ 0,97, déc. ≈ 1,22).
+- [ ] **R02** Pas de désarchivage : une catégorie archivée reste affichée dans Réglages et rouvre la feuille avec « Archiver » (`lib/ui/screens/settings/settings_screen.dart`). Prévoir « Désarchiver », ou masquer les archivées.
 - [ ] **T03** Clé ARB `statsSeasonHabitToggle` ajoutée mais inutilisée : s'en servir comme libellé d'accessibilité du `Switch` d'habitude (`lib/ui/screens/stats/season_tab.dart`), ou la retirer.
 
 ## Logique dans l'UI (à sortir vers le domaine, testée)
@@ -45,5 +46,7 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - [ ] **S04** Deux classes `CategoryGrid` dans des fichiers différents (`lib/ui/screens/dashboard/summary_sections.dart`, `lib/ui/screens/add/category_grid.dart`) : renommer l'une.
 - [ ] **P03** `result!` derrière `forecast != null` dans `lib/ui/screens/accounts/balance_forecast_card.dart` : lire via `result`.
 - [ ] **T01** `StatsScreen` est un `ConsumerWidget` sans `ref`.
+- [ ] **R02** `archiveCategory` et `updateCategory` recopient tous les champs de `Category` : ajouter `Category.copyWith` (`lib/application/categories.dart`). `_create` de la feuille sert aussi à modifier : renommer `_save`.
+- [ ] **R02** Le test du refus de changement de type vérifie la SnackBar mais pas son texte.
 - [ ] **R01** `settings_screen.dart` : `build` d'environ 160 lignes avec `LayoutBuilder` imbriqué (extraire en-tête et colonnes) ; `Scaffold(backgroundColor)` et `ColoredBox` en double emploi (garder le `ColoredBox` à clé).
 - [ ] **R01** `lib/application/settings.dart` : `build` mêle `watch` du flux et `get` ponctuel ; commenter ce double chemin. Commentaire du réchauffage dans `lib/ui/shell.dart` à reformuler sur la vraie raison (éviter un flash « faux » des interrupteurs).

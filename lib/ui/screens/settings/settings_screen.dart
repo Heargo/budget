@@ -345,9 +345,12 @@ class _CategoryGroup extends StatelessWidget {
               for (final c in categories)
                 Tooltip(
                   message: c.name,
-                  child: IconCircle(
-                    icon: categoryIcon(c.iconId),
-                    color: p.resolve(c.colorRef),
+                  child: InkResponse(
+                    onTap: () => showNewCategorySheet(context, category: c),
+                    child: IconCircle(
+                      icon: categoryIcon(c.iconId),
+                      color: p.resolve(c.colorRef),
+                    ),
                   ),
                 ),
             ],

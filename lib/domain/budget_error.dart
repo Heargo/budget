@@ -32,3 +32,23 @@ final class TransactionNotFound extends BudgetError {
   @override
   String toString() => 'TransactionNotFound($id)';
 }
+
+/// The type of a category that has operations cannot be changed.
+final class CategoryTypeLocked extends BudgetError {
+  const CategoryTypeLocked(this.id);
+
+  final String id;
+
+  @override
+  String toString() => 'CategoryTypeLocked($id)';
+}
+
+/// No category has the requested id.
+final class CategoryNotFound extends BudgetError {
+  const CategoryNotFound(this.id);
+
+  final String id;
+
+  @override
+  String toString() => 'CategoryNotFound($id)';
+}
