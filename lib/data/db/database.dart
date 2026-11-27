@@ -59,14 +59,40 @@ class Settings extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
-@DriftDatabase(tables: [Accounts, Categories, Transactions, Settings])
+@DataClassName('ScheduledPaymentRow')
+class ScheduledPayments extends Table {
+  TextColumn get id => text()();
+  TextColumn get accountId => text().references(Accounts, #id)();
+  IntColumn get amount => integer()();
+  TextColumn get categoryId => text().nullable()();
+  TextColumn get label => text()();
+  TextColumn get kind => text()();
+  DateTimeColumn get startDate => dateTime()();
+  IntColumn get intervalN => integer()();
+  TextColumn get intervalUnit => text()();
+  TextColumn get endKind => text()();
+  DateTimeColumn get endUntil => dateTime().nullable()();
+  IntColumn get endCount => integer().nullable()();
+  TextColumn get toAccountId => text().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+@DriftDatabase(
+  tables: [Accounts, Categories, Transactions, Settings, ScheduledPayments],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
-  MigrationStrategy get migration =>
-      MigrationStrategy(onCreate: (m) => m.createAll());
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await m.createTable(scheduledPayments);
+    },
+  );
 }

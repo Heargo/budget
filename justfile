@@ -14,6 +14,11 @@ setup:
 gen:
     flutter gen-l10n
     if grep -q "drift" pubspec.yaml && ls lib/data/db/*.dart >/dev/null 2>&1; then dart run build_runner build --delete-conflicting-outputs; fi
+    if ls drift_schemas/*.json >/dev/null 2>&1; then dart run drift_dev schema generate drift_schemas/ test/data/generated_migrations/ && dart format test/data/generated_migrations; fi
+
+# Fige le schéma Drift courant (à lancer à chaque bump de schemaVersion)
+schema-dump:
+    dart run drift_dev schema dump lib/data/db/database.dart drift_schemas/drift_schema_v$(grep -oP 'schemaVersion => \K\d+' lib/data/db/database.dart).json
 
 # L'app sur Linux desktop, avec les données de démo
 run:

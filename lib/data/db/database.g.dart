@@ -1929,6 +1929,772 @@ class SettingsCompanion extends UpdateCompanion<SettingRow> {
   }
 }
 
+class $ScheduledPaymentsTable extends ScheduledPayments
+    with TableInfo<$ScheduledPaymentsTable, ScheduledPaymentRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ScheduledPaymentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _accountIdMeta = const VerificationMeta(
+    'accountId',
+  );
+  @override
+  late final GeneratedColumn<String> accountId = GeneratedColumn<String>(
+    'account_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES accounts (id)',
+    ),
+  );
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<int> amount = GeneratedColumn<int>(
+    'amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryIdMeta = const VerificationMeta(
+    'categoryId',
+  );
+  @override
+  late final GeneratedColumn<String> categoryId = GeneratedColumn<String>(
+    'category_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _labelMeta = const VerificationMeta('label');
+  @override
+  late final GeneratedColumn<String> label = GeneratedColumn<String>(
+    'label',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startDateMeta = const VerificationMeta(
+    'startDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startDate = GeneratedColumn<DateTime>(
+    'start_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _intervalNMeta = const VerificationMeta(
+    'intervalN',
+  );
+  @override
+  late final GeneratedColumn<int> intervalN = GeneratedColumn<int>(
+    'interval_n',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _intervalUnitMeta = const VerificationMeta(
+    'intervalUnit',
+  );
+  @override
+  late final GeneratedColumn<String> intervalUnit = GeneratedColumn<String>(
+    'interval_unit',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endKindMeta = const VerificationMeta(
+    'endKind',
+  );
+  @override
+  late final GeneratedColumn<String> endKind = GeneratedColumn<String>(
+    'end_kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endUntilMeta = const VerificationMeta(
+    'endUntil',
+  );
+  @override
+  late final GeneratedColumn<DateTime> endUntil = GeneratedColumn<DateTime>(
+    'end_until',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _endCountMeta = const VerificationMeta(
+    'endCount',
+  );
+  @override
+  late final GeneratedColumn<int> endCount = GeneratedColumn<int>(
+    'end_count',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _toAccountIdMeta = const VerificationMeta(
+    'toAccountId',
+  );
+  @override
+  late final GeneratedColumn<String> toAccountId = GeneratedColumn<String>(
+    'to_account_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    accountId,
+    amount,
+    categoryId,
+    label,
+    kind,
+    startDate,
+    intervalN,
+    intervalUnit,
+    endKind,
+    endUntil,
+    endCount,
+    toAccountId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'scheduled_payments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ScheduledPaymentRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('account_id')) {
+      context.handle(
+        _accountIdMeta,
+        accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_accountIdMeta);
+    }
+    if (data.containsKey('amount')) {
+      context.handle(
+        _amountMeta,
+        amount.isAcceptableOrUnknown(data['amount']!, _amountMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_amountMeta);
+    }
+    if (data.containsKey('category_id')) {
+      context.handle(
+        _categoryIdMeta,
+        categoryId.isAcceptableOrUnknown(data['category_id']!, _categoryIdMeta),
+      );
+    }
+    if (data.containsKey('label')) {
+      context.handle(
+        _labelMeta,
+        label.isAcceptableOrUnknown(data['label']!, _labelMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_labelMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(
+        _startDateMeta,
+        startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('interval_n')) {
+      context.handle(
+        _intervalNMeta,
+        intervalN.isAcceptableOrUnknown(data['interval_n']!, _intervalNMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_intervalNMeta);
+    }
+    if (data.containsKey('interval_unit')) {
+      context.handle(
+        _intervalUnitMeta,
+        intervalUnit.isAcceptableOrUnknown(
+          data['interval_unit']!,
+          _intervalUnitMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_intervalUnitMeta);
+    }
+    if (data.containsKey('end_kind')) {
+      context.handle(
+        _endKindMeta,
+        endKind.isAcceptableOrUnknown(data['end_kind']!, _endKindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_endKindMeta);
+    }
+    if (data.containsKey('end_until')) {
+      context.handle(
+        _endUntilMeta,
+        endUntil.isAcceptableOrUnknown(data['end_until']!, _endUntilMeta),
+      );
+    }
+    if (data.containsKey('end_count')) {
+      context.handle(
+        _endCountMeta,
+        endCount.isAcceptableOrUnknown(data['end_count']!, _endCountMeta),
+      );
+    }
+    if (data.containsKey('to_account_id')) {
+      context.handle(
+        _toAccountIdMeta,
+        toAccountId.isAcceptableOrUnknown(
+          data['to_account_id']!,
+          _toAccountIdMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ScheduledPaymentRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ScheduledPaymentRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      accountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_id'],
+      )!,
+      amount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount'],
+      )!,
+      categoryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_id'],
+      ),
+      label: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}label'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}start_date'],
+      )!,
+      intervalN: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}interval_n'],
+      )!,
+      intervalUnit: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}interval_unit'],
+      )!,
+      endKind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}end_kind'],
+      )!,
+      endUntil: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}end_until'],
+      ),
+      endCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}end_count'],
+      ),
+      toAccountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}to_account_id'],
+      ),
+    );
+  }
+
+  @override
+  $ScheduledPaymentsTable createAlias(String alias) {
+    return $ScheduledPaymentsTable(attachedDatabase, alias);
+  }
+}
+
+class ScheduledPaymentRow extends DataClass
+    implements Insertable<ScheduledPaymentRow> {
+  final String id;
+  final String accountId;
+  final int amount;
+  final String? categoryId;
+  final String label;
+  final String kind;
+  final DateTime startDate;
+  final int intervalN;
+  final String intervalUnit;
+  final String endKind;
+  final DateTime? endUntil;
+  final int? endCount;
+  final String? toAccountId;
+  const ScheduledPaymentRow({
+    required this.id,
+    required this.accountId,
+    required this.amount,
+    this.categoryId,
+    required this.label,
+    required this.kind,
+    required this.startDate,
+    required this.intervalN,
+    required this.intervalUnit,
+    required this.endKind,
+    this.endUntil,
+    this.endCount,
+    this.toAccountId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['account_id'] = Variable<String>(accountId);
+    map['amount'] = Variable<int>(amount);
+    if (!nullToAbsent || categoryId != null) {
+      map['category_id'] = Variable<String>(categoryId);
+    }
+    map['label'] = Variable<String>(label);
+    map['kind'] = Variable<String>(kind);
+    map['start_date'] = Variable<DateTime>(startDate);
+    map['interval_n'] = Variable<int>(intervalN);
+    map['interval_unit'] = Variable<String>(intervalUnit);
+    map['end_kind'] = Variable<String>(endKind);
+    if (!nullToAbsent || endUntil != null) {
+      map['end_until'] = Variable<DateTime>(endUntil);
+    }
+    if (!nullToAbsent || endCount != null) {
+      map['end_count'] = Variable<int>(endCount);
+    }
+    if (!nullToAbsent || toAccountId != null) {
+      map['to_account_id'] = Variable<String>(toAccountId);
+    }
+    return map;
+  }
+
+  ScheduledPaymentsCompanion toCompanion(bool nullToAbsent) {
+    return ScheduledPaymentsCompanion(
+      id: Value(id),
+      accountId: Value(accountId),
+      amount: Value(amount),
+      categoryId: categoryId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(categoryId),
+      label: Value(label),
+      kind: Value(kind),
+      startDate: Value(startDate),
+      intervalN: Value(intervalN),
+      intervalUnit: Value(intervalUnit),
+      endKind: Value(endKind),
+      endUntil: endUntil == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endUntil),
+      endCount: endCount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endCount),
+      toAccountId: toAccountId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(toAccountId),
+    );
+  }
+
+  factory ScheduledPaymentRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ScheduledPaymentRow(
+      id: serializer.fromJson<String>(json['id']),
+      accountId: serializer.fromJson<String>(json['accountId']),
+      amount: serializer.fromJson<int>(json['amount']),
+      categoryId: serializer.fromJson<String?>(json['categoryId']),
+      label: serializer.fromJson<String>(json['label']),
+      kind: serializer.fromJson<String>(json['kind']),
+      startDate: serializer.fromJson<DateTime>(json['startDate']),
+      intervalN: serializer.fromJson<int>(json['intervalN']),
+      intervalUnit: serializer.fromJson<String>(json['intervalUnit']),
+      endKind: serializer.fromJson<String>(json['endKind']),
+      endUntil: serializer.fromJson<DateTime?>(json['endUntil']),
+      endCount: serializer.fromJson<int?>(json['endCount']),
+      toAccountId: serializer.fromJson<String?>(json['toAccountId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'accountId': serializer.toJson<String>(accountId),
+      'amount': serializer.toJson<int>(amount),
+      'categoryId': serializer.toJson<String?>(categoryId),
+      'label': serializer.toJson<String>(label),
+      'kind': serializer.toJson<String>(kind),
+      'startDate': serializer.toJson<DateTime>(startDate),
+      'intervalN': serializer.toJson<int>(intervalN),
+      'intervalUnit': serializer.toJson<String>(intervalUnit),
+      'endKind': serializer.toJson<String>(endKind),
+      'endUntil': serializer.toJson<DateTime?>(endUntil),
+      'endCount': serializer.toJson<int?>(endCount),
+      'toAccountId': serializer.toJson<String?>(toAccountId),
+    };
+  }
+
+  ScheduledPaymentRow copyWith({
+    String? id,
+    String? accountId,
+    int? amount,
+    Value<String?> categoryId = const Value.absent(),
+    String? label,
+    String? kind,
+    DateTime? startDate,
+    int? intervalN,
+    String? intervalUnit,
+    String? endKind,
+    Value<DateTime?> endUntil = const Value.absent(),
+    Value<int?> endCount = const Value.absent(),
+    Value<String?> toAccountId = const Value.absent(),
+  }) => ScheduledPaymentRow(
+    id: id ?? this.id,
+    accountId: accountId ?? this.accountId,
+    amount: amount ?? this.amount,
+    categoryId: categoryId.present ? categoryId.value : this.categoryId,
+    label: label ?? this.label,
+    kind: kind ?? this.kind,
+    startDate: startDate ?? this.startDate,
+    intervalN: intervalN ?? this.intervalN,
+    intervalUnit: intervalUnit ?? this.intervalUnit,
+    endKind: endKind ?? this.endKind,
+    endUntil: endUntil.present ? endUntil.value : this.endUntil,
+    endCount: endCount.present ? endCount.value : this.endCount,
+    toAccountId: toAccountId.present ? toAccountId.value : this.toAccountId,
+  );
+  ScheduledPaymentRow copyWithCompanion(ScheduledPaymentsCompanion data) {
+    return ScheduledPaymentRow(
+      id: data.id.present ? data.id.value : this.id,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      categoryId: data.categoryId.present
+          ? data.categoryId.value
+          : this.categoryId,
+      label: data.label.present ? data.label.value : this.label,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      intervalN: data.intervalN.present ? data.intervalN.value : this.intervalN,
+      intervalUnit: data.intervalUnit.present
+          ? data.intervalUnit.value
+          : this.intervalUnit,
+      endKind: data.endKind.present ? data.endKind.value : this.endKind,
+      endUntil: data.endUntil.present ? data.endUntil.value : this.endUntil,
+      endCount: data.endCount.present ? data.endCount.value : this.endCount,
+      toAccountId: data.toAccountId.present
+          ? data.toAccountId.value
+          : this.toAccountId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ScheduledPaymentRow(')
+          ..write('id: $id, ')
+          ..write('accountId: $accountId, ')
+          ..write('amount: $amount, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('label: $label, ')
+          ..write('kind: $kind, ')
+          ..write('startDate: $startDate, ')
+          ..write('intervalN: $intervalN, ')
+          ..write('intervalUnit: $intervalUnit, ')
+          ..write('endKind: $endKind, ')
+          ..write('endUntil: $endUntil, ')
+          ..write('endCount: $endCount, ')
+          ..write('toAccountId: $toAccountId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    accountId,
+    amount,
+    categoryId,
+    label,
+    kind,
+    startDate,
+    intervalN,
+    intervalUnit,
+    endKind,
+    endUntil,
+    endCount,
+    toAccountId,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ScheduledPaymentRow &&
+          other.id == this.id &&
+          other.accountId == this.accountId &&
+          other.amount == this.amount &&
+          other.categoryId == this.categoryId &&
+          other.label == this.label &&
+          other.kind == this.kind &&
+          other.startDate == this.startDate &&
+          other.intervalN == this.intervalN &&
+          other.intervalUnit == this.intervalUnit &&
+          other.endKind == this.endKind &&
+          other.endUntil == this.endUntil &&
+          other.endCount == this.endCount &&
+          other.toAccountId == this.toAccountId);
+}
+
+class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
+  final Value<String> id;
+  final Value<String> accountId;
+  final Value<int> amount;
+  final Value<String?> categoryId;
+  final Value<String> label;
+  final Value<String> kind;
+  final Value<DateTime> startDate;
+  final Value<int> intervalN;
+  final Value<String> intervalUnit;
+  final Value<String> endKind;
+  final Value<DateTime?> endUntil;
+  final Value<int?> endCount;
+  final Value<String?> toAccountId;
+  final Value<int> rowid;
+  const ScheduledPaymentsCompanion({
+    this.id = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.categoryId = const Value.absent(),
+    this.label = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.intervalN = const Value.absent(),
+    this.intervalUnit = const Value.absent(),
+    this.endKind = const Value.absent(),
+    this.endUntil = const Value.absent(),
+    this.endCount = const Value.absent(),
+    this.toAccountId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ScheduledPaymentsCompanion.insert({
+    required String id,
+    required String accountId,
+    required int amount,
+    this.categoryId = const Value.absent(),
+    required String label,
+    required String kind,
+    required DateTime startDate,
+    required int intervalN,
+    required String intervalUnit,
+    required String endKind,
+    this.endUntil = const Value.absent(),
+    this.endCount = const Value.absent(),
+    this.toAccountId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       accountId = Value(accountId),
+       amount = Value(amount),
+       label = Value(label),
+       kind = Value(kind),
+       startDate = Value(startDate),
+       intervalN = Value(intervalN),
+       intervalUnit = Value(intervalUnit),
+       endKind = Value(endKind);
+  static Insertable<ScheduledPaymentRow> custom({
+    Expression<String>? id,
+    Expression<String>? accountId,
+    Expression<int>? amount,
+    Expression<String>? categoryId,
+    Expression<String>? label,
+    Expression<String>? kind,
+    Expression<DateTime>? startDate,
+    Expression<int>? intervalN,
+    Expression<String>? intervalUnit,
+    Expression<String>? endKind,
+    Expression<DateTime>? endUntil,
+    Expression<int>? endCount,
+    Expression<String>? toAccountId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (accountId != null) 'account_id': accountId,
+      if (amount != null) 'amount': amount,
+      if (categoryId != null) 'category_id': categoryId,
+      if (label != null) 'label': label,
+      if (kind != null) 'kind': kind,
+      if (startDate != null) 'start_date': startDate,
+      if (intervalN != null) 'interval_n': intervalN,
+      if (intervalUnit != null) 'interval_unit': intervalUnit,
+      if (endKind != null) 'end_kind': endKind,
+      if (endUntil != null) 'end_until': endUntil,
+      if (endCount != null) 'end_count': endCount,
+      if (toAccountId != null) 'to_account_id': toAccountId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ScheduledPaymentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? accountId,
+    Value<int>? amount,
+    Value<String?>? categoryId,
+    Value<String>? label,
+    Value<String>? kind,
+    Value<DateTime>? startDate,
+    Value<int>? intervalN,
+    Value<String>? intervalUnit,
+    Value<String>? endKind,
+    Value<DateTime?>? endUntil,
+    Value<int?>? endCount,
+    Value<String?>? toAccountId,
+    Value<int>? rowid,
+  }) {
+    return ScheduledPaymentsCompanion(
+      id: id ?? this.id,
+      accountId: accountId ?? this.accountId,
+      amount: amount ?? this.amount,
+      categoryId: categoryId ?? this.categoryId,
+      label: label ?? this.label,
+      kind: kind ?? this.kind,
+      startDate: startDate ?? this.startDate,
+      intervalN: intervalN ?? this.intervalN,
+      intervalUnit: intervalUnit ?? this.intervalUnit,
+      endKind: endKind ?? this.endKind,
+      endUntil: endUntil ?? this.endUntil,
+      endCount: endCount ?? this.endCount,
+      toAccountId: toAccountId ?? this.toAccountId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (accountId.present) {
+      map['account_id'] = Variable<String>(accountId.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<int>(amount.value);
+    }
+    if (categoryId.present) {
+      map['category_id'] = Variable<String>(categoryId.value);
+    }
+    if (label.present) {
+      map['label'] = Variable<String>(label.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<DateTime>(startDate.value);
+    }
+    if (intervalN.present) {
+      map['interval_n'] = Variable<int>(intervalN.value);
+    }
+    if (intervalUnit.present) {
+      map['interval_unit'] = Variable<String>(intervalUnit.value);
+    }
+    if (endKind.present) {
+      map['end_kind'] = Variable<String>(endKind.value);
+    }
+    if (endUntil.present) {
+      map['end_until'] = Variable<DateTime>(endUntil.value);
+    }
+    if (endCount.present) {
+      map['end_count'] = Variable<int>(endCount.value);
+    }
+    if (toAccountId.present) {
+      map['to_account_id'] = Variable<String>(toAccountId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ScheduledPaymentsCompanion(')
+          ..write('id: $id, ')
+          ..write('accountId: $accountId, ')
+          ..write('amount: $amount, ')
+          ..write('categoryId: $categoryId, ')
+          ..write('label: $label, ')
+          ..write('kind: $kind, ')
+          ..write('startDate: $startDate, ')
+          ..write('intervalN: $intervalN, ')
+          ..write('intervalUnit: $intervalUnit, ')
+          ..write('endKind: $endKind, ')
+          ..write('endUntil: $endUntil, ')
+          ..write('endCount: $endCount, ')
+          ..write('toAccountId: $toAccountId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1936,6 +2702,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $CategoriesTable categories = $CategoriesTable(this);
   late final $TransactionsTable transactions = $TransactionsTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
+  late final $ScheduledPaymentsTable scheduledPayments =
+      $ScheduledPaymentsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1945,6 +2713,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     categories,
     transactions,
     settings,
+    scheduledPayments,
   ];
 }
 
@@ -1990,6 +2759,27 @@ final class $$AccountsTableReferences
     ).filter((f) => f.accountId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_transactionsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ScheduledPaymentsTable, List<ScheduledPaymentRow>>
+  _scheduledPaymentsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.scheduledPayments,
+        aliasName: 'accounts__id__scheduled_payments__account_id',
+      );
+
+  $$ScheduledPaymentsTableProcessedTableManager get scheduledPaymentsRefs {
+    final manager = $$ScheduledPaymentsTableTableManager(
+      $_db,
+      $_db.scheduledPayments,
+    ).filter((f) => f.accountId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _scheduledPaymentsRefsTable($_db),
+    );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -2066,6 +2856,31 @@ class $$AccountsTableFilterComposer
           }) => $$TransactionsTableFilterComposer(
             $db: $db,
             $table: $db.transactions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> scheduledPaymentsRefs(
+    Expression<bool> Function($$ScheduledPaymentsTableFilterComposer f) f,
+  ) {
+    final $$ScheduledPaymentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.scheduledPayments,
+      getReferencedColumn: (t) => t.accountId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ScheduledPaymentsTableFilterComposer(
+            $db: $db,
+            $table: $db.scheduledPayments,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -2197,6 +3012,32 @@ class $$AccountsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> scheduledPaymentsRefs<T extends Object>(
+    Expression<T> Function($$ScheduledPaymentsTableAnnotationComposer a) f,
+  ) {
+    final $$ScheduledPaymentsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.scheduledPayments,
+          getReferencedColumn: (t) => t.accountId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ScheduledPaymentsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.scheduledPayments,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$AccountsTableTableManager
@@ -2212,7 +3053,10 @@ class $$AccountsTableTableManager
           $$AccountsTableUpdateCompanionBuilder,
           (AccountRow, $$AccountsTableReferences),
           AccountRow,
-          PrefetchHooks Function({bool transactionsRefs})
+          PrefetchHooks Function({
+            bool transactionsRefs,
+            bool scheduledPaymentsRefs,
+          })
         > {
   $$AccountsTableTableManager(_$AppDatabase db, $AccountsTable table)
     : super(
@@ -2281,36 +3125,61 @@ class $$AccountsTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({transactionsRefs = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [if (transactionsRefs) db.transactions],
-              addJoins: null,
-              getPrefetchedDataCallback: (items) async {
-                return [
-                  if (transactionsRefs)
-                    await $_getPrefetchedDataByColumns<
-                      AccountRow,
-                      $AccountsTable,
-                      TransactionRow,
-                      $TransactionsTable
-                    >(
-                      currentTable: table,
-                      referencedTable: $$AccountsTableReferences
-                          ._transactionsRefsTable(db),
-                      managerFromTypedResult: (p0) => $$AccountsTableReferences(
-                        db,
-                        table,
-                        p0,
-                      ).transactionsRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'account_id',
-                      typedResults: items,
-                    ),
-                ];
+          prefetchHooksCallback:
+              ({transactionsRefs = false, scheduledPaymentsRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (transactionsRefs) db.transactions,
+                    if (scheduledPaymentsRefs) db.scheduledPayments,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (transactionsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          AccountRow,
+                          $AccountsTable,
+                          TransactionRow,
+                          $TransactionsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$AccountsTableReferences
+                              ._transactionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$AccountsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).transactionsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'account_id',
+                          typedResults: items,
+                        ),
+                      if (scheduledPaymentsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          AccountRow,
+                          $AccountsTable,
+                          ScheduledPaymentRow,
+                          $ScheduledPaymentsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$AccountsTableReferences
+                              ._scheduledPaymentsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$AccountsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).scheduledPaymentsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'account_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -2327,7 +3196,10 @@ typedef $$AccountsTableProcessedTableManager =
       $$AccountsTableUpdateCompanionBuilder,
       (AccountRow, $$AccountsTableReferences),
       AccountRow,
-      PrefetchHooks Function({bool transactionsRefs})
+      PrefetchHooks Function({
+        bool transactionsRefs,
+        bool scheduledPaymentsRefs,
+      })
     >;
 typedef $$CategoriesTableCreateCompanionBuilder = CategoriesCompanion Function({
   required String id,
@@ -3152,6 +4024,495 @@ typedef $$SettingsTableProcessedTableManager =
       SettingRow,
       PrefetchHooks Function()
     >;
+typedef $$ScheduledPaymentsTableCreateCompanionBuilder =
+    ScheduledPaymentsCompanion Function({
+      required String id,
+      required String accountId,
+      required int amount,
+      Value<String?> categoryId,
+      required String label,
+      required String kind,
+      required DateTime startDate,
+      required int intervalN,
+      required String intervalUnit,
+      required String endKind,
+      Value<DateTime?> endUntil,
+      Value<int?> endCount,
+      Value<String?> toAccountId,
+      Value<int> rowid,
+    });
+typedef $$ScheduledPaymentsTableUpdateCompanionBuilder =
+    ScheduledPaymentsCompanion Function({
+      Value<String> id,
+      Value<String> accountId,
+      Value<int> amount,
+      Value<String?> categoryId,
+      Value<String> label,
+      Value<String> kind,
+      Value<DateTime> startDate,
+      Value<int> intervalN,
+      Value<String> intervalUnit,
+      Value<String> endKind,
+      Value<DateTime?> endUntil,
+      Value<int?> endCount,
+      Value<String?> toAccountId,
+      Value<int> rowid,
+    });
+
+final class $$ScheduledPaymentsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $ScheduledPaymentsTable,
+          ScheduledPaymentRow
+        > {
+  $$ScheduledPaymentsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $AccountsTable _accountIdTable(_$AppDatabase db) =>
+      db.accounts.createAlias('scheduled_payments__account_id__accounts__id');
+
+  $$AccountsTableProcessedTableManager get accountId {
+    final $_column = $_itemColumn<String>('account_id')!;
+
+    final manager = $$AccountsTableTableManager(
+      $_db,
+      $_db.accounts,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_accountIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ScheduledPaymentsTableFilterComposer
+    extends Composer<_$AppDatabase, $ScheduledPaymentsTable> {
+  $$ScheduledPaymentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get intervalN => $composableBuilder(
+    column: $table.intervalN,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get intervalUnit => $composableBuilder(
+    column: $table.intervalUnit,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get endKind => $composableBuilder(
+    column: $table.endKind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get endUntil => $composableBuilder(
+    column: $table.endUntil,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get endCount => $composableBuilder(
+    column: $table.endCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get toAccountId => $composableBuilder(
+    column: $table.toAccountId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$AccountsTableFilterComposer get accountId {
+    final $$AccountsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableFilterComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ScheduledPaymentsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ScheduledPaymentsTable> {
+  $$ScheduledPaymentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get intervalN => $composableBuilder(
+    column: $table.intervalN,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get intervalUnit => $composableBuilder(
+    column: $table.intervalUnit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get endKind => $composableBuilder(
+    column: $table.endKind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get endUntil => $composableBuilder(
+    column: $table.endUntil,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get endCount => $composableBuilder(
+    column: $table.endCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get toAccountId => $composableBuilder(
+    column: $table.toAccountId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$AccountsTableOrderingComposer get accountId {
+    final $$AccountsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableOrderingComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ScheduledPaymentsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ScheduledPaymentsTable> {
+  $$ScheduledPaymentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<String> get categoryId => $composableBuilder(
+    column: $table.categoryId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get label =>
+      $composableBuilder(column: $table.label, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<int> get intervalN =>
+      $composableBuilder(column: $table.intervalN, builder: (column) => column);
+
+  GeneratedColumn<String> get intervalUnit => $composableBuilder(
+    column: $table.intervalUnit,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get endKind =>
+      $composableBuilder(column: $table.endKind, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get endUntil =>
+      $composableBuilder(column: $table.endUntil, builder: (column) => column);
+
+  GeneratedColumn<int> get endCount =>
+      $composableBuilder(column: $table.endCount, builder: (column) => column);
+
+  GeneratedColumn<String> get toAccountId => $composableBuilder(
+    column: $table.toAccountId,
+    builder: (column) => column,
+  );
+
+  $$AccountsTableAnnotationComposer get accountId {
+    final $$AccountsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.accounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AccountsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.accounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ScheduledPaymentsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ScheduledPaymentsTable,
+          ScheduledPaymentRow,
+          $$ScheduledPaymentsTableFilterComposer,
+          $$ScheduledPaymentsTableOrderingComposer,
+          $$ScheduledPaymentsTableAnnotationComposer,
+          $$ScheduledPaymentsTableCreateCompanionBuilder,
+          $$ScheduledPaymentsTableUpdateCompanionBuilder,
+          (ScheduledPaymentRow, $$ScheduledPaymentsTableReferences),
+          ScheduledPaymentRow,
+          PrefetchHooks Function({bool accountId})
+        > {
+  $$ScheduledPaymentsTableTableManager(
+    _$AppDatabase db,
+    $ScheduledPaymentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ScheduledPaymentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ScheduledPaymentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ScheduledPaymentsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> accountId = const Value.absent(),
+                Value<int> amount = const Value.absent(),
+                Value<String?> categoryId = const Value.absent(),
+                Value<String> label = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<DateTime> startDate = const Value.absent(),
+                Value<int> intervalN = const Value.absent(),
+                Value<String> intervalUnit = const Value.absent(),
+                Value<String> endKind = const Value.absent(),
+                Value<DateTime?> endUntil = const Value.absent(),
+                Value<int?> endCount = const Value.absent(),
+                Value<String?> toAccountId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ScheduledPaymentsCompanion(
+                id: id,
+                accountId: accountId,
+                amount: amount,
+                categoryId: categoryId,
+                label: label,
+                kind: kind,
+                startDate: startDate,
+                intervalN: intervalN,
+                intervalUnit: intervalUnit,
+                endKind: endKind,
+                endUntil: endUntil,
+                endCount: endCount,
+                toAccountId: toAccountId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String accountId,
+                required int amount,
+                Value<String?> categoryId = const Value.absent(),
+                required String label,
+                required String kind,
+                required DateTime startDate,
+                required int intervalN,
+                required String intervalUnit,
+                required String endKind,
+                Value<DateTime?> endUntil = const Value.absent(),
+                Value<int?> endCount = const Value.absent(),
+                Value<String?> toAccountId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ScheduledPaymentsCompanion.insert(
+                id: id,
+                accountId: accountId,
+                amount: amount,
+                categoryId: categoryId,
+                label: label,
+                kind: kind,
+                startDate: startDate,
+                intervalN: intervalN,
+                intervalUnit: intervalUnit,
+                endKind: endKind,
+                endUntil: endUntil,
+                endCount: endCount,
+                toAccountId: toAccountId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ScheduledPaymentsTable, ScheduledPaymentRow>(
+                    table,
+                  ),
+                  $$ScheduledPaymentsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({accountId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (accountId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.accountId,
+                        referencedTable: $$ScheduledPaymentsTableReferences
+                            ._accountIdTable(db),
+                        referencedColumn: $$ScheduledPaymentsTableReferences
+                            ._accountIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ScheduledPaymentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ScheduledPaymentsTable,
+      ScheduledPaymentRow,
+      $$ScheduledPaymentsTableFilterComposer,
+      $$ScheduledPaymentsTableOrderingComposer,
+      $$ScheduledPaymentsTableAnnotationComposer,
+      $$ScheduledPaymentsTableCreateCompanionBuilder,
+      $$ScheduledPaymentsTableUpdateCompanionBuilder,
+      (ScheduledPaymentRow, $$ScheduledPaymentsTableReferences),
+      ScheduledPaymentRow,
+      PrefetchHooks Function({bool accountId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3164,4 +4525,6 @@ class $AppDatabaseManager {
       $$TransactionsTableTableManager(_db, _db.transactions);
   $$SettingsTableTableManager get settings =>
       $$SettingsTableTableManager(_db, _db.settings);
+  $$ScheduledPaymentsTableTableManager get scheduledPayments =>
+      $$ScheduledPaymentsTableTableManager(_db, _db.scheduledPayments);
 }
