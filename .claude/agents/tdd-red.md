@@ -24,7 +24,7 @@ Tu écris les tests **red** d'un ticket. Ton brief nomme le fichier du ticket et
 
 ## Terminé quand
 
-Lance chaque nouveau fichier de test (`flutter test <fichier>`, ou `xvfb-run -a flutter test <fichier> -d linux` pour un E2E), à travers `tail -30`.
+Lance chaque nouveau fichier de test (`flutter test <fichier>`, ou `just e2e-file <nom>` pour un E2E, jamais `xvfb-run` nu), à travers `tail -30`.
 
 - Chaque nouveau test échoue, et chaque échec pointe le comportement manquant (assertion, ou symbole manquant). Un échec dû à une faute de frappe ou une erreur de mise en place n'est pas encore rouge : corrige le test.
 - Le reste de la suite passe toujours ce que la baseline passait.

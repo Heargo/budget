@@ -91,7 +91,7 @@ Les tâches passent par [`just`](https://github.com/casey/just). Flutter est att
 - `just run` : l'app sur Linux desktop (développement)
 - `just test` : `flutter test` (unitaires + widget)
 - `just test-summary` : la même chose réduite à la ligne de résumé
-- `just e2e` / `just e2e-summary` : `flutter test integration_test -d linux` sous `xvfb-run`
+- `just e2e` / `just e2e-summary` : `flutter test integration_test -d linux` sous `xvfb-run`, `WAYLAND_DISPLAY` retiré et `GDK_BACKEND=x11`
 - `just lint` : `dart format --set-exit-if-changed lib test integration_test` et `flutter analyze --fatal-infos`
 - `just apk` : `flutter build apk --release` (demande JDK + Android SDK, ticket X01)
 
@@ -103,7 +103,7 @@ Les tâches passent par [`just`](https://github.com/casey/just). Flutter est att
 - **Widget** : `testWidgets` avec `pumpApp(tester, overrides: …)` (`test/helpers/pump_app.dart` : thème, l10n FR, base en mémoire chargée avec `DemoData`, `Clock` fixe au 2026-11-27).
 - **E2E** : `integration_test/*_test.dart`, l'app complète (`app.main` avec overrides de test), sur Linux desktop sous Xvfb. Un test par parcours principal de ticket d'UI ; on trouve les éléments par texte, par `Semantics` ou par `Key`, jamais par type de widget interne.
 - **Frontières mockées** (et seulement elles) : HTTP vers Enable Banking (`MockClient`), stockage sécurisé et biométrie (fakes en mémoire), `Clock`, lancement du navigateur pour le consentement bancaire. La base est toujours une vraie base Drift (en mémoire).
-- Commandes d'un fichier : `flutter test test/<chemin>_test.dart`, `xvfb-run -a flutter test integration_test/<fichier>_test.dart -d linux`.
+- Commandes d'un fichier : `flutter test test/<chemin>_test.dart`, `just e2e-file <fichier>` (jamais `flutter test integration_test` nu : sous Wayland, la fenêtre s'ouvre sur le bureau).
 - Pas d'aléatoire ni d'horloge réelle dans le code testé ; les ids des données de test sont fixes.
 
 ## Conventions

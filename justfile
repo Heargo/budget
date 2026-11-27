@@ -34,15 +34,19 @@ test-summary:
 
 # Tests E2E (app complète, Linux desktop, Xvfb)
 e2e:
-    xvfb-run -a flutter test integration_test -d linux
+    env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a flutter test integration_test -d linux
+
+# Un fichier E2E (headless : Xvfb, X11 forcé même sous Wayland)
+e2e-file file:
+    env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a flutter test integration_test/{{file}}_test.dart -d linux
 
 # Ligne de résultat des tests E2E
 e2e-summary:
-    @xvfb-run -a flutter test integration_test -d linux --reporter expanded 2>&1 | grep -E "All tests passed|Some tests failed|Test failed|Error" | tail -3
+    @env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a flutter test integration_test -d linux --reporter expanded 2>&1 | grep -E "All tests passed|Some tests failed|Test failed|Error" | tail -3
 
 # Capture d'écran d'un test E2E
 shot file:
-    xvfb-run -a flutter test integration_test/{{file}}_test.dart -d linux --dart-define=SHOTS=true
+    env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a flutter test integration_test/{{file}}_test.dart -d linux --dart-define=SHOTS=true
 
 # Format et analyse
 lint:
