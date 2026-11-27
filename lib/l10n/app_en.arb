@@ -1,5 +1,15 @@
 {
   "@@locale": "en",
   "appTitle": "Budget",
-  "monthSpendingTitle": "Monthly spending"
+  "monthSpendingTitle": "Monthly spending",
+  "navHome": "Home",
+  "navStats": "Statistics",
+  "navAdd": "Add a transaction",
+  "navAccounts": "Accounts",
+  "navSync": "Sync",
+  "statsTitle": "Statistics",
+  "accountsTitle": "My accounts",
+  "syncTitle": "Reconciliation",
+  "newTransactionTitle": "New transaction",
+  "closeTooltip": "Close"
 }

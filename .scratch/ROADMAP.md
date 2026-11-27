@@ -19,7 +19,7 @@ Le prochain ticket est la première ligne non cochée dont tous les bloquants so
 | - | - | --- | --- | --- |
 | ✓ | 1 | **F01** Bootstrap du projet Flutter | `just`, tests, E2E : sans ça, pas de workflow. | aucun |
 | ✓ | 2 | **M01** Types du domaine, base Drift et données de démo | Le vocabulaire et les données de tous les tickets suivants. | F01 |
-|   | 3 | **F02** Thème, palettes et navigation principale | Le cadre visuel de la maquette et la palette modifiable. | F01, M01 |
+| ✓ | 3 | **F02** Thème, palettes et navigation principale | Le cadre visuel de la maquette et la palette modifiable. | F01, M01 |
 |   | 4 | **M02** Récurrences et paiements programmés | Le cœur des prévisions et de la saisie répétée. | M01 |
 
 ## Phase 2 : saisie

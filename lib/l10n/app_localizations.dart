@@ -109,6 +109,66 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Dépenses du mois'**
   String get monthSpendingTitle;
+
+  /// No description provided for @navHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accueil'**
+  String get navHome;
+
+  /// No description provided for @navStats.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statistiques'**
+  String get navStats;
+
+  /// No description provided for @navAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une opération'**
+  String get navAdd;
+
+  /// No description provided for @navAccounts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes'**
+  String get navAccounts;
+
+  /// No description provided for @navSync.
+  ///
+  /// In fr, this message translates to:
+  /// **'Synchro'**
+  String get navSync;
+
+  /// No description provided for @statsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statistiques'**
+  String get statsTitle;
+
+  /// No description provided for @accountsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes comptes'**
+  String get accountsTitle;
+
+  /// No description provided for @syncTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Régularisation'**
+  String get syncTitle;
+
+  /// No description provided for @newTransactionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle opération'**
+  String get newTransactionTitle;
+
+  /// No description provided for @closeTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer'**
+  String get closeTooltip;
 }
 
 class _AppLocalizationsDelegate

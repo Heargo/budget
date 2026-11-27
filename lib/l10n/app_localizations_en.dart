@@ -14,4 +14,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get monthSpendingTitle => 'Monthly spending';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navStats => 'Statistics';
+
+  @override
+  String get navAdd => 'Add a transaction';
+
+  @override
+  String get navAccounts => 'Accounts';
+
+  @override
+  String get navSync => 'Sync';
+
+  @override
+  String get statsTitle => 'Statistics';
+
+  @override
+  String get accountsTitle => 'My accounts';
+
+  @override
+  String get syncTitle => 'Reconciliation';
+
+  @override
+  String get newTransactionTitle => 'New transaction';
+
+  @override
+  String get closeTooltip => 'Close';
 }
