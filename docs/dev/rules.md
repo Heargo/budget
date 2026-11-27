@@ -93,7 +93,9 @@ Les tâches passent par [`just`](https://github.com/casey/just). Flutter est att
 - `just test-summary` : la même chose réduite à la ligne de résumé
 - `just e2e` / `just e2e-summary` : `flutter test integration_test -d linux` sous `xvfb-run`, `WAYLAND_DISPLAY` retiré et `GDK_BACKEND=x11`
 - `just lint` : `dart format --set-exit-if-changed lib test integration_test` et `flutter analyze --fatal-infos`
-- `just apk` : `flutter build apk --release` (demande JDK + Android SDK, ticket X01)
+- `just apk` : APK release obfusqué, `build/app/outputs/flutter-apk/app-release.apk`. Signé par la clé de `android/key.properties` (gitignoré, keystore hors dépôt : `storeFile`, `storePassword`, `keyAlias`, `keyPassword`) ; sans ce fichier, signé avec la clé debug et un avertissement Gradle.
+- Chaîne Android (une fois par machine) : `yay -S android-studio`, assistant de premier lancement en mode Standard (SDK dans `~/Android/Sdk`, JDK embarqué), puis SDK Manager → SDK Tools → « Android SDK Command-line Tools », puis `flutter doctor --android-licenses`. Gradle télécharge le NDK et la plateforme au premier build.
+- Icône : `assets/icon/` (`icon.png`, `icon_foreground.png` pour l'icône adaptative), régénérée par `dart run flutter_launcher_icons`.
 
 ## Tests
 

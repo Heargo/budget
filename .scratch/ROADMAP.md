@@ -83,7 +83,7 @@ Les retours de review facultatifs laissés de côté sont regroupés dans `.scra
 
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
-|   | 28 | **X01** Build Android (APK release) | Les tickets B dépendent du Keystore, de la biométrie et des liens profonds. | Z03 |
+| ✓ | 28 | **X01** Build Android (APK release) | Les tickets B dépendent du Keystore, de la biométrie et des liens profonds. | Z03 |
 
 ## Phase 9 : open banking (Enable Banking)
 
