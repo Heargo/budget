@@ -10,6 +10,7 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - [ ] **S04** Bouton Supprimer de l'écran Modifier : pas de garde contre le double appui ni de gestion d'erreur (Enregistrer en a une) (`lib/ui/screens/add/add_screen.dart`, `_delete`).
 - [ ] **S04** Virement en édition : tant que l'autre mouvement n'est pas chargé, « Vers » retombe sur le premier autre compte ; le message `transferNeedsTwoAccounts` ne s'affiche presque jamais (visuel).
 - [ ] **P02** Les clusters d'habitudes annuelles ne traversent pas le 31 déc. / 1er janv. (`lib/domain/forecast/annual_habits.dart`, `detectAnnualHabits`).
+- [ ] **R01** Accessibilité : `_RoundButton` de l'accueil (`lib/ui/screens/dashboard/home_screen.dart`) est un `GestureDetector` sans `Semantics(button)`, cible de 44 dp (règle : 48 dp). Passer à `IconButton` ou `InkResponse`.
 - [ ] **T02** Les dépenses d'une catégorie absente de la liste (archivée, supprimée) disparaissent des parts ; comportement non testé (`lib/domain/stats/category_breakdown.dart`).
 
 ## Tests manquants
@@ -44,3 +45,5 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - [ ] **S04** Deux classes `CategoryGrid` dans des fichiers différents (`lib/ui/screens/dashboard/summary_sections.dart`, `lib/ui/screens/add/category_grid.dart`) : renommer l'une.
 - [ ] **P03** `result!` derrière `forecast != null` dans `lib/ui/screens/accounts/balance_forecast_card.dart` : lire via `result`.
 - [ ] **T01** `StatsScreen` est un `ConsumerWidget` sans `ref`.
+- [ ] **R01** `settings_screen.dart` : `build` d'environ 160 lignes avec `LayoutBuilder` imbriqué (extraire en-tête et colonnes) ; `Scaffold(backgroundColor)` et `ColoredBox` en double emploi (garder le `ColoredBox` à clé).
+- [ ] **R01** `lib/application/settings.dart` : `build` mêle `watch` du flux et `get` ponctuel ; commenter ce double chemin. Commentaire du réchauffage dans `lib/ui/shell.dart` à reformuler sur la vraie raison (éviter un flash « faux » des interrupteurs).

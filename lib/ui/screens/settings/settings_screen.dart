@@ -1,0 +1,389 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../application/entry.dart';
+import '../../../application/palette.dart';
+import '../../../application/settings.dart';
+import '../../../domain/model/category.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../theme/palettes.dart';
+import '../../widgets/category_icons.dart';
+import '../../widgets/icon_circle.dart';
+import '../../widgets/new_category_sheet.dart';
+
+String _paletteName(AppLocalizations l10n, PaletteId id) => switch (id) {
+  PaletteId.pastel => l10n.settingsPaletteName_pastel,
+  PaletteId.ocean => l10n.settingsPaletteName_ocean,
+  PaletteId.sunset => l10n.settingsPaletteName_sunset,
+  PaletteId.sage => l10n.settingsPaletteName_sage,
+};
+
+/// Settings: palette, categories, sync switches and bank access.
+class SettingsScreen extends ConsumerWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final p = context.palette;
+    final l10n = AppLocalizations.of(context);
+    final categories = ref.watch(categoriesProvider).value ?? const [];
+    final current = ref.watch(paletteProvider).value ?? PaletteId.pastel;
+    final active = categories.where((c) => !c.archived);
+    final expenses = active.where((c) => c.type == CategoryType.expense);
+    final incomes = active.where((c) => c.type == CategoryType.income);
+
+    return Scaffold(
+      backgroundColor: p.bg,
+      body: ColoredBox(
+        key: const Key('app.background'),
+        color: p.bg,
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final wide = constraints.maxWidth >= 600;
+                final first = <Widget>[
+                  _Title(l10n.settingsPaletteTitle),
+                  _Card(
+                    child: Wrap(
+                      spacing: 16,
+                      runSpacing: 12,
+                      children: [
+                        for (final id in PaletteId.values)
+                          _PaletteChoice(
+                            id: id,
+                            label: _paletteName(l10n, id),
+                            selected: id == current,
+                            onTap: () =>
+                                ref.read(paletteProvider.notifier).select(id),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 22),
+                  _Title(l10n.settingsCategoriesTitle),
+                  _CategoryGroup(
+                    label: l10n.settingsExpensesGroup(expenses.length),
+                    categories: expenses.toList(),
+                    addKey: const Key('settings.addCategory.expense'),
+                    type: CategoryType.expense,
+                  ),
+                  const SizedBox(height: 12),
+                  _CategoryGroup(
+                    label: l10n.settingsIncomeGroup(incomes.length),
+                    categories: incomes.toList(),
+                    addKey: const Key('settings.addCategory.income'),
+                    type: CategoryType.income,
+                  ),
+                ];
+                final second = <Widget>[
+                  _Title(l10n.settingsSyncTitle),
+                  _Card(
+                    child: Column(
+                      children: [
+                        _SwitchRow(
+                          switchKey: const Key('settings.dailySync'),
+                          label: l10n.settingsDailySync,
+                          provider: dailySyncProvider,
+                        ),
+                        _SwitchRow(
+                          switchKey: const Key('settings.syncOnLaunch'),
+                          label: l10n.settingsSyncOnLaunch,
+                          provider: syncOnLaunchProvider,
+                        ),
+                        _SwitchRow(
+                          switchKey: const Key('settings.biometricLock'),
+                          label: l10n.settingsBiometricLock,
+                          provider: biometricLockProvider,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _Card(
+                    child: Row(
+                      children: [
+                        IconCircle(
+                          icon: Icons.account_balance_rounded,
+                          color: p.a2,
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            l10n.settingsBankAccess,
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: p.ink,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          l10n.settingsNotConfigured,
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: p.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ];
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        IconButton(
+                          key: const Key('settings.back'),
+                          tooltip: MaterialLocalizations.of(context)
+                              .backButtonTooltip,
+                          onPressed: () => Navigator.of(context).maybePop(),
+                          icon: Icon(Icons.arrow_back_rounded, color: p.ink),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          l10n.settingsTitle,
+                          style: TextStyle(
+                            fontSize: 31,
+                            fontWeight: FontWeight.w700,
+                            color: p.ink,
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 18),
+                    if (wide)
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: first,
+                            ),
+                          ),
+                          const SizedBox(width: 20),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: second,
+                            ),
+                          ),
+                        ],
+                      )
+                    else ...[
+                      ...first,
+                      const SizedBox(height: 22),
+                      ...second,
+                    ],
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Title extends StatelessWidget {
+  const _Title(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Text(
+      text,
+      style: TextStyle(
+        fontSize: 18,
+        fontWeight: FontWeight.w600,
+        color: context.palette.ink,
+      ),
+    ),
+  );
+}
+
+class _Card extends StatelessWidget {
+  const _Card({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(16),
+    decoration: BoxDecoration(
+      color: context.palette.card,
+      borderRadius: BorderRadius.circular(24),
+    ),
+    child: child,
+  );
+}
+
+class _PaletteChoice extends StatelessWidget {
+  const _PaletteChoice({
+    required this.id,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final PaletteId id;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final colors = Palettes.of(id);
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: InkWell(
+        key: Key('settings.palette.${id.name}'),
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 64, minHeight: 48),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: colors.a1,
+                  border: Border.all(
+                    color: selected ? p.ink : Colors.transparent,
+                    width: 2,
+                  ),
+                ),
+                child: Center(
+                  child: Container(
+                    width: 18,
+                    height: 18,
+                    decoration: BoxDecoration(
+                      color: colors.accent,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 4),
+              ExcludeSemantics(
+                child: Text(
+                  label,
+                  style: TextStyle(fontSize: 12, color: p.textSecondary),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CategoryGroup extends StatelessWidget {
+  const _CategoryGroup({
+    required this.label,
+    required this.categories,
+    required this.addKey,
+    required this.type,
+  });
+
+  final String label;
+  final List<Category> categories;
+  final Key addKey;
+  final CategoryType type;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final l10n = AppLocalizations.of(context);
+    return _Card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: p.ink,
+                  ),
+                ),
+              ),
+              TextButton(
+                key: addKey,
+                onPressed: () =>
+                    showNewCategorySheet(context, initialType: type),
+                child: Text(
+                  l10n.settingsAddCategory,
+                  style: TextStyle(color: p.textSecondary),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              for (final c in categories)
+                Tooltip(
+                  message: c.name,
+                  child: IconCircle(
+                    icon: categoryIcon(c.iconId),
+                    color: p.resolve(c.colorRef),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SwitchRow extends ConsumerWidget {
+  const _SwitchRow({
+    required this.switchKey,
+    required this.label,
+    required this.provider,
+  });
+
+  final Key switchKey;
+  final String label;
+  final AsyncNotifierProvider<BoolSettingNotifier, bool> provider;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final p = context.palette;
+    final value = ref.watch(provider).value ?? false;
+    return Row(
+      children: [
+        Expanded(
+          child: Text(label, style: TextStyle(fontSize: 15, color: p.ink)),
+        ),
+        Switch(
+          key: switchKey,
+          value: value,
+          onChanged: (v) => ref.read(provider.notifier).set(v),
+        ),
+      ],
+    );
+  }
+}

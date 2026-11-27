@@ -632,6 +632,102 @@ abstract class AppLocalizations {
   /// **'Réglages'**
   String get settingsTooltip;
 
+  /// No description provided for @settingsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsPaletteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Palette'**
+  String get settingsPaletteTitle;
+
+  /// No description provided for @settingsPaletteName_pastel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pastel'**
+  String get settingsPaletteName_pastel;
+
+  /// No description provided for @settingsPaletteName_ocean.
+  ///
+  /// In fr, this message translates to:
+  /// **'Océan'**
+  String get settingsPaletteName_ocean;
+
+  /// No description provided for @settingsPaletteName_sunset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sunset'**
+  String get settingsPaletteName_sunset;
+
+  /// No description provided for @settingsPaletteName_sage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauge'**
+  String get settingsPaletteName_sage;
+
+  /// No description provided for @settingsCategoriesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégories'**
+  String get settingsCategoriesTitle;
+
+  /// No description provided for @settingsAddCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'+ Ajouter'**
+  String get settingsAddCategory;
+
+  /// No description provided for @settingsSyncTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Synchronisation'**
+  String get settingsSyncTitle;
+
+  /// No description provided for @settingsDailySync.
+  ///
+  /// In fr, this message translates to:
+  /// **'Synchro quotidienne'**
+  String get settingsDailySync;
+
+  /// No description provided for @settingsSyncOnLaunch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Synchro au lancement'**
+  String get settingsSyncOnLaunch;
+
+  /// No description provided for @settingsBiometricLock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Verrouillage biométrique'**
+  String get settingsBiometricLock;
+
+  /// No description provided for @settingsBankAccess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès bancaire'**
+  String get settingsBankAccess;
+
+  /// No description provided for @settingsNotConfigured.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non configuré'**
+  String get settingsNotConfigured;
+
+  /// No description provided for @settingsExpensesGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses · {count}'**
+  String settingsExpensesGroup(int count);
+
+  /// No description provided for @settingsIncomeGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenus · {count}'**
+  String settingsIncomeGroup(int count);
+
   /// No description provided for @allAccountsPill.
   ///
   /// In fr, this message translates to:

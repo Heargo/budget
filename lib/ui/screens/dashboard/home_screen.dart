@@ -16,7 +16,10 @@ import 'summary_sections.dart';
 
 /// The home tab: the month's spending at a glance (read-only month for now).
 class HomeScreen extends ConsumerWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, this.onOpenSettings});
+
+  /// Opens the settings screen (navigation is the shell's job).
+  final VoidCallback? onOpenSettings;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -35,99 +38,109 @@ class HomeScreen extends ConsumerWidget {
     );
     final accountNames = {for (final a in accounts) a.id: a.shortName};
 
-    return SafeArea(
-      bottom: false,
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 112),
-        children: [
-          Row(
-            children: [
-              _MonthButton(label: monthLabel),
-              const Spacer(),
-              _RoundButton(
-                icon: Icons.sync_rounded,
-                tooltip: l10n.navSync,
-                color: p.card,
-              ),
-              const SizedBox(width: 10),
-              _RoundButton(
-                icon: Icons.settings_rounded,
-                tooltip: l10n.settingsTooltip,
-                color: p.a3,
-              ),
-            ],
-          ),
-          const SizedBox(height: 18),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 190),
-              child: Text(
-                l10n.monthSpendingTitle,
-                style: TextStyle(
-                  fontSize: 31,
-                  height: 1.15,
-                  fontWeight: FontWeight.w700,
-                  color: p.ink,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 18),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
+    return ColoredBox(
+      key: const Key('app.background'),
+      color: p.bg,
+      child: SafeArea(
+        bottom: false,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 112),
+          children: [
+            Row(
               children: [
-                _AccountPill(
-                  label: l10n.allAccountsPill,
-                  selected: filter == const AccountFilter.all(),
-                  onTap: () => ref
-                      .read(accountFilterProvider.notifier)
-                      .select(const AccountFilter.all()),
+                _MonthButton(label: monthLabel),
+                const Spacer(),
+                _RoundButton(
+                  icon: Icons.sync_rounded,
+                  tooltip: l10n.navSync,
+                  color: p.card,
                 ),
-                for (final a in accounts) ...[
-                  const SizedBox(width: 8),
-                  _AccountPill(
-                    label: a.shortName,
-                    selected: filter == AccountFilter.account(a.id),
-                    onTap: () => ref
-                        .read(accountFilterProvider.notifier)
-                        .select(AccountFilter.account(a.id)),
-                  ),
-                ],
+                const SizedBox(width: 10),
+                _RoundButton(
+                  icon: Icons.settings_rounded,
+                  tooltip: l10n.settingsTooltip,
+                  color: p.a3,
+                  onTap: onOpenSettings,
+                ),
               ],
             ),
-          ),
-          const SizedBox(height: 18),
-          if (summary != null) ...[
-            MonthCard(summary: summary, monthName: monthName),
-            const SizedBox(height: 26),
-            SectionHeader(
-              title: l10n.byCategoryTitle,
-              actionLabel: l10n.seeAll,
-              onAction: () {
-                ref.read(statsTabProvider.notifier).select(StatsTab.categories);
-                ref.read(mainTabProvider.notifier).select(MainTab.stats);
-              },
+            const SizedBox(height: 18),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 190),
+                child: Text(
+                  l10n.monthSpendingTitle,
+                  style: TextStyle(
+                    fontSize: 31,
+                    height: 1.15,
+                    fontWeight: FontWeight.w700,
+                    color: p.ink,
+                  ),
+                ),
+              ),
             ),
-            const SizedBox(height: 8),
-            CategoryGrid(items: summary.topCategories),
-            if (summary.upcoming.isNotEmpty) ...[
+            const SizedBox(height: 18),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  _AccountPill(
+                    label: l10n.allAccountsPill,
+                    selected: filter == const AccountFilter.all(),
+                    onTap: () => ref
+                        .read(accountFilterProvider.notifier)
+                        .select(const AccountFilter.all()),
+                  ),
+                  for (final a in accounts) ...[
+                    const SizedBox(width: 8),
+                    _AccountPill(
+                      label: a.shortName,
+                      selected: filter == AccountFilter.account(a.id),
+                      onTap: () => ref
+                          .read(accountFilterProvider.notifier)
+                          .select(AccountFilter.account(a.id)),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: 18),
+            if (summary != null) ...[
+              MonthCard(summary: summary, monthName: monthName),
               const SizedBox(height: 26),
-              SectionHeader(title: l10n.upcomingTitle),
+              SectionHeader(
+                title: l10n.byCategoryTitle,
+                actionLabel: l10n.seeAll,
+                onAction: () {
+                  ref
+                      .read(statsTabProvider.notifier)
+                      .select(StatsTab.categories);
+                  ref.read(mainTabProvider.notifier).select(MainTab.stats);
+                },
+              ),
               const SizedBox(height: 8),
-              UpcomingList(items: summary.upcoming, accountNames: accountNames),
+              CategoryGrid(items: summary.topCategories),
+              if (summary.upcoming.isNotEmpty) ...[
+                const SizedBox(height: 26),
+                SectionHeader(title: l10n.upcomingTitle),
+                const SizedBox(height: 8),
+                UpcomingList(
+                  items: summary.upcoming,
+                  accountNames: accountNames,
+                ),
+              ],
+              const SizedBox(height: 26),
+              SectionHeader(title: l10n.latestOperationsTitle),
+              const SizedBox(height: 8),
+              RecentOperations(
+                items: summary.recent,
+                categories: categories,
+                accountNames: accountNames,
+              ),
             ],
-            const SizedBox(height: 26),
-            SectionHeader(title: l10n.latestOperationsTitle),
-            const SizedBox(height: 8),
-            RecentOperations(
-              items: summary.recent,
-              categories: categories,
-              accountNames: accountNames,
-            ),
           ],
-        ],
+        ),
       ),
     );
   }
@@ -172,21 +185,27 @@ class _RoundButton extends StatelessWidget {
     required this.icon,
     required this.tooltip,
     required this.color,
+    this.onTap,
   });
 
   final IconData icon;
   final String tooltip;
   final Color color;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     return Tooltip(
       message: tooltip,
-      child: Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-        child: Icon(icon, size: 22, color: context.palette.ink),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          width: 44,
+          height: 44,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          child: Icon(icon, size: 22, color: context.palette.ink),
+        ),
       ),
     );
   }

@@ -291,6 +291,58 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsTooltip => 'Réglages';
 
   @override
+  String get settingsTitle => 'Réglages';
+
+  @override
+  String get settingsPaletteTitle => 'Palette';
+
+  @override
+  String get settingsPaletteName_pastel => 'Pastel';
+
+  @override
+  String get settingsPaletteName_ocean => 'Océan';
+
+  @override
+  String get settingsPaletteName_sunset => 'Sunset';
+
+  @override
+  String get settingsPaletteName_sage => 'Sauge';
+
+  @override
+  String get settingsCategoriesTitle => 'Catégories';
+
+  @override
+  String get settingsAddCategory => '+ Ajouter';
+
+  @override
+  String get settingsSyncTitle => 'Synchronisation';
+
+  @override
+  String get settingsDailySync => 'Synchro quotidienne';
+
+  @override
+  String get settingsSyncOnLaunch => 'Synchro au lancement';
+
+  @override
+  String get settingsBiometricLock => 'Verrouillage biométrique';
+
+  @override
+  String get settingsBankAccess => 'Accès bancaire';
+
+  @override
+  String get settingsNotConfigured => 'Non configuré';
+
+  @override
+  String settingsExpensesGroup(int count) {
+    return 'Dépenses · $count';
+  }
+
+  @override
+  String settingsIncomeGroup(int count) {
+    return 'Revenus · $count';
+  }
+
+  @override
   String get allAccountsPill => 'Tous les comptes';
 
   @override

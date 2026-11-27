@@ -38,7 +38,7 @@ void main() {
     expect(find.text('Dépenses · 8'), findsOneWidget);
     await tester.tap(find.byKey(const Key('settings.palette.ocean')));
     await tester.pumpAndSettle();
-    await tester.pageBack();
+    await tester.tap(find.byKey(const Key('settings.back')));
     await tester.pumpAndSettle();
 
     expect(find.text('Dépenses du mois'), findsOneWidget);

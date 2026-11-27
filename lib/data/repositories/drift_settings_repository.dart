@@ -7,6 +7,14 @@ class DriftSettingsRepository implements SettingsRepository {
   final AppDatabase _db;
 
   @override
+  Future<String?> get(String key) async {
+    final row = await (_db.select(
+      _db.settings,
+    )..where((s) => s.key.equals(key))).getSingleOrNull();
+    return row?.value;
+  }
+
+  @override
   Stream<String?> watch(String key) =>
       (_db.select(_db.settings)..where((s) => s.key.equals(key)))
           .watchSingleOrNull()

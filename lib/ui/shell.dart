@@ -4,12 +4,14 @@ import 'package:material_ui/material_ui.dart';
 import '../application/entry.dart';
 import '../application/navigation.dart';
 import '../application/scheduled.dart';
+import '../application/settings.dart';
 
 import '../l10n/app_localizations.dart';
 import 'screens/accounts/accounts_screen.dart';
 import 'screens/add/add_screen.dart';
 import 'screens/dashboard/home_screen.dart';
 import 'screens/placeholder_screen.dart';
+import 'screens/settings/settings_screen.dart';
 import 'screens/stats/stats_screen.dart';
 import 'theme/palettes.dart';
 
@@ -33,10 +35,18 @@ class _ShellState extends ConsumerState<Shell> {
     // Warm the entry screen's data so it opens already filled.
     ref.watch(accountsProvider);
     ref.watch(categoriesProvider);
+    // Same for the settings screen's switches.
+    ref.watch(dailySyncProvider);
+    ref.watch(syncOnLaunchProvider);
+    ref.watch(biometricLockProvider);
     final tab = ref.watch(mainTabProvider);
     final l10n = AppLocalizations.of(context);
     final body = switch (tab) {
-      MainTab.home => const HomeScreen(),
+      MainTab.home => HomeScreen(
+        onOpenSettings: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),
+      ),
       MainTab.stats => const StatsScreen(),
       MainTab.accounts => const AccountsScreen(),
       MainTab.sync => PlaceholderScreen(title: l10n.syncTitle),

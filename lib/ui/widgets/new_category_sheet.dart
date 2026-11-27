@@ -1,17 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../application/categories.dart';
-import '../../../domain/model/category.dart';
-import '../../../domain/model/color_ref.dart';
-import '../../../l10n/app_localizations.dart';
-import '../../theme/palettes.dart';
-import '../../widgets/bottom_sheet_scaffold.dart';
-import '../../widgets/category_icons.dart';
-import '../../widgets/color_row.dart';
-import '../../widgets/custom_color_dialog.dart';
-import '../../widgets/field_decoration.dart';
-import '../../widgets/segmented_toggle.dart';
+import '../../application/categories.dart';
+import '../../domain/model/category.dart';
+import '../../domain/model/color_ref.dart';
+import '../../l10n/app_localizations.dart';
+import '../theme/palettes.dart';
+import 'bottom_sheet_scaffold.dart';
+import 'category_icons.dart';
+import 'color_row.dart';
+import 'custom_color_dialog.dart';
+import 'field_decoration.dart';
+import 'segmented_toggle.dart';
 
 /// Opens the "Nouvelle catégorie" sheet; resolves to the created category,
 /// or null when dismissed. [initialType] preselects Dépense or Revenu.

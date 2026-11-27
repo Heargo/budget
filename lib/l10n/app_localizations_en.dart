@@ -302,6 +302,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTooltip => 'Settings';
 
   @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsPaletteTitle => 'Palette';
+
+  @override
+  String get settingsPaletteName_pastel => 'Pastel';
+
+  @override
+  String get settingsPaletteName_ocean => 'Ocean';
+
+  @override
+  String get settingsPaletteName_sunset => 'Sunset';
+
+  @override
+  String get settingsPaletteName_sage => 'Sage';
+
+  @override
+  String get settingsCategoriesTitle => 'Categories';
+
+  @override
+  String get settingsAddCategory => '+ Add';
+
+  @override
+  String get settingsSyncTitle => 'Sync';
+
+  @override
+  String get settingsDailySync => 'Daily sync';
+
+  @override
+  String get settingsSyncOnLaunch => 'Sync on launch';
+
+  @override
+  String get settingsBiometricLock => 'Biometric lock';
+
+  @override
+  String get settingsBankAccess => 'Bank access';
+
+  @override
+  String get settingsNotConfigured => 'Not configured';
+
+  @override
+  String settingsExpensesGroup(int count) {
+    return 'Expenses · $count';
+  }
+
+  @override
+  String settingsIncomeGroup(int count) {
+    return 'Income · $count';
+  }
+
+  @override
   String get allAccountsPill => 'All accounts';
 
   @override

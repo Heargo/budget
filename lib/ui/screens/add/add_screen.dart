@@ -12,11 +12,11 @@ import '../../../domain/money.dart';
 import '../../../domain/recurrence/recurrence.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
+import '../../widgets/new_category_sheet.dart';
 import 'account_sheet.dart';
 import 'amount_input_logic.dart';
 import 'amount_keypad.dart';
 import 'category_grid.dart';
-import 'new_category_sheet.dart';
 import 'repeat_sheet.dart';
 import 'repeat_summary_logic.dart';
 

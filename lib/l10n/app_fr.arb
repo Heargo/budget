@@ -146,6 +146,36 @@
   },
   "validateButton": "Valider",
   "settingsTooltip": "Réglages",
+  "settingsTitle": "Réglages",
+  "settingsPaletteTitle": "Palette",
+  "settingsPaletteName_pastel": "Pastel",
+  "settingsPaletteName_ocean": "Océan",
+  "settingsPaletteName_sunset": "Sunset",
+  "settingsPaletteName_sage": "Sauge",
+  "settingsCategoriesTitle": "Catégories",
+  "settingsAddCategory": "+ Ajouter",
+  "settingsSyncTitle": "Synchronisation",
+  "settingsDailySync": "Synchro quotidienne",
+  "settingsSyncOnLaunch": "Synchro au lancement",
+  "settingsBiometricLock": "Verrouillage biométrique",
+  "settingsBankAccess": "Accès bancaire",
+  "settingsNotConfigured": "Non configuré",
+  "settingsExpensesGroup": "Dépenses · {count}",
+  "@settingsExpensesGroup": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsIncomeGroup": "Revenus · {count}",
+  "@settingsIncomeGroup": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "allAccountsPill": "Tous les comptes",
   "spentInMonth": "Dépensé en {month}",
   "@spentInMonth": {

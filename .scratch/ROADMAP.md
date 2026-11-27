@@ -58,7 +58,7 @@ Les retours de review facultatifs laissés de côté sont regroupés dans `.scra
 
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
-|   | 19 | **R01** Écran Réglages : palette et catégories | Choisir sa palette, gérer ses catégories. | F02, S03 |
+| ✓ | 19 | **R01** Écran Réglages : palette et catégories | Choisir sa palette, gérer ses catégories. | F02, S03 |
 |   | 20 | **R02** Modifier ou archiver une catégorie | | R01 |
 
 ## Phase 6 : rapprochement (source simulée)
