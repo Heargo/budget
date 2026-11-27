@@ -1,0 +1,43 @@
+# Retours de review à reprendre
+
+Status: open (2026-11-27)
+
+Les points « Consider » laissés de côté à la clôture des tickets, pour une passe de nettoyage plus tard. Chaque ligne cite le ticket d'origine (archivé sous `.scratch/archived/`). Cocher une ligne quand elle est traitée ou écartée.
+
+## Correction ou robustesse
+
+- [ ] **S04** `updateTransaction` sur une opération `bank`/`matched` ne verrouille que montant et date : `accountId`, `source`, `transferId`, `bankReference` restent modifiables par un appelant. Repartir de `existing.copyWith(categoryId, label)` ou refuser ces changements (`lib/application/entry.dart`).
+- [ ] **S04** Bouton Supprimer de l'écran Modifier : pas de garde contre le double appui ni de gestion d'erreur (Enregistrer en a une) (`lib/ui/screens/add/add_screen.dart`, `_delete`).
+- [ ] **S04** Virement en édition : tant que l'autre mouvement n'est pas chargé, « Vers » retombe sur le premier autre compte ; le message `transferNeedsTwoAccounts` ne s'affiche presque jamais (visuel).
+- [ ] **P02** Les clusters d'habitudes annuelles ne traversent pas le 31 déc. / 1er janv. (`lib/domain/forecast/annual_habits.dart`, `detectAnnualHabits`).
+- [ ] **T02** Les dépenses d'une catégorie absente de la liste (archivée, supprimée) disparaissent des parts ; comportement non testé (`lib/domain/stats/category_breakdown.dart`).
+
+## Tests manquants
+
+- [ ] **P02** Pas de test unitaire du cas `categoryId == null` de `upcomingHabitOccurrences` (habitude groupée par libellé).
+- [ ] **T03** L'ordre des habitudes (mois courant d'abord) n'est vérifié nulle part (`lib/application/stats.dart`, `seasonProvider`).
+- [ ] **P03** Le test widget de la carte « Solde prévu » sur la démo de base ne vérifie aucune valeur de tuile.
+
+## Produit et spec
+
+- [ ] **S04** Pas de champ libellé dans l'écran Modifier : le libellé est conservé (le cas d'usage sait le changer, le ticket le voulait « modifiable »).
+- [ ] **P02** Incohérence du spec : les coefficients de la maquette ont une moyenne de 1,097, irréproductibles avec la définition de l'ADR 0006 (moyenne 1). Ajuster la maquette ou accepter les valeurs de la démo (nov. ≈ 0,97, déc. ≈ 1,22).
+- [ ] **T03** Clé ARB `statsSeasonHabitToggle` ajoutée mais inutilisée : s'en servir comme libellé d'accessibilité du `Switch` d'habitude (`lib/ui/screens/stats/season_tab.dart`), ou la retirer.
+
+## Logique dans l'UI (à sortir vers le domaine, testée)
+
+- [ ] **T01** Formatage du pourcentage signé (signe, « – » en dur, « % ») dans `lib/ui/screens/stats/evolution_tab.dart` ; mettre « – » dans l'ARB.
+- [ ] **T02** Reste du budget (`budget - spent`) et signe de l'écart calculés dans `lib/ui/screens/stats/categories_tab.dart`.
+- [ ] **T03** Tri des habitudes et mois suivant (`% 12 + 1`) dans `seasonProvider`.
+- [ ] **S04** Signe du montant passé en chaîne `'−'` / `'+'` dans `_displayAmount` (`add_screen.dart`) : enum ou booléen.
+
+## Duplication et lisibilité
+
+- [ ] **T02** Récupération des transactions filtrées (`valueOrFirst` + `filter.matches`) dupliquée entre `evolutionProvider` et `categoryBreakdownProvider` (`lib/application/stats.dart`).
+- [ ] **P03** `balanceForecastProvider` recalcule habitudes et coefficients déjà calculés pour `monthForecastProvider` (`lib/application/forecast.dart`).
+- [ ] **T01** `current` (dépensé jusqu'à `today`) calculé deux fois dans `lib/domain/stats/spending_comparison.dart`.
+- [ ] **T02** `before[rows[i].$1.id]` lu trois fois dans le calcul de l'écart (`category_breakdown.dart`) : variable locale ou `_deltaPercent`.
+- [ ] **T03** Initiales de mois via `DateFormat.MMMMd(locale).dateSymbols.NARROWMONTHS` et condition « mois courant ou suivant » dupliquée (`season_tab.dart`).
+- [ ] **S04** Deux classes `CategoryGrid` dans des fichiers différents (`lib/ui/screens/dashboard/summary_sections.dart`, `lib/ui/screens/add/category_grid.dart`) : renommer l'une.
+- [ ] **P03** `result!` derrière `forecast != null` dans `lib/ui/screens/accounts/balance_forecast_card.dart` : lire via `result`.
+- [ ] **T01** `StatsScreen` est un `ConsumerWidget` sans `ref`.

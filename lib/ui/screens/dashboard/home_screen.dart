@@ -106,7 +106,7 @@ class HomeScreen extends ConsumerWidget {
               title: l10n.byCategoryTitle,
               actionLabel: l10n.seeAll,
               onAction: () {
-                ref.read(statsTabProvider.notifier).select(1);
+                ref.read(statsTabProvider.notifier).select(StatsTab.categories);
                 ref.read(mainTabProvider.notifier).select(MainTab.stats);
               },
             ),

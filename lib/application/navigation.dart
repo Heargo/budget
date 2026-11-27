@@ -14,14 +14,16 @@ class MainTabNotifier extends Notifier<MainTab> {
   void select(MainTab tab) => state = tab;
 }
 
-/// The statistics sub-tab: 0 Evolution, 1 Categories.
-final statsTabProvider = NotifierProvider<StatsTabNotifier, int>(
+enum StatsTab { evolution, categories, season }
+
+/// The statistics sub-tab currently shown.
+final statsTabProvider = NotifierProvider<StatsTabNotifier, StatsTab>(
   StatsTabNotifier.new,
 );
 
-class StatsTabNotifier extends Notifier<int> {
+class StatsTabNotifier extends Notifier<StatsTab> {
   @override
-  int build() => 0;
+  StatsTab build() => StatsTab.evolution;
 
-  void select(int index) => state = index;
+  void select(StatsTab tab) => state = tab;
 }

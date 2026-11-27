@@ -533,4 +533,33 @@ class AppLocalizationsFr extends AppLocalizations {
   String statsBudgetLeft(String budget, String left) {
     return 'Budget $budget · reste $left';
   }
+
+  @override
+  String get statsTabSeason => 'Saison';
+
+  @override
+  String get statsSeasonTitle => 'Coefficient saisonnier';
+
+  @override
+  String get statsSeasonHabitsTitle => 'Habitudes annuelles';
+
+  @override
+  String statsSeasonEstimate(String amount) {
+    return '~$amount';
+  }
+
+  @override
+  String statsSeasonWindow(String start, String end, String month) {
+    return '$start–$end $month';
+  }
+
+  @override
+  String statsSeasonYear(String year, String amount) {
+    return '$year : $amount';
+  }
+
+  @override
+  String statsSeasonHabitToggle(String habit) {
+    return 'Compter $habit dans la prévision';
+  }
 }

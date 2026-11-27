@@ -7,8 +7,9 @@ import '../../theme/palettes.dart';
 import '../../widgets/segmented_toggle.dart';
 import 'categories_tab.dart';
 import 'evolution_tab.dart';
+import 'season_tab.dart';
 
-/// The statistics tab: "Evolution" and "Categories" tabs.
+/// The statistics tab: "Evolution", "Categories" and "Season" tabs.
 class StatsScreen extends ConsumerWidget {
   const StatsScreen({super.key});
 
@@ -31,12 +32,21 @@ class StatsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 18),
           SegmentedToggle(
-            labels: [l10n.statsTabEvolution, l10n.statsTabCategories],
-            selected: tab,
-            onSelect: ref.read(statsTabProvider.notifier).select,
+            labels: [
+              l10n.statsTabEvolution,
+              l10n.statsTabCategories,
+              l10n.statsTabSeason,
+            ],
+            selected: tab.index,
+            onSelect: (i) =>
+                ref.read(statsTabProvider.notifier).select(StatsTab.values[i]),
           ),
           const SizedBox(height: 18),
-          if (tab == 0) const EvolutionTab() else const CategoriesTab(),
+          switch (tab) {
+            StatsTab.evolution => const EvolutionTab(),
+            StatsTab.categories => const CategoriesTab(),
+            StatsTab.season => const SeasonTab(),
+          },
         ],
       ),
     );

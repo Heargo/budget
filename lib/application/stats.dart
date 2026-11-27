@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/forecast/account_filter.dart';
+import '../domain/forecast/seasonality.dart';
 import '../domain/model/transaction.dart';
 import '../domain/money.dart';
 import '../domain/stats/category_breakdown.dart';
@@ -97,3 +98,55 @@ final categoryBreakdownProvider =
         today,
       );
     });
+
+/// What the statistics "Season" tab shows: the monthly coefficients, the
+/// highlighted months and the yearly habits.
+class Season {
+  const Season({
+    required this.coefficients,
+    required this.currentMonth,
+    required this.nextMonth,
+    required this.habits,
+    required this.forecast,
+  });
+
+  /// Spending coefficient of each calendar month (index 0 = January).
+  final List<double> coefficients;
+  final int currentMonth;
+  final int nextMonth;
+  final List<AnnualHabitState> habits;
+
+  /// Forecast of the current month.
+  final Money forecast;
+}
+
+final seasonProvider = FutureProvider.family<Season, AccountFilter>((
+  ref,
+  filter,
+) async {
+  final today = ref.watch(clockProvider).now();
+  final transactionsNow = ref.watch(transactionsProvider);
+  // Rebuilds when a habit is switched.
+  ref.watch(disabledHabitsProvider);
+  final (forecast, habits, all) = await (
+    computeMonthForecast(ref, filter),
+    computeAnnualHabits(ref),
+    valueOrFirst(
+      transactionsNow,
+      ref.read(transactionRepositoryProvider).watchAll,
+    ),
+  ).wait;
+  return Season(
+    coefficients: seasonalCoefficients(all),
+    currentMonth: today.month,
+    nextMonth: today.month % 12 + 1,
+    // Soonest window first, starting with the current month.
+    habits: [...habits]
+      ..sort(
+        (a, b) => ((a.habit.window.month - today.month) % 12).compareTo(
+          (b.habit.window.month - today.month) % 12,
+        ),
+      ),
+    forecast: forecast.total,
+  );
+});

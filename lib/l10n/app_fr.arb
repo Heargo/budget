@@ -334,5 +334,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "statsTabSeason": "Saison",
+  "statsSeasonTitle": "Coefficient saisonnier",
+  "statsSeasonHabitsTitle": "Habitudes annuelles",
+  "statsSeasonEstimate": "~{amount}",
+  "@statsSeasonEstimate": {"placeholders": {"amount": {"type": "String"}}},
+  "statsSeasonWindow": "{start}–{end} {month}",
+  "@statsSeasonWindow": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}, "month": {"type": "String"}}},
+  "statsSeasonYear": "{year} : {amount}",
+  "@statsSeasonYear": {"placeholders": {"year": {"type": "String"}, "amount": {"type": "String"}}},
+  "statsSeasonHabitToggle": "Compter {habit} dans la prévision",
+  "@statsSeasonHabitToggle": {"placeholders": {"habit": {"type": "String"}}}
 }

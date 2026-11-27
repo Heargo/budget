@@ -1045,6 +1045,48 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Budget {budget} · reste {left}'**
   String statsBudgetLeft(String budget, String left);
+
+  /// No description provided for @statsTabSeason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saison'**
+  String get statsTabSeason;
+
+  /// No description provided for @statsSeasonTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coefficient saisonnier'**
+  String get statsSeasonTitle;
+
+  /// No description provided for @statsSeasonHabitsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Habitudes annuelles'**
+  String get statsSeasonHabitsTitle;
+
+  /// No description provided for @statsSeasonEstimate.
+  ///
+  /// In fr, this message translates to:
+  /// **'~{amount}'**
+  String statsSeasonEstimate(String amount);
+
+  /// No description provided for @statsSeasonWindow.
+  ///
+  /// In fr, this message translates to:
+  /// **'{start}–{end} {month}'**
+  String statsSeasonWindow(String start, String end, String month);
+
+  /// No description provided for @statsSeasonYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'{year} : {amount}'**
+  String statsSeasonYear(String year, String amount);
+
+  /// No description provided for @statsSeasonHabitToggle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compter {habit} dans la prévision'**
+  String statsSeasonHabitToggle(String habit);
 }
 
 class _AppLocalizationsDelegate

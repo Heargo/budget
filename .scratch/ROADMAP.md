@@ -13,6 +13,8 @@ L'ordre suit les lignes `Blocked by:`, et à l'intérieur :
 
 Le prochain ticket est la première ligne non cochée dont tous les bloquants sont cochés. Cocher la ligne fait partie de l'étape 8 de `docs/dev/workflow.md`.
 
+Les retours de review facultatifs laissés de côté sont regroupés dans `.scratch/FOLLOWUPS.md`, pour une passe de nettoyage.
+
 ## Phase 1 : fondations
 
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
@@ -49,7 +51,7 @@ Le prochain ticket est la première ligne non cochée dont tous les bloquants so
 | ✓ | 14 | **P03** Solde prévu sur 30 jours | **Jalon C : la prévision de l'argent sur un compte.** | P02, A02 |
 | ✓ | 15 | **T01** Statistiques : écran et onglet Évolution | | P02, D01 |
 | ✓ | 16 | **T02** Statistiques : onglet Catégories | | T01 |
-|   | 17 | **T03** Statistiques : onglet Saison | | T01 |
+| ✓ | 17 | **T03** Statistiques : onglet Saison | | T01 |
 |   | 18 | **T04** Statistiques : onglet Tendance | | T01 |
 
 ## Phase 5 : réglages

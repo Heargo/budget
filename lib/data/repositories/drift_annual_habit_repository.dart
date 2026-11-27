@@ -13,6 +13,14 @@ class DriftAnnualHabitRepository implements AnnualHabitRepository {
           .map((rows) => {for (final r in rows) r.key});
 
   @override
+  Future<Set<String>> disabled() async {
+    final rows = await (_db.select(
+      _db.annualHabits,
+    )..where((h) => h.enabled.equals(false))).get();
+    return {for (final r in rows) r.key};
+  }
+
+  @override
   Future<void> setEnabled(String key, {required bool enabled}) => _db
       .into(_db.annualHabits)
       .insertOnConflictUpdate(
