@@ -196,6 +196,8 @@
   "editAccountTitle": "Edit account",
   "shortNameLabel": "Short name",
   "accountDigitsLabel": "Last 4 digits",
+  "euroSuffix": "€",
+  "invalidAmount": "Invalid amount",
   "currentBalanceLabel": "Current balance",
   "accountKindCurrent": "Current",
   "accountKindJoint": "Joint",

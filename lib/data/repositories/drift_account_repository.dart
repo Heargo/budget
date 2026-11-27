@@ -67,6 +67,18 @@ class DriftAccountRepository implements AccountRepository {
         ),
       );
 
+  @override
+  Future<Account?> getById(String id) async {
+    final row = await (_db.select(
+      _db.accounts,
+    )..where((r) => r.id.equals(id))).getSingleOrNull();
+    return row == null ? null : _toDomain(row);
+  }
+
+  @override
+  Future<T> inTransaction<T>(Future<T> Function() action) =>
+      _db.transaction(action);
+
   Account _toDomain(AccountRow r) => Account(
     id: r.id,
     name: r.name,

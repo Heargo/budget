@@ -8,4 +8,10 @@ abstract interface class AccountRepository {
   Stream<Money> watchBalance(String accountId);
   Future<void> add(Account account);
   Future<void> update(Account account);
+
+  /// The account with [id], or null when unknown.
+  Future<Account?> getById(String id);
+
+  /// Runs [action] atomically: its reads and writes commit together.
+  Future<T> inTransaction<T>(Future<T> Function() action);
 }

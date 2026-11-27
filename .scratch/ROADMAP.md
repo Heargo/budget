@@ -38,7 +38,7 @@ Le prochain ticket est la première ligne non cochée dont tous les bloquants so
 | ✓ | 9 | **D01** Accueil : dépenses du mois | **Jalon B : l'écran principal de la maquette.** | F02, M02, P01 |
 | ✓ | 10 | **A01** Écran Comptes et gestion des comptes | Plusieurs comptes. | F02, M01 |
 | ✓ | 11 | **A02** Paiements programmés : liste, ajout, échéances | Les factures et virements récurrents. | A01, S02 |
-|   | 11b | **A03** Saisie des montants et composants partagés (dette de A01) | Robustesse des saisies avant les écrans suivants. | A01 |
+| ✓ | 11b | **A03** Saisie des montants et composants partagés (dette de A01) | Robustesse des saisies avant les écrans suivants. | A01 |
 |   | 12 | **S04** Modifier ou supprimer une opération | Corriger une saisie. | D01, S02 |
 
 ## Phase 4 : prévisions avancées et statistiques

@@ -764,6 +764,18 @@ abstract class AppLocalizations {
   /// **'4 derniers chiffres'**
   String get accountDigitsLabel;
 
+  /// No description provided for @euroSuffix.
+  ///
+  /// In fr, this message translates to:
+  /// **'€'**
+  String get euroSuffix;
+
+  /// No description provided for @invalidAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant invalide'**
+  String get invalidAmount;
+
   /// No description provided for @currentBalanceLabel.
   ///
   /// In fr, this message translates to:

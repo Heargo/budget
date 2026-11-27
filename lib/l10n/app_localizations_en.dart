@@ -381,6 +381,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountDigitsLabel => 'Last 4 digits';
 
   @override
+  String get euroSuffix => '€';
+
+  @override
+  String get invalidAmount => 'Invalid amount';
+
+  @override
   String get currentBalanceLabel => 'Current balance';
 
   @override

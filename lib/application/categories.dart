@@ -8,18 +8,11 @@ import 'providers.dart';
 
 const _uuid = Uuid();
 
-/// Euros with up to two decimals, comma or dot ("150", "150,5", "150.50").
-final _budgetPattern = RegExp(r'^(\d+)(?:[.,](\d{1,2}))?$');
-
 /// Cents of a free-typed euro amount ("150,5", "150.5"); null when empty or
 /// not a positive number.
 int? parseBudgetCents(String? input) {
-  final match = _budgetPattern.firstMatch((input ?? '').trim());
-  if (match == null) return null;
-  final euros = int.parse(match.group(1)!);
-  final cents = int.parse((match.group(2) ?? '0').padRight(2, '0'));
-  final total = euros * 100 + cents;
-  return total > 0 ? total : null;
+  final cents = parseEuroCents(input ?? '');
+  return cents != null && cents > 0 ? cents : null;
 }
 
 /// Creates a category and returns it. [monthlyBudget] is the raw input

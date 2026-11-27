@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../domain/budget_error.dart';
 import '../domain/model/account.dart';
 import '../domain/model/color_ref.dart';
 import '../domain/money.dart';
@@ -9,18 +10,10 @@ import 'providers.dart';
 
 const _uuid = Uuid();
 
-final _balancePattern = RegExp(r'^(-)?(\d+)(?:[.,](\d{1,2}))?$');
-
 /// Cents of a free-typed euro balance ("500", "-12,5"); null when invalid.
 /// Unlike a budget, it may be zero or negative.
-int? parseBalanceCents(String? input) {
-  final match = _balancePattern.firstMatch((input ?? '').trim());
-  if (match == null) return null;
-  final cents =
-      int.parse(match.group(2)!) * 100 +
-      int.parse((match.group(3) ?? '0').padRight(2, '0'));
-  return match.group(1) == null ? cents : -cents;
-}
+int? parseBalanceCents(String? input) =>
+    parseEuroCents(input ?? '', allowNegative: true);
 
 /// Creates an account whose opening balance is its [currentBalance] (a new
 /// account has no transactions) and returns it.
@@ -59,22 +52,23 @@ Future<void> updateAccount(
   required Money currentBalance,
 }) async {
   final repository = ref.read(accountRepositoryProvider);
-  final existing = (await repository.watchAll().first).firstWhere(
-    (a) => a.id == id,
-  );
-  final present = await repository.watchBalance(id).first;
-  await repository.update(
-    Account(
-      id: id,
-      name: name?.trim() ?? existing.name,
-      shortName: shortName?.trim() ?? existing.shortName,
-      number: number?.trim() ?? existing.number,
-      kind: kind ?? existing.kind,
-      colorRef: colorRef ?? existing.colorRef,
-      openingBalance: existing.openingBalance + (currentBalance - present),
-      bankAccountUid: existing.bankAccountUid,
-    ),
-  );
+  await repository.inTransaction(() async {
+    final existing = await repository.getById(id);
+    if (existing == null) throw AccountNotFound(id);
+    final present = await repository.watchBalance(id).first;
+    await repository.update(
+      Account(
+        id: id,
+        name: name?.trim() ?? existing.name,
+        shortName: shortName?.trim() ?? existing.shortName,
+        number: number?.trim() ?? existing.number,
+        kind: kind ?? existing.kind,
+        colorRef: colorRef ?? existing.colorRef,
+        openingBalance: existing.openingBalance + (currentBalance - present),
+        bankAccountUid: existing.bankAccountUid,
+      ),
+    );
+  });
 }
 
 /// Sum of the balances of all accounts; null until they are all loaded.

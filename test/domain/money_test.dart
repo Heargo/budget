@@ -67,4 +67,76 @@ void main() {
       );
     });
   });
+
+  group('parseEuroCents', () {
+    test('parses whole and decimal amounts with comma or point', () {
+      expect(parseEuroCents('12'), 1200);
+      expect(parseEuroCents('12,5'), 1250);
+      expect(parseEuroCents('12.50'), 1250);
+      expect(parseEuroCents('0,05'), 5);
+      expect(parseEuroCents('0'), 0);
+      expect(parseEuroCents('1234,56'), 123456);
+    });
+
+    test('rejects a negative amount unless allowed', () {
+      expect(parseEuroCents('-12,5'), isNull);
+      expect(parseEuroCents('-12,5', allowNegative: true), -1250);
+      expect(parseEuroCents('-12', allowNegative: true), -1200);
+      expect(parseEuroCents('12,5', allowNegative: true), 1250);
+    });
+
+    test('rejects empty, plus sign and malformed input', () {
+      for (final input in ['', '+5', 'abc', ',', '.', '-', '12,', '1,2,3']) {
+        expect(
+          parseEuroCents(input, allowNegative: true),
+          isNull,
+          reason: input,
+        );
+      }
+    });
+
+    test('rejects more than two decimals', () {
+      expect(parseEuroCents('1,234'), isNull);
+      expect(parseEuroCents('0.001'), isNull);
+    });
+
+    test('rejects exponent notation, Infinity and NaN', () {
+      for (final input in ['1e3', '1E3', '1e-2', 'Infinity', 'NaN']) {
+        expect(parseEuroCents(input), isNull, reason: input);
+      }
+    });
+
+    test('rejects inner spaces and the euro symbol', () {
+      for (final input in ['1 000', '12 €', '12€', '€12', '12 ,5', '- 5']) {
+        expect(
+          parseEuroCents(input, allowNegative: true),
+          isNull,
+          reason: input,
+        );
+      }
+    });
+
+    test('has no double precision loss on large amounts', () {
+      expect(parseEuroCents('90071992547409,93'), 9007199254740993);
+    });
+  });
+
+  group('formatEuroInput', () {
+    test('formats cents with a comma and two decimals', () {
+      expect(formatEuroInput(1250), '12,50');
+      expect(formatEuroInput(0), '0,00');
+      expect(formatEuroInput(5), '0,05');
+    });
+
+    test('keeps a plain minus and no thousands separator', () {
+      expect(formatEuroInput(-1250), '-12,50');
+      expect(formatEuroInput(123456), '1234,56');
+    });
+
+    test('round-trips through parseEuroCents', () {
+      for (final c in [0, 5, -5, 1250, -1250, 123456]) {
+        expect(parseEuroCents(formatEuroInput(c), allowNegative: true), c);
+      }
+    });
+  });
 }

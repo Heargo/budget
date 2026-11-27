@@ -196,6 +196,8 @@
   "editAccountTitle": "Modifier le compte",
   "shortNameLabel": "Nom court",
   "accountDigitsLabel": "4 derniers chiffres",
+  "euroSuffix": "€",
+  "invalidAmount": "Montant invalide",
   "currentBalanceLabel": "Solde actuel",
   "accountKindCurrent": "Courant",
   "accountKindJoint": "Joint",

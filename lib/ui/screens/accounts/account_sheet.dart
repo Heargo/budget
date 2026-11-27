@@ -9,7 +9,10 @@ import '../../../domain/money.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/bottom_sheet_scaffold.dart';
-import '../add/new_category_sheet.dart';
+import '../../widgets/color_row.dart';
+import '../../widgets/custom_color_dialog.dart';
+import '../../widgets/field_decoration.dart';
+import '../../widgets/segmented_toggle.dart';
 
 /// Opens the account form: empty to add, prefilled with [account] and its
 /// [balance] to edit.
@@ -41,14 +44,13 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
   );
   late final _number = TextEditingController(text: widget.account?.number);
   late final _balance = TextEditingController(
-    text: widget.balance == null
-        ? ''
-        : (widget.balance!.cents / 100).toStringAsFixed(2).replaceAll('.', ','),
+    text: widget.balance == null ? '' : formatEuroInput(widget.balance!.cents),
   );
   late AccountKind _kind = widget.account?.kind ?? AccountKind.current;
   late ColorRef _color = widget.account?.colorRef ?? const ColorRef.palette(0);
   late int? _customArgb = widget.account?.colorRef.argb;
   bool _nameMissing = false;
+  bool _balanceInvalid = false;
   bool _saving = false;
 
   @override
@@ -78,10 +80,18 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
       setState(() => _nameMissing = true);
       return;
     }
+    final balanceText = _balance.text.trim();
+    final balanceCents = balanceText.isEmpty
+        ? 0
+        : parseBalanceCents(balanceText);
+    if (balanceCents == null) {
+      setState(() => _balanceInvalid = true);
+      return;
+    }
     _saving = true;
     final navigator = Navigator.of(context);
     final ref = this.ref.read(useCaseRefProvider);
-    final cents = Money(parseBalanceCents(_balance.text) ?? 0);
+    final cents = Money(balanceCents);
     final shortName = _shortName.text.trim().isEmpty
         ? _name.text
         : _shortName.text;
@@ -155,7 +165,7 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
               decoration: fieldDecoration(p, l10n.shortNameLabel),
             ),
             const SizedBox(height: 16),
-            TypeSegment(
+            SegmentedToggle(
               labels: [
                 l10n.accountKindCurrent,
                 l10n.accountKindJoint,
@@ -192,10 +202,13 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
                 decimal: true,
                 signed: true,
               ),
-              decoration: fieldDecoration(
-                p,
-                l10n.currentBalanceLabel,
-              ).copyWith(suffixText: '€'),
+              onChanged: (_) {
+                if (_balanceInvalid) setState(() => _balanceInvalid = false);
+              },
+              decoration: fieldDecoration(p, l10n.currentBalanceLabel).copyWith(
+                suffixText: l10n.euroSuffix,
+                errorText: _balanceInvalid ? l10n.invalidAmount : null,
+              ),
             ),
             const SizedBox(height: 20),
             SizedBox(

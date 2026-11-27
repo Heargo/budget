@@ -149,4 +149,45 @@ void main() {
     ))!.length;
     expect(txAfter, txBefore);
   });
+
+  testWidgets('an invalid balance "abc" shows Montant invalide and writes '
+      'nothing', (tester) async {
+    final db = await pumpApp(tester);
+    final before = (await tester.runAsync(() => db.select(db.accounts).get()))!;
+    final openingBefore = before
+        .singleWhere((a) => a.id == DemoData.savingsAccountId)
+        .openingBalance;
+    await _openAccounts(tester);
+    await tester.longPress(find.text('Livret A'));
+    await tester.pumpAndSettle();
+
+    await _type(tester, 'Solde actuel', 'abc');
+    await _tap(tester, find.text('Enregistrer'));
+    await _settle(tester);
+
+    expect(find.text('Montant invalide'), findsOneWidget);
+    expect(find.text('Enregistrer'), findsOneWidget);
+    final rows = (await tester.runAsync(() => db.select(db.accounts).get()))!;
+    expect(rows, hasLength(3));
+    final livret = rows.singleWhere((a) => a.id == DemoData.savingsAccountId);
+    expect(livret.openingBalance, openingBefore);
+  });
+
+  testWidgets('an invalid balance does not create a new account', (
+    tester,
+  ) async {
+    final db = await pumpApp(tester);
+    await _openAccounts(tester);
+    await _tap(tester, find.text('Ajouter un compte'));
+    await _type(tester, 'Nom', 'Livret jeune');
+    await _type(tester, 'Nom court', 'Jeune');
+    await _type(tester, 'Solde actuel', 'abc');
+
+    await _tap(tester, find.text('Enregistrer'));
+    await _settle(tester);
+
+    expect(find.text('Montant invalide'), findsOneWidget);
+    final rows = (await tester.runAsync(() => db.select(db.accounts).get()))!;
+    expect(rows, hasLength(3));
+  });
 }
