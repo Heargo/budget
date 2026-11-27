@@ -506,7 +506,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get statsTabEvolution => 'Trend';
+  String get statsTabEvolution => 'Evolution';
 
   @override
   String get statsCumulativeTitle => 'Cumulative spending';
@@ -572,4 +572,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String statsSeasonHabitToggle(String habit) {
     return 'Count $habit in the forecast';
   }
+
+  @override
+  String get statsTabTrend => 'Trend';
+
+  @override
+  String get statsTrendTitle => 'Last 6 months';
+
+  @override
+  String get statsTrendBudget => 'Budget';
+
+  @override
+  String get statsTrendForecastTitle => 'How is the forecast calculated?';
+
+  @override
+  String get statsTrendForecastBody =>
+      'The forecast starts from what you have already spent this month, adds your remaining scheduled payments and an estimate of variable spending based on your habits and the season.';
 }

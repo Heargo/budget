@@ -562,4 +562,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String statsSeasonHabitToggle(String habit) {
     return 'Compter $habit dans la prévision';
   }
+
+  @override
+  String get statsTabTrend => 'Tendance';
+
+  @override
+  String get statsTrendTitle => '6 derniers mois';
+
+  @override
+  String get statsTrendBudget => 'Budget';
+
+  @override
+  String get statsTrendForecastTitle => 'Comment est calculée la prévision ?';
+
+  @override
+  String get statsTrendForecastBody =>
+      'La prévision part de ce que tu as déjà dépensé ce mois-ci, y ajoute tes paiements programmés restants et une estimation des dépenses variables selon tes habitudes et la saison.';
 }

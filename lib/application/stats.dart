@@ -2,11 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/forecast/account_filter.dart';
 import '../domain/forecast/seasonality.dart';
+import '../domain/model/category.dart';
 import '../domain/model/transaction.dart';
 import '../domain/money.dart';
 import '../domain/stats/category_breakdown.dart';
 import '../domain/stats/cumulative_series.dart';
 import '../domain/stats/daily_spending.dart';
+import '../domain/stats/monthly_trend.dart';
 import '../domain/stats/spending_comparison.dart';
 import 'entry.dart';
 import 'forecast.dart';
@@ -148,5 +150,48 @@ final seasonProvider = FutureProvider.family<Season, AccountFilter>((
         ),
       ),
     forecast: forecast.total,
+  );
+});
+
+/// What the statistics "Trend" tab shows: the last 6 months and the budget.
+class Trend {
+  const Trend({required this.months, required this.budget});
+
+  final List<MonthTrend> months;
+
+  /// Sum of the monthly budgets of the expense categories.
+  final Money budget;
+}
+
+final trendProvider = FutureProvider.family<Trend, AccountFilter>((
+  ref,
+  filter,
+) async {
+  final now = ref.watch(clockProvider).now();
+  final today = DateTime(now.year, now.month, now.day);
+  final transactionsNow = ref.watch(transactionsProvider);
+  final categoriesNow = ref.watch(categoriesProvider);
+  final (forecast, all, categories) = await (
+    ref.watch(monthForecastProvider(filter).future),
+    valueOrFirst(
+      transactionsNow,
+      ref.read(transactionRepositoryProvider).watchAll,
+    ),
+    valueOrFirst(categoriesNow, ref.read(categoryRepositoryProvider).watchAll),
+  ).wait;
+  return Trend(
+    months: monthlyTrend(
+      [
+        for (final t in all)
+          if (filter.matches(t.accountId)) t,
+      ],
+      today,
+      forecast: forecast.total,
+    ),
+    budget: Money(
+      categories
+          .where((c) => c.type == CategoryType.expense && !c.archived)
+          .fold(0, (sum, c) => sum + (c.monthlyBudget?.cents ?? 0)),
+    ),
   );
 });

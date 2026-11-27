@@ -8,8 +8,9 @@ import '../../widgets/segmented_toggle.dart';
 import 'categories_tab.dart';
 import 'evolution_tab.dart';
 import 'season_tab.dart';
+import 'trend_tab.dart';
 
-/// The statistics tab: "Evolution", "Categories" and "Season" tabs.
+/// The statistics tab: "Evolution", "Categories", "Season" and "Trend" tabs.
 class StatsScreen extends ConsumerWidget {
   const StatsScreen({super.key});
 
@@ -36,6 +37,7 @@ class StatsScreen extends ConsumerWidget {
               l10n.statsTabEvolution,
               l10n.statsTabCategories,
               l10n.statsTabSeason,
+              l10n.statsTabTrend,
             ],
             selected: tab.index,
             onSelect: (i) =>
@@ -46,6 +48,7 @@ class StatsScreen extends ConsumerWidget {
             StatsTab.evolution => const EvolutionTab(),
             StatsTab.categories => const CategoriesTab(),
             StatsTab.season => const SeasonTab(),
+            StatsTab.trend => const TrendTab(),
           },
         ],
       ),

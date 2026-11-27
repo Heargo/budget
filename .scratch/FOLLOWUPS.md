@@ -17,6 +17,7 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - [ ] **P02** Pas de test unitaire du cas `categoryId == null` de `upcomingHabitOccurrences` (habitude groupée par libellé).
 - [ ] **T03** L'ordre des habitudes (mois courant d'abord) n'est vérifié nulle part (`lib/application/stats.dart`, `seasonProvider`).
 - [ ] **P03** Le test widget de la carte « Solde prévu » sur la démo de base ne vérifie aucune valeur de tuile.
+- [ ] **T04** Le test widget de l'onglet Tendance ne vérifie que la présence des barres : ni leur hauteur, ni la part prévue, ni la somme du budget. Une inversion réel/prévu passerait au vert (`test/ui/screens/stats/trend_test.dart`).
 
 ## Produit et spec
 
@@ -29,6 +30,8 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - [ ] **T01** Formatage du pourcentage signé (signe, « – » en dur, « % ») dans `lib/ui/screens/stats/evolution_tab.dart` ; mettre « – » dans l'ARB.
 - [ ] **T02** Reste du budget (`budget - spent`) et signe de l'écart calculés dans `lib/ui/screens/stats/categories_tab.dart`.
 - [ ] **T03** Tri des habitudes et mois suivant (`% 12 + 1`) dans `seasonProvider`.
+- [ ] **T04** Budget mensuel = somme des budgets des catégories de dépense non archivées : règle métier dans `lib/application/stats.dart` (~l. 190), à déplacer dans `lib/domain/stats/` avec un test.
+- [ ] **T04** La ligne de budget de l'onglet Tendance est dessinée même quand le budget vaut 0 : la masquer (`lib/ui/screens/stats/trend_tab.dart`).
 - [ ] **S04** Signe du montant passé en chaîne `'−'` / `'+'` dans `_displayAmount` (`add_screen.dart`) : enum ou booléen.
 
 ## Duplication et lisibilité

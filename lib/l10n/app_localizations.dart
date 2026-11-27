@@ -1087,6 +1087,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Compter {habit} dans la prévision'**
   String statsSeasonHabitToggle(String habit);
+
+  /// No description provided for @statsTabTrend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tendance'**
+  String get statsTabTrend;
+
+  /// No description provided for @statsTrendTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'6 derniers mois'**
+  String get statsTrendTitle;
+
+  /// No description provided for @statsTrendBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget'**
+  String get statsTrendBudget;
+
+  /// No description provided for @statsTrendForecastTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment est calculée la prévision ?'**
+  String get statsTrendForecastTitle;
+
+  /// No description provided for @statsTrendForecastBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'La prévision part de ce que tu as déjà dépensé ce mois-ci, y ajoute tes paiements programmés restants et une estimation des dépenses variables selon tes habitudes et la saison.'**
+  String get statsTrendForecastBody;
 }
 
 class _AppLocalizationsDelegate

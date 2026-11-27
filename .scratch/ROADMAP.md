@@ -52,7 +52,7 @@ Les retours de review facultatifs laissés de côté sont regroupés dans `.scra
 | ✓ | 15 | **T01** Statistiques : écran et onglet Évolution | | P02, D01 |
 | ✓ | 16 | **T02** Statistiques : onglet Catégories | | T01 |
 | ✓ | 17 | **T03** Statistiques : onglet Saison | | T01 |
-|   | 18 | **T04** Statistiques : onglet Tendance | | T01 |
+| ✓ | 18 | **T04** Statistiques : onglet Tendance | | T01 |
 
 ## Phase 5 : réglages
 

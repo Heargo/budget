@@ -345,5 +345,10 @@
   "statsSeasonYear": "{year} : {amount}",
   "@statsSeasonYear": {"placeholders": {"year": {"type": "String"}, "amount": {"type": "String"}}},
   "statsSeasonHabitToggle": "Compter {habit} dans la prévision",
-  "@statsSeasonHabitToggle": {"placeholders": {"habit": {"type": "String"}}}
+  "@statsSeasonHabitToggle": {"placeholders": {"habit": {"type": "String"}}},
+  "statsTabTrend": "Tendance",
+  "statsTrendTitle": "6 derniers mois",
+  "statsTrendBudget": "Budget",
+  "statsTrendForecastTitle": "Comment est calculée la prévision ?",
+  "statsTrendForecastBody": "La prévision part de ce que tu as déjà dépensé ce mois-ci, y ajoute tes paiements programmés restants et une estimation des dépenses variables selon tes habitudes et la saison."
 }

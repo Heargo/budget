@@ -297,7 +297,7 @@
       }
     }
   },
-  "statsTabEvolution": "Trend",
+  "statsTabEvolution": "Evolution",
   "statsCumulativeTitle": "Cumulative spending",
   "statsForecastLegend": "Forecast",
   "statsVsAverage": "vs 3-month average",
@@ -345,5 +345,10 @@
   "statsSeasonYear": "{year}: {amount}",
   "@statsSeasonYear": {"placeholders": {"year": {"type": "String"}, "amount": {"type": "String"}}},
   "statsSeasonHabitToggle": "Count {habit} in the forecast",
-  "@statsSeasonHabitToggle": {"placeholders": {"habit": {"type": "String"}}}
+  "@statsSeasonHabitToggle": {"placeholders": {"habit": {"type": "String"}}},
+  "statsTabTrend": "Trend",
+  "statsTrendTitle": "Last 6 months",
+  "statsTrendBudget": "Budget",
+  "statsTrendForecastTitle": "How is the forecast calculated?",
+  "statsTrendForecastBody": "The forecast starts from what you have already spent this month, adds your remaining scheduled payments and an estimate of variable spending based on your habits and the season."
 }
