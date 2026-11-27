@@ -10,7 +10,7 @@ Spec: `../spec.md`
 ## À faire
 
 - Outillage sans sudo : JDK 17 (Temurin) et Android SDK (cmdline-tools, platform-tools, build-tools, plateforme de la `compileSdk`) dans `~/.local/share/`, `flutter config --android-sdk`, licences acceptées ; documenté dans `docs/dev/rules.md` (Commandes).
-- `applicationId` `dev.budget.app`, nom « Budget », icône (dérivée de la maquette, `flutter_launcher_icons`), `minSdk` 26.
+- `applicationId` `dev.budget.app`, nom « Budget », icône (dérivée de la maquette, `flutter_launcher_icons`), `minSdk` 30 (Keystore lié à l'empreinte ou au code, ADR 0004).
 - Signature release : `android/key.properties` + keystore hors dépôt (gitignorés), `just apk` produit `build/app/outputs/flutter-apk/app-release.apk` ; sans `key.properties`, signature debug avec un avertissement.
 - `--obfuscate --split-debug-info=build/symbols`.
 

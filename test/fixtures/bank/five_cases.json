@@ -1,0 +1,8 @@
+[
+  {"reference": "bak-1", "accountId": "acc-current", "bookingDate": "2026-11-27", "amount": -420, "rawLabel": "CB BOULANGERIE 27/11"},
+  {"reference": "sncf-1", "accountId": "acc-current", "bookingDate": "2026-11-26", "amount": -6700, "rawLabel": "CB SNCF CONNECT 26/11"},
+  {"reference": "sumup-1", "accountId": "acc-current", "bookingDate": "2026-11-25", "amount": -5400, "rawLabel": "CB SUMUP *LE PETIT BIS 25/11"},
+  {"reference": "pp-1", "accountId": "acc-current", "bookingDate": "2026-11-24", "amount": -1099, "rawLabel": "CB PAYPAL *SPOTIFY 24/11"},
+  {"reference": "vir-out", "accountId": "acc-current", "bookingDate": "2026-11-26", "amount": -30000, "rawLabel": "VIR SEPA VERS LIVRET A"},
+  {"reference": "vir-in", "accountId": "acc-savings", "bookingDate": "2026-11-26", "amount": 30000, "rawLabel": "VIR SEPA DE COMPTE COURANT"}
+]

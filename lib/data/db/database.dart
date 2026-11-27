@@ -95,8 +95,70 @@ class AnnualHabits extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
+/// Transactions fetched from the bank; [status] is `pending`, `done` or
+/// `ignored`. The reference is unique per account.
+@DataClassName('BankTransactionRow')
+class BankTransactions extends Table {
+  TextColumn get id => text()();
+  TextColumn get accountId => text().references(Accounts, #id)();
+  TextColumn get reference => text()();
+  DateTimeColumn get bookingDate => dateTime()();
+  IntColumn get amount => integer()();
+  TextColumn get rawLabel => text()();
+  TextColumn get status => text().withDefault(const Constant('pending'))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+    {accountId, reference},
+  ];
+}
+
+/// Reconciliation items: `open` until the user decides, then `resolved`.
+@DataClassName('ReconciliationItemRow')
+class ReconciliationItems extends Table {
+  TextColumn get key => text()();
+  TextColumn get kind => text()();
+  TextColumn get bankId => text().nullable()();
+  TextColumn get bankId2 => text().nullable()();
+  TextColumn get manualId => text().nullable()();
+
+  /// Comma-separated ids of the candidate entries.
+  TextColumn get candidateIds => text().nullable()();
+  TextColumn get suggestedCategoryId => text().nullable()();
+  TextColumn get status => text()();
+  TextColumn get decision => text().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}
+
+@DataClassName('LearnedRuleRow')
+class LearnedRules extends Table {
+  TextColumn get pattern => text()();
+  TextColumn get categoryId => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {pattern};
+}
+
+@DataClassName('SyncStateRow')
+class SyncState extends Table {
+  TextColumn get key => text()();
+  TextColumn get value => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}
+
 @DriftDatabase(
   tables: [
+    BankTransactions,
+    ReconciliationItems,
+    LearnedRules,
+    SyncState,
     Accounts,
     Categories,
     Transactions,
@@ -112,7 +174,7 @@ class AppDatabase extends _$AppDatabase {
     : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -127,6 +189,12 @@ class AppDatabase extends _$AppDatabase {
         await m.addColumn(scheduledPayments, scheduledPayments.anchorDate);
       }
       if (from < 4) await m.createTable(annualHabits);
+      if (from < 5) {
+        await m.createTable(bankTransactions);
+        await m.createTable(reconciliationItems);
+        await m.createTable(learnedRules);
+        await m.createTable(syncState);
+      }
     },
   );
 }

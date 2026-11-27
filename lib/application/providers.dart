@@ -1,14 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/banking/fake_bank_source.dart';
 import '../data/db/database.dart';
 import '../data/repositories/drift_account_repository.dart';
 import '../data/repositories/drift_annual_habit_repository.dart';
+import '../data/repositories/drift_bank_sync_repository.dart';
 import '../data/repositories/drift_category_repository.dart';
 import '../data/repositories/drift_scheduled_payment_repository.dart';
 import '../data/repositories/drift_settings_repository.dart';
 import '../data/repositories/drift_transaction_repository.dart';
 import '../domain/account_repository.dart';
 import '../domain/annual_habit_repository.dart';
+import '../domain/bank_source.dart';
+import '../domain/bank_sync_repository.dart';
 import '../domain/category_repository.dart';
 import '../domain/clock.dart';
 import '../domain/scheduled_payment_repository.dart';
@@ -45,3 +49,11 @@ final scheduledPaymentRepositoryProvider = Provider<ScheduledPaymentRepository>(
 final annualHabitRepositoryProvider = Provider<AnnualHabitRepository>(
   (ref) => DriftAnnualHabitRepository(ref.watch(databaseProvider)),
 );
+
+final bankSyncRepositoryProvider = Provider<BankSyncRepository>(
+  (ref) => DriftBankSyncRepository(ref.watch(databaseProvider)),
+);
+
+/// The bank behind the sync. Until the Enable Banking client exists, an empty
+/// in-memory source; overridden in tests.
+final bankSourceProvider = Provider<BankSource>((ref) => FakeBankSource());

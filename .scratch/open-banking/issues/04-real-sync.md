@@ -11,6 +11,7 @@ Spec: `../spec.md`, ADR 0005
 
 - `EnableBankingSource implements BankSource` ; `runSync` l'utilise pour les comptes associés (la `FakeBankSource` reste pour la démo et les tests).
 - Le solde bancaire (`getBalances`, type `CLBD` ou `ITAV`) recale le solde du compte de l'app : l'écart éventuel est signalé dans la régularisation (« Écart de solde »), pas corrigé en silence.
+- `AuthDenied` à la signature → la synchro s'arrête sans rien écrire.
 - Accès expiré → la synchro s'arrête proprement et la carte Accès bancaire demande un renouvellement.
 
 ## Critères d'acceptation

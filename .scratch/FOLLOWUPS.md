@@ -6,6 +6,12 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 
 ## Correction ou robustesse
 
+- [ ] **Z02** Migrations non testées : `test/data/migration_test.dart` couvre v1→v2 et v2→v3 seulement ; manquent v3→v4 (P02, `annual_habits`) et v4→v5 (Z02, tables de synchro). Les règles demandent des migrations testées (tables présentes, lignes conservées).
+- [ ] **Z02** `replaceOpenItems` écrit par `insertOnConflictUpdate` : une clé déjà résolue régénérée repasserait `open` et perdrait sa décision. Aujourd'hui l'état sous-jacent l'empêche ; passer à `insertOrIgnore` pour les clés résolues (`lib/data/repositories/drift_bank_sync_repository.dart`).
+- [ ] **Z02** `resolveItem` n'a pas de garde sur un item déjà fermé : un double appel `add` / `linkAsTransfer` / `separate` crée des doublons (`lib/application/sync.dart`).
+- [ ] **Z02** `linkAndLearn` sur une saisie sans catégorie ne crée pas de règle, sans le signaler.
+- [ ] **Z02** Première synchro sur 30 jours : valeur choisie au green, à confirmer.
+
 - [ ] **S04** `updateTransaction` sur une opération `bank`/`matched` ne verrouille que montant et date : `accountId`, `source`, `transferId`, `bankReference` restent modifiables par un appelant. Repartir de `existing.copyWith(categoryId, label)` ou refuser ces changements (`lib/application/entry.dart`).
 - [ ] **S04** Bouton Supprimer de l'écran Modifier : pas de garde contre le double appui ni de gestion d'erreur (Enregistrer en a une) (`lib/ui/screens/add/add_screen.dart`, `_delete`).
 - [ ] **S04** Virement en édition : tant que l'autre mouvement n'est pas chargé, « Vers » retombe sur le premier autre compte ; le message `transferNeedsTwoAccounts` ne s'affiche presque jamais (visuel).

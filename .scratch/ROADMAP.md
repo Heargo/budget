@@ -66,7 +66,7 @@ Les retours de review facultatifs laissés de côté sont regroupés dans `.scra
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
 | ✓ | 21 | **Z01** Moteur de rapprochement | Le risque fonctionnel de la synchro, testé sans banque. | M01 |
-|   | 22 | **Z02** Synchro : import, déduplication, décisions | | Z01 |
+| ✓ | 22 | **Z02** Synchro : import, déduplication, décisions | | Z01 |
 |   | 23 | **Z03** Écran Régularisation | **Jalon D : toute l'app de la maquette, banque simulée.** | Z02, F02 |
 
 ## Phase 7 : Android
@@ -79,8 +79,8 @@ Les retours de review facultatifs laissés de côté sont regroupés dans `.scra
 
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
-|   | 25 | **B01** Stockage sécurisé des secrets | Rien ne part vers la banque sans ça. | X01, R01 |
+|   | 25 | **B01** Clé Keystore et configuration de l'accès | Rien ne part vers la banque sans ça. | X01, R01 |
 |   | 26 | **B02** Client Enable Banking | | B01 |
 |   | 27 | **B03** Connexion d'une banque | | B02 |
 |   | 28 | **B04** Synchro avec Enable Banking | **Jalon E : synchro réelle.** | B03, Z02 |
-|   | 29 | **B05** Synchro quotidienne et au lancement | | B04 |
+|   | 29 | **B05** Synchro au lancement | | B04 |
