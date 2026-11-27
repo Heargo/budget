@@ -1,0 +1,2 @@
+# Un test widget rouge sur un écran attend sinon le timeout par défaut (10 min).
+timeout: 60s
