@@ -1,25 +1,31 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../application/entry.dart';
+
 import '../l10n/app_localizations.dart';
-import 'screens/add_screen.dart';
+import 'screens/add/add_screen.dart';
 import 'screens/placeholder_screen.dart';
 import 'theme/palettes.dart';
 
 enum _Tab { home, stats, accounts, sync }
 
 /// Main screen: the current tab plus the floating black navigation bar.
-class Shell extends StatefulWidget {
+class Shell extends ConsumerStatefulWidget {
   const Shell({super.key});
 
   @override
-  State<Shell> createState() => _ShellState();
+  ConsumerState<Shell> createState() => _ShellState();
 }
 
-class _ShellState extends State<Shell> {
+class _ShellState extends ConsumerState<Shell> {
   _Tab _tab = _Tab.home;
 
   @override
   Widget build(BuildContext context) {
+    // Warm the entry screen's data so it opens already filled.
+    ref.watch(accountsProvider);
+    ref.watch(categoriesProvider);
     final l10n = AppLocalizations.of(context);
     final body = switch (_tab) {
       _Tab.home => PlaceholderScreen(title: l10n.monthSpendingTitle),

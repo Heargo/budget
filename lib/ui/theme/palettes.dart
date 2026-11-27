@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../domain/model/color_ref.dart';
 import '../../domain/palette_id.dart';
 
 export '../../domain/palette_id.dart';
@@ -26,6 +27,13 @@ class Palette extends ThemeExtension<Palette> {
   final Color accent;
   final Color soft;
   final List<Color> categoryColors;
+
+  /// The colour a [ColorRef] designates in this palette.
+  Color resolve(ColorRef ref) {
+    final custom = ref.argb;
+    if (custom != null) return Color(custom);
+    return categoryColors[ref.paletteIndex! % categoryColors.length];
+  }
 
   // Shared by every palette.
   Color get ink => const Color(0xFF141416);

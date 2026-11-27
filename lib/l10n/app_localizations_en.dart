@@ -44,4 +44,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get closeTooltip => 'Close';
+
+  @override
+  String get segmentExpense => 'Expense';
+
+  @override
+  String get segmentIncome => 'Income';
+
+  @override
+  String get segmentTransfer => 'Transfer';
+
+  @override
+  String get todayHint => 'Today · manual entry, matched at next sync';
+
+  @override
+  String get categoryOfExpense => 'Expense category';
+
+  @override
+  String get categoryOfIncome => 'Income category';
+
+  @override
+  String get newCategoryButton => '+ New';
+
+  @override
+  String get optionAccount => 'Account';
+
+  @override
+  String get optionFrom => 'From';
+
+  @override
+  String get optionTo => 'To';
+
+  @override
+  String get optionRepeat => 'Repeat';
+
+  @override
+  String get repeatOnce => 'Only once';
+
+  @override
+  String get saveButton => 'Save';
+
+  @override
+  String get chooseAccountTitle => 'Choose an account';
+
+  @override
+  String get amountRequired => 'Enter an amount';
+
+  @override
+  String get transactionSaved => 'Transaction saved';
+
+  @override
+  String get transferLabel => 'Transfer';
+
+  @override
+  String get deleteKeyTooltip => 'Delete';
+
+  @override
+  String accountNumberMask(String number) {
+    return '•• $number';
+  }
 }

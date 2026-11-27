@@ -11,5 +11,31 @@
   "accountsTitle": "My accounts",
   "syncTitle": "Reconciliation",
   "newTransactionTitle": "New transaction",
-  "closeTooltip": "Close"
+  "closeTooltip": "Close",
+  "segmentExpense": "Expense",
+  "segmentIncome": "Income",
+  "segmentTransfer": "Transfer",
+  "todayHint": "Today · manual entry, matched at next sync",
+  "categoryOfExpense": "Expense category",
+  "categoryOfIncome": "Income category",
+  "newCategoryButton": "+ New",
+  "optionAccount": "Account",
+  "optionFrom": "From",
+  "optionTo": "To",
+  "optionRepeat": "Repeat",
+  "repeatOnce": "Only once",
+  "saveButton": "Save",
+  "chooseAccountTitle": "Choose an account",
+  "amountRequired": "Enter an amount",
+  "transactionSaved": "Transaction saved",
+  "transferLabel": "Transfer",
+  "deleteKeyTooltip": "Delete",
+  "accountNumberMask": "•• {number}",
+  "@accountNumberMask": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  }
 }

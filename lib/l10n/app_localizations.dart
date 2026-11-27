@@ -169,6 +169,120 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Fermer'**
   String get closeTooltip;
+
+  /// No description provided for @segmentExpense.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépense'**
+  String get segmentExpense;
+
+  /// No description provided for @segmentIncome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenu'**
+  String get segmentIncome;
+
+  /// No description provided for @segmentTransfer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Virement'**
+  String get segmentTransfer;
+
+  /// No description provided for @todayHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui · saisie manuelle, rapprochée à la synchro'**
+  String get todayHint;
+
+  /// No description provided for @categoryOfExpense.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie de dépense'**
+  String get categoryOfExpense;
+
+  /// No description provided for @categoryOfIncome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie de revenu'**
+  String get categoryOfIncome;
+
+  /// No description provided for @newCategoryButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'+ Nouvelle'**
+  String get newCategoryButton;
+
+  /// No description provided for @optionAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte'**
+  String get optionAccount;
+
+  /// No description provided for @optionFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Depuis'**
+  String get optionFrom;
+
+  /// No description provided for @optionTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vers'**
+  String get optionTo;
+
+  /// No description provided for @optionRepeat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répétition'**
+  String get optionRepeat;
+
+  /// No description provided for @repeatOnce.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une seule fois'**
+  String get repeatOnce;
+
+  /// No description provided for @saveButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get saveButton;
+
+  /// No description provided for @chooseAccountTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un compte'**
+  String get chooseAccountTitle;
+
+  /// No description provided for @amountRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez un montant'**
+  String get amountRequired;
+
+  /// No description provided for @transactionSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Opération enregistrée'**
+  String get transactionSaved;
+
+  /// No description provided for @transferLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Virement'**
+  String get transferLabel;
+
+  /// No description provided for @deleteKeyTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer'**
+  String get deleteKeyTooltip;
+
+  /// No description provided for @accountNumberMask.
+  ///
+  /// In fr, this message translates to:
+  /// **'•• {number}'**
+  String accountNumberMask(String number);
 }
 
 class _AppLocalizationsDelegate

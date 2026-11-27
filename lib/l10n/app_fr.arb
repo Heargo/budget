@@ -11,5 +11,31 @@
   "accountsTitle": "Mes comptes",
   "syncTitle": "Régularisation",
   "newTransactionTitle": "Nouvelle opération",
-  "closeTooltip": "Fermer"
+  "closeTooltip": "Fermer",
+  "segmentExpense": "Dépense",
+  "segmentIncome": "Revenu",
+  "segmentTransfer": "Virement",
+  "todayHint": "Aujourd'hui · saisie manuelle, rapprochée à la synchro",
+  "categoryOfExpense": "Catégorie de dépense",
+  "categoryOfIncome": "Catégorie de revenu",
+  "newCategoryButton": "+ Nouvelle",
+  "optionAccount": "Compte",
+  "optionFrom": "Depuis",
+  "optionTo": "Vers",
+  "optionRepeat": "Répétition",
+  "repeatOnce": "Une seule fois",
+  "saveButton": "Enregistrer",
+  "chooseAccountTitle": "Choisir un compte",
+  "amountRequired": "Saisissez un montant",
+  "transactionSaved": "Opération enregistrée",
+  "transferLabel": "Virement",
+  "deleteKeyTooltip": "Effacer",
+  "accountNumberMask": "•• {number}",
+  "@accountNumberMask": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  }
 }
