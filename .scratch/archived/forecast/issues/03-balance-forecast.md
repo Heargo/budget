@@ -18,7 +18,7 @@ Spec: `../spec.md`, ADR 0006
 - [x] Une récurrence hebdomadaire compte chaque semaine de la fenêtre.
 - [x] Interrupteur désactivé : la part variable disparaît.
 - [x] Test widget : sélectionner Livret A change le titre de la carte et la liste.
-- [ ] E2E : Comptes → Compte joint → la carte affiche « Solde prévu · Compte joint ».
+- [x] E2E : Comptes → Compte joint → la carte affiche « Solde prévu · Compte joint ».
 
 ## Baseline
 
@@ -65,3 +65,5 @@ Spec: `../spec.md`, ADR 0006
 - UI : carte « Solde prévu · <compte> » sous les cartes de l'écran Comptes (`balance_forecast_card.dart`, courbe `fl_chart`, axe 27 nov. → 27 déc., tuiles « Dans 30 jours » et « Point bas », interrupteur) ; lignes « Habitude annuelle · vue en … » dans la liste des programmés.
 - Corrections de l'orchestrateur après green (les sections Red/Green ci-dessus sont antérieures) : les tests widget interrupteur et habitude utilisent une base `seedDemoWithHistory` (la démo de base n'a ni moyenne variable ni habitudes) ; clé de ligne d'habitude = `habit.<AnnualHabit.key>` brut (`habit.cat:cat-restaurants@12`), le dépouillement de préfixes du green est retiré.
 - Vérifié : 244 passed (baseline 232), `just lint` propre. E2E écrit mais **non exécuté** (`ninja` absent) : critère E2E non coché.
+
+- Mise à jour (2026-11-27, après réparation de la suite E2E) : l'E2E passe en headless (`just e2e-summary` : 11/11).

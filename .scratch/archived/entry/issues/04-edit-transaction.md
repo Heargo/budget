@@ -18,7 +18,7 @@ Spec: `../spec.md`
 - [x] Modifier le montant d'une saisie manuelle met à jour la base et le total de l'accueil.
 - [x] Une opération rapprochée n'a pas de pavé actif.
 - [x] Supprimer un virement supprime les deux mouvements.
-- [ ] E2E : modifier « Boulangerie » de 4,20 à 5,00.
+- [x] E2E : modifier « Boulangerie » de 4,20 à 5,00.
 
 ## Comments
 
@@ -64,3 +64,5 @@ Verdict : ship. Must fix : aucun. Consider (non traités, pour un ticket ultéri
 - `AddScreen(editing:)` : titre « Modifier l'opération », préremplissage (montant formaté selon la langue), Supprimer + confirmation, pavé inactif et aide pour `bank`/`matched`, Enregistrer désactivé pendant l'écriture. Toucher une opération de l'Accueil l'ouvre. Pavé et grille de catégories extraits (`amount_keypad.dart`, `category_grid.dart`).
 - Test widget EN corrigé par l'orchestrateur : `_openEdit` attendait le titre français en locale `en` (titre désormais paramétrable).
 - Vérifié : `just test-summary` 221 passed (baseline 205), `just lint` propre. E2E écrit mais **non exécuté** : `ninja` absent de la machine, le build Linux échoue pour toute la suite `integration_test/` (critère E2E non coché).
+
+- Mise à jour (2026-11-27, après réparation de la suite E2E) : l'E2E passe en headless (`just e2e-summary` : 11/11).
