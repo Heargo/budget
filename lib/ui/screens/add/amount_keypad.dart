@@ -18,42 +18,33 @@ class AmountKeypad extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
+    // Mockup: 3 columns, 8 px gaps, 46 px tall rounded-rectangle keys.
     Widget key(Widget child, AmountKey k, {String? label}) => Expanded(
-      child: Center(
-        child: Tooltip(
-          message: label ?? '',
-          child: Semantics(
-            button: true,
-            label: label,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
+      child: Tooltip(
+        message: label ?? '',
+        child: Semantics(
+          button: true,
+          label: label,
+          child: Material(
+            color: p.bg,
+            borderRadius: BorderRadius.circular(16),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
               onTap: onKey == null ? null : () => onKey!(k),
-              child: Container(
-                width: 46,
-                height: 46,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(color: p.bg, shape: BoxShape.circle),
-                child: child,
-              ),
+              child: SizedBox(height: 46, child: Center(child: child)),
             ),
           ),
         ),
       ),
     );
-    Widget digit(int n) => key(
-      Text(
-        '$n',
-        style: TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.w600,
-          color: p.ink,
-        ),
-      ),
-      AmountKey.digit(n),
-    );
+    const gap = SizedBox(width: 8);
+    TextStyle keyStyle() =>
+        TextStyle(fontSize: 20, fontWeight: FontWeight.w500, color: p.ink);
+    Widget digit(int n) =>
+        key(Text('$n', style: keyStyle()), AmountKey.digit(n));
     Widget row(List<Widget> keys) => Padding(
-      padding: const EdgeInsets.only(bottom: 6),
-      child: Row(children: keys),
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(children: [keys[0], gap, keys[1], gap, keys[2]]),
     );
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
@@ -64,36 +55,31 @@ class AmountKeypad extends StatelessWidget {
           row([digit(4), digit(5), digit(6)]),
           row([digit(7), digit(8), digit(9)]),
           row([
-            key(
-              Text(
-                ',',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: p.ink,
-                ),
-              ),
-              AmountKey.comma,
-            ),
+            key(Text(',', style: keyStyle()), AmountKey.comma),
             digit(0),
             key(
-              Icon(Icons.backspace_outlined, color: p.ink, size: 20),
+              Icon(Icons.backspace_outlined, color: p.ink, size: 22),
               AmountKey.delete,
               label: l10n.deleteKeyTooltip,
             ),
           ]),
-          const SizedBox(height: 6),
+          const SizedBox(height: 2),
           SizedBox(
             width: double.infinity,
             height: 56,
             child: FilledButton(
               key: const Key('add.save'),
               onPressed: onSave,
+              style: FilledButton.styleFrom(
+                backgroundColor: p.ink,
+                foregroundColor: p.card,
+                shape: const StadiumBorder(),
+              ),
               child: Text(
                 l10n.saveButton,
                 style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),

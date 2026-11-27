@@ -22,22 +22,21 @@ class CategoryGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        // 4 columns fill the width; more categories scroll horizontally.
-        final gap = ((constraints.maxWidth - 4 * _tile) / 3).clamp(
-          8.0,
-          double.infinity,
-        );
+        // Mockup: two 58 px rows, four tiles across the width, 6 px gaps;
+        // more categories scroll horizontally.
+        const gap = 6.0;
+        final width = (constraints.maxWidth - 3 * gap) / 4;
         return SizedBox(
-          height: 2 * _tile + 8,
+          height: 2 * _tile + gap,
           child: GridView.builder(
             scrollDirection: Axis.horizontal,
             padding: EdgeInsets.zero,
             itemCount: categories.length,
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
-              mainAxisExtent: _tile,
+              mainAxisExtent: width,
               mainAxisSpacing: gap,
-              crossAxisSpacing: 8,
+              crossAxisSpacing: gap,
             ),
             itemBuilder: (context, i) => CategoryTile(
               category: categories[i],
@@ -66,41 +65,51 @@ class CategoryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: selected ? p.ink : Colors.transparent,
-            width: 2,
-          ),
+    // Mockup: pastel tile in the category colour, white dot with the icon
+    // (ink when selected), 2 px ink border when selected.
+    return Material(
+      color: p.resolve(category.colorRef),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(
+          color: selected ? p.ink : Colors.transparent,
+          width: 2,
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 26,
-              height: 26,
-              decoration: BoxDecoration(
-                color: selected ? p.ink : p.resolve(category.colorRef),
-                shape: BoxShape.circle,
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 26,
+                height: 26,
+                decoration: BoxDecoration(
+                  color: selected ? p.ink : p.card,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  categoryIcon(category.iconId),
+                  size: 14,
+                  color: selected ? p.card : p.ink,
+                ),
               ),
-              child: Icon(
-                categoryIcon(category.iconId),
-                size: 14,
-                color: selected ? p.card : p.ink,
+              const SizedBox(height: 4),
+              Text(
+                category.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w600,
+                  color: p.ink,
+                ),
               ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              category.name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 10, color: p.ink),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

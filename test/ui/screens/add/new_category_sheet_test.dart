@@ -75,17 +75,12 @@ Future<Color?> _tileColor(WidgetTester tester, String name) async {
       maxScrolls: 50,
     );
   }
+  // The tile background carries the category colour (mockup).
   final tile = find.ancestor(
     of: find.text(name),
-    matching: find.byType(Column),
+    matching: find.byType(Material),
   );
-  final circle = find.descendant(
-    of: tile.first,
-    matching: find.byType(Container),
-  );
-  final decoration =
-      tester.widget<Container>(circle.first).decoration! as BoxDecoration;
-  return decoration.color;
+  return tester.widget<Material>(tile.first).color;
 }
 
 void main() {
