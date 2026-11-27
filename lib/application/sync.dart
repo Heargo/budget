@@ -40,6 +40,43 @@ final openItemsProvider = StreamProvider<List<ReconciliationItem>>(
   (ref) => ref.watch(bankSyncRepositoryProvider).watchOpenItems(),
 );
 
+/// Date of the last sync, null before the first one.
+final lastSyncProvider = AsyncNotifierProvider<LastSyncNotifier, DateTime?>(
+  LastSyncNotifier.new,
+);
+
+class LastSyncNotifier extends AsyncNotifier<DateTime?> {
+  @override
+  Future<DateTime?> build() => ref.read(bankSyncRepositoryProvider).lastSync();
+
+  void markSynced(DateTime date) => state = AsyncData(date);
+}
+
+/// Rules learned from the user's decisions.
+final rulesProvider = FutureProvider<List<LearnedRule>>(
+  (ref) => ref.watch(bankSyncRepositoryProvider).rules(),
+);
+
+/// An item the user settled during this session, kept to be shown as done.
+class ResolvedItem {
+  const ResolvedItem(this.item, this.decision);
+
+  final ReconciliationItem item;
+  final ReconciliationDecision decision;
+}
+
+final resolvedItemsProvider =
+    NotifierProvider<ResolvedItemsNotifier, List<ResolvedItem>>(
+      ResolvedItemsNotifier.new,
+    );
+
+class ResolvedItemsNotifier extends Notifier<List<ResolvedItem>> {
+  @override
+  List<ResolvedItem> build() => const [];
+
+  void add(ResolvedItem resolved) => state = [resolved, ...state];
+}
+
 DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
 /// Fetches the bank, auto-matches entries and refreshes the open items.
@@ -82,6 +119,7 @@ final runSyncProvider = Provider<Future<SyncResult> Function()>(
     await sync.replaceOpenItems(result.items);
     await sync.setLastSync(now);
     ref.invalidate(openItemsProvider);
+    ref.read(lastSyncProvider.notifier).markSynced(now);
     return SyncResult(imported: imported);
   },
 );
@@ -207,5 +245,6 @@ final resolveItemProvider =
           await sync.closeItem(item, decision.name);
         });
         ref.invalidate(openItemsProvider);
+        ref.invalidate(rulesProvider);
       },
     );

@@ -67,7 +67,7 @@ Les retours de review facultatifs laissés de côté sont regroupés dans `.scra
 | - | - | --- | --- | --- |
 | ✓ | 21 | **Z01** Moteur de rapprochement | Le risque fonctionnel de la synchro, testé sans banque. | M01 |
 | ✓ | 22 | **Z02** Synchro : import, déduplication, décisions | | Z01 |
-|   | 23 | **Z03** Écran Régularisation | **Jalon D : toute l'app de la maquette, banque simulée.** | Z02, F02 |
+| ✓ | 23 | **Z03** Écran Régularisation | **Jalon D : toute l'app de la maquette, banque simulée.** | Z02, F02 |
 
 ## Phase 7 : Android
 

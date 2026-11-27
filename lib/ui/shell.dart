@@ -5,14 +5,15 @@ import '../application/entry.dart';
 import '../application/navigation.dart';
 import '../application/scheduled.dart';
 import '../application/settings.dart';
+import '../application/sync.dart';
 
 import '../l10n/app_localizations.dart';
 import 'screens/accounts/accounts_screen.dart';
 import 'screens/add/add_screen.dart';
 import 'screens/dashboard/home_screen.dart';
-import 'screens/placeholder_screen.dart';
 import 'screens/settings/settings_screen.dart';
 import 'screens/stats/stats_screen.dart';
+import 'screens/sync/sync_screen.dart';
 import 'theme/palettes.dart';
 
 /// Main screen: the current tab plus the floating black navigation bar.
@@ -40,7 +41,7 @@ class _ShellState extends ConsumerState<Shell> {
     ref.watch(syncOnLaunchProvider);
     ref.watch(biometricLockProvider);
     final tab = ref.watch(mainTabProvider);
-    final l10n = AppLocalizations.of(context);
+    final openCount = ref.watch(openItemsProvider).value?.length ?? 0;
     final body = switch (tab) {
       MainTab.home => HomeScreen(
         onOpenSettings: () => Navigator.of(
@@ -49,7 +50,7 @@ class _ShellState extends ConsumerState<Shell> {
       ),
       MainTab.stats => const StatsScreen(),
       MainTab.accounts => const AccountsScreen(),
-      MainTab.sync => PlaceholderScreen(title: l10n.syncTitle),
+      MainTab.sync => const SyncScreen(),
     };
     return Scaffold(
       body: Stack(
@@ -63,7 +64,7 @@ class _ShellState extends ConsumerState<Shell> {
               top: false,
               child: _NavBar(
                 current: tab,
-                syncBadge: 0,
+                syncBadge: openCount,
                 onSelect: ref.read(mainTabProvider.notifier).select,
                 onAdd: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(builder: (_) => const AddScreen()),

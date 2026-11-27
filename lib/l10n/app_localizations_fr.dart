@@ -640,4 +640,154 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get statsTrendForecastBody =>
       'La prévision part de ce que tu as déjà dépensé ce mois-ci, y ajoute tes paiements programmés restants et une estimation des dépenses variables selon tes habitudes et la saison.';
+
+  @override
+  String syncPillOpen(int count) {
+    return '$count à vérifier';
+  }
+
+  @override
+  String get syncPillDone => 'Tout est à jour';
+
+  @override
+  String get syncSource => 'Source : banque (Enable Banking)';
+
+  @override
+  String syncLastSyncToday(String time) {
+    return 'Dernière synchro aujourd\'hui $time';
+  }
+
+  @override
+  String syncLastSyncOn(String date, String time) {
+    return 'Dernière synchro $date $time';
+  }
+
+  @override
+  String get syncNever => 'Jamais synchronisé';
+
+  @override
+  String get syncCounterAuto => 'Rapprochées auto';
+
+  @override
+  String get syncCounterReview => 'À vérifier';
+
+  @override
+  String get syncCounterRules => 'Règles';
+
+  @override
+  String get syncNow => 'Synchroniser maintenant';
+
+  @override
+  String get syncRunning => 'Synchronisation…';
+
+  @override
+  String get syncKindNew => 'Nouvelle transaction';
+
+  @override
+  String get syncKindMismatch => 'Écart de montant';
+
+  @override
+  String get syncKindLabel => 'Libellé à lier';
+
+  @override
+  String get syncKindTransfer => 'Virement interne';
+
+  @override
+  String get syncKindMissing => 'Saisie non trouvée';
+
+  @override
+  String get syncBank => 'BANQUE';
+
+  @override
+  String get syncEntry => 'SAISIE';
+
+  @override
+  String get syncExplainNew =>
+      'Cette opération bancaire n\'est pas dans ton budget.';
+
+  @override
+  String get syncExplainMismatch =>
+      'Même opération, mais le montant saisi diffère de celui de la banque.';
+
+  @override
+  String get syncExplainLabel =>
+      'Le libellé bancaire ressemble peu à ta saisie : c\'est peut-être la même opération.';
+
+  @override
+  String get syncExplainTransfer =>
+      'Deux mouvements opposés le même jour entre tes comptes.';
+
+  @override
+  String get syncExplainMissing => 'Cette saisie n\'apparaît pas à la banque.';
+
+  @override
+  String get syncActionAdd => 'Ajouter';
+
+  @override
+  String get syncActionIgnore => 'Ignorer';
+
+  @override
+  String syncActionCorrect(String amount) {
+    return 'Corriger à $amount';
+  }
+
+  @override
+  String get syncActionKeep => 'Garder ma saisie';
+
+  @override
+  String get syncActionLink => 'Lier';
+
+  @override
+  String get syncActionLinkRule => 'Lier + créer une règle';
+
+  @override
+  String get syncActionLinkTransfer => 'Lier en virement';
+
+  @override
+  String get syncActionSeparate => 'Garder séparés';
+
+  @override
+  String get syncActionCash => 'Payé en espèces';
+
+  @override
+  String get syncActionDelete => 'Supprimer la saisie';
+
+  @override
+  String get syncDoneAdd => 'Ajoutée à ton budget';
+
+  @override
+  String get syncDoneIgnore => 'Ignorée';
+
+  @override
+  String syncDoneCorrect(String amount) {
+    return 'Montant corrigé à $amount et lié';
+  }
+
+  @override
+  String get syncDoneKeep => 'Saisie conservée et liée';
+
+  @override
+  String get syncDoneLink => 'Lié';
+
+  @override
+  String get syncDoneLinkRule =>
+      'Lié · règle créée pour les prochaines synchros';
+
+  @override
+  String get syncDoneTransfer => 'Virement interne créé';
+
+  @override
+  String get syncDoneSeparate => 'Gardés séparés';
+
+  @override
+  String get syncDoneCash => 'Marquée payée en espèces';
+
+  @override
+  String get syncDoneDelete => 'Saisie supprimée';
+
+  @override
+  String get syncRulesTitle => 'Règles apprises';
+
+  @override
+  String get syncRulesEmpty => 'Aucune règle pour l\'instant';
 }

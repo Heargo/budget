@@ -650,4 +650,152 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get statsTrendForecastBody =>
       'The forecast starts from what you have already spent this month, adds your remaining scheduled payments and an estimate of variable spending based on your habits and the season.';
+
+  @override
+  String syncPillOpen(int count) {
+    return '$count to review';
+  }
+
+  @override
+  String get syncPillDone => 'All up to date';
+
+  @override
+  String get syncSource => 'Source: bank (Enable Banking)';
+
+  @override
+  String syncLastSyncToday(String time) {
+    return 'Last sync today $time';
+  }
+
+  @override
+  String syncLastSyncOn(String date, String time) {
+    return 'Last sync $date $time';
+  }
+
+  @override
+  String get syncNever => 'Never synced';
+
+  @override
+  String get syncCounterAuto => 'Auto-matched';
+
+  @override
+  String get syncCounterReview => 'To review';
+
+  @override
+  String get syncCounterRules => 'Rules';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get syncRunning => 'Syncing…';
+
+  @override
+  String get syncKindNew => 'New transaction';
+
+  @override
+  String get syncKindMismatch => 'Amount mismatch';
+
+  @override
+  String get syncKindLabel => 'Label to link';
+
+  @override
+  String get syncKindTransfer => 'Internal transfer';
+
+  @override
+  String get syncKindMissing => 'Entry not found';
+
+  @override
+  String get syncBank => 'BANK';
+
+  @override
+  String get syncEntry => 'ENTRY';
+
+  @override
+  String get syncExplainNew => 'This bank transaction is not in your budget.';
+
+  @override
+  String get syncExplainMismatch =>
+      'Same transaction, but the amount you entered differs from the bank\'s.';
+
+  @override
+  String get syncExplainLabel =>
+      'The bank label looks different from your entry: it may be the same transaction.';
+
+  @override
+  String get syncExplainTransfer =>
+      'Two opposite movements on the same day between your accounts.';
+
+  @override
+  String get syncExplainMissing => 'This entry does not appear at the bank.';
+
+  @override
+  String get syncActionAdd => 'Add';
+
+  @override
+  String get syncActionIgnore => 'Ignore';
+
+  @override
+  String syncActionCorrect(String amount) {
+    return 'Correct to $amount';
+  }
+
+  @override
+  String get syncActionKeep => 'Keep my entry';
+
+  @override
+  String get syncActionLink => 'Link';
+
+  @override
+  String get syncActionLinkRule => 'Link + create a rule';
+
+  @override
+  String get syncActionLinkTransfer => 'Link as transfer';
+
+  @override
+  String get syncActionSeparate => 'Keep separate';
+
+  @override
+  String get syncActionCash => 'Paid in cash';
+
+  @override
+  String get syncActionDelete => 'Delete the entry';
+
+  @override
+  String get syncDoneAdd => 'Added to your budget';
+
+  @override
+  String get syncDoneIgnore => 'Ignored';
+
+  @override
+  String syncDoneCorrect(String amount) {
+    return 'Amount corrected to $amount and linked';
+  }
+
+  @override
+  String get syncDoneKeep => 'Entry kept and linked';
+
+  @override
+  String get syncDoneLink => 'Linked';
+
+  @override
+  String get syncDoneLinkRule => 'Linked · rule created for future syncs';
+
+  @override
+  String get syncDoneTransfer => 'Internal transfer created';
+
+  @override
+  String get syncDoneSeparate => 'Kept separate';
+
+  @override
+  String get syncDoneCash => 'Marked as paid in cash';
+
+  @override
+  String get syncDoneDelete => 'Entry deleted';
+
+  @override
+  String get syncRulesTitle => 'Learned rules';
+
+  @override
+  String get syncRulesEmpty => 'No rules yet';
 }

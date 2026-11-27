@@ -372,16 +372,132 @@
   "statsSeasonTitle": "Seasonal coefficient",
   "statsSeasonHabitsTitle": "Yearly habits",
   "statsSeasonEstimate": "~{amount}",
-  "@statsSeasonEstimate": {"placeholders": {"amount": {"type": "String"}}},
+  "@statsSeasonEstimate": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "statsSeasonWindow": "{month} {start}–{end}",
-  "@statsSeasonWindow": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}, "month": {"type": "String"}}},
+  "@statsSeasonWindow": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "statsSeasonYear": "{year}: {amount}",
-  "@statsSeasonYear": {"placeholders": {"year": {"type": "String"}, "amount": {"type": "String"}}},
+  "@statsSeasonYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "statsSeasonHabitToggle": "Count {habit} in the forecast",
-  "@statsSeasonHabitToggle": {"placeholders": {"habit": {"type": "String"}}},
+  "@statsSeasonHabitToggle": {
+    "placeholders": {
+      "habit": {
+        "type": "String"
+      }
+    }
+  },
   "statsTabTrend": "Trend",
   "statsTrendTitle": "Last 6 months",
   "statsTrendBudget": "Budget",
   "statsTrendForecastTitle": "How is the forecast calculated?",
-  "statsTrendForecastBody": "The forecast starts from what you have already spent this month, adds your remaining scheduled payments and an estimate of variable spending based on your habits and the season."
+  "statsTrendForecastBody": "The forecast starts from what you have already spent this month, adds your remaining scheduled payments and an estimate of variable spending based on your habits and the season.",
+  "syncPillOpen": "{count} to review",
+  "@syncPillOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncPillDone": "All up to date",
+  "syncSource": "Source: bank (Enable Banking)",
+  "syncLastSyncToday": "Last sync today {time}",
+  "@syncLastSyncToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncLastSyncOn": "Last sync {date} {time}",
+  "@syncLastSyncOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncNever": "Never synced",
+  "syncCounterAuto": "Auto-matched",
+  "syncCounterReview": "To review",
+  "syncCounterRules": "Rules",
+  "syncNow": "Sync now",
+  "syncRunning": "Syncing…",
+  "syncKindNew": "New transaction",
+  "syncKindMismatch": "Amount mismatch",
+  "syncKindLabel": "Label to link",
+  "syncKindTransfer": "Internal transfer",
+  "syncKindMissing": "Entry not found",
+  "syncBank": "BANK",
+  "syncEntry": "ENTRY",
+  "syncExplainNew": "This bank transaction is not in your budget.",
+  "syncExplainMismatch": "Same transaction, but the amount you entered differs from the bank's.",
+  "syncExplainLabel": "The bank label looks different from your entry: it may be the same transaction.",
+  "syncExplainTransfer": "Two opposite movements on the same day between your accounts.",
+  "syncExplainMissing": "This entry does not appear at the bank.",
+  "syncActionAdd": "Add",
+  "syncActionIgnore": "Ignore",
+  "syncActionCorrect": "Correct to {amount}",
+  "@syncActionCorrect": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "syncActionKeep": "Keep my entry",
+  "syncActionLink": "Link",
+  "syncActionLinkRule": "Link + create a rule",
+  "syncActionLinkTransfer": "Link as transfer",
+  "syncActionSeparate": "Keep separate",
+  "syncActionCash": "Paid in cash",
+  "syncActionDelete": "Delete the entry",
+  "syncDoneAdd": "Added to your budget",
+  "syncDoneIgnore": "Ignored",
+  "syncDoneCorrect": "Amount corrected to {amount} and linked",
+  "@syncDoneCorrect": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "syncDoneKeep": "Entry kept and linked",
+  "syncDoneLink": "Linked",
+  "syncDoneLinkRule": "Linked · rule created for future syncs",
+  "syncDoneTransfer": "Internal transfer created",
+  "syncDoneSeparate": "Kept separate",
+  "syncDoneCash": "Marked as paid in cash",
+  "syncDoneDelete": "Entry deleted",
+  "syncRulesTitle": "Learned rules",
+  "syncRulesEmpty": "No rules yet"
 }

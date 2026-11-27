@@ -11,6 +11,10 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - [ ] **Z02** `resolveItem` n'a pas de garde sur un item déjà fermé : un double appel `add` / `linkAsTransfer` / `separate` crée des doublons (`lib/application/sync.dart`).
 - [ ] **Z02** `linkAndLearn` sur une saisie sans catégorie ne crée pas de règle, sans le signaler.
 - [ ] **Z02** Première synchro sur 30 jours : valeur choisie au green, à confirmer.
+- [ ] **Z03** « Synchroniser maintenant » (`_sync`, `lib/ui/screens/sync/sync_screen.dart`) n'attrape pas les erreurs de `runSync` : aucun message à l'utilisateur. Nécessaire avant le vrai client bancaire (B04).
+- [ ] **Z03** `_resolve` fait `ref.read` après un `await` sans `if (!mounted) return;` : peut lever si on change d'onglet pendant la résolution.
+- [ ] **Z03** Le compteur « Rapprochées auto » compte toutes les opérations `matched` de la base, pas celles de la dernière synchro ; les cartes résolues (`resolvedItemsProvider`) s'accumulent jusqu'au redémarrage.
+- [ ] **Z03** `LastSyncNotifier.markSynced` duplique la date déjà persistée : `ref.invalidate(lastSyncProvider)` suffirait. Les entrées ARB `statsSeason*` ont été reformatées hors périmètre.
 
 - [ ] **S04** `updateTransaction` sur une opération `bank`/`matched` ne verrouille que montant et date : `accountId`, `source`, `transferId`, `bankReference` restent modifiables par un appelant. Repartir de `existing.copyWith(categoryId, label)` ou refuser ces changements (`lib/application/entry.dart`).
 - [ ] **S04** Bouton Supprimer de l'écran Modifier : pas de garde contre le double appui ni de gestion d'erreur (Enregistrer en a une) (`lib/ui/screens/add/add_screen.dart`, `_delete`).

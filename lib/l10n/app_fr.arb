@@ -372,16 +372,132 @@
   "statsSeasonTitle": "Coefficient saisonnier",
   "statsSeasonHabitsTitle": "Habitudes annuelles",
   "statsSeasonEstimate": "~{amount}",
-  "@statsSeasonEstimate": {"placeholders": {"amount": {"type": "String"}}},
+  "@statsSeasonEstimate": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "statsSeasonWindow": "{start}–{end} {month}",
-  "@statsSeasonWindow": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}, "month": {"type": "String"}}},
+  "@statsSeasonWindow": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "statsSeasonYear": "{year} : {amount}",
-  "@statsSeasonYear": {"placeholders": {"year": {"type": "String"}, "amount": {"type": "String"}}},
+  "@statsSeasonYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "statsSeasonHabitToggle": "Compter {habit} dans la prévision",
-  "@statsSeasonHabitToggle": {"placeholders": {"habit": {"type": "String"}}},
+  "@statsSeasonHabitToggle": {
+    "placeholders": {
+      "habit": {
+        "type": "String"
+      }
+    }
+  },
   "statsTabTrend": "Tendance",
   "statsTrendTitle": "6 derniers mois",
   "statsTrendBudget": "Budget",
   "statsTrendForecastTitle": "Comment est calculée la prévision ?",
-  "statsTrendForecastBody": "La prévision part de ce que tu as déjà dépensé ce mois-ci, y ajoute tes paiements programmés restants et une estimation des dépenses variables selon tes habitudes et la saison."
+  "statsTrendForecastBody": "La prévision part de ce que tu as déjà dépensé ce mois-ci, y ajoute tes paiements programmés restants et une estimation des dépenses variables selon tes habitudes et la saison.",
+  "syncPillOpen": "{count} à vérifier",
+  "@syncPillOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncPillDone": "Tout est à jour",
+  "syncSource": "Source : banque (Enable Banking)",
+  "syncLastSyncToday": "Dernière synchro aujourd'hui {time}",
+  "@syncLastSyncToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncLastSyncOn": "Dernière synchro {date} {time}",
+  "@syncLastSyncOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncNever": "Jamais synchronisé",
+  "syncCounterAuto": "Rapprochées auto",
+  "syncCounterReview": "À vérifier",
+  "syncCounterRules": "Règles",
+  "syncNow": "Synchroniser maintenant",
+  "syncRunning": "Synchronisation…",
+  "syncKindNew": "Nouvelle transaction",
+  "syncKindMismatch": "Écart de montant",
+  "syncKindLabel": "Libellé à lier",
+  "syncKindTransfer": "Virement interne",
+  "syncKindMissing": "Saisie non trouvée",
+  "syncBank": "BANQUE",
+  "syncEntry": "SAISIE",
+  "syncExplainNew": "Cette opération bancaire n'est pas dans ton budget.",
+  "syncExplainMismatch": "Même opération, mais le montant saisi diffère de celui de la banque.",
+  "syncExplainLabel": "Le libellé bancaire ressemble peu à ta saisie : c'est peut-être la même opération.",
+  "syncExplainTransfer": "Deux mouvements opposés le même jour entre tes comptes.",
+  "syncExplainMissing": "Cette saisie n'apparaît pas à la banque.",
+  "syncActionAdd": "Ajouter",
+  "syncActionIgnore": "Ignorer",
+  "syncActionCorrect": "Corriger à {amount}",
+  "@syncActionCorrect": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "syncActionKeep": "Garder ma saisie",
+  "syncActionLink": "Lier",
+  "syncActionLinkRule": "Lier + créer une règle",
+  "syncActionLinkTransfer": "Lier en virement",
+  "syncActionSeparate": "Garder séparés",
+  "syncActionCash": "Payé en espèces",
+  "syncActionDelete": "Supprimer la saisie",
+  "syncDoneAdd": "Ajoutée à ton budget",
+  "syncDoneIgnore": "Ignorée",
+  "syncDoneCorrect": "Montant corrigé à {amount} et lié",
+  "@syncDoneCorrect": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "syncDoneKeep": "Saisie conservée et liée",
+  "syncDoneLink": "Lié",
+  "syncDoneLinkRule": "Lié · règle créée pour les prochaines synchros",
+  "syncDoneTransfer": "Virement interne créé",
+  "syncDoneSeparate": "Gardés séparés",
+  "syncDoneCash": "Marquée payée en espèces",
+  "syncDoneDelete": "Saisie supprimée",
+  "syncRulesTitle": "Règles apprises",
+  "syncRulesEmpty": "Aucune règle pour l'instant"
 }
