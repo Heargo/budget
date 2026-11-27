@@ -42,7 +42,7 @@ Le flux va dans un seul sens : **data → domaine → application → UI**, l'ap
 
 | Couche      | Où                 | Fait                                                                                                                                 | Peut utiliser                          |
 | ----------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------- |
-| Domaine     | `lib/domain/`      | Types et règles métier, fonctions pures : récurrences, prévisions, saisonnalité, rapprochement, agrégations. Aucune date « maintenant » : elle est passée en paramètre. | `dart:core`, `collection`, `meta`       |
+| Domaine     | `lib/domain/`      | Types et règles métier, fonctions pures : récurrences, prévisions, saisonnalité, rapprochement, agrégations. Aucune date « maintenant » : elle est passée en paramètre. | `dart:core`, `collection`, `meta`, `intl` |
 | Données     | `lib/data/`        | Lire et écrire : Drift, HTTP Enable Banking, secrets. Mappe vers les types du domaine. Aucune règle métier.                          | domaine, drift, http, secure storage   |
 | Application | `lib/application/` | Cas d'usage (`addTransaction`, `runSync`, `resolveReconciliation`…) et providers Riverpod qui exposent l'état à l'UI.              | domaine, interfaces de dépôt, `Clock`  |
 | UI          | `lib/ui/`          | Afficher et interagir. Ne recalcule jamais ce que le domaine calcule : elle lit des providers.                                     | application (providers), thème, l10n   |
@@ -62,7 +62,7 @@ Le flux va dans un seul sens : **data → domaine → application → UI**, l'ap
 
 ## UI
 
-- Flutter, Material 3, thème maison qui reprend la maquette : fond gris clair, cartes noires et pastel, police Poppins (`google_fonts` désactivé au runtime : la police est embarquée dans `assets/fonts/`).
+- Flutter 3.50, Material 3 via le paquet `material_ui` (importer `package:material_ui/material_ui.dart`, jamais `package:flutter/material.dart`), thème maison qui reprend la maquette : fond gris clair, cartes noires et pastel, police Poppins (`google_fonts` désactivé au runtime : la police est embarquée dans `assets/fonts/`).
 - **Palette modifiable en un seul endroit** : `lib/ui/theme/palettes.dart` déclare les palettes (Pastel, Océan, Sunset, Sauge) ; chacune fournit `bg`, `a1`, `a2`, `a3`, `accent`, `soft` et 8 couleurs de catégorie. L'UI lit les couleurs via `context.palette` (ThemeExtension), jamais en dur dans un écran.
 - État : Riverpod (`flutter_riverpod`, providers codés à la main, sans génération). Un écran lit des providers ; toute logique non triviale (formatage d'un résumé, construction d'une série de graphique) est une fonction pure testée dans `lib/domain/` ou un `*_logic.dart` à côté de l'écran.
 - Graphiques : `fl_chart` ; le donut et les anneaux simples peuvent être un `CustomPainter`.
