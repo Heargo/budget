@@ -32,6 +32,9 @@ Future<AppDatabase> pumpApp(
 }) async {
   final db = database ?? await tester.runAsync(demoDatabase);
   addTearDown(() => db!.close());
+  // Tear-downs run last-registered first: unmount the app before closing the
+  // database, or a failing test hangs on Drift streams that are still open.
+  addTearDown(() => tester.pumpWidget(const SizedBox()));
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
