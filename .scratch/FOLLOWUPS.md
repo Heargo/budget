@@ -11,6 +11,8 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - [ ] **S04** Virement en édition : tant que l'autre mouvement n'est pas chargé, « Vers » retombe sur le premier autre compte ; le message `transferNeedsTwoAccounts` ne s'affiche presque jamais (visuel).
 - [ ] **P02** Les clusters d'habitudes annuelles ne traversent pas le 31 déc. / 1er janv. (`lib/domain/forecast/annual_habits.dart`, `detectAnnualHabits`).
 - [ ] **R01** Accessibilité : `_RoundButton` de l'accueil (`lib/ui/screens/dashboard/home_screen.dart`) est un `GestureDetector` sans `Semantics(button)`, cible de 44 dp (règle : 48 dp). Passer à `IconButton` ou `InkResponse`.
+- [ ] **Z01** Proximité de libellé = simple inclusion de chaînes, sans longueur minimale : une saisie « Pain » correspond à tout libellé banque contenant « PAIN » (`_sameLabel`, `lib/domain/reconciliation/reconciliation.dart`). Ajouter un seuil et un test.
+- [ ] **Z01** Suppression des accents par une `Map` de 16 majuscules (`_accents`) : fragile pour `Œ`, `Ñ`… Envisager une normalisation Unicode.
 - [ ] **T02** Les dépenses d'une catégorie absente de la liste (archivée, supprimée) disparaissent des parts ; comportement non testé (`lib/domain/stats/category_breakdown.dart`).
 
 ## Tests manquants
