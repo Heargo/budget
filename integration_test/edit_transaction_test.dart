@@ -1,10 +1,7 @@
-import 'package:budget/application/providers.dart';
-import 'package:budget/domain/clock.dart';
-import 'package:budget/ui/app.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:ui' show Size;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 import '../test/helpers/pump_app.dart';
 
@@ -13,18 +10,11 @@ void main() {
 
   testWidgets('Accueil → Boulangerie → 4,20 devient 5,00 → Enregistrer → '
       'total mis à jour', (tester) async {
-    final db = await demoDatabase();
-    addTearDown(db.close);
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          databaseProvider.overrideWithValue(db),
-          clockProvider.overrideWithValue(FixedClock(testNow)),
-        ],
-        child: const BudgetApp(locale: Locale('fr')),
-      ),
-    );
-    await tester.pumpAndSettle();
+    // The default 640x480 Xvfb screen hides most rows of the lazy list.
+    tester.view.physicalSize = const Size(800, 3200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpApp(tester);
     expect(find.text('2 042,57 €'), findsOneWidget);
 
     await tester.tap(find.text('Boulangerie'));

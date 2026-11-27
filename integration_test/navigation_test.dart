@@ -16,6 +16,8 @@ void main() {
   ) async {
     final db = await demoDatabase();
     addTearDown(db.close);
+    // Unmount before the database closes, or a failure hangs on open Drift streams.
+    addTearDown(() => tester.pumpWidget(const SizedBox()));
     await tester.pumpWidget(
       ProviderScope(
         overrides: [

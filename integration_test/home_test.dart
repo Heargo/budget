@@ -15,6 +15,9 @@ void main() {
       'revient', (tester) async {
     final db = await demoDatabase();
     addTearDown(db.close);
+    // Unmount the app before the database closes (tear-downs run in reverse),
+    // or a failing test hangs on open Drift streams.
+    addTearDown(() => tester.pumpWidget(const SizedBox()));
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -29,7 +32,8 @@ void main() {
 
     await tester.tap(find.text('Joint'));
     await tester.pumpAndSettle();
-    expect(find.text('310,30 €'), findsOneWidget);
+    // Spent this month (32 px) and forecast (21 px) both show it here.
+    expect(find.text('310,30 €'), findsWidgets);
     expect(find.text('2 042,57 €'), findsNothing);
 
     await tester.tap(find.text('Tous les comptes'));
