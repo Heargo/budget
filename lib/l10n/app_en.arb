@@ -573,5 +573,31 @@
     "placeholders": {
       "value": {"type": "String"}
     }
-  }
+  },
+  "sourceImported": "Imported",
+  "importTitle": "Import a spreadsheet",
+  "importSummary": "{expenses, plural, =1{1 expense} other{{expenses} expenses}} · {incomes, plural, =1{1 income} other{{incomes} incomes}} · {transfers, plural, =1{1 transfer} other{{transfers} transfers}}",
+  "@importSummary": {"placeholders": {"expenses": {"type": "int"}, "incomes": {"type": "int"}, "transfers": {"type": "int"}}},
+  "importPeriod": "From {from} to {to}",
+  "@importPeriod": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "importAccountsTitle": "Accounts",
+  "importCategoriesTitle": "Categories",
+  "importNewAccount": "New account",
+  "importNewCategory": "New category",
+  "importSkipEntered": "Skip operations already entered ({count})",
+  "@importSkipEntered": {"placeholders": {"count": {"type": "int"}}},
+  "importRejected": "{count, plural, =1{1 rejected row} other{{count} rejected rows}}",
+  "@importRejected": {"placeholders": {"count": {"type": "int"}}},
+  "importReasonDate": "invalid date",
+  "importReasonAmount": "invalid amount",
+  "importReasonPositive": "the amount must be positive",
+  "importReasonMissing": "{field} missing",
+  "@importReasonMissing": {"placeholders": {"field": {"type": "String"}}},
+  "importReasonCurrency": "unsupported currency ({currency})",
+  "@importReasonCurrency": {"placeholders": {"currency": {"type": "String"}}},
+  "importAction": "{count, plural, =0{0 operations to import} =1{Import 1 operation} other{Import {count} operations}}",
+  "@importAction": {"placeholders": {"count": {"type": "int"}}},
+  "importDone": "{count, plural, =1{1 operation imported} other{{count} operations imported}}",
+  "@importDone": {"placeholders": {"count": {"type": "int"}}},
+  "importUnreadable": "This file could not be read as a spreadsheet"
 }

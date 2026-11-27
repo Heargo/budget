@@ -573,5 +573,31 @@
     "placeholders": {
       "value": {"type": "String"}
     }
-  }
+  },
+  "sourceImported": "Importé",
+  "importTitle": "Importer un tableur",
+  "importSummary": "{expenses, plural, =1{1 dépense} other{{expenses} dépenses}} · {incomes, plural, =1{1 revenu} other{{incomes} revenus}} · {transfers, plural, =1{1 virement} other{{transfers} virements}}",
+  "@importSummary": {"placeholders": {"expenses": {"type": "int"}, "incomes": {"type": "int"}, "transfers": {"type": "int"}}},
+  "importPeriod": "Du {from} au {to}",
+  "@importPeriod": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "importAccountsTitle": "Comptes",
+  "importCategoriesTitle": "Catégories",
+  "importNewAccount": "Nouveau compte",
+  "importNewCategory": "Nouvelle catégorie",
+  "importSkipEntered": "Ignorer les opérations déjà saisies ({count})",
+  "@importSkipEntered": {"placeholders": {"count": {"type": "int"}}},
+  "importRejected": "{count, plural, =1{1 ligne rejetée} other{{count} lignes rejetées}}",
+  "@importRejected": {"placeholders": {"count": {"type": "int"}}},
+  "importReasonDate": "date invalide",
+  "importReasonAmount": "montant invalide",
+  "importReasonPositive": "le montant doit être positif",
+  "importReasonMissing": "{field} manquant",
+  "@importReasonMissing": {"placeholders": {"field": {"type": "String"}}},
+  "importReasonCurrency": "devise non prise en charge ({currency})",
+  "@importReasonCurrency": {"placeholders": {"currency": {"type": "String"}}},
+  "importAction": "{count, plural, =0{0 opération à importer} =1{Importer 1 opération} other{Importer {count} opérations}}",
+  "@importAction": {"placeholders": {"count": {"type": "int"}}},
+  "importDone": "{count, plural, =1{1 opération importée} other{{count} opérations importées}}",
+  "@importDone": {"placeholders": {"count": {"type": "int"}}},
+  "importUnreadable": "Ce fichier n'a pas pu être lu comme un tableur"
 }

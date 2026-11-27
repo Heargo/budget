@@ -66,7 +66,8 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   /// Amount and date of a bank-sourced entry cannot be changed.
   bool get _fixedByBank =>
       widget.editing != null &&
-      widget.editing!.source != TransactionSource.manual;
+      widget.editing!.source != TransactionSource.manual &&
+      widget.editing!.source != TransactionSource.imported;
 
   @override
   void initState() {

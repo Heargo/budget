@@ -1,1 +1,1 @@
-enum TransactionSource { manual, bank, matched }
+enum TransactionSource { manual, bank, matched, imported }

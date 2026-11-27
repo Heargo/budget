@@ -1,4 +1,5 @@
 import '../model/transaction.dart';
+import '../model/transaction_source.dart';
 import '../money.dart';
 
 /// A transaction as booked by the bank, not yet in the ledger.
@@ -51,6 +52,13 @@ const _accents = {
 };
 const _prefixes = {'CB', 'PRLV', 'VIR', 'SEPA'};
 final _trailing = RegExp(r'^(\d+|\d{1,2}/\d{1,2}(/\d{2,4})?)$');
+
+/// Uppercase, accent-free name with single spaces: for comparing names
+/// typed in different places, case and accents aside.
+String foldName(String raw) {
+  final upper = raw.toUpperCase().split('').map((c) => _accents[c] ?? c).join();
+  return upper.split(RegExp(r'\s+')).where((t) => t.isNotEmpty).join(' ');
+}
 
 /// Uppercase, accent-free label without payment prefixes, trailing digits
 /// or date.
@@ -237,7 +245,9 @@ ReconciliationResult reconcile({
 
   for (final m in pool) {
     if (claimed.contains(m.id) || referenced.contains(m.id)) continue;
-    if (_daysBetween(today, m.date) >= _missingAfterDays) {
+    // An imported entry is never reported as missing: the bank may predate it.
+    if (m.source != TransactionSource.imported &&
+        _daysBetween(today, m.date) >= _missingAfterDays) {
       items.add(MissingEntryItem(manual: m));
     }
   }

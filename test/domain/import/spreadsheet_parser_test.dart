@@ -14,7 +14,7 @@ void main() {
     setUp(() => result = parseSpreadsheet(_sample()));
 
     test('finds the rows of each sheet by name, whatever their position', () {
-      expect(result.expenses, hasLength(9));
+      expect(result.expenses, hasLength(12));
       expect(result.incomes, hasLength(2));
       expect(result.transfers, hasLength(2));
     });
@@ -81,10 +81,10 @@ void main() {
     test('lists distinct accounts and categories with their row counts', () {
       expect(
         result.accounts.keys,
-        unorderedEquals(['Compte courant', 'Livret']),
+        unorderedEquals(['Compte courant', 'Livret', 'Principal']),
       );
-      expect(result.categories['Courses'], 4);
-      expect(result.categories['Transport'], 1);
+      expect(result.categories['Courses'], 6);
+      expect(result.categories['Transport'], 2);
       expect(result.categories['Logement'], 1);
       expect(result.categories['Salaire'], 1);
       expect(result.categories['Remboursement'], 1);
@@ -118,7 +118,7 @@ void main() {
         ...result.expenses.map((e) => e.id),
         ...result.incomes.map((e) => e.id),
         ...result.transfers.map((e) => e.id),
-      }, hasLength(13));
+      }, hasLength(16));
     });
 
     test('accepts an EUR account row whose transaction currency is USD', () {
@@ -142,7 +142,7 @@ void main() {
 
     test('ignores a fully blank row without reporting an error', () {
       expect(result.errors.map((e) => e.ref), ['Dépenses:7']);
-      expect(result.expenses, hasLength(9));
+      expect(result.expenses, hasLength(12));
     });
 
     test('gives every id the form imp- and 16 lowercase hex digits', () {

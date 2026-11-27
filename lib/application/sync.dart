@@ -103,7 +103,8 @@ final runSyncProvider = Provider<Future<SyncResult> Function()>(
     final manual = (await entries.watchAll().first)
         .where(
           (t) =>
-              t.source == TransactionSource.manual &&
+              (t.source == TransactionSource.manual ||
+                  t.source == TransactionSource.imported) &&
               !paidInCash.contains(t.id),
         )
         .toList();

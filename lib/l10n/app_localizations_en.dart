@@ -904,4 +904,111 @@ class AppLocalizationsEn extends AppLocalizations {
   String backupErrorDate(String value) {
     return 'Invalid backup: bad date “$value”';
   }
+
+  @override
+  String get sourceImported => 'Imported';
+
+  @override
+  String get importTitle => 'Import a spreadsheet';
+
+  @override
+  String importSummary(int expenses, int incomes, int transfers) {
+    String _temp0 = intl.Intl.pluralLogic(
+      expenses,
+      locale: localeName,
+      other: '$expenses expenses',
+      one: '1 expense',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      incomes,
+      locale: localeName,
+      other: '$incomes incomes',
+      one: '1 income',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      transfers,
+      locale: localeName,
+      other: '$transfers transfers',
+      one: '1 transfer',
+    );
+    return '$_temp0 · $_temp1 · $_temp2';
+  }
+
+  @override
+  String importPeriod(String from, String to) {
+    return 'From $from to $to';
+  }
+
+  @override
+  String get importAccountsTitle => 'Accounts';
+
+  @override
+  String get importCategoriesTitle => 'Categories';
+
+  @override
+  String get importNewAccount => 'New account';
+
+  @override
+  String get importNewCategory => 'New category';
+
+  @override
+  String importSkipEntered(int count) {
+    return 'Skip operations already entered ($count)';
+  }
+
+  @override
+  String importRejected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rejected rows',
+      one: '1 rejected row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importReasonDate => 'invalid date';
+
+  @override
+  String get importReasonAmount => 'invalid amount';
+
+  @override
+  String get importReasonPositive => 'the amount must be positive';
+
+  @override
+  String importReasonMissing(String field) {
+    return '$field missing';
+  }
+
+  @override
+  String importReasonCurrency(String currency) {
+    return 'unsupported currency ($currency)';
+  }
+
+  @override
+  String importAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $count operations',
+      one: 'Import 1 operation',
+      zero: '0 operations to import',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count operations imported',
+      one: '1 operation imported',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importUnreadable => 'This file could not be read as a spreadsheet';
 }

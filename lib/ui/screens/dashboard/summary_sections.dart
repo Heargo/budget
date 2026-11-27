@@ -209,6 +209,7 @@ class RecentOperations extends StatelessWidget {
                   ),
                   TransactionSource.bank => (l10n.sourceBank, p.a2),
                   TransactionSource.matched => (l10n.sourceMatched, p.a1),
+                  TransactionSource.imported => (l10n.sourceImported, p.a3),
                 };
                 return GestureDetector(
                   behavior: HitTestBehavior.opaque,

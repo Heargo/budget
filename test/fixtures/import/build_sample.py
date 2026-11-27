@@ -36,6 +36,11 @@ EXPENSES = [  # rows 3..9
     (46336, 'Voyage', 'Compte courant', 9.0, 'EUR', 'Taxi', 10.0, 'USD'),
     (46337, 'Lecture', 'Compte courant', 19.99, 'EUR', 'Livre'),  # row 12
     (46339, 'Divers', 'Compte courant', 0.29, 'EUR', 'Bonbon'),  # row 13
+    # row 14: same account, day and amount as DemoData's tx-09 (already entered)
+    (46352, 'Courses', 'Compte courant', 23.4, 'EUR', 'Carrefour City'),
+    # rows 15-16: an account the demo does not have
+    (46348, 'Courses', 'Principal', 12.0, 'EUR', 'Primeur'),
+    (46347, 'Transport', 'Principal', 8.5, 'EUR', 'Péage'),
 ]
 INCOMES = [  # rows 3..4
     (46327, 'Salaire', 'Compte courant', 2000.0, 'EUR', 'Paie'),

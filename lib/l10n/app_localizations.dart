@@ -1669,6 +1669,114 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Sauvegarde invalide : date « {value} » incorrecte'**
   String backupErrorDate(String value);
+
+  /// No description provided for @sourceImported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importé'**
+  String get sourceImported;
+
+  /// No description provided for @importTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer un tableur'**
+  String get importTitle;
+
+  /// No description provided for @importSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'{expenses, plural, =1{1 dépense} other{{expenses} dépenses}} · {incomes, plural, =1{1 revenu} other{{incomes} revenus}} · {transfers, plural, =1{1 virement} other{{transfers} virements}}'**
+  String importSummary(int expenses, int incomes, int transfers);
+
+  /// No description provided for @importPeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du {from} au {to}'**
+  String importPeriod(String from, String to);
+
+  /// No description provided for @importAccountsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes'**
+  String get importAccountsTitle;
+
+  /// No description provided for @importCategoriesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégories'**
+  String get importCategoriesTitle;
+
+  /// No description provided for @importNewAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau compte'**
+  String get importNewAccount;
+
+  /// No description provided for @importNewCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle catégorie'**
+  String get importNewCategory;
+
+  /// No description provided for @importSkipEntered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ignorer les opérations déjà saisies ({count})'**
+  String importSkipEntered(int count);
+
+  /// No description provided for @importRejected.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 ligne rejetée} other{{count} lignes rejetées}}'**
+  String importRejected(int count);
+
+  /// No description provided for @importReasonDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'date invalide'**
+  String get importReasonDate;
+
+  /// No description provided for @importReasonAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'montant invalide'**
+  String get importReasonAmount;
+
+  /// No description provided for @importReasonPositive.
+  ///
+  /// In fr, this message translates to:
+  /// **'le montant doit être positif'**
+  String get importReasonPositive;
+
+  /// No description provided for @importReasonMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'{field} manquant'**
+  String importReasonMissing(String field);
+
+  /// No description provided for @importReasonCurrency.
+  ///
+  /// In fr, this message translates to:
+  /// **'devise non prise en charge ({currency})'**
+  String importReasonCurrency(String currency);
+
+  /// No description provided for @importAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{0 opération à importer} =1{Importer 1 opération} other{Importer {count} opérations}}'**
+  String importAction(int count);
+
+  /// No description provided for @importDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 opération importée} other{{count} opérations importées}}'**
+  String importDone(int count);
+
+  /// No description provided for @importUnreadable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier n\'a pas pu être lu comme un tableur'**
+  String get importUnreadable;
 }
 
 class _AppLocalizationsDelegate

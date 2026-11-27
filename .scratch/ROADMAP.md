@@ -77,7 +77,7 @@ Les retours de review facultatifs laissés de côté sont regroupés dans `.scra
 | ✓ | 24 | **E03** Lecture du tableur d'import | Domaine pur, testé sur un classeur synthétique. | M01 |
 | ✓ | 25 | **E01** Exporter une sauvegarde | Le format JSON (ADR 0007) et la section Données des réglages. | R01, M01 |
 | ✓ | 26 | **E02** Restaurer une sauvegarde | | E01 |
-|   | 27 | **E04** Importer un tableur | **Jalon E : l'historique réel dans l'app.** | E03, E01, Z02 |
+| ✓ | 27 | **E04** Importer un tableur | **Jalon E : l'historique réel dans l'app.** | E03, E01, Z02 |
 
 ## Phase 8 : Android
 

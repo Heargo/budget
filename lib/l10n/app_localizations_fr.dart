@@ -897,4 +897,112 @@ class AppLocalizationsFr extends AppLocalizations {
   String backupErrorDate(String value) {
     return 'Sauvegarde invalide : date « $value » incorrecte';
   }
+
+  @override
+  String get sourceImported => 'Importé';
+
+  @override
+  String get importTitle => 'Importer un tableur';
+
+  @override
+  String importSummary(int expenses, int incomes, int transfers) {
+    String _temp0 = intl.Intl.pluralLogic(
+      expenses,
+      locale: localeName,
+      other: '$expenses dépenses',
+      one: '1 dépense',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      incomes,
+      locale: localeName,
+      other: '$incomes revenus',
+      one: '1 revenu',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      transfers,
+      locale: localeName,
+      other: '$transfers virements',
+      one: '1 virement',
+    );
+    return '$_temp0 · $_temp1 · $_temp2';
+  }
+
+  @override
+  String importPeriod(String from, String to) {
+    return 'Du $from au $to';
+  }
+
+  @override
+  String get importAccountsTitle => 'Comptes';
+
+  @override
+  String get importCategoriesTitle => 'Catégories';
+
+  @override
+  String get importNewAccount => 'Nouveau compte';
+
+  @override
+  String get importNewCategory => 'Nouvelle catégorie';
+
+  @override
+  String importSkipEntered(int count) {
+    return 'Ignorer les opérations déjà saisies ($count)';
+  }
+
+  @override
+  String importRejected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes rejetées',
+      one: '1 ligne rejetée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importReasonDate => 'date invalide';
+
+  @override
+  String get importReasonAmount => 'montant invalide';
+
+  @override
+  String get importReasonPositive => 'le montant doit être positif';
+
+  @override
+  String importReasonMissing(String field) {
+    return '$field manquant';
+  }
+
+  @override
+  String importReasonCurrency(String currency) {
+    return 'devise non prise en charge ($currency)';
+  }
+
+  @override
+  String importAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Importer $count opérations',
+      one: 'Importer 1 opération',
+      zero: '0 opération à importer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opérations importées',
+      one: '1 opération importée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importUnreadable =>
+      'Ce fichier n\'a pas pu être lu comme un tableur';
 }

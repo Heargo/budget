@@ -109,6 +109,7 @@ Future<void> updateTransaction({
   final existing = await repository.getById(transaction.id);
   if (existing == null) throw TransactionNotFound(transaction.id);
   if (existing.source != TransactionSource.manual &&
+      existing.source != TransactionSource.imported &&
       (existing.amount != transaction.amount ||
           existing.date != transaction.date)) {
     throw FixedByBank(existing.id);
