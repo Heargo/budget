@@ -34,7 +34,7 @@ Le prochain ticket est la première ligne non cochée dont tous les bloquants so
 
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
-|   | 8 | **P01** Prévision des dépenses du mois | L'accueil l'affiche. | M02 |
+| ✓ | 8 | **P01** Prévision des dépenses du mois | L'accueil l'affiche. | M02 |
 |   | 9 | **D01** Accueil : dépenses du mois | **Jalon B : l'écran principal de la maquette.** | F02, M02, P01 |
 |   | 10 | **A01** Écran Comptes et gestion des comptes | Plusieurs comptes. | F02, M01 |
 |   | 11 | **A02** Paiements programmés : liste, ajout, échéances | Les factures et virements récurrents. | A01, S02 |
