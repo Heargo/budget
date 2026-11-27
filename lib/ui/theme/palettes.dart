@@ -41,6 +41,9 @@ class Palette extends ThemeExtension<Palette> {
   Color get textSecondary => const Color(0xFF66666E);
   Color get positive => const Color(0xFF1F7A55);
 
+  /// Error and warning text.
+  Color get negative => const Color(0xFFB8322B);
+
   @override
   Palette copyWith({
     Color? bg,

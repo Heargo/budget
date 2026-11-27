@@ -37,5 +37,37 @@
         "type": "String"
       }
     }
+  },
+  "newCategoryTitle": "Nouvelle catégorie",
+  "nameLabel": "Nom",
+  "iconSection": "Icône",
+  "colorSection": "Couleur",
+  "customColorTooltip": "Couleur personnalisée",
+  "colorCodeLabel": "Code couleur",
+  "okButton": "OK",
+  "cancelButton": "Annuler",
+  "monthlyBudgetLabel": "Budget mensuel",
+  "perMonthSuffix": "€ / mois",
+  "createCategoryButton": "Créer la catégorie",
+  "categoryNameRequired": "Donnez un nom à la catégorie",
+  "categoryIcon_courses": "Courses",
+  "categoryIcon_restaurant": "Restaurant",
+  "categoryIcon_transport": "Transport",
+  "categoryIcon_maison": "Maison",
+  "categoryIcon_vacances": "Vacances",
+  "categoryIcon_voyage": "Voyage",
+  "categoryIcon_cadeau": "Cadeau",
+  "categoryIcon_vetements": "Vêtements",
+  "categoryIcon_energie": "Énergie",
+  "categoryIcon_education": "Éducation",
+  "categoryIcon_travail": "Travail",
+  "categoryIcon_loisirs": "Loisirs",
+  "colorTooltip": "Couleur {n}",
+  "@colorTooltip": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

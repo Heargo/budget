@@ -11,6 +11,7 @@ import '../../theme/palettes.dart';
 import '../../widgets/category_icons.dart';
 import 'account_sheet.dart';
 import 'amount_input_logic.dart';
+import 'new_category_sheet.dart';
 
 enum _EntryType { expense, income, transfer }
 
@@ -56,6 +57,20 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       selectedId: selectedId,
     );
     if (id != null) onChosen(id);
+  }
+
+  Future<void> _newCategory() async {
+    final created = await showNewCategorySheet(
+      context,
+      initialType: _categoryType,
+    );
+    if (created == null || !mounted) return;
+    setState(() {
+      _type = created.type == CategoryType.income
+          ? _EntryType.income
+          : _EntryType.expense;
+      _categoryId = created.id;
+    });
   }
 
   Future<void> _save({
@@ -123,6 +138,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       toAccount: toAccount,
       onType: (t) => setState(() => _type = t),
       onCategory: (c) => setState(() => _categoryId = c.id),
+      onNewCategory: _newCategory,
       onAccount: () => _chooseAccount(
         accounts: accounts,
         selectedId: account?.id,
@@ -247,6 +263,7 @@ class _TopContent extends StatelessWidget {
     required this.toAccount,
     required this.onType,
     required this.onCategory,
+    required this.onNewCategory,
     required this.onAccount,
     required this.onToAccount,
   });
@@ -259,6 +276,7 @@ class _TopContent extends StatelessWidget {
   final Account? toAccount;
   final ValueChanged<_EntryType> onType;
   final ValueChanged<Category> onCategory;
+  final VoidCallback onNewCategory;
   final VoidCallback onAccount;
   final VoidCallback onToAccount;
 
@@ -318,10 +336,16 @@ class _TopContent extends StatelessWidget {
                     ),
                   ),
                 ),
-                // Category creation arrives with S03.
-                Text(
-                  l10n.newCategoryButton,
-                  style: TextStyle(fontSize: 13, color: p.textSecondary),
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: onNewCategory,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Text(
+                      l10n.newCategoryButton,
+                      style: TextStyle(fontSize: 13, color: p.textSecondary),
+                    ),
+                  ),
                 ),
               ],
             ),

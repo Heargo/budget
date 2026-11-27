@@ -283,6 +283,156 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'•• {number}'**
   String accountNumberMask(String number);
+
+  /// No description provided for @newCategoryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle catégorie'**
+  String get newCategoryTitle;
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get nameLabel;
+
+  /// No description provided for @iconSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Icône'**
+  String get iconSection;
+
+  /// No description provided for @colorSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur'**
+  String get colorSection;
+
+  /// No description provided for @customColorTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur personnalisée'**
+  String get customColorTooltip;
+
+  /// No description provided for @colorCodeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code couleur'**
+  String get colorCodeLabel;
+
+  /// No description provided for @okButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'OK'**
+  String get okButton;
+
+  /// No description provided for @cancelButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get cancelButton;
+
+  /// No description provided for @monthlyBudgetLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget mensuel'**
+  String get monthlyBudgetLabel;
+
+  /// No description provided for @perMonthSuffix.
+  ///
+  /// In fr, this message translates to:
+  /// **'€ / mois'**
+  String get perMonthSuffix;
+
+  /// No description provided for @createCategoryButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer la catégorie'**
+  String get createCategoryButton;
+
+  /// No description provided for @categoryNameRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donnez un nom à la catégorie'**
+  String get categoryNameRequired;
+
+  /// No description provided for @categoryIcon_courses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Courses'**
+  String get categoryIcon_courses;
+
+  /// No description provided for @categoryIcon_restaurant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restaurant'**
+  String get categoryIcon_restaurant;
+
+  /// No description provided for @categoryIcon_transport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transport'**
+  String get categoryIcon_transport;
+
+  /// No description provided for @categoryIcon_maison.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maison'**
+  String get categoryIcon_maison;
+
+  /// No description provided for @categoryIcon_vacances.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vacances'**
+  String get categoryIcon_vacances;
+
+  /// No description provided for @categoryIcon_voyage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voyage'**
+  String get categoryIcon_voyage;
+
+  /// No description provided for @categoryIcon_cadeau.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cadeau'**
+  String get categoryIcon_cadeau;
+
+  /// No description provided for @categoryIcon_vetements.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vêtements'**
+  String get categoryIcon_vetements;
+
+  /// No description provided for @categoryIcon_energie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Énergie'**
+  String get categoryIcon_energie;
+
+  /// No description provided for @categoryIcon_education.
+  ///
+  /// In fr, this message translates to:
+  /// **'Éducation'**
+  String get categoryIcon_education;
+
+  /// No description provided for @categoryIcon_travail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Travail'**
+  String get categoryIcon_travail;
+
+  /// No description provided for @categoryIcon_loisirs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Loisirs'**
+  String get categoryIcon_loisirs;
+
+  /// No description provided for @colorTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur {n}'**
+  String colorTooltip(int n);
 }
 
 class _AppLocalizationsDelegate

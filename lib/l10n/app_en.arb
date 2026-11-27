@@ -37,5 +37,37 @@
         "type": "String"
       }
     }
+  },
+  "newCategoryTitle": "New category",
+  "nameLabel": "Name",
+  "iconSection": "Icon",
+  "colorSection": "Colour",
+  "customColorTooltip": "Custom colour",
+  "colorCodeLabel": "Colour code",
+  "okButton": "OK",
+  "cancelButton": "Cancel",
+  "monthlyBudgetLabel": "Monthly budget",
+  "perMonthSuffix": "€ / month",
+  "createCategoryButton": "Create category",
+  "categoryNameRequired": "Give the category a name",
+  "categoryIcon_courses": "Groceries",
+  "categoryIcon_restaurant": "Restaurant",
+  "categoryIcon_transport": "Transport",
+  "categoryIcon_maison": "Home",
+  "categoryIcon_vacances": "Holidays",
+  "categoryIcon_voyage": "Travel",
+  "categoryIcon_cadeau": "Gift",
+  "categoryIcon_vetements": "Clothes",
+  "categoryIcon_energie": "Energy",
+  "categoryIcon_education": "Education",
+  "categoryIcon_travail": "Work",
+  "categoryIcon_loisirs": "Leisure",
+  "colorTooltip": "Colour {n}",
+  "@colorTooltip": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

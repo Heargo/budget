@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
@@ -14,43 +12,20 @@ import 'providers.dart';
 
 const _uuid = Uuid();
 
-// One-shot reads (`first`), not live streams: the entry screen needs a
-// snapshot, and a long-lived query subscription would outlive the screen.
-
-/// A snapshot of [stream]'s first value. The subscription is cancelled
-/// without waiting: the entry screen needs the current rows, not live updates.
-Future<T> _snapshot<T>(Stream<T> stream) {
-  final completer = Completer<T>();
-  late final StreamSubscription<T> subscription;
-  subscription = stream.listen(
-    (value) {
-      if (completer.isCompleted) return;
-      completer.complete(value);
-      unawaited(subscription.cancel());
-    },
-    onError: (Object error, StackTrace stack) {
-      if (completer.isCompleted) return;
-      completer.completeError(error, stack);
-      unawaited(subscription.cancel());
-    },
-  );
-  return completer.future;
-}
-
 /// All accounts, in repository order.
-final accountsProvider = FutureProvider<List<Account>>(
-  (ref) => _snapshot(ref.watch(accountRepositoryProvider).watchAll()),
+final accountsProvider = StreamProvider.autoDispose<List<Account>>(
+  (ref) => ref.watch(accountRepositoryProvider).watchAll(),
 );
 
 /// All categories, archived ones included.
-final categoriesProvider = FutureProvider<List<Category>>(
-  (ref) => _snapshot(ref.watch(categoryRepositoryProvider).watchAll()),
+final categoriesProvider = StreamProvider.autoDispose<List<Category>>(
+  (ref) => ref.watch(categoryRepositoryProvider).watchAll(),
 );
 
 /// Current balance of one account.
-final accountBalanceProvider = FutureProvider.family<Money, String>(
+final accountBalanceProvider = StreamProvider.autoDispose.family<Money, String>(
   (ref, accountId) =>
-      _snapshot(ref.watch(accountRepositoryProvider).watchBalance(accountId)),
+      ref.watch(accountRepositoryProvider).watchBalance(accountId),
 );
 
 DateTime _today(Clock clock) {

@@ -19,3 +19,7 @@ Spec: `../spec.md`
 - [ ] Une opération rapprochée n'a pas de pavé actif.
 - [ ] Supprimer un virement supprime les deux mouvements.
 - [ ] E2E : modifier « Boulangerie » de 4,20 à 5,00.
+
+## Comments
+
+- Reprise de la review S01 : formater le montant affiché selon la langue (`intl`), désactiver Enregistrer pendant l'écriture, message si un virement n'a qu'un compte.

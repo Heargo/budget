@@ -83,7 +83,10 @@ class ScheduledPayments extends Table {
   tables: [Accounts, Categories, Transactions, Settings, ScheduledPayments],
 )
 class AppDatabase extends _$AppDatabase {
-  AppDatabase(super.e);
+  /// Streams stop as soon as their last listener detaches: no pending timer
+  /// outlives a screen, so `close()` never waits on one (widget tests).
+  AppDatabase(QueryExecutor e)
+    : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
   int get schemaVersion => 2;

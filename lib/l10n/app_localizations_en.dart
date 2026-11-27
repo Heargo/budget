@@ -103,4 +103,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String accountNumberMask(String number) {
     return '•• $number';
   }
+
+  @override
+  String get newCategoryTitle => 'New category';
+
+  @override
+  String get nameLabel => 'Name';
+
+  @override
+  String get iconSection => 'Icon';
+
+  @override
+  String get colorSection => 'Colour';
+
+  @override
+  String get customColorTooltip => 'Custom colour';
+
+  @override
+  String get colorCodeLabel => 'Colour code';
+
+  @override
+  String get okButton => 'OK';
+
+  @override
+  String get cancelButton => 'Cancel';
+
+  @override
+  String get monthlyBudgetLabel => 'Monthly budget';
+
+  @override
+  String get perMonthSuffix => '€ / month';
+
+  @override
+  String get createCategoryButton => 'Create category';
+
+  @override
+  String get categoryNameRequired => 'Give the category a name';
+
+  @override
+  String get categoryIcon_courses => 'Groceries';
+
+  @override
+  String get categoryIcon_restaurant => 'Restaurant';
+
+  @override
+  String get categoryIcon_transport => 'Transport';
+
+  @override
+  String get categoryIcon_maison => 'Home';
+
+  @override
+  String get categoryIcon_vacances => 'Holidays';
+
+  @override
+  String get categoryIcon_voyage => 'Travel';
+
+  @override
+  String get categoryIcon_cadeau => 'Gift';
+
+  @override
+  String get categoryIcon_vetements => 'Clothes';
+
+  @override
+  String get categoryIcon_energie => 'Energy';
+
+  @override
+  String get categoryIcon_education => 'Education';
+
+  @override
+  String get categoryIcon_travail => 'Work';
+
+  @override
+  String get categoryIcon_loisirs => 'Leisure';
+
+  @override
+  String colorTooltip(int n) {
+    return 'Colour $n';
+  }
 }
