@@ -296,5 +296,29 @@
         "type": "String"
       }
     }
+  },
+  "statsTabEvolution": "Évolution",
+  "statsCumulativeTitle": "Cumul des dépenses",
+  "statsForecastLegend": "Prévision",
+  "statsVsAverage": "vs moyenne 3 mois",
+  "statsVsMonth": "vs {month}",
+  "@statsVsMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "statsDailyTitle": "Dépenses par jour",
+  "statsDayBarLabel": "{day} : {amount}",
+  "@statsDayBarLabel": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

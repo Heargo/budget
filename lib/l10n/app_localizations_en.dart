@@ -504,4 +504,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String habitYearsAnd(String head, String last) {
     return '$head and $last';
   }
+
+  @override
+  String get statsTabEvolution => 'Trend';
+
+  @override
+  String get statsCumulativeTitle => 'Cumulative spending';
+
+  @override
+  String get statsForecastLegend => 'Forecast';
+
+  @override
+  String get statsVsAverage => 'vs 3-month average';
+
+  @override
+  String statsVsMonth(String month) {
+    return 'vs $month';
+  }
+
+  @override
+  String get statsDailyTitle => 'Spending per day';
+
+  @override
+  String statsDayBarLabel(String day, String amount) {
+    return '$day: $amount';
+  }
 }

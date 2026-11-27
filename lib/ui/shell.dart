@@ -9,6 +9,7 @@ import 'screens/accounts/accounts_screen.dart';
 import 'screens/add/add_screen.dart';
 import 'screens/dashboard/home_screen.dart';
 import 'screens/placeholder_screen.dart';
+import 'screens/stats/stats_screen.dart';
 import 'theme/palettes.dart';
 
 enum _Tab { home, stats, accounts, sync }
@@ -38,7 +39,7 @@ class _ShellState extends ConsumerState<Shell> {
     final l10n = AppLocalizations.of(context);
     final body = switch (_tab) {
       _Tab.home => const HomeScreen(),
-      _Tab.stats => PlaceholderScreen(title: l10n.statsTitle),
+      _Tab.stats => const StatsScreen(),
       _Tab.accounts => const AccountsScreen(),
       _Tab.sync => PlaceholderScreen(title: l10n.syncTitle),
     };

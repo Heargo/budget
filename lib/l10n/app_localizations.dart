@@ -979,6 +979,48 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{head} et {last}'**
   String habitYearsAnd(String head, String last);
+
+  /// No description provided for @statsTabEvolution.
+  ///
+  /// In fr, this message translates to:
+  /// **'Évolution'**
+  String get statsTabEvolution;
+
+  /// No description provided for @statsCumulativeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cumul des dépenses'**
+  String get statsCumulativeTitle;
+
+  /// No description provided for @statsForecastLegend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prévision'**
+  String get statsForecastLegend;
+
+  /// No description provided for @statsVsAverage.
+  ///
+  /// In fr, this message translates to:
+  /// **'vs moyenne 3 mois'**
+  String get statsVsAverage;
+
+  /// No description provided for @statsVsMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'vs {month}'**
+  String statsVsMonth(String month);
+
+  /// No description provided for @statsDailyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses par jour'**
+  String get statsDailyTitle;
+
+  /// No description provided for @statsDayBarLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'{day} : {amount}'**
+  String statsDayBarLabel(String day, String amount);
 }
 
 class _AppLocalizationsDelegate

@@ -296,5 +296,29 @@
         "type": "String"
       }
     }
+  },
+  "statsTabEvolution": "Trend",
+  "statsCumulativeTitle": "Cumulative spending",
+  "statsForecastLegend": "Forecast",
+  "statsVsAverage": "vs 3-month average",
+  "statsVsMonth": "vs {month}",
+  "@statsVsMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "statsDailyTitle": "Spending per day",
+  "statsDayBarLabel": "{day}: {amount}",
+  "@statsDayBarLabel": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }
