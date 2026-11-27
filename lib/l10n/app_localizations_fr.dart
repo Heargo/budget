@@ -519,4 +519,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String statsDayBarLabel(String day, String amount) {
     return '$day : $amount';
   }
+
+  @override
+  String get statsTabCategories => 'Catégories';
+
+  @override
+  String get statsCategoriesTitle => 'Dépenses par catégorie';
+
+  @override
+  String get statsNoBudget => 'Pas de budget';
+
+  @override
+  String statsBudgetLeft(String budget, String left) {
+    return 'Budget $budget · reste $left';
+  }
 }

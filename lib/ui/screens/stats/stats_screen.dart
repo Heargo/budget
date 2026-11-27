@@ -1,18 +1,21 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../application/navigation.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/segmented_toggle.dart';
+import 'categories_tab.dart';
 import 'evolution_tab.dart';
 
-/// The statistics tab; only the "Evolution" tab exists for now.
+/// The statistics tab: "Evolution" and "Categories" tabs.
 class StatsScreen extends ConsumerWidget {
   const StatsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final tab = ref.watch(statsTabProvider);
     return SafeArea(
       bottom: false,
       child: ListView(
@@ -28,12 +31,12 @@ class StatsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 18),
           SegmentedToggle(
-            labels: [l10n.statsTabEvolution],
-            selected: 0,
-            onSelect: (_) {},
+            labels: [l10n.statsTabEvolution, l10n.statsTabCategories],
+            selected: tab,
+            onSelect: ref.read(statsTabProvider.notifier).select,
           ),
           const SizedBox(height: 18),
-          const EvolutionTab(),
+          if (tab == 0) const EvolutionTab() else const CategoriesTab(),
         ],
       ),
     );

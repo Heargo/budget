@@ -320,5 +320,19 @@
         "type": "String"
       }
     }
+  },
+  "statsTabCategories": "Categories",
+  "statsCategoriesTitle": "Spending by category",
+  "statsNoBudget": "No budget",
+  "statsBudgetLeft": "Budget {budget} · {left} left",
+  "@statsBudgetLeft": {
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -1021,6 +1021,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{day} : {amount}'**
   String statsDayBarLabel(String day, String amount);
+
+  /// No description provided for @statsTabCategories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégories'**
+  String get statsTabCategories;
+
+  /// No description provided for @statsCategoriesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses par catégorie'**
+  String get statsCategoriesTitle;
+
+  /// No description provided for @statsNoBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de budget'**
+  String get statsNoBudget;
+
+  /// No description provided for @statsBudgetLeft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget {budget} · reste {left}'**
+  String statsBudgetLeft(String budget, String left);
 }
 
 class _AppLocalizationsDelegate

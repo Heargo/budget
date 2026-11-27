@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../application/entry.dart';
+import '../application/navigation.dart';
 import '../application/scheduled.dart';
 
 import '../l10n/app_localizations.dart';
@@ -12,8 +13,6 @@ import 'screens/placeholder_screen.dart';
 import 'screens/stats/stats_screen.dart';
 import 'theme/palettes.dart';
 
-enum _Tab { home, stats, accounts, sync }
-
 /// Main screen: the current tab plus the floating black navigation bar.
 class Shell extends ConsumerStatefulWidget {
   const Shell({super.key});
@@ -23,8 +22,6 @@ class Shell extends ConsumerStatefulWidget {
 }
 
 class _ShellState extends ConsumerState<Shell> {
-  _Tab _tab = _Tab.home;
-
   @override
   void initState() {
     super.initState();
@@ -36,12 +33,13 @@ class _ShellState extends ConsumerState<Shell> {
     // Warm the entry screen's data so it opens already filled.
     ref.watch(accountsProvider);
     ref.watch(categoriesProvider);
+    final tab = ref.watch(mainTabProvider);
     final l10n = AppLocalizations.of(context);
-    final body = switch (_tab) {
-      _Tab.home => const HomeScreen(),
-      _Tab.stats => const StatsScreen(),
-      _Tab.accounts => const AccountsScreen(),
-      _Tab.sync => PlaceholderScreen(title: l10n.syncTitle),
+    final body = switch (tab) {
+      MainTab.home => const HomeScreen(),
+      MainTab.stats => const StatsScreen(),
+      MainTab.accounts => const AccountsScreen(),
+      MainTab.sync => PlaceholderScreen(title: l10n.syncTitle),
     };
     return Scaffold(
       body: Stack(
@@ -54,9 +52,9 @@ class _ShellState extends ConsumerState<Shell> {
             child: SafeArea(
               top: false,
               child: _NavBar(
-                current: _tab,
+                current: tab,
                 syncBadge: 0,
-                onSelect: (t) => setState(() => _tab = t),
+                onSelect: ref.read(mainTabProvider.notifier).select,
                 onAdd: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(builder: (_) => const AddScreen()),
                 ),
@@ -77,8 +75,8 @@ class _NavBar extends StatelessWidget {
     required this.syncBadge,
   });
 
-  final _Tab current;
-  final ValueChanged<_Tab> onSelect;
+  final MainTab current;
+  final ValueChanged<MainTab> onSelect;
   final VoidCallback onAdd;
 
   /// Number of items awaiting reconciliation; the badge is hidden at 0.
@@ -88,7 +86,7 @@ class _NavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
-    Widget item(_Tab tab, IconData icon, String tooltip, {int badge = 0}) {
+    Widget item(MainTab tab, IconData icon, String tooltip, {int badge = 0}) {
       final active = tab == current;
       return _BarButton(
         tooltip: tooltip,
@@ -112,8 +110,8 @@ class _NavBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          item(_Tab.home, Icons.home_rounded, l10n.navHome),
-          item(_Tab.stats, Icons.bar_chart_rounded, l10n.navStats),
+          item(MainTab.home, Icons.home_rounded, l10n.navHome),
+          item(MainTab.stats, Icons.bar_chart_rounded, l10n.navStats),
           _BarButton(
             tooltip: l10n.navAdd,
             background: p.a2,
@@ -121,11 +119,16 @@ class _NavBar extends StatelessWidget {
             child: Icon(Icons.add_rounded, color: p.ink),
           ),
           item(
-            _Tab.accounts,
+            MainTab.accounts,
             Icons.account_balance_wallet_rounded,
             l10n.navAccounts,
           ),
-          item(_Tab.sync, Icons.sync_rounded, l10n.navSync, badge: syncBadge),
+          item(
+            MainTab.sync,
+            Icons.sync_rounded,
+            l10n.navSync,
+            badge: syncBadge,
+          ),
         ],
       ),
     );

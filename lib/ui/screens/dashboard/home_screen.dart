@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../application/dashboard/account_filter.dart';
 import '../../../application/dashboard/month_summary.dart';
 import '../../../application/entry.dart';
+import '../../../application/navigation.dart';
 import '../../../application/providers.dart';
 import '../../../domain/forecast/account_filter.dart';
 import '../../../l10n/app_localizations.dart';
@@ -104,6 +105,10 @@ class HomeScreen extends ConsumerWidget {
             SectionHeader(
               title: l10n.byCategoryTitle,
               actionLabel: l10n.seeAll,
+              onAction: () {
+                ref.read(statsTabProvider.notifier).select(1);
+                ref.read(mainTabProvider.notifier).select(MainTab.stats);
+              },
             ),
             const SizedBox(height: 8),
             CategoryGrid(items: summary.topCategories),

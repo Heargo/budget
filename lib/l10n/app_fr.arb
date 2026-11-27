@@ -320,5 +320,19 @@
         "type": "String"
       }
     }
+  },
+  "statsTabCategories": "Catégories",
+  "statsCategoriesTitle": "Dépenses par catégorie",
+  "statsNoBudget": "Pas de budget",
+  "statsBudgetLeft": "Budget {budget} · reste {left}",
+  "@statsBudgetLeft": {
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
   }
 }
