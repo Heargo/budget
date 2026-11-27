@@ -24,7 +24,7 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <div class="meta">
   <h1>Budget · maquette interactive</h1>
-  Navigation par la barre du bas ; palette dans Réglages (icône curseurs). Données fictives, date figée au 27/11/2026.
+  Navigation par la barre du bas ; palette, sauvegarde et import dans Réglages (icône curseurs) ; <code>?screen=settings&amp;sheet=export|restore|import</code> ouvre une feuille. Données fictives, date figée au 27/11/2026.
   Source : <code>docs/product/maquette/index.html</code> (généré depuis le canevas de design, logique d'origine conservée).
 </div>
 <div class="frame"><div id="app"></div></div>
@@ -614,6 +614,22 @@ button{font-family:inherit;cursor:pointer}
     </sc-for>
   </div>
 
+  <h2 style="margin: 4px 0 0; font-size: 15px; font-weight: 600;">Données</h2>
+  <div style="background: #FFFFFF; border-radius: 24px; padding: 4px 16px; margin-top: -6px;">
+    <sc-for list="{{dataRows}}" as="d" hint-placeholder-count="3">
+      <button onClick="{{d.open}}" style="width: 100%; border: none; border-bottom: {{d.border}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 12px 0; text-align: left; color: #141416;">
+        <span style="width: 40px; height: 40px; border-radius: 20px; background: {{d.bg}}; display: flex; align-items: center; justify-content: center; flex: none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{d.icon}}"></path></svg>
+        </span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 13px; font-weight: 500;">{{d.label}}</span>
+          <span style="font-size: 11px; color: #66666E;">{{d.sub}}</span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8A92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </button>
+    </sc-for>
+  </div>
+
   <h2 style="margin: 4px 0 0; font-size: 15px; font-weight: 600;">Connexion bancaire</h2>
   <div style="background: #141416; color: #FFFFFF; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 12px; margin-top: -6px;">
     <div style="display: flex; align-items: center; gap: 12px;">
@@ -860,6 +876,173 @@ button{font-family:inherit;cursor:pointer}
   </div>
 </sc-if>
 
+<!-- ================= FEUILLE : EXPORTER UNE SAUVEGARDE ================= -->
+<sc-if value="{{ds.exp}}" hint-placeholder-val="{{false}}">
+  <div style="position: absolute; inset: 0; background: rgba(20,20,22,0.45); display: flex; flex-direction: column; justify-content: flex-end;">
+    <button onClick="{{ds.close}}" aria-label="Fermer" style="flex: 1; min-height: 40px; border: none; background: transparent;"></button>
+    <div class="hs" style="background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 12px 20px 22px; display: flex; flex-direction: column; gap: 12px; max-height: 92%; overflow-y: auto; box-sizing: border-box;">
+      <div style="width: 40px; height: 4px; border-radius: 2px; background: #CFCFD5; align-self: center; flex: none;"></div>
+      <span style="font-size: 18px; font-weight: 600;">Exporter une sauvegarde</span>
+      <span style="font-size: 12px; color: #66666E; margin-top: -8px; line-height: 1.45;">Toutes les données de l'app dans un fichier JSON lisible, à garder ou à restaurer sur un autre téléphone.</span>
+      <div style="background: {{p.bg}}; border-radius: 20px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; flex: none;">
+        <span style="width: 40px; height: 40px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M10 13l-2 2 2 2M14 13l2 2-2 2"></path></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ds.expName}}</span>
+          <span style="font-size: 11px; color: #66666E;">JSON indenté · UTF-8 · {{ds.expSize}}</span>
+        </span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; flex: none;">
+        <sc-for list="{{ds.expCounts}}" as="k" hint-placeholder-count="5">
+          <div style="background: {{k.bg}}; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-size: 16px; font-weight: 700;">{{k.n}}</span>
+            <span style="font-size: 10px; color: #45454D;">{{k.label}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="background: #141416; border-radius: 20px; padding: 14px; flex: none;">
+        <pre style="margin: 0; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 10.5px; line-height: 1.55; color: #E6E6EA; white-space: pre; overflow-x: auto;">{{ds.expPreview}}</pre>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: flex-start; flex: none;">
+        <span style="width: 28px; height: 28px; border-radius: 14px; background: {{p.a2}}; display: flex; align-items: center; justify-content: center; flex: none;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg></span>
+        <span style="font-size: 11px; color: #45454D; line-height: 1.5;">Sans les secrets bancaires (clé Keystore, jetons Enable Banking) : après une restauration sur un autre téléphone, il faudra reconnecter la banque.</span>
+      </div>
+      <button onClick="{{ds.doExport}}" style="height: 54px; border-radius: 27px; border: none; background: #141416; color: #FFFFFF; font-size: 15px; font-weight: 600; flex: none;">Enregistrer le fichier</button>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ================= FEUILLE : RESTAURER UNE SAUVEGARDE ================= -->
+<sc-if value="{{ds.res}}" hint-placeholder-val="{{false}}">
+  <div style="position: absolute; inset: 0; background: rgba(20,20,22,0.45); display: flex; flex-direction: column; justify-content: flex-end;">
+    <button onClick="{{ds.close}}" aria-label="Fermer" style="flex: 1; min-height: 40px; border: none; background: transparent;"></button>
+    <div class="hs" style="background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 12px 20px 22px; display: flex; flex-direction: column; gap: 12px; max-height: 92%; overflow-y: auto; box-sizing: border-box;">
+      <div style="width: 40px; height: 4px; border-radius: 2px; background: #CFCFD5; align-self: center; flex: none;"></div>
+      <span style="font-size: 18px; font-weight: 600;">Restaurer une sauvegarde</span>
+      <span style="font-size: 12px; color: #66666E; margin-top: -8px; line-height: 1.45;">Choisissez un fichier exporté par Budget (.json).</span>
+      <div style="background: {{p.bg}}; border-radius: 20px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; flex: none;">
+        <span style="width: 40px; height: 40px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M10 13l-2 2 2 2M14 13l2 2-2 2"></path></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ds.resName}}</span>
+          <span style="font-size: 11px; color: #66666E;">{{ds.resMeta}}</span>
+        </span>
+        <button onClick="{{ds.resChange}}" style="height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #D5D5DB; background: #FFFFFF; font-size: 12px; font-weight: 600; color: #141416; flex: none;">Changer</button>
+      </div>
+      <sc-if value="{{ds.resOk}}" hint-placeholder-val="{{true}}">
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; flex: none;">
+        <sc-for list="{{ds.resCounts}}" as="k" hint-placeholder-count="5">
+          <div style="background: {{k.bg}}; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-size: 16px; font-weight: 700;">{{k.n}}</span>
+            <span style="font-size: 10px; color: #45454D;">{{k.label}}</span>
+          </div>
+        </sc-for>
+      </div>
+        <div style="background: {{p.a3}}; border-radius: 20px; padding: 14px; display: flex; gap: 12px; align-items: flex-start; flex: none;">
+          <span style="width: 32px; height: 32px; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg></span>
+          <span style="display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-size: 13px; font-weight: 600;">Remplace toutes les données actuelles</span>
+            <span style="font-size: 11px; color: #45454D; line-height: 1.5;">{{ds.resWarn}}</span>
+          </span>
+        </div>
+        <div style="display: flex; gap: 8px; flex: none;">
+          <button onClick="{{ds.close}}" style="flex: 1; height: 52px; border-radius: 26px; border: 1px solid #D5D5DB; background: #FFFFFF; color: #141416; font-size: 14px; font-weight: 600;">Annuler</button>
+          <button onClick="{{ds.doRestore}}" style="flex: 1; height: 52px; border-radius: 26px; border: none; background: #141416; color: #FFFFFF; font-size: 14px; font-weight: 600;">Restaurer</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ds.resBad}}" hint-placeholder-val="{{false}}">
+        <div style="background: #F7D4DE; border-radius: 20px; padding: 14px; display: flex; gap: 12px; align-items: flex-start; flex: none;">
+          <span style="width: 32px; height: 32px; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg></span>
+          <span style="display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-size: 13px; font-weight: 600;">Ce fichier n'est pas une sauvegarde Budget</span>
+            <span style="font-size: 11px; color: #45454D; line-height: 1.5;">Format inconnu : il manque l'en-tête « budget-backup ». Rien n'a été modifié.</span>
+          </span>
+        </div>
+        <button onClick="{{ds.resChange}}" style="height: 52px; border-radius: 26px; border: none; background: #141416; color: #FFFFFF; font-size: 14px; font-weight: 600; flex: none;">Choisir un autre fichier</button>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ================= FEUILLE : IMPORTER UN TABLEUR ================= -->
+<sc-if value="{{ds.imp}}" hint-placeholder-val="{{false}}">
+  <div style="position: absolute; inset: 0; background: rgba(20,20,22,0.45); display: flex; flex-direction: column; justify-content: flex-end;">
+    <button onClick="{{ds.close}}" aria-label="Fermer" style="flex: 1; min-height: 40px; border: none; background: transparent;"></button>
+    <div class="hs" style="background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 12px 20px 22px; display: flex; flex-direction: column; gap: 12px; max-height: 92%; overflow-y: auto; box-sizing: border-box;">
+      <div style="width: 40px; height: 4px; border-radius: 2px; background: #CFCFD5; align-self: center; flex: none;"></div>
+      <span style="font-size: 18px; font-weight: 600;">Importer un tableur</span>
+      <span style="font-size: 12px; color: #66666E; margin-top: -8px; line-height: 1.45;">L'historique exporté d'une autre app : feuilles Dépenses, Revenus et Transferts.</span>
+      <div style="background: {{p.bg}}; border-radius: 20px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; flex: none;">
+        <span style="width: 40px; height: 40px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M4 15h16M10 4v16"></path></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{im.file}}</span>
+          <span style="font-size: 11px; color: #66666E;">{{im.period}}</span>
+        </span>
+        <button onClick="{{im.change}}" style="height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #D5D5DB; background: #FFFFFF; font-size: 12px; font-weight: 600; color: #141416; flex: none;">Changer</button>
+      </div>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap; flex: none;">
+        <sc-for list="{{im.chips}}" as="c" hint-placeholder-count="3">
+          <span style="height: 30px; padding: 0 12px; border-radius: 15px; background: {{c.bg}}; display: flex; align-items: center; font-size: 12px; font-weight: 600;">{{c.txt}}</span>
+        </sc-for>
+      </div>
+
+      <sc-for list="{{im.groups}}" as="g" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 2px; flex: none;">
+          <span style="font-size: 14px; font-weight: 600; margin-top: 4px;">{{g.title}}</span>
+          <span style="font-size: 11px; color: #66666E;">{{g.sub}}</span>
+        </div>
+        <div style="border: 1px solid #EFEFF2; border-radius: 20px; padding: 0 12px; flex: none;">
+          <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="4">
+            <div style="border-bottom: {{r.border}};">
+              <button onClick="{{r.toggle}}" aria-expanded="{{r.open}}" style="width: 100%; border: none; background: transparent; display: flex; align-items: center; gap: 8px; padding: 10px 0; text-align: left; color: #141416;">
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;">
+                  <span style="font-size: 13px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{r.name}}</span>
+                  <span style="font-size: 10px; color: #8A8A92;">{{r.count}}</span>
+                </span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A8A92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                <span style="height: 30px; max-width: 172px; padding: 0 10px; border-radius: 15px; background: {{r.tBg}}; border: 1px {{r.tBorder}}; display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; flex: none; box-sizing: border-box;">
+                  <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{r.target}}</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="M6 9l6 6 6-6"></path></svg>
+                </span>
+              </button>
+              <sc-if value="{{r.open}}" hint-placeholder-val="{{false}}">
+                <div style="display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 12px;">
+                  <sc-for list="{{r.opts}}" as="o" hint-placeholder-count="4">
+                    <button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="height: 32px; padding: 0 12px; border-radius: 16px; border: 1.5px {{o.style}} {{o.border}}; background: {{o.bg}}; font-size: 12px; font-weight: 500; color: #141416;">{{o.label}}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+
+      <div style="display: flex; align-items: center; gap: 12px; background: {{p.bg}}; border-radius: 20px; padding: 12px 14px; flex: none;">
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 13px; font-weight: 500;">Ignorer les opérations déjà saisies</span>
+          <span style="font-size: 11px; color: #66666E; line-height: 1.4;">{{im.dupTxt}}</span>
+        </span>
+        <button onClick="{{im.skip.flip}}" aria-pressed="{{im.skip.on}}" aria-label="Ignorer les opérations déjà saisies" style="width: 52px; height: 32px; border-radius: 16px; border: none; padding: 3px; background: {{im.skip.bg}}; display: flex; justify-content: {{im.skip.just}}; flex: none;"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF;"></span></button>
+      </div>
+      <button onClick="{{im.toggleRej}}" aria-expanded="{{im.showRej}}" style="border: none; background: transparent; display: flex; align-items: center; gap: 6px; padding: 0; font-size: 12px; font-weight: 600; color: #45454D; flex: none;">
+        {{im.rejTitle}}
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{im.rejChev}}"></path></svg>
+      </button>
+      <sc-if value="{{im.showRej}}" hint-placeholder-val="{{false}}">
+        <sc-for list="{{im.rejected}}" as="x" hint-placeholder-count="1">
+          <div style="background: #F7D4DE; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; flex: none;">
+            <span style="font-size: 11px; font-weight: 600; font-family: ui-monospace, Menlo, monospace;">{{x.ref}}</span>
+            <span style="font-size: 11px; color: #45454D;">{{x.txt}}</span>
+          </div>
+        </sc-for>
+      </sc-if>
+
+      <div style="position: sticky; bottom: -22px; background: #FFFFFF; padding: 8px 0 0; margin-top: 4px; display: flex; flex-direction: column; gap: 6px; flex: none;">
+        <button onClick="{{im.run}}" style="height: 54px; border-radius: 27px; border: none; background: #141416; color: #FFFFFF; font-size: 15px; font-weight: 600;">{{im.btn}}</button>
+        <span style="font-size: 11px; color: #66666E; text-align: center;">{{im.createTxt}}</span>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
 <sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
   <div role="status" style="position: absolute; left: 24px; right: 24px; bottom: 100px; background: #141416; color: #FFFFFF; border-radius: 18px; padding: 14px 16px; font-size: 12px; line-height: 1.4; display: flex; align-items: center; gap: 10px;">
     <span style="width: 22px; height: 22px; border-radius: 11px; background: {{p.a2}}; flex: none; display: flex; align-items: center; justify-content: center;">
@@ -976,7 +1159,7 @@ function render() {
   const focusIndex = inputs.indexOf(document.activeElement);
   const caret = focusIndex >= 0 ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
   const scrollers = [...root.querySelectorAll('*')].filter(e => e.scrollTop || e.scrollLeft)
-    .map(e => [pathOf(e), e.scrollTop, e.scrollLeft]);
+    .map(e => [domPathOf(e), e.scrollTop, e.scrollLeft]);
 
   const frag = document.createDocumentFragment();
   processChildren(tpl.content, component.renderVals(), frag);
@@ -992,7 +1175,7 @@ function render() {
   }
 }
 
-function pathOf(el) {
+function domPathOf(el) {
   const path = [];
   while (el && el !== root) { path.unshift([...el.parentNode.children].indexOf(el)); el = el.parentNode; }
   return path;
@@ -1116,6 +1299,34 @@ var FUTURE = {
     { d: 9, label: 'Épargne auto', amt: 25, kind: 'Virement programmé', freq: 'toutes les 2 semaines', every: 14 }
   ]
 };
+// Fichier d'import de démonstration (structure de l'export tableur : Dépenses, Revenus, Transferts)
+var IMPORT_FILE = {
+  name: '2026_11_27_12_05_43_500259.xlsx', from: '1 oct. 2023', to: '26 nov. 2026',
+  exp: 1448, inc: 122, tr: 86, dup: 7,
+  rejected: [{ ref: 'Dépenses:214', txt: '12 mars 2025 · 18,00 USD · seule la devise EUR est prise en charge' }],
+  accts: [['Principal', 1657], ['Livret A (savings)', 78], ['LDDS', 6], ['Micro entreprise', 2]],
+  expCats: [['Courses', 499], ['Resto/Bar/soirée', 364], ['Numérique', 149], ['Transport', 118], ['Santé/Care', 64], ['Loyer', 54],
+    ['Cadeaux', 36], ['Loisirs', 26], ['Électricité', 26], ['Soutien', 23], ['Dons', 22], ['Vêtements', 19],
+    ['Meubles, ustensiles', 18], ['Autre', 18], ['Voyage', 8], ['Impôts', 4]],
+  incCats: [['Remboursement', 40], ['Salaire', 37], ['Autre', 33], ['Cadeau', 12]]
+};
+var RESTORE_FILES = [
+  { name: 'budget-2026-10-02.json', ok: true, meta: 'Exportée le 2 oct. 2026 à 21:40 · format v1', counts: [3, 11, 1096, 12, 3] },
+  { name: 'releve-octobre.json', ok: false, meta: 'JSON · 18 Ko' }
+];
+var BASE_OPS = 1284, BASE_SCHED = 14;
+function norm(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase(); }
+function nfmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+function plural(n, one, many) { return nfmt(n) + ' ' + (n > 1 ? many : one); }
+function defaultMap(rows, pool) {
+  var m = {};
+  rows.forEach(function (r) {
+    var hit = pool.filter(function (x) { return norm(x.name) === norm(r[0]); })[0];
+    m[r[0]] = hit ? hit.id : 'new';
+  });
+  return m;
+}
+
 var MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 
 function fmt(n, dec) {
@@ -1169,6 +1380,8 @@ class Component extends DCLogic {
       done: {},
       season: { bf: true, anniv: true, noel: true, soldes: true, ski: true },
       catSheet: null, sheet: null,
+      dataSheet: this.props.sheet || null, resFile: 0, imported: 0, exported: null,
+      imp: { acct: defaultMap(IMPORT_FILE.accts, ACCTS), exp: defaultMap(IMPORT_FILE.expCats, CATS), inc: defaultMap(IMPORT_FILE.incCats, INC), open: null, skipDup: true, showRej: false },
       rules: [
         { from: 'CB CARREFOUR*', to: 'Courses' },
         { from: 'PRLV SEPA *LOYER*', to: 'Logement' },
@@ -1237,6 +1450,13 @@ class Component extends DCLogic {
     if ((st.screen || this.props.start) === 'add') { var f = clone(st.form); f.type = cs.type; f.cat = id; patch.form = f; }
     this.setState(patch);
     this.toastMsg('Catégorie « ' + name + ' » créée (' + (cs.type === 'inc' ? 'revenu' : 'dépense') + ')');
+  }
+  setImp(patch) { var m = clone(this.state.imp); for (var k in patch) m[k] = patch[k]; this.setState({ imp: m }); }
+  runImport(total, created) {
+    var txs = this.state.txs.slice();
+    txs.splice(3, 0, { id: 'imp1', label: 'Midi Intermarché', cat: 'courses', acct: 'cc', amt: -6.48, date: 'Hier', src: 'imported' });
+    this.setState({ dataSheet: null, imported: this.state.imported + total, txs: txs, imp: clone(this.state.imp) });
+    this.toastMsg(plural(total, 'opération importée', 'opérations importées') + (created ? ' · ' + plural(created, 'compte ou catégorie créé', 'comptes et catégories créés') : ''));
   }
   flipSeason(id) { var s = clone(this.state.season); s[id] = !s[id]; this.setState({ season: s }); }
 
@@ -1434,7 +1654,7 @@ class Component extends DCLogic {
 
     // ---- recent
     var recent = st.txs.filter(function (t) { return st.acct === 'all' || t.acct === st.acct; }).slice(0, 6);
-    var SRC = { manual: ['Manuel', '#EDEDF0'], bank: ['Banque', p.a2], matched: ['Rapproché', p.a1] };
+    var SRC = { manual: ['Manuel', '#EDEDF0'], bank: ['Banque', p.a2], matched: ['Rapproché', p.a1], imported: ['Importé', p.a3] };
     recent = recent.map(function (t, i, arr) {
       var c = catById(t.cat);
       return {
@@ -1492,6 +1712,107 @@ class Component extends DCLogic {
       { label: 'Synchro au lancement', sub: 'Si la dernière date de plus de 24 h', t: tg.launch },
       { label: 'Verrouillage biométrique', sub: "À l'ouverture et pour accéder aux secrets", t: tg.bio }
     ].map(function (r, i, arr) { r.border = i === arr.length - 1 ? 'none' : '1px solid #EFEFF2'; return r; });
+
+    // ---- données : sauvegarde et import
+    var dsk = st.dataSheet;
+    var openDs = function (k) { return function () { self.setState({ dataSheet: k, imp: (function () { var m = clone(st.imp); m.open = null; return m; })() }); }; };
+    var nOps = BASE_OPS + st.imported, nCats = CATS.length + INC.length;
+    var dataRows = [
+      { label: 'Exporter une sauvegarde', sub: st.exported ? 'Dernière : ' + st.exported : 'Fichier JSON lisible de toutes les données', icon: 'M12 3v12M7 10l5 5 5-5M5 21h14', bg: p.a2, open: openDs('export') },
+      { label: 'Restaurer une sauvegarde', sub: 'Remplace toutes les données de l\'app', icon: 'M3 12a9 9 0 1 0 3-6.7M3 4v5h5', bg: p.a3, open: openDs('restore') },
+      { label: 'Importer un tableur', sub: st.imported ? 'Dernier import aujourd\'hui · ' + plural(st.imported, 'opération', 'opérations') : 'Export .xlsx d\'une autre app (dépenses, revenus, transferts)', icon: 'M4 4h16v16H4zM4 10h16M4 15h16M10 4v16', bg: p.a1, open: openDs('import') }
+    ].map(function (r, i, arr) { r.border = i === arr.length - 1 ? 'none' : '1px solid #EFEFF2'; return r; });
+    var countTiles = function (c) {
+      return [[c[0], 'comptes', 'a1'], [c[1], 'catégories', 'a2'], [c[2], 'opérations', 'a3'], [c[3], 'paiements progr.', 'a2'], [c[4], 'règles apprises', 'a1']]
+        .map(function (k) { return { n: nfmt(k[0]), label: k[1], bg: tone(k[2]) }; });
+    };
+    var t0 = st.txs[0], a0 = ACCTS[0], c0 = CATS[0];
+    var expPreview = [
+      '{',
+      '  "format": "budget-backup",',
+      '  "version": 1,',
+      '  "exportedAt": "2026-11-27T09:14:00+01:00",',
+      '  "accounts": [',
+      '    { "id": "' + a0.id + '",',
+      '      "name": "' + a0.name + '",',
+      '      "kind": "current",',
+      '      "openingBalanceCents": 182000 }, …',
+      '  ],',
+      '  "categories": [',
+      '    { "id": "' + c0.id + '",',
+      '      "type": "expense",',
+      '      "monthlyBudgetCents": ' + Math.round(c0.budget * 100) + ' }, …',
+      '  ],',
+      '  "transactions": [',
+      '    { "date": "2026-11-27",',
+      '      "accountId": "' + t0.acct + '",',
+      '      "amountCents": ' + Math.round(t0.amt * 100) + ',',
+      '      "label": "' + t0.label + '",',
+      '      "source": "' + t0.src + '" }, …',
+      '  ], …',
+      '}'
+    ].join('\n');
+    var rf = RESTORE_FILES[st.resFile];
+    var ds = {
+      exp: dsk === 'export', res: dsk === 'restore', imp: dsk === 'import',
+      close: function () { self.setState({ dataSheet: null }); },
+      expName: 'budget-2026-11-27.json', expSize: '~' + Math.round(nOps * 0.31) + ' Ko',
+      expCounts: countTiles([ACCTS.length, nCats, nOps, BASE_SCHED, st.rules.length]),
+      expPreview: expPreview,
+      doExport: function () { self.setState({ dataSheet: null, exported: "aujourd'hui · budget-2026-11-27.json" }); self.toastMsg('Sauvegarde enregistrée dans Téléchargements · budget-2026-11-27.json'); },
+      resName: rf.name, resMeta: rf.meta, resOk: rf.ok, resBad: !rf.ok,
+      resCounts: rf.ok ? countTiles(rf.counts) : [],
+      resWarn: plural(nOps, 'opération', 'opérations') + ', ' + ACCTS.length + ' comptes et ' + nCats + ' catégories seront effacés et remplacés par le contenu du fichier. Les secrets bancaires ne sont pas dans la sauvegarde : il faudra reconnecter la banque.',
+      resChange: function () { self.setState({ resFile: (st.resFile + 1) % RESTORE_FILES.length }); },
+      doRestore: function () { self.setState({ dataSheet: null, screen: 'dash' }); self.toastMsg('Sauvegarde du 2 oct. 2026 restaurée'); }
+    };
+
+    var im = st.imp, F = IMPORT_FILE;
+    var mapGroup = function (key, title, sub, rows, pool, newLbl) {
+      return {
+        title: title, sub: sub,
+        rows: rows.map(function (r, i, arr) {
+          var id = key + ':' + r[0], cur = im[key][r[0]], isNew = cur === 'new', open = im.open === id;
+          var target = isNew ? newLbl : pool.filter(function (x) { return x.id === cur; })[0];
+          var opts = pool.map(function (x) { return { id: x.id, label: x.name, bg: tone(x.tone) }; }).concat([{ id: 'new', label: '+ ' + newLbl, bg: '#FFFFFF' }]);
+          return {
+            name: r[0], count: plural(r[1], 'ligne', 'lignes'), open: open, border: i === arr.length - 1 ? 'none' : '1px solid #EFEFF2',
+            target: isNew ? newLbl : target.name, tBg: isNew ? '#FFFFFF' : tone(target.tone), tBorder: isNew ? 'dashed #8A8A92' : 'solid transparent',
+            toggle: function () { self.setImp({ open: open ? null : id }); },
+            opts: opts.map(function (o) {
+              var on = o.id === cur;
+              return { label: o.label, on: on, bg: o.bg, border: on ? INK : o.id === 'new' ? '#8A8A92' : 'transparent', style: o.id === 'new' && !on ? 'dashed' : 'solid',
+                pick: function () { var m = clone(im[key]); m[r[0]] = o.id; var patch = { open: null }; patch[key] = m; self.setImp(patch); } };
+            })
+          };
+        })
+      };
+    };
+    var countNew = function (m) { var n = 0; for (var k in m) if (m[k] === 'new') n++; return n; };
+    var newAccts = countNew(im.acct), newCats = countNew(im.exp) + countNew(im.inc);
+    var impTotal = F.exp + F.inc + F.tr - (im.skipDup ? F.dup : 0);
+    var imv = {
+      file: F.name, period: 'Du ' + F.from + ' au ' + F.to,
+      change: function () { self.toastMsg('Sélecteur de fichiers du système (.xlsx)'); },
+      chips: [
+        { txt: plural(F.exp, 'dépense', 'dépenses'), bg: p.a1 },
+        { txt: plural(F.inc, 'revenu', 'revenus'), bg: p.a2 },
+        { txt: plural(F.tr, 'virement', 'virements'), bg: p.a3 }
+      ],
+      groups: [
+        mapGroup('acct', 'Comptes', 'Le compte de l\'app qui reçoit les opérations de chaque compte du fichier.', F.accts, ACCTS, 'Nouveau compte'),
+        mapGroup('exp', 'Catégories de dépenses · ' + F.expCats.length, 'Même nom (sans casse ni accents) : associée d\'office. Touchez pour changer.', F.expCats, CATS, 'Nouvelle catégorie'),
+        mapGroup('inc', 'Catégories de revenus · ' + F.incCats.length, '', F.incCats, INC, 'Nouvelle catégorie')
+      ],
+      skip: { on: im.skipDup, bg: im.skipDup ? INK : '#D5D5DB', just: im.skipDup ? 'flex-end' : 'flex-start', flip: function () { self.setImp({ skipDup: !im.skipDup }); } },
+      dupTxt: plural(F.dup, 'ligne tombe', 'lignes tombent') + ' sur une opération existante (même compte, date et montant).',
+      showRej: im.showRej, rejected: F.rejected, rejChev: im.showRej ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6',
+      rejTitle: plural(F.rejected.length, 'ligne rejetée', 'lignes rejetées'),
+      toggleRej: function () { self.setImp({ showRej: !im.showRej }); },
+      btn: 'Importer ' + plural(impTotal, 'opération', 'opérations'),
+      createTxt: (newAccts || newCats) ? 'Seront créés : ' + plural(newAccts, 'compte', 'comptes') + ', ' + plural(newCats, 'catégorie', 'catégories') : 'Aucun compte ni catégorie à créer',
+      run: function () { self.runImport(impTotal, newAccts + newCats); }
+    };
 
     var palettes = Object.keys(PAL).map(function (k) {
       var q = PAL[k], on = k === palKey;
@@ -1693,7 +2014,7 @@ class Component extends DCLogic {
       recent: recent, lastSync: st.lastSync,
       totalTxt: fmt(total), acctCards: acctCards, fc: fc, tg: tg,
       addSched: function () { var nf = clone(st.form); nf.freq = 'month'; nf.acct = st.fAcct; self.setState({ form: nf, screen: 'add' }); },
-      settingRows: settingRows, palettes: palettes,
+      settingRows: settingRows, palettes: palettes, dataRows: dataRows, ds: ds, im: imv,
       renew: function () { self.toastMsg("Redirection vers votre banque pour renouveler l'accès"); },
       addBank: function () { self.toastMsg('Choix de la banque (liste Enable Banking)'); },
       syncItems: syncItems, rules: rules,
@@ -1707,7 +2028,8 @@ class Component extends DCLogic {
   }
 }
 start({ palette: new URLSearchParams(location.search).get('palette') || 'pastel',
-         start: new URLSearchParams(location.search).get('screen') || 'dash' });
+         start: new URLSearchParams(location.search).get('screen') || 'dash',
+         sheet: new URLSearchParams(location.search).get('sheet') });
 </script>
 </body>
 </html>

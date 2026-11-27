@@ -119,7 +119,7 @@ function render() {
   const focusIndex = inputs.indexOf(document.activeElement);
   const caret = focusIndex >= 0 ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
   const scrollers = [...root.querySelectorAll('*')].filter(e => e.scrollTop || e.scrollLeft)
-    .map(e => [pathOf(e), e.scrollTop, e.scrollLeft]);
+    .map(e => [domPathOf(e), e.scrollTop, e.scrollLeft]);
 
   const frag = document.createDocumentFragment();
   processChildren(tpl.content, component.renderVals(), frag);
@@ -135,7 +135,7 @@ function render() {
   }
 }
 
-function pathOf(el) {
+function domPathOf(el) {
   const path = [];
   while (el && el !== root) { path.unshift([...el.parentNode.children].indexOf(el)); el = el.parentNode; }
   return path;

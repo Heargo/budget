@@ -27,3 +27,9 @@ Le vocabulaire de budget. Les décisions qui le fondent sont dans `docs/adr/`.
 - **Rapprochement** : lier une transaction bancaire à une saisie manuelle. Une opération rapprochée a la source **rapprochée**.
 - **Régularisation** : l'écran où l'utilisateur traite ce que le rapprochement automatique n'a pas su décider : nouvelle transaction, écart de montant, libellé à lier, virement interne, saisie non trouvée.
 - **Règle apprise** : un motif de libellé bancaire (`PAYPAL *SPOTIFY*`) associé à une catégorie ou à une saisie récurrente, appliqué automatiquement aux synchros suivantes.
+
+## Données
+
+- **Sauvegarde** : un fichier JSON lisible avec toutes les données de l'app, sans les secrets bancaires (ADR 0007). **Restaurer** une sauvegarde remplace toutes les données.
+- **Import tableur** : l'entrée de l'historique d'une autre app depuis son export `.xlsx` (feuilles Dépenses, Revenus, Transferts). Une opération importée a la source **importée** ; elle peut être rapprochée mais ne devient jamais une « saisie non trouvée ».
+- **Correspondance** : à l'import, l'association d'un compte ou d'une catégorie du fichier à un compte ou une catégorie de l'app (existant ou nouveau).

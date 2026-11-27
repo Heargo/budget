@@ -102,7 +102,7 @@ Les tâches passent par [`just`](https://github.com/casey/just). Flutter est att
 - **Application** : `ProviderContainer` avec overrides (base en mémoire, `Clock` fixe).
 - **Widget** : `testWidgets` avec `pumpApp(tester, overrides: …)` (`test/helpers/pump_app.dart` : thème, l10n FR, base en mémoire chargée avec `DemoData`, `Clock` fixe au 2026-11-27).
 - **E2E** : `integration_test/*_test.dart`, l'app complète (`app.main` avec overrides de test), sur Linux desktop sous Xvfb. Un test par parcours principal de ticket d'UI ; on trouve les éléments par texte, par `Semantics` ou par `Key`, jamais par type de widget interne.
-- **Frontières mockées** (et seulement elles) : HTTP vers Enable Banking (`MockClient`), stockage sécurisé, clé de signature Keystore et biométrie (fakes en mémoire), `Clock`, lancement du navigateur pour le consentement bancaire. La base est toujours une vraie base Drift (en mémoire).
+- **Frontières mockées** (et seulement elles) : HTTP vers Enable Banking (`MockClient`), stockage sécurisé, clé de signature Keystore et biométrie (fakes en mémoire), `Clock`, lancement du navigateur pour le consentement bancaire, sélecteur de fichiers du système (`FileGateway`, `FakeFileGateway`). La base est toujours une vraie base Drift (en mémoire).
 - Commandes d'un fichier : `flutter test test/<chemin>_test.dart`, `just e2e-file <fichier>` (jamais `flutter test integration_test` nu : sous Wayland, la fenêtre s'ouvre sur le bureau).
 - Pas d'aléatoire ni d'horloge réelle dans le code testé ; les ids des données de test sont fixes.
 

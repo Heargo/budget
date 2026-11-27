@@ -12,11 +12,12 @@ Une app Android personnelle pour suivre son budget :
 - plusieurs tableaux de bord et graphiques, notamment la **prévision des dépenses du mois** et la **prévision de l'argent sur un compte**, qui tiennent compte des mois précédents, des **mêmes mois des années précédentes** (vacances, anniversaires, soldes…), des factures et paiements réguliers et des virements programmés entre comptes ;
 - une UI propre et ergonomique dans l'esprit de la référence (cartes noires et pastel, gros chiffres, pastilles arrondies), avec une **palette de couleurs facile à changer** ;
 - connexion à la banque via l'**API Enable Banking** (offre gratuite) ; secrets de l'API stockés de la façon la plus sûre possible (clé générée dans le Keystore, jamais exportée : ADR 0004) ;
+- **import de l'historique** depuis l'export tableur `.xlsx` d'une autre app de budget (dépenses, revenus, transferts), et **sauvegarde / restauration** de toutes les données dans un fichier JSON lisible (ADR 0007) ;
 - une **synchro** chaque soir, ou au moins une fois par jour au lancement, qui ajoute les oublis et rectifie les erreurs de saisie manuelle, avec un **écran de régularisation** pour lier et corriger, et qui apprend pour faciliter les synchros suivantes.
 
 ## Maquette
 
-Maquette interactive validée : [docs/product/maquette/index.html](maquette/index.html), page autonome à ouvrir dans un navigateur (ou `preview_start maquette`, port 4400) ; `?screen=stats|accts|sync|add|settings` et `?palette=ocean|sunset|sauge` ouvrent un écran ou une palette. Elle est générée par `scripts/build_maquette.py` depuis le canevas de design https://claude.ai/artifact/Uy7DkY5KM89t3f7wUg4pks (6 écrans : Accueil, Statistiques, Comptes, Régularisation, Ajout, Réglages). Points validés en itération :
+Maquette interactive validée : [docs/product/maquette/index.html](maquette/index.html), page autonome à ouvrir dans un navigateur (ou `preview_start maquette`, port 4400) ; `?screen=stats|accts|sync|add|settings`, `?palette=ocean|sunset|sauge` et `?screen=settings&sheet=export|restore|import` ouvrent un écran, une palette ou une feuille. Elle est générée par `scripts/build_maquette.py` depuis le canevas de design https://claude.ai/artifact/Uy7DkY5KM89t3f7wUg4pks (6 écrans : Accueil, Statistiques, Comptes, Régularisation, Ajout, Réglages). Points validés en itération :
 
 - **Accueil** : mois courant, filtre par compte (pastilles), carte noire (dépensé, anneau % du budget, prévision fin de mois avec la part due aux habitudes annuelles, reste à dépenser, par jour), 4 catégories principales en cartes pastel, prélèvements à venir, dernières opérations avec badge de source (Manuel, Banque, Rapproché).
 - **Ajout** : Dépense / Revenu / Virement, montant au pavé numérique, grille de catégories sur 2 lignes (défilement horizontal au-delà de 8) avec « + Nouvelle », ligne **Compte** (ou **Depuis** / **Vers** pour un virement) qui ouvre une feuille de cartes de comptes, ligne **Répétition** qui ouvre une feuille : une seule fois, chaque semaine, toutes les 2 semaines, chaque mois, trimestre, semestre, année, « tous les X jours/semaines/mois » ; fin jamais, à une date, ou après N fois ; résumé et prochaines dates.
@@ -24,8 +25,8 @@ Maquette interactive validée : [docs/product/maquette/index.html](maquette/inde
 - **Statistiques** : onglets Évolution (cumul du mois, projection, moyenne 3 mois, même mois N-1, budget ; dépenses par jour), Catégories (donut, barres, écart au mois précédent), Saison (coefficients mensuels, habitudes annuelles activables), Tendance (6 mois, part prévue hachurée).
 - **Comptes** : total, cartes de comptes avec solde prévu fin de période, courbe du solde prévu sur 30 jours (point bas, solde à J+30, dépenses variables incluses ou non), liste des paiements programmés avec leur fréquence, « + Ajouter un paiement programmé ».
 - **Régularisation** : état de la synchro (dernière synchro, accès valable jusqu'au…), compteurs, bouton synchroniser, cartes à traiter (nouvelle transaction, écart de montant, libellé à lier, virement interne, saisie non trouvée) avec actions, règles apprises.
-- **Réglages** : palette (Pastel, Océan, Sunset, Sauge), catégories de dépenses et de revenus (+ Ajouter), synchro au lancement, verrouillage biométrique, accès bancaire (renouveler, ajouter une banque).
+- **Réglages** : palette (Pastel, Océan, Sunset, Sauge), catégories de dépenses et de revenus (+ Ajouter), synchro au lancement, verrouillage biométrique, **données** (exporter une sauvegarde, restaurer, importer un tableur avec aperçu et correspondances des comptes et catégories), accès bancaire (renouveler, ajouter une banque).
 
 ## Hors périmètre pour l'instant
 
-Doc utilisateur, iOS, multi-utilisateur, export, sauvegarde cloud.
+Doc utilisateur, iOS, multi-utilisateur, export tableur, sauvegarde automatique ou cloud.

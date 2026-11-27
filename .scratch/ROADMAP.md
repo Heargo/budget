@@ -2,14 +2,15 @@
 
 Status: proposed (2026-11-27)
 
-Tickets répartis en 11 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `android/` (X), `open-banking/` (B). `S02` = `.scratch/entry/issues/02-*.md`.
+Tickets répartis en 12 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B). `S02` = `.scratch/entry/issues/02-*.md`.
 
 L'ordre suit les lignes `Blocked by:`, et à l'intérieur :
 
 1. **Une app utilisable tôt, sans banque** : saisie, accueil et comptes d'abord ; l'app sert dès la phase 3 en saisie manuelle.
 2. **Le domaine avant les écrans** : récurrences et prévisions sont des fonctions pures testées avant d'être affichées.
 3. **Les données de démo de la maquette partout** : `DemoData` (M01, complété en P02) sert à `just run`, aux tests widget et aux E2E ; les chiffres des critères d'acceptation en viennent.
-4. **L'open banking à la fin** : le rapprochement est construit et testé avec une source simulée (Z), puis l'APK Android (X01), puis Enable Banking (B), qui dépend de briques propres à Android.
+4. **L'historique avant l'APK** : l'import du tableur (E) fait entrer des années de données réelles, qui nourrissent saisonnalité et habitudes annuelles ; la sauvegarde protège ces données avant les premiers essais sur le téléphone.
+5. **L'open banking à la fin** : le rapprochement est construit et testé avec une source simulée (Z), puis l'APK Android (X01), puis Enable Banking (B), qui dépend de briques propres à Android.
 
 Le prochain ticket est la première ligne non cochée dont tous les bloquants sont cochés. Cocher la ligne fait partie de l'étape 8 de `docs/dev/workflow.md`.
 
@@ -69,18 +70,27 @@ Les retours de review facultatifs laissés de côté sont regroupés dans `.scra
 | ✓ | 22 | **Z02** Synchro : import, déduplication, décisions | | Z01 |
 | ✓ | 23 | **Z03** Écran Régularisation | **Jalon D : toute l'app de la maquette, banque simulée.** | Z02, F02 |
 
-## Phase 7 : Android
+## Phase 7 : import et sauvegarde
 
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
-|   | 24 | **X01** Build Android (APK release) | Les tickets B dépendent du Keystore, de la biométrie et des liens profonds. | Z03 |
+|   | 24 | **E03** Lecture du tableur d'import | Domaine pur, testé sur un classeur synthétique. | M01 |
+|   | 25 | **E01** Exporter une sauvegarde | Le format JSON (ADR 0007) et la section Données des réglages. | R01, M01 |
+|   | 26 | **E02** Restaurer une sauvegarde | | E01 |
+|   | 27 | **E04** Importer un tableur | **Jalon E : l'historique réel dans l'app.** | E03, E01, Z02 |
 
-## Phase 8 : open banking (Enable Banking)
+## Phase 8 : Android
 
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
-|   | 25 | **B01** Clé Keystore et configuration de l'accès | Rien ne part vers la banque sans ça. | X01, R01 |
-|   | 26 | **B02** Client Enable Banking | | B01 |
-|   | 27 | **B03** Connexion d'une banque | | B02 |
-|   | 28 | **B04** Synchro avec Enable Banking | **Jalon E : synchro réelle.** | B03, Z02 |
-|   | 29 | **B05** Synchro au lancement | | B04 |
+|   | 28 | **X01** Build Android (APK release) | Les tickets B dépendent du Keystore, de la biométrie et des liens profonds. | Z03 |
+
+## Phase 9 : open banking (Enable Banking)
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+|   | 29 | **B01** Clé Keystore et configuration de l'accès | Rien ne part vers la banque sans ça. | X01, R01 |
+|   | 30 | **B02** Client Enable Banking | | B01 |
+|   | 31 | **B03** Connexion d'une banque | | B02 |
+|   | 32 | **B04** Synchro avec Enable Banking | **Jalon F : synchro réelle.** | B03, Z02 |
+|   | 33 | **B05** Synchro au lancement | | B04 |
