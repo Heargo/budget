@@ -20,14 +20,19 @@ enum _EntryType { expense, income, transfer }
 
 /// "Nouvelle opération": expense, income or transfer entry.
 class AddScreen extends ConsumerStatefulWidget {
-  const AddScreen({super.key});
+  const AddScreen({super.key, this.startAsTransfer = false});
+
+  /// Opens in transfer mode (Depuis / Vers).
+  final bool startAsTransfer;
 
   @override
   ConsumerState<AddScreen> createState() => _AddScreenState();
 }
 
 class _AddScreenState extends ConsumerState<AddScreen> {
-  _EntryType _type = _EntryType.expense;
+  late _EntryType _type = widget.startAsTransfer
+      ? _EntryType.transfer
+      : _EntryType.expense;
   String _amount = '';
   String? _categoryId;
   String? _accountId;

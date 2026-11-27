@@ -709,6 +709,90 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Rapproché'**
   String get sourceMatched;
+
+  /// No description provided for @backTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get backTooltip;
+
+  /// No description provided for @transferButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Virement'**
+  String get transferButton;
+
+  /// No description provided for @accountsTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, one{Total sur {n} compte} other{Total sur {n} comptes}}'**
+  String accountsTotal(int n);
+
+  /// No description provided for @syncOkPill.
+  ///
+  /// In fr, this message translates to:
+  /// **'Synchro OK'**
+  String get syncOkPill;
+
+  /// No description provided for @addAccountButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un compte'**
+  String get addAccountButton;
+
+  /// No description provided for @newAccountTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau compte'**
+  String get newAccountTitle;
+
+  /// No description provided for @editAccountTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le compte'**
+  String get editAccountTitle;
+
+  /// No description provided for @shortNameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom court'**
+  String get shortNameLabel;
+
+  /// No description provided for @accountDigitsLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'4 derniers chiffres'**
+  String get accountDigitsLabel;
+
+  /// No description provided for @currentBalanceLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde actuel'**
+  String get currentBalanceLabel;
+
+  /// No description provided for @accountKindCurrent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Courant'**
+  String get accountKindCurrent;
+
+  /// No description provided for @accountKindJoint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Joint'**
+  String get accountKindJoint;
+
+  /// No description provided for @accountKindSavings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épargne'**
+  String get accountKindSavings;
+
+  /// No description provided for @accountNameRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez un nom'**
+  String get accountNameRequired;
 }
 
 class _AppLocalizationsDelegate

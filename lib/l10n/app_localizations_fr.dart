@@ -333,4 +333,54 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sourceMatched => 'Rapproché';
+
+  @override
+  String get backTooltip => 'Retour';
+
+  @override
+  String get transferButton => 'Virement';
+
+  @override
+  String accountsTotal(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Total sur $n comptes',
+      one: 'Total sur $n compte',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncOkPill => 'Synchro OK';
+
+  @override
+  String get addAccountButton => 'Ajouter un compte';
+
+  @override
+  String get newAccountTitle => 'Nouveau compte';
+
+  @override
+  String get editAccountTitle => 'Modifier le compte';
+
+  @override
+  String get shortNameLabel => 'Nom court';
+
+  @override
+  String get accountDigitsLabel => '4 derniers chiffres';
+
+  @override
+  String get currentBalanceLabel => 'Solde actuel';
+
+  @override
+  String get accountKindCurrent => 'Courant';
+
+  @override
+  String get accountKindJoint => 'Joint';
+
+  @override
+  String get accountKindSavings => 'Épargne';
+
+  @override
+  String get accountNameRequired => 'Saisissez un nom';
 }

@@ -53,6 +53,20 @@ class DriftAccountRepository implements AccountRepository {
         ),
       );
 
+  @override
+  Future<void> update(Account a) =>
+      (_db.update(_db.accounts)..where((r) => r.id.equals(a.id))).write(
+        AccountsCompanion(
+          name: Value(a.name),
+          shortName: Value(a.shortName),
+          number: Value(a.number),
+          kind: Value(a.kind.name),
+          colorIndex: Value(a.colorRef.paletteIndex),
+          colorArgb: Value(a.colorRef.argb),
+          openingBalance: Value(a.openingBalance.cents),
+        ),
+      );
+
   Account _toDomain(AccountRow r) => Account(
     id: r.id,
     name: r.name,

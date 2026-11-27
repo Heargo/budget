@@ -65,7 +65,7 @@ class _NewCategorySheetState extends ConsumerState<_NewCategorySheet> {
   Future<void> _pickCustom() async {
     final argb = await showDialog<int>(
       context: context,
-      builder: (_) => _CustomColorDialog(initial: _customArgb),
+      builder: (_) => CustomColorDialog(initial: _customArgb),
     );
     if (argb == null) return;
     setState(() {
@@ -112,7 +112,7 @@ class _NewCategorySheetState extends ConsumerState<_NewCategorySheet> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _TypeSegment(
+            TypeSegment(
               labels: [l10n.segmentExpense, l10n.segmentIncome],
               selected: _type.index,
               onSelect: (i) => setState(() => _type = CategoryType.values[i]),
@@ -124,7 +124,7 @@ class _NewCategorySheetState extends ConsumerState<_NewCategorySheet> {
               onChanged: (_) {
                 if (_nameMissing) setState(() => _nameMissing = false);
               },
-              decoration: _fieldDecoration(p, l10n.nameLabel),
+              decoration: fieldDecoration(p, l10n.nameLabel),
             ),
             if (_nameMissing)
               Padding(
@@ -148,7 +148,7 @@ class _NewCategorySheetState extends ConsumerState<_NewCategorySheet> {
             const SizedBox(height: 16),
             Text(l10n.colorSection, style: sectionStyle),
             const SizedBox(height: 8),
-            _ColorRow(
+            ColorRow(
               selected: _color,
               customArgb: _customArgb,
               tooltipOf: l10n.colorTooltip,
@@ -163,7 +163,7 @@ class _NewCategorySheetState extends ConsumerState<_NewCategorySheet> {
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
-                decoration: _fieldDecoration(
+                decoration: fieldDecoration(
                   p,
                   l10n.monthlyBudgetLabel,
                 ).copyWith(suffixText: l10n.perMonthSuffix),
@@ -191,7 +191,7 @@ class _NewCategorySheetState extends ConsumerState<_NewCategorySheet> {
   }
 }
 
-InputDecoration _fieldDecoration(Palette p, String label) => InputDecoration(
+InputDecoration fieldDecoration(Palette p, String label) => InputDecoration(
   labelText: label,
   filled: true,
   fillColor: p.card,
@@ -201,8 +201,9 @@ InputDecoration _fieldDecoration(Palette p, String label) => InputDecoration(
   ),
 );
 
-class _TypeSegment extends StatelessWidget {
-  const _TypeSegment({
+class TypeSegment extends StatelessWidget {
+  const TypeSegment({
+    super.key,
     required this.labels,
     required this.selected,
     required this.onSelect,
@@ -296,8 +297,9 @@ class _IconGrid extends StatelessWidget {
   }
 }
 
-class _ColorRow extends StatelessWidget {
-  const _ColorRow({
+class ColorRow extends StatelessWidget {
+  const ColorRow({
+    super.key,
     required this.selected,
     required this.customArgb,
     required this.tooltipOf,
@@ -389,16 +391,16 @@ int? parseHexColor(String input) {
   return 0xFF000000 | int.parse(hex, radix: 16);
 }
 
-class _CustomColorDialog extends StatefulWidget {
-  const _CustomColorDialog({this.initial});
+class CustomColorDialog extends StatefulWidget {
+  const CustomColorDialog({super.key, this.initial});
 
   final int? initial;
 
   @override
-  State<_CustomColorDialog> createState() => _CustomColorDialogState();
+  State<CustomColorDialog> createState() => CustomColorDialogState();
 }
 
-class _CustomColorDialogState extends State<_CustomColorDialog> {
+class CustomColorDialogState extends State<CustomColorDialog> {
   late final _code = TextEditingController(
     text: widget.initial == null
         ? ''

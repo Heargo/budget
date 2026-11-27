@@ -179,5 +179,26 @@
   "latestOperationsTitle": "Latest operations",
   "sourceManual": "Manual",
   "sourceBank": "Bank",
-  "sourceMatched": "Matched"
+  "sourceMatched": "Matched",
+  "backTooltip": "Back",
+  "transferButton": "Transfer",
+  "accountsTotal": "{n, plural, one{Total across {n} account} other{Total across {n} accounts}}",
+  "@accountsTotal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "syncOkPill": "Sync OK",
+  "addAccountButton": "Add an account",
+  "newAccountTitle": "New account",
+  "editAccountTitle": "Edit account",
+  "shortNameLabel": "Short name",
+  "accountDigitsLabel": "Last 4 digits",
+  "currentBalanceLabel": "Current balance",
+  "accountKindCurrent": "Current",
+  "accountKindJoint": "Joint",
+  "accountKindSavings": "Savings",
+  "accountNameRequired": "Enter a name"
 }

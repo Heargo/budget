@@ -179,5 +179,26 @@
   "latestOperationsTitle": "Dernières opérations",
   "sourceManual": "Manuel",
   "sourceBank": "Banque",
-  "sourceMatched": "Rapproché"
+  "sourceMatched": "Rapproché",
+  "backTooltip": "Retour",
+  "transferButton": "Virement",
+  "accountsTotal": "{n, plural, one{Total sur {n} compte} other{Total sur {n} comptes}}",
+  "@accountsTotal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "syncOkPill": "Synchro OK",
+  "addAccountButton": "Ajouter un compte",
+  "newAccountTitle": "Nouveau compte",
+  "editAccountTitle": "Modifier le compte",
+  "shortNameLabel": "Nom court",
+  "accountDigitsLabel": "4 derniers chiffres",
+  "currentBalanceLabel": "Solde actuel",
+  "accountKindCurrent": "Courant",
+  "accountKindJoint": "Joint",
+  "accountKindSavings": "Épargne",
+  "accountNameRequired": "Saisissez un nom"
 }

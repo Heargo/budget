@@ -7,4 +7,5 @@ abstract interface class AccountRepository {
   /// Opening balance plus the sum of the account's transactions.
   Stream<Money> watchBalance(String accountId);
   Future<void> add(Account account);
+  Future<void> update(Account account);
 }

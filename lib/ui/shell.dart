@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../application/entry.dart';
 
 import '../l10n/app_localizations.dart';
+import 'screens/accounts/accounts_screen.dart';
 import 'screens/add/add_screen.dart';
 import 'screens/dashboard/home_screen.dart';
 import 'screens/placeholder_screen.dart';
@@ -31,7 +32,7 @@ class _ShellState extends ConsumerState<Shell> {
     final body = switch (_tab) {
       _Tab.home => const HomeScreen(),
       _Tab.stats => PlaceholderScreen(title: l10n.statsTitle),
-      _Tab.accounts => PlaceholderScreen(title: l10n.accountsTitle),
+      _Tab.accounts => const AccountsScreen(),
       _Tab.sync => PlaceholderScreen(title: l10n.syncTitle),
     };
     return Scaffold(
