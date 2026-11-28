@@ -2,7 +2,7 @@
 
 Status: ready-for-agent
 Type: task
-Blocked by: B03, Z02
+Blocked by: B03, Z02, U07
 UI: non
 
 Spec: `../spec.md`, ADR 0005

@@ -2,7 +2,7 @@
 
 Status: proposed (2026-11-27)
 
-Tickets répartis en 12 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B). `S02` = `.scratch/entry/issues/02-*.md`.
+Tickets répartis en 13 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai). `S02` = `.scratch/entry/issues/02-*.md`.
 
 L'ordre suit les lignes `Blocked by:`, et à l'intérieur :
 
@@ -85,6 +85,20 @@ Les retours de review facultatifs laissés de côté sont regroupés dans `.scra
 | - | - | --- | --- | --- |
 | ✓ | 28 | **X01** Build Android (APK release) | Les tickets B dépendent du Keystore, de la biométrie et des liens profonds. | Z03 |
 
+## Phase 8b : retours du premier essai
+
+Retours de l'essai de l'APK, avant la vraie banque. U07 avant B04 : le rapprochement doit tolérer les dates bancaires décalées.
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+|   | 28a | **U05** Retour depuis l'onglet Comptes | Bug : le bouton ne fait rien. | aucun |
+|   | 28b | **U04** Marge de fin de page sous la barre de navigation | Bug : fin des listes masquée sur Android. | aucun |
+|   | 28c | **U06** Modifier un compte depuis sa carte | L'appui long ne se découvre pas. | aucun |
+|   | 28d | **U01** Saisie du montant au clavier natif | Remplace le pavé custom. | aucun |
+|   | 28e | **U02** Choisir la date d'une saisie | Saisir après coup. | U01 |
+|   | 28f | **U03** Accueil : choisir le mois affiché | Le bouton date ne fait rien. | aucun |
+|   | 28g | **U07** Tolérance des dates bancaires au rapprochement | Écarts de 1 à 3 jours selon les banques. | aucun |
+
 ## Phase 9 : open banking (Enable Banking)
 
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
@@ -92,5 +106,5 @@ Les retours de review facultatifs laissés de côté sont regroupés dans `.scra
 |   | 29 | **B01** Clé Keystore et configuration de l'accès | Rien ne part vers la banque sans ça. | X01, R01 |
 |   | 30 | **B02** Client Enable Banking | | B01 |
 |   | 31 | **B03** Connexion d'une banque | | B02 |
-|   | 32 | **B04** Synchro avec Enable Banking | **Jalon F : synchro réelle.** | B03, Z02 |
+|   | 32 | **B04** Synchro avec Enable Banking | **Jalon F : synchro réelle.** | B03, Z02, U07 |
 |   | 33 | **B05** Synchro au lancement | | B04 |
