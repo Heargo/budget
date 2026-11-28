@@ -741,5 +741,10 @@
   "@habitDeletedCount": {"placeholders": {"count": {"type": "int"}}},
   "habitRestore": "Restore",
   "habitDeletedSheetTitle": "Deleted habits",
-  "habitUndo": "Undo"
+  "habitUndo": "Undo",
+  "settingsAccountsTitle": "Accounts and budget",
+  "settingsDefaultAccount": "Default account",
+  "settingsHomeFilter": "Open home on",
+  "settingsHomeFilterAll": "All accounts",
+  "settingsHomeFilterDefault": "Default account"
 }

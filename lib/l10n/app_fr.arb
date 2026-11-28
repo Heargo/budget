@@ -741,5 +741,10 @@
   "@habitDeletedCount": {"placeholders": {"count": {"type": "int"}}},
   "habitRestore": "Restaurer",
   "habitDeletedSheetTitle": "Habitudes supprimées",
-  "habitUndo": "Annuler"
+  "habitUndo": "Annuler",
+  "settingsAccountsTitle": "Comptes et budget",
+  "settingsDefaultAccount": "Compte par défaut",
+  "settingsHomeFilter": "Accueil ouvert sur",
+  "settingsHomeFilterAll": "Tous les comptes",
+  "settingsHomeFilterDefault": "Compte par défaut"
 }

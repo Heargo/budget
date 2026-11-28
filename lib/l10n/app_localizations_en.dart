@@ -1405,4 +1405,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get habitUndo => 'Undo';
+
+  @override
+  String get settingsAccountsTitle => 'Accounts and budget';
+
+  @override
+  String get settingsDefaultAccount => 'Default account';
+
+  @override
+  String get settingsHomeFilter => 'Open home on';
+
+  @override
+  String get settingsHomeFilterAll => 'All accounts';
+
+  @override
+  String get settingsHomeFilterDefault => 'Default account';
 }
