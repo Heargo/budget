@@ -2,7 +2,7 @@
 
 Status: proposed (2026-11-27)
 
-Tickets répartis en 14 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai), `legacy-backup/` (L, sauvegarde de l'ancienne app). `S02` = `.scratch/entry/issues/02-*.md`.
+Tickets répartis en 15 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai), `legacy-backup/` (L, sauvegarde de l'ancienne app), `habits/` (H, habitudes sans double comptage). `S02` = `.scratch/entry/issues/02-*.md`.
 
 L'ordre suit les lignes `Blocked by:`, et à l'intérieur :
 
@@ -108,6 +108,14 @@ L'historique complet et les vrais soldes, que l'export tableur ne donne pas.
 | ✓ | 28h | **L01** Lecture de la sauvegarde de l'ancienne app | Format rétro-ingénié, fixture synthétique. | aucun |
 | ✓ | 28i | **L02** Importer la sauvegarde de l'ancienne app | **Historique complet et soldes justes.** | L01 |
 | ✓ | 28j | **L03** Paiements réguliers de l'ancienne app | Prévisions dès l'import. | L02, A02 |
+
+## Phase 8d : prévisions sans double comptage
+
+Avec l'historique importé, les fausses habitudes et les doubles comptes faussent la prévision.
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+|   | 28k | **H01** Habitudes annuelles : détection resserrée, sans double comptage | **Une dépense ne compte qu'une fois dans la prévision.** | L03 |
 
 ## Phase 9 : open banking (Enable Banking)
 
