@@ -1154,6 +1154,12 @@ abstract class AppLocalizations {
   /// **'Dépenses par catégorie'**
   String get statsCategoriesTitle;
 
+  /// No description provided for @statsCategoriesSpent.
+  ///
+  /// In fr, this message translates to:
+  /// **'dépensé'**
+  String get statsCategoriesSpent;
+
   /// No description provided for @statsNoBudget.
   ///
   /// In fr, this message translates to:
@@ -1231,6 +1237,48 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Budget'**
   String get statsTrendBudget;
+
+  /// No description provided for @statsEvolutionTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'{day} · {amount}'**
+  String statsEvolutionTooltip(String day, String amount);
+
+  /// No description provided for @statsEvolutionSpentLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépensé : {amount}'**
+  String statsEvolutionSpentLabel(String amount);
+
+  /// No description provided for @statsEvolutionForecastLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prévu : {amount}'**
+  String statsEvolutionForecastLabel(String amount);
+
+  /// No description provided for @statsEvolutionBudgetLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget : {amount}'**
+  String statsEvolutionBudgetLabel(String amount);
+
+  /// No description provided for @statsCategoriesTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'{category} · {amount} · {share} %'**
+  String statsCategoriesTooltip(String category, String amount, String share);
+
+  /// No description provided for @statsSeasonLegend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pointillés = {value}'**
+  String statsSeasonLegend(String value);
+
+  /// No description provided for @statsTrendProjected.
+  ///
+  /// In fr, this message translates to:
+  /// **'+{amount} prévu'**
+  String statsTrendProjected(String amount);
 
   /// No description provided for @statsTrendForecastTitle.
   ///

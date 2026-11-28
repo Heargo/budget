@@ -128,7 +128,7 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 | ✓ | 28n | **G03** Paiements programmés : liste, modification, pause | Gérer ses récurrences sans les supprimer. | aucun |
 | ✓ | 28o | **G02** Saisir une opération dans le futur | Une saisie future devient un paiement programmé, modifiable depuis G03. | G01, G03 |
 | ✓ | 28p | **G04** Supprimer une habitude annuelle | Retirer une fausse habitude pour de bon. | aucun |
-|   | 28q | **G05** Statistiques : chiffres sur les graphiques | Graphiques lisibles sans deviner les valeurs. | aucun |
+| ✓ | 28q | **G05** Statistiques : chiffres sur les graphiques | Graphiques lisibles sans deviner les valeurs. | aucun |
 |   | 28r | **G06** Solde prévu : chiffres sur la courbe | | G05 |
 |   | 28r2 | **G10** Conformité à la maquette : icône réglages, en-tête Statistiques, palettes | Écarts visibles dès l'ouverture. | aucun |
 |   | 28s | **G08** Compte par défaut | Ne plus changer de compte à chaque saisie. | aucun |

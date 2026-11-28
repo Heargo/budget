@@ -602,6 +602,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsCategoriesTitle => 'Spending by category';
 
   @override
+  String get statsCategoriesSpent => 'spent';
+
+  @override
   String get statsNoBudget => 'No budget';
 
   @override
@@ -657,6 +660,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsTrendBudget => 'Budget';
+
+  @override
+  String statsEvolutionTooltip(String day, String amount) {
+    return '$day · $amount';
+  }
+
+  @override
+  String statsEvolutionSpentLabel(String amount) {
+    return 'Spent: $amount';
+  }
+
+  @override
+  String statsEvolutionForecastLabel(String amount) {
+    return 'Forecast: $amount';
+  }
+
+  @override
+  String statsEvolutionBudgetLabel(String amount) {
+    return 'Budget: $amount';
+  }
+
+  @override
+  String statsCategoriesTooltip(String category, String amount, String share) {
+    return '$category · $amount · $share%';
+  }
+
+  @override
+  String statsSeasonLegend(String value) {
+    return 'Dotted line = $value';
+  }
+
+  @override
+  String statsTrendProjected(String amount) {
+    return '+$amount forecast';
+  }
 
   @override
   String get statsTrendForecastTitle => 'How is the forecast calculated?';
