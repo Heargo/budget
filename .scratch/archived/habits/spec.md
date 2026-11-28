@@ -1,6 +1,6 @@
 # Spec : habitudes annuelles sans double comptage (H)
 
-Status: ready-for-agent
+Status: resolved
 Date: 2026-11-28
 
 ## But
