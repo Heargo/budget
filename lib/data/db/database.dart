@@ -13,6 +13,7 @@ class Accounts extends Table {
   IntColumn get colorArgb => integer().nullable()();
   IntColumn get openingBalance => integer()();
   TextColumn get bankAccountUid => text().nullable()();
+  IntColumn get monthlyBudget => integer().nullable()();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -184,7 +185,7 @@ class AppDatabase extends _$AppDatabase {
     : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -241,6 +242,9 @@ class AppDatabase extends _$AppDatabase {
           'FROM annual_habits_v6',
         );
         await customStatement('DROP TABLE annual_habits_v6');
+      }
+      if (from < 8 && to >= 8) {
+        await m.addColumn(accounts, accounts.monthlyBudget);
       }
     },
   );

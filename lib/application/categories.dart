@@ -80,6 +80,24 @@ Future<Category> updateCategory(
   return updated;
 }
 
+/// Sets the monthly budget of a category; null removes it.
+Future<void> setCategoryMonthlyBudget(Ref ref, String id, Money? budget) async {
+  final c = await _find(ref, id);
+  await ref
+      .read(categoryRepositoryProvider)
+      .upsert(
+        Category(
+          id: c.id,
+          type: c.type,
+          name: c.name,
+          iconId: c.iconId,
+          colorRef: c.colorRef,
+          monthlyBudget: budget,
+          archived: c.archived,
+        ),
+      );
+}
+
 /// Hides a category from the entry list; its operations and statistics stay.
 Future<void> archiveCategory(Ref ref, String id) async {
   final c = await _find(ref, id);

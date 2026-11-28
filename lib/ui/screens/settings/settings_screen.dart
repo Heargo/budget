@@ -29,7 +29,10 @@ String _paletteName(AppLocalizations l10n, PaletteId id) => switch (id) {
 
 /// Settings: palette, categories, sync switches and bank access.
 class SettingsScreen extends ConsumerWidget {
-  const SettingsScreen({super.key});
+  const SettingsScreen({super.key, this.onOpenBudget});
+
+  /// Opens the budget allocation screen (navigation is the shell's job).
+  final VoidCallback? onOpenBudget;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -87,6 +90,17 @@ class SettingsScreen extends ConsumerWidget {
                     addKey: const Key('settings.addCategory.income'),
                     type: CategoryType.income,
                   ),
+                  if (onOpenBudget != null) ...[
+                    const SizedBox(height: 12),
+                    _Card(
+                      child: _ActionRow(
+                        rowKey: const Key('settings.budget'),
+                        icon: Icons.pie_chart_rounded,
+                        label: l10n.settingsBudget,
+                        onTap: onOpenBudget,
+                      ),
+                    ),
+                  ],
                 ];
                 final second = <Widget>[
                   _Title(l10n.settingsAccountsTitle),

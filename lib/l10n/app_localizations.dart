@@ -2455,6 +2455,78 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Compte par défaut'**
   String get settingsHomeFilterDefault;
+
+  /// No description provided for @budgetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget'**
+  String get budgetTitle;
+
+  /// No description provided for @budgetOpenTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir la répartition du budget'**
+  String get budgetOpenTooltip;
+
+  /// No description provided for @settingsBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répartition du budget'**
+  String get settingsBudget;
+
+  /// No description provided for @accountsBudgetButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget'**
+  String get accountsBudgetButton;
+
+  /// No description provided for @budgetAccountsTotalLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budgets des comptes'**
+  String get budgetAccountsTotalLabel;
+
+  /// No description provided for @budgetCategoriesTotalLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budgets des catégories'**
+  String get budgetCategoriesTotalLabel;
+
+  /// No description provided for @budgetUnallocated.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} non répartis'**
+  String budgetUnallocated(String amount);
+
+  /// No description provided for @budgetBalanced.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réparti'**
+  String get budgetBalanced;
+
+  /// No description provided for @budgetOver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépassement de {amount}'**
+  String budgetOver(String amount);
+
+  /// No description provided for @budgetAccountsSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes'**
+  String get budgetAccountsSection;
+
+  /// No description provided for @budgetCategoriesSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégories de dépense'**
+  String get budgetCategoriesSection;
+
+  /// No description provided for @budgetWithoutBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} catégorie sans budget} other{{count} catégories sans budget}}'**
+  String budgetWithoutBudget(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -746,5 +746,20 @@
   "settingsDefaultAccount": "Default account",
   "settingsHomeFilter": "Open home on",
   "settingsHomeFilterAll": "All accounts",
-  "settingsHomeFilterDefault": "Default account"
+  "settingsHomeFilterDefault": "Default account",
+  "budgetTitle": "Budget",
+  "budgetOpenTooltip": "Open the budget allocation",
+  "settingsBudget": "Budget allocation",
+  "accountsBudgetButton": "Budget",
+  "budgetAccountsTotalLabel": "Account budgets",
+  "budgetCategoriesTotalLabel": "Category budgets",
+  "budgetUnallocated": "{amount} unallocated",
+  "@budgetUnallocated": {"placeholders": {"amount": {"type": "String"}}},
+  "budgetBalanced": "Allocated",
+  "budgetOver": "Over by {amount}",
+  "@budgetOver": {"placeholders": {"amount": {"type": "String"}}},
+  "budgetAccountsSection": "Accounts",
+  "budgetCategoriesSection": "Expense categories",
+  "budgetWithoutBudget": "{count, plural, one{{count} category without a budget} other{{count} categories without a budget}}",
+  "@budgetWithoutBudget": {"placeholders": {"count": {"type": "int"}}}
 }

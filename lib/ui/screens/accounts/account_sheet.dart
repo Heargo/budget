@@ -50,6 +50,13 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
   late ColorRef _color = widget.account?.colorRef ?? const ColorRef.palette(0);
   late int? _customArgb = widget.account?.colorRef.argb;
   bool _nameMissing = false;
+  late final _budget = TextEditingController(
+    text: switch (widget.account?.monthlyBudget) {
+      final b? => formatEuroInput(b.cents),
+      null => '',
+    },
+  );
+  bool _budgetInvalid = false;
   bool _balanceInvalid = false;
   bool _saving = false;
 
@@ -59,6 +66,7 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
     _shortName.dispose();
     _number.dispose();
     _balance.dispose();
+    _budget.dispose();
     super.dispose();
   }
 
@@ -88,6 +96,11 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
       setState(() => _balanceInvalid = true);
       return;
     }
+    final budgetText = _budget.text.trim();
+    if (budgetText.isNotEmpty && parseBudgetCents(budgetText) == null) {
+      setState(() => _budgetInvalid = true);
+      return;
+    }
     _saving = true;
     final navigator = Navigator.of(context);
     final ref = this.ref.read(useCaseRefProvider);
@@ -106,6 +119,7 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
           number: _number.text,
           colorRef: _color,
           currentBalance: cents,
+          monthlyBudget: budgetText,
         );
       } else {
         await updateAccount(
@@ -117,6 +131,7 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
           number: _number.text,
           colorRef: _color,
           currentBalance: cents,
+          monthlyBudget: budgetText,
         );
       }
       navigator.pop();
@@ -208,6 +223,20 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
               decoration: fieldDecoration(p, l10n.currentBalanceLabel).copyWith(
                 suffixText: l10n.euroSuffix,
                 errorText: _balanceInvalid ? l10n.invalidAmount : null,
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _budget,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              onChanged: (_) {
+                if (_budgetInvalid) setState(() => _budgetInvalid = false);
+              },
+              decoration: fieldDecoration(p, l10n.monthlyBudgetLabel).copyWith(
+                suffixText: l10n.perMonthSuffix,
+                errorText: _budgetInvalid ? l10n.invalidAmount : null,
               ),
             ),
             const SizedBox(height: 20),
