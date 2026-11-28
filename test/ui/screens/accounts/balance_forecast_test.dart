@@ -35,14 +35,14 @@ String _text(WidgetTester tester, String key) {
 
 void main() {
   testWidgets('the current account shows the card "Solde prévu · Compte '
-      'courant" with its 27 nov. to 27 déc. axis and the two tiles', (
+      'courant" with its auj. to 27 déc. axis and the two tiles', (
     tester,
   ) async {
     await pumpApp(tester);
     await _openAccounts(tester);
 
     expect(find.text('Solde prévu · Compte courant'), findsOneWidget);
-    expect(find.text('27 nov.'), findsOneWidget);
+    expect(find.text('auj.'), findsOneWidget);
     expect(find.text('27 déc.'), findsOneWidget);
     expect(find.text('Dans 30 jours'), findsOneWidget);
     expect(find.textContaining('Point bas · '), findsOneWidget);

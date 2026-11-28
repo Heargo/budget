@@ -1070,6 +1070,12 @@ abstract class AppLocalizations {
   /// **'Solde prévu · {account}'**
   String balanceTitle(String account);
 
+  /// No description provided for @balanceAxisToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'auj.'**
+  String get balanceAxisToday;
+
   /// No description provided for @balanceIn30.
   ///
   /// In fr, this message translates to:

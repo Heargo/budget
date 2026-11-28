@@ -295,6 +295,7 @@
       }
     }
   },
+  "balanceAxisToday": "auj.",
   "balanceIn30": "Dans 30 jours",
   "balanceLow": "Point bas · {date}",
   "@balanceLow": {

@@ -13,10 +13,17 @@ class BalancePoint {
 
 /// A dated movement of the forecast; [amount] is signed.
 class BalanceEvent {
-  const BalanceEvent({required this.date, required this.amount});
+  const BalanceEvent({
+    required this.date,
+    required this.amount,
+    this.label = '',
+  });
 
   final DateTime date;
   final Money amount;
+
+  /// What moves the balance (payment label, habit label); empty if unknown.
+  final String label;
 }
 
 /// One point per day from today to today + [days], and the dated events
@@ -61,13 +68,13 @@ BalanceForecast forecastBalance({
     }
     for (final o in p.recurrence.occurrences(from: from, to: to)) {
       if (done != null && !o.isAfter(done)) continue;
-      events.add(BalanceEvent(date: o, amount: amount));
+      events.add(BalanceEvent(date: o, amount: amount, label: p.label));
     }
   }
   for (final h in habits) {
     final d = DateTime(h.date.year, h.date.month, h.date.day);
     if (d.isBefore(from) || !d.isBefore(to)) continue;
-    events.add(BalanceEvent(date: d, amount: -h.amount));
+    events.add(BalanceEvent(date: d, amount: -h.amount, label: h.label));
   }
   events.sort((a, b) => a.date.compareTo(b.date));
 

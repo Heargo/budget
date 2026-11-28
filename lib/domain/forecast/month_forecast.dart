@@ -5,10 +5,15 @@ import 'account_filter.dart';
 
 /// An expected yearly expense falling on [date]; [amount] is positive.
 class AnnualHabitOccurrence {
-  const AnnualHabitOccurrence({required this.date, required this.amount});
+  const AnnualHabitOccurrence({
+    required this.date,
+    required this.amount,
+    this.label = '',
+  });
 
   final DateTime date;
   final Money amount;
+  final String label;
 }
 
 /// Forecast of the month's spending. All amounts are positive expenses.
