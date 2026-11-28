@@ -1273,4 +1273,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get operationsSeeAll => 'Voir tout';
+
+  @override
+  String get scheduledSeeAll => 'Tout voir';
+
+  @override
+  String get scheduledGroupActive => 'Actifs';
+
+  @override
+  String get scheduledGroupPaused => 'En pause';
+
+  @override
+  String get scheduledGroupEnded => 'Terminés';
+
+  @override
+  String get scheduledAllAccounts => 'Tous';
+
+  @override
+  String get editScheduledTitle => 'Modifier le paiement programmé';
+
+  @override
+  String get scheduledSwitchTooltip => 'Mettre en pause';
+
+  @override
+  String get scheduledListTitle => 'Paiements programmés';
 }

@@ -78,6 +78,9 @@ class ScheduledPayments extends Table {
   /// Last occurrence already turned into a transaction.
   DateTimeColumn get materializedThrough => dateTime().nullable()();
 
+  /// False while the payment is paused.
+  BoolColumn get active => boolean().withDefault(const Constant(true))();
+
   /// Recurrence anchor when [startDate] holds the first due date instead.
   DateTimeColumn get anchorDate => dateTime().nullable()();
 
@@ -174,13 +177,22 @@ class AppDatabase extends _$AppDatabase {
     : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
     onUpgrade: (m, from, to) async {
-      if (from < 2) await m.createTable(scheduledPayments);
+      if (from < 2) {
+        await m.createTable(scheduledPayments);
+        // The table is created in its current shape; migration tests stop
+        // at an older version, where `active` does not exist yet.
+        if (to < 6) {
+          await customStatement(
+            'ALTER TABLE scheduled_payments DROP COLUMN active',
+          );
+        }
+      }
       if (from == 2) {
         await m.addColumn(
           scheduledPayments,
@@ -194,6 +206,10 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(reconciliationItems);
         await m.createTable(learnedRules);
         await m.createTable(syncState);
+      }
+      // From 1 the table is created with the column already.
+      if (from >= 2 && from < 6 && to >= 6) {
+        await m.addColumn(scheduledPayments, scheduledPayments.active);
       }
     },
   );

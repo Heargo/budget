@@ -17,7 +17,10 @@ import 'scheduled_section.dart';
 
 /// The Comptes tab: total, one card per account, add button.
 class AccountsScreen extends ConsumerWidget {
-  const AccountsScreen({super.key});
+  const AccountsScreen({super.key, this.onOpenScheduled});
+
+  /// Opens the scheduled payments list (navigation is the shell's job).
+  final VoidCallback? onOpenScheduled;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -117,7 +120,10 @@ class AccountsScreen extends ConsumerWidget {
               const SizedBox(height: 24),
               BalanceForecastCard(account: selectedAccount),
               const SizedBox(height: 24),
-              ScheduledSection(account: selectedAccount),
+              ScheduledSection(
+                account: selectedAccount,
+                onSeeAll: onOpenScheduled,
+              ),
             ],
           ],
         ),

@@ -15,6 +15,7 @@ class ScheduledPayment {
     required this.recurrence,
     this.toAccountId,
     this.materializedThrough,
+    this.active = true,
   });
 
   final String id;
@@ -29,7 +30,10 @@ class ScheduledPayment {
   /// Last occurrence already turned into a transaction, if any.
   final DateTime? materializedThrough;
 
-  ScheduledPayment copyWith({DateTime? materializedThrough}) =>
+  /// A paused payment (false) is ignored by materialization and forecasts.
+  final bool active;
+
+  ScheduledPayment copyWith({DateTime? materializedThrough, bool? active}) =>
       ScheduledPayment(
         id: id,
         accountId: accountId,
@@ -40,6 +44,7 @@ class ScheduledPayment {
         recurrence: recurrence,
         toAccountId: toAccountId,
         materializedThrough: materializedThrough ?? this.materializedThrough,
+        active: active ?? this.active,
       );
 
   /// First occurrence not yet materialized; null once the recurrence is over.

@@ -1281,4 +1281,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get operationsSeeAll => 'View all';
+
+  @override
+  String get scheduledSeeAll => 'See all';
+
+  @override
+  String get scheduledGroupActive => 'Active';
+
+  @override
+  String get scheduledGroupPaused => 'Paused';
+
+  @override
+  String get scheduledGroupEnded => 'Ended';
+
+  @override
+  String get scheduledAllAccounts => 'All';
+
+  @override
+  String get editScheduledTitle => 'Edit scheduled payment';
+
+  @override
+  String get scheduledSwitchTooltip => 'Pause';
+
+  @override
+  String get scheduledListTitle => 'Scheduled payments';
 }

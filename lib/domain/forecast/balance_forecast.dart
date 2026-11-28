@@ -48,6 +48,7 @@ BalanceForecast forecastBalance({
 
   final events = <BalanceEvent>[];
   for (final p in scheduled) {
+    if (!p.active) continue;
     final done = p.materializedThrough;
     final isTransfer = p.kind == ScheduledPaymentKind.transfer;
     final Money amount;

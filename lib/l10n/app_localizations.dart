@@ -2245,6 +2245,54 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Voir tout'**
   String get operationsSeeAll;
+
+  /// No description provided for @scheduledSeeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout voir'**
+  String get scheduledSeeAll;
+
+  /// No description provided for @scheduledGroupActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actifs'**
+  String get scheduledGroupActive;
+
+  /// No description provided for @scheduledGroupPaused.
+  ///
+  /// In fr, this message translates to:
+  /// **'En pause'**
+  String get scheduledGroupPaused;
+
+  /// No description provided for @scheduledGroupEnded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminés'**
+  String get scheduledGroupEnded;
+
+  /// No description provided for @scheduledAllAccounts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous'**
+  String get scheduledAllAccounts;
+
+  /// No description provided for @editScheduledTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le paiement programmé'**
+  String get editScheduledTitle;
+
+  /// No description provided for @scheduledSwitchTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre en pause'**
+  String get scheduledSwitchTooltip;
+
+  /// No description provided for @scheduledListTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiements programmés'**
+  String get scheduledListTitle;
 }
 
 class _AppLocalizationsDelegate
