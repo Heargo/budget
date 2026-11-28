@@ -2161,6 +2161,90 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Autre'**
   String get categoryIcon_autre;
+
+  /// No description provided for @operationsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Opérations'**
+  String get operationsTitle;
+
+  /// No description provided for @operationsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune opération'**
+  String get operationsEmpty;
+
+  /// No description provided for @operationsSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une opération'**
+  String get operationsSearchHint;
+
+  /// No description provided for @operationsTypeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get operationsTypeAll;
+
+  /// No description provided for @operationsTypeExpenses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses'**
+  String get operationsTypeExpenses;
+
+  /// No description provided for @operationsTypeIncome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenus'**
+  String get operationsTypeIncome;
+
+  /// No description provided for @operationsTypeTransfers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Virements'**
+  String get operationsTypeTransfers;
+
+  /// No description provided for @operationsTotalLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses affichées'**
+  String get operationsTotalLabel;
+
+  /// No description provided for @deleteBankWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette opération figure sur votre relevé bancaire. Elle ne sera pas recréée par la synchro et le solde du compte sera décalé.'**
+  String get deleteBankWarning;
+
+  /// No description provided for @bankValidatedBanner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validée par la banque'**
+  String get bankValidatedBanner;
+
+  /// No description provided for @editAnywayButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier quand même'**
+  String get editAnywayButton;
+
+  /// No description provided for @editAnywayTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier une opération validée ?'**
+  String get editAnywayTitle;
+
+  /// No description provided for @editAnywayBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette opération figure sur votre relevé bancaire. Si vous changez le montant ou la date, le solde du compte sera décalé par rapport à la banque.'**
+  String get editAnywayBody;
+
+  /// No description provided for @operationsSeeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir tout'**
+  String get operationsSeeAll;
 }
 
 class _AppLocalizationsDelegate

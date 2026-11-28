@@ -1237,4 +1237,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get categoryIcon_autre => 'Other';
+
+  @override
+  String get operationsTitle => 'Operations';
+
+  @override
+  String get operationsEmpty => 'No operations';
+
+  @override
+  String get operationsSearchHint => 'Search operations';
+
+  @override
+  String get operationsTypeAll => 'All';
+
+  @override
+  String get operationsTypeExpenses => 'Expenses';
+
+  @override
+  String get operationsTypeIncome => 'Income';
+
+  @override
+  String get operationsTypeTransfers => 'Transfers';
+
+  @override
+  String get operationsTotalLabel => 'Expenses shown';
+
+  @override
+  String get deleteBankWarning =>
+      'This operation is on your bank statement. The sync will not recreate it and the account balance will be off.';
+
+  @override
+  String get bankValidatedBanner => 'Validated by the bank';
+
+  @override
+  String get editAnywayButton => 'Edit anyway';
+
+  @override
+  String get editAnywayTitle => 'Edit a validated operation?';
+
+  @override
+  String get editAnywayBody =>
+      'This operation is on your bank statement. If you change the amount or the date, the account balance will no longer match the bank.';
+
+  @override
+  String get operationsSeeAll => 'View all';
 }

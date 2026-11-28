@@ -674,5 +674,19 @@
   "categoryIcon_frais": "Fees",
   "categoryGroup_divers": "Other",
   "categoryIcon_electronique": "Electronics",
-  "categoryIcon_autre": "Other"
+  "categoryIcon_autre": "Other",
+  "operationsTitle": "Operations",
+  "operationsEmpty": "No operations",
+  "operationsSearchHint": "Search operations",
+  "operationsTypeAll": "All",
+  "operationsTypeExpenses": "Expenses",
+  "operationsTypeIncome": "Income",
+  "operationsTypeTransfers": "Transfers",
+  "operationsTotalLabel": "Expenses shown",
+  "deleteBankWarning": "This operation is on your bank statement. The sync will not recreate it and the account balance will be off.",
+  "bankValidatedBanner": "Validated by the bank",
+  "editAnywayButton": "Edit anyway",
+  "editAnywayTitle": "Edit a validated operation?",
+  "editAnywayBody": "This operation is on your bank statement. If you change the amount or the date, the account balance will no longer match the bank.",
+  "operationsSeeAll": "View all"
 }

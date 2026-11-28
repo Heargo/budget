@@ -8,11 +8,15 @@ class SegmentedToggle extends StatelessWidget {
     required this.labels,
     required this.selected,
     required this.onSelect,
+    this.keys,
   });
 
   final List<String> labels;
   final int selected;
   final ValueChanged<int> onSelect;
+
+  /// Optional key of each segment.
+  final List<Key>? keys;
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +33,7 @@ class SegmentedToggle extends StatelessWidget {
           for (var i = 0; i < labels.length; i++)
             Expanded(
               child: GestureDetector(
+                key: keys?[i],
                 behavior: HitTestBehavior.opaque,
                 onTap: () => onSelect(i),
                 child: Container(

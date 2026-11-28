@@ -124,7 +124,7 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
-|   | 28m | **G01** Liste des opérations : filtrer, modifier, supprimer | Retrouver et corriger une saisie, avertissement sur les opérations validées par la banque. | aucun |
+| ✓ | 28m | **G01** Liste des opérations : filtrer, modifier, supprimer | Retrouver et corriger une saisie, avertissement sur les opérations validées par la banque. | aucun |
 |   | 28n | **G03** Paiements programmés : liste, modification, pause | Gérer ses récurrences sans les supprimer. | aucun |
 |   | 28o | **G02** Saisir une opération dans le futur | Une saisie future devient un paiement programmé, modifiable depuis G03. | G01, G03 |
 |   | 28p | **G04** Supprimer une habitude annuelle | Retirer une fausse habitude pour de bon. | aucun |

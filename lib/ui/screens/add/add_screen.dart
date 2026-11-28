@@ -14,6 +14,7 @@ import '../../../domain/recurrence/recurrence.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/new_category_sheet.dart';
+import '../../widgets/operation_dialogs.dart';
 import 'account_sheet.dart';
 import 'category_grid.dart';
 import 'repeat_sheet.dart';
@@ -67,9 +68,13 @@ class _AddScreenState extends ConsumerState<AddScreen> {
 
   /// Amount and date of a bank-sourced entry cannot be changed.
   bool get _fixedByBank =>
+      !_unlocked &&
       widget.editing != null &&
       widget.editing!.source != TransactionSource.manual &&
       widget.editing!.source != TransactionSource.imported;
+
+  /// The user chose to edit a bank-validated entry anyway.
+  bool _unlocked = false;
 
   @override
   void initState() {
@@ -299,6 +304,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
           scheduledPaymentId: editing.scheduledPaymentId,
           bankReference: editing.bankReference,
         ),
+        overrideBank: _unlocked,
       );
       return;
     }
@@ -344,28 +350,18 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   }
 
   Future<void> _delete() async {
-    final l10n = AppLocalizations.of(context);
     final navigator = Navigator.of(context);
     final repository = ref.read(transactionRepositoryProvider);
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.deleteConfirmTitle),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.cancelButton),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l10n.deleteButton),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true) return;
+    final confirmed = await confirmDeleteOperation(context, widget.editing!);
+    if (!confirmed) return;
     await deleteTransaction(repository: repository, id: widget.editing!.id);
     navigator.pop();
+  }
+
+  Future<void> _unlock() async {
+    if (await confirmEditAnyway(context) && mounted) {
+      setState(() => _unlocked = true);
+    }
   }
 
   @override
@@ -387,6 +383,9 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     final top = _TopContent(
       editing: editing != null,
       fixedByBank: _fixedByBank,
+      bankBanner: editing != null && isBankValidated(editing),
+      unlocked: _unlocked,
+      onUnlock: _unlock,
       onDelete: _delete,
       type: _type,
       amountController: _amountController,
@@ -529,6 +528,9 @@ class _TopContent extends StatelessWidget {
   const _TopContent({
     required this.editing,
     required this.fixedByBank,
+    required this.bankBanner,
+    required this.unlocked,
+    required this.onUnlock,
     required this.onDelete,
     required this.type,
     required this.amountController,
@@ -554,6 +556,9 @@ class _TopContent extends StatelessWidget {
 
   final bool editing;
   final bool fixedByBank;
+  final bool bankBanner;
+  final bool unlocked;
+  final VoidCallback onUnlock;
   final VoidCallback onDelete;
   final _EntryType type;
   final TextEditingController amountController;
@@ -593,6 +598,40 @@ class _TopContent extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (bankBanner)
+            Container(
+              key: const Key('edit.bankBanner'),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: p.a2,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.account_balance_rounded, size: 18, color: p.ink),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      l10n.bankValidatedBanner,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: p.ink,
+                      ),
+                    ),
+                  ),
+                  if (!unlocked)
+                    TextButton(
+                      key: const Key('edit.unlock'),
+                      onPressed: onUnlock,
+                      child: Text(
+                        l10n.editAnywayButton,
+                        style: TextStyle(color: p.ink),
+                      ),
+                    ),
+                ],
+              ),
+            ),
           if (!editing)
             _Segment(
               labels: [

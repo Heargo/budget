@@ -11,6 +11,7 @@ import '../l10n/app_localizations.dart';
 import 'screens/accounts/accounts_screen.dart';
 import 'screens/add/add_screen.dart';
 import 'screens/dashboard/home_screen.dart';
+import 'screens/operations/operations_screen.dart';
 import 'screens/settings/settings_screen.dart';
 import 'screens/stats/stats_screen.dart';
 import 'screens/sync/sync_screen.dart';
@@ -52,6 +53,9 @@ class _ShellState extends ConsumerState<Shell> {
         onOpenSettings: () => Navigator.of(
           context,
         ).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),
+        onOpenOperations: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const OperationsScreen()),
+        ),
       ),
       MainTab.stats => const StatsScreen(),
       MainTab.accounts => const AccountsScreen(),

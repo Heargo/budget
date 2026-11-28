@@ -11,16 +11,21 @@ import '../../../domain/forecast/account_filter.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../shell.dart';
 import '../../theme/palettes.dart';
+import '../../widgets/account_pill.dart';
+import '../../widgets/month_picker.dart';
 import '../../widgets/section_header.dart';
 import 'month_card.dart';
 import 'summary_sections.dart';
 
 /// The home tab: the month's spending at a glance (read-only month for now).
 class HomeScreen extends ConsumerWidget {
-  const HomeScreen({super.key, this.onOpenSettings});
+  const HomeScreen({super.key, this.onOpenSettings, this.onOpenOperations});
 
   /// Opens the settings screen (navigation is the shell's job).
   final VoidCallback? onOpenSettings;
+
+  /// Opens the operations list (navigation is the shell's job).
+  final VoidCallback? onOpenOperations;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -33,7 +38,7 @@ class HomeScreen extends ConsumerWidget {
     final summary = ref.watch(monthSummaryProvider(filter)).value;
     final now = ref.watch(shownMonthProvider);
     final monthName = DateFormat.MMMM(locale).format(now);
-    final monthLabel = _monthLabel(locale, now);
+    final monthText = formatMonthLabel(locale, now);
     final accountNames = {for (final a in accounts) a.id: a.shortName};
 
     return ColoredBox(
@@ -49,8 +54,8 @@ class HomeScreen extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  _MonthButton(
-                    label: monthLabel,
+                  MonthButton(
+                    label: monthText,
                     onTap: () => _pickMonth(context, ref, now),
                   ),
                   const Spacer(),
@@ -89,7 +94,7 @@ class HomeScreen extends ConsumerWidget {
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: [
-                    _AccountPill(
+                    AccountPill(
                       label: l10n.allAccountsPill,
                       selected: filter == const AccountFilter.all(),
                       onTap: () => ref
@@ -98,7 +103,7 @@ class HomeScreen extends ConsumerWidget {
                     ),
                     for (final a in accounts) ...[
                       const SizedBox(width: 8),
-                      _AccountPill(
+                      AccountPill(
                         label: a.shortName,
                         selected: filter == AccountFilter.account(a.id),
                         onTap: () => ref
@@ -135,7 +140,12 @@ class HomeScreen extends ConsumerWidget {
                   ),
                 ],
                 const SizedBox(height: 26),
-                SectionHeader(title: l10n.latestOperationsTitle),
+                SectionHeader(
+                  title: l10n.latestOperationsTitle,
+                  actionLabel: l10n.operationsSeeAll,
+                  actionKey: const Key('home.operations.all'),
+                  onAction: onOpenOperations,
+                ),
                 const SizedBox(height: 8),
                 RecentOperations(
                   items: summary.recent,
@@ -156,93 +166,8 @@ Future<void> _pickMonth(
   WidgetRef ref,
   DateTime shown,
 ) async {
-  final months = await ref.read(selectableMonthsProvider.future);
-  if (!context.mounted) return;
-  final picked = await showModalBottomSheet<DateTime>(
-    context: context,
-    isScrollControlled: true,
-    builder: (_) => _MonthPickerSheet(months: months, shown: shown),
-  );
+  final picked = await pickMonth(context, ref, shown);
   if (picked != null) ref.read(shownMonthProvider.notifier).select(picked);
-}
-
-String _monthLabel(String locale, DateTime month) =>
-    toBeginningOfSentenceCase(DateFormat.yMMMM(locale).format(month), locale);
-
-class _MonthPickerSheet extends StatelessWidget {
-  const _MonthPickerSheet({required this.months, required this.shown});
-
-  final List<DateTime> months;
-  final DateTime shown;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    final locale = Localizations.localeOf(context).languageCode;
-    return SafeArea(
-      child: ListView(
-        shrinkWrap: true,
-        children: [
-          for (final m in months)
-            ListTile(
-              key: Key('home.monthPicker.${DateFormat('yyyy-MM').format(m)}'),
-              minTileHeight: 48,
-              title: Text(_monthLabel(locale, m)),
-              selected: m == shown,
-              selectedColor: p.ink,
-              trailing: m == shown ? const Icon(Icons.check_rounded) : null,
-              onTap: () => Navigator.of(context).pop(m),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _MonthButton extends StatelessWidget {
-  const _MonthButton({required this.label, required this.onTap});
-
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    return Semantics(
-      button: true,
-      label: label,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: GestureDetector(
-        key: const Key('home.month'),
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: BoxDecoration(
-            color: p.card,
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.calendar_month_rounded, size: 20, color: p.ink),
-              const SizedBox(width: 8),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: p.ink,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 class _RoundButton extends StatelessWidget {
@@ -270,44 +195,6 @@ class _RoundButton extends StatelessWidget {
           height: 44,
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
           child: Icon(icon, size: 22, color: context.palette.ink),
-        ),
-      ),
-    );
-  }
-}
-
-class _AccountPill extends StatelessWidget {
-  const _AccountPill({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    return Material(
-      color: selected ? p.ink : p.card,
-      shape: const StadiumBorder(),
-      child: InkWell(
-        customBorder: const StadiumBorder(),
-        onTap: onTap,
-        child: Container(
-          height: 44,
-          padding: const EdgeInsets.symmetric(horizontal: 18),
-          alignment: Alignment.center,
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-              color: selected ? p.card : p.ink,
-            ),
-          ),
         ),
       ),
     );

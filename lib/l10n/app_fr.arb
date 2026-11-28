@@ -674,5 +674,19 @@
   "categoryIcon_frais": "Frais",
   "categoryGroup_divers": "Divers",
   "categoryIcon_electronique": "Électronique",
-  "categoryIcon_autre": "Autre"
+  "categoryIcon_autre": "Autre",
+  "operationsTitle": "Opérations",
+  "operationsEmpty": "Aucune opération",
+  "operationsSearchHint": "Rechercher une opération",
+  "operationsTypeAll": "Tout",
+  "operationsTypeExpenses": "Dépenses",
+  "operationsTypeIncome": "Revenus",
+  "operationsTypeTransfers": "Virements",
+  "operationsTotalLabel": "Dépenses affichées",
+  "deleteBankWarning": "Cette opération figure sur votre relevé bancaire. Elle ne sera pas recréée par la synchro et le solde du compte sera décalé.",
+  "bankValidatedBanner": "Validée par la banque",
+  "editAnywayButton": "Modifier quand même",
+  "editAnywayTitle": "Modifier une opération validée ?",
+  "editAnywayBody": "Cette opération figure sur votre relevé bancaire. Si vous changez le montant ou la date, le solde du compte sera décalé par rapport à la banque.",
+  "operationsSeeAll": "Voir tout"
 }

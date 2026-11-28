@@ -1229,4 +1229,48 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get categoryIcon_autre => 'Autre';
+
+  @override
+  String get operationsTitle => 'Opérations';
+
+  @override
+  String get operationsEmpty => 'Aucune opération';
+
+  @override
+  String get operationsSearchHint => 'Rechercher une opération';
+
+  @override
+  String get operationsTypeAll => 'Tout';
+
+  @override
+  String get operationsTypeExpenses => 'Dépenses';
+
+  @override
+  String get operationsTypeIncome => 'Revenus';
+
+  @override
+  String get operationsTypeTransfers => 'Virements';
+
+  @override
+  String get operationsTotalLabel => 'Dépenses affichées';
+
+  @override
+  String get deleteBankWarning =>
+      'Cette opération figure sur votre relevé bancaire. Elle ne sera pas recréée par la synchro et le solde du compte sera décalé.';
+
+  @override
+  String get bankValidatedBanner => 'Validée par la banque';
+
+  @override
+  String get editAnywayButton => 'Modifier quand même';
+
+  @override
+  String get editAnywayTitle => 'Modifier une opération validée ?';
+
+  @override
+  String get editAnywayBody =>
+      'Cette opération figure sur votre relevé bancaire. Si vous changez le montant ou la date, le solde du compte sera décalé par rapport à la banque.';
+
+  @override
+  String get operationsSeeAll => 'Voir tout';
 }
