@@ -33,6 +33,8 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 
 ## Tests manquants
 
+- [ ] **L02** `lib/application/import.dart` : déduplication et création de comptes / catégories en double entre tableur et sauvegarde ; `ImportSession` à deux champs nullables (une `sealed class` serait plus nette) ; `SpreadsheetFormatError('unrecognised file')` pour un fichier non reconnu ; `showImportSpreadsheetSheet` / `settingsImportSpreadsheet` à renommer.
+
 - [ ] **L01** `lib/domain/import/import_format.dart` importe `package:archive` (comme `spreadsheet_parser.dart`) : l'officialiser dans `docs/dev/rules.md` ou déplacer le zip vers `lib/data/`. Le rattrapage d'offsets absolus (`_missingPrefix`) n'est plus testé. Branches d'erreur du lecteur non testées (devise de virement, lien manquant, période inconnue) ; une colonne mal formée lève une erreur non typée. `_read` (~170 lignes) à découper par table.
 
 - [ ] **U07** Constantes de fenêtre publiques alors que seul `reconcile` les lit ; tri des paires de virements par `(k, (out, inn, gap))` peu lisible (`lib/domain/reconciliation/reconciliation.dart`).
@@ -61,7 +63,9 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - [ ] **R02** Pas de désarchivage : une catégorie archivée reste affichée dans Réglages et rouvre la feuille avec « Archiver » (`lib/ui/screens/settings/settings_screen.dart`). Prévoir « Désarchiver », ou masquer les archivées.
 - [ ] **T03** Clé ARB `statsSeasonHabitToggle` ajoutée mais inutilisée : s'en servir comme libellé d'accessibilité du `Switch` d'habitude (`lib/ui/screens/stats/season_tab.dart`), ou la retirer.
 
-## Logique dans l'UI (à sortir vers le domaine, testée)
+## Logique dans l'UI
+
+- [ ] **L02** `import_spreadsheet_sheet.dart` assemble `'$name · ${l10n.importBalanceGap(...)}'` hors ARB : passer le nom en placeholder. (à sortir vers le domaine, testée)
 
 - [ ] **T01** Formatage du pourcentage signé (signe, « – » en dur, « % ») dans `lib/ui/screens/stats/evolution_tab.dart` ; mettre « – » dans l'ARB.
 - [ ] **T02** Reste du budget (`budget - spent`) et signe de l'écart calculés dans `lib/ui/screens/stats/categories_tab.dart`.

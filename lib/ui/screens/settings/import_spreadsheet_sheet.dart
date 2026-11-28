@@ -5,13 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../../application/categories.dart';
 import '../../../application/entry.dart';
 import '../../../application/import.dart';
-import '../../../domain/import/spreadsheet_parser.dart';
 import '../../../domain/model/category.dart';
+import '../../../domain/money.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/bottom_sheet_scaffold.dart';
 
-/// "Importer un tableur": picks a file, previews it, lets the user adjust
+/// "Importer depuis une autre app": picks a file, previews it, lets the user adjust
 /// the matches, imports.
 Future<void> showImportSpreadsheetSheet(BuildContext context) {
   final messenger = ScaffoldMessenger.of(context);
@@ -58,20 +58,39 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
   final Map<String, String?> _accounts = {};
   final Map<String, String?> _categories = {};
   bool _skipEntered = true;
+  bool _adjustOpening = false;
   bool _rejectedOpen = false;
   bool _busy = false;
 
-  Future<void> _import(ImportPreview preview) async {
+  Future<void> _import(ImportSession session) async {
     setState(() => _busy = true);
-    final result = await applyImport(
-      ref.read(useCaseRefProvider),
-      preview,
-      ImportChoices(
-        accounts: _accounts,
-        categories: _categories,
-        skipAlreadyEntered: _skipEntered,
-      ),
-    );
+    final useCaseRef = ref.read(useCaseRefProvider);
+    final preview = session.preview;
+    final legacy = session.legacy;
+    final ImportResult result;
+    if (preview != null) {
+      result = await applyImport(
+        useCaseRef,
+        preview,
+        ImportChoices(
+          accounts: _accounts,
+          categories: _categories,
+          skipAlreadyEntered: _skipEntered,
+        ),
+      );
+    } else if (legacy != null) {
+      result = await applyLegacyImport(
+        useCaseRef,
+        legacy,
+        LegacyImportChoices(
+          accounts: _accounts,
+          categories: _categories,
+          adjustOpeningBalance: _adjustOpening,
+        ),
+      );
+    } else {
+      return;
+    }
     if (!mounted) return;
     Navigator.of(context).pop();
     widget.onImported(result.imported);
@@ -125,6 +144,7 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
     final session = ref.watch(importSessionProvider);
     final data = session.value;
     final preview = data?.preview;
+    final legacy = data?.legacy;
     final file = preview?.file;
     final accounts = ref.watch(accountsProvider).value ?? const [];
     final categories = ref.watch(categoriesProvider).value ?? const [];
@@ -138,12 +158,27 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
             skipAlreadyEntered: _skipEntered,
           ),
         ) ??
+        legacy?.rowsToImport(_accounts) ??
         0;
+    final accountKeys = [
+      ...?file?.accounts.keys,
+      ...?legacy?.accountMatches.keys,
+    ];
+    final categoryKeys = [
+      ...?file?.categories.keys,
+      ...?legacy?.categoryMatches.keys,
+    ];
+    final errors = file?.errors ?? legacy?.backup.errors ?? const [];
 
-    String period(SpreadsheetImport f) {
+    String? matchedAccount(String name) => _accounts.containsKey(name)
+        ? _accounts[name]
+        : (preview?.accountMatches[name] ?? legacy?.accountMatches[name]);
+    String? matchedCategory(String name) => _categories.containsKey(name)
+        ? _categories[name]
+        : (preview?.categoryMatches[name] ?? legacy?.categoryMatches[name]);
+
+    String period(DateTime? from, DateTime? to) {
       final format = DateFormat.yMMMd(locale);
-      final from = f.from;
-      final to = f.to;
       if (from == null || to == null) return '';
       return l10n.importPeriod(format.format(from), format.format(to));
     }
@@ -231,7 +266,7 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
                   ),
                 ),
               )
-            else if (data == null || preview == null || file == null)
+            else if (data == null || (preview == null && legacy == null))
               const Center(child: CircularProgressIndicator())
             else ...[
               Text(
@@ -245,37 +280,59 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
               const SizedBox(height: 4),
               Text(
                 l10n.importSummary(
-                  file.expenses.length,
-                  file.incomes.length,
-                  file.transfers.length,
+                  file?.expenses.length ?? legacy?.expenses ?? 0,
+                  file?.incomes.length ?? legacy?.incomes ?? 0,
+                  file?.transfers.length ?? legacy?.transfers ?? 0,
                 ),
                 style: TextStyle(fontSize: 14, color: p.ink),
               ),
               KeyedSubtree(
                 key: const Key('import.period'),
                 child: Text(
-                  period(file),
+                  period(file?.from ?? legacy?.from, file?.to ?? legacy?.to),
                   style: TextStyle(fontSize: 13, color: p.textSecondary),
                 ),
               ),
+              if (legacy != null) ...[
+                if (legacy.scheduled > 0)
+                  KeyedSubtree(
+                    key: const Key('import.scheduled'),
+                    child: Text(
+                      l10n.importScheduled(legacy.scheduled),
+                      style: TextStyle(fontSize: 13, color: p.textSecondary),
+                    ),
+                  ),
+                if (legacy.uncategorized > 0)
+                  KeyedSubtree(
+                    key: const Key('import.uncategorized'),
+                    child: Text(
+                      l10n.importUncategorized(legacy.uncategorized),
+                      style: TextStyle(fontSize: 13, color: p.textSecondary),
+                    ),
+                  ),
+                if (legacy.alreadyImported > 0)
+                  KeyedSubtree(
+                    key: const Key('import.alreadyImported'),
+                    child: Text(
+                      l10n.importAlreadyImported(legacy.alreadyImported),
+                      style: TextStyle(fontSize: 13, color: p.textSecondary),
+                    ),
+                  ),
+              ],
               title(l10n.importAccountsTitle),
               card([
-                for (final name in file.accounts.keys)
+                for (final name in accountKeys)
                   matchRow(
                     rowKey: Key('import.account.$name'),
                     fileName: name,
                     shown: () {
-                      final id = _accounts.containsKey(name)
-                          ? _accounts[name]
-                          : preview.accountMatches[name];
+                      final id = matchedAccount(name);
                       return id == null
                           ? l10n.importNewAccount
                           : accountNames[id] ?? id;
                     }(),
                     onTap: () async {
-                      final current = _accounts.containsKey(name)
-                          ? _accounts[name]
-                          : preview.accountMatches[name];
+                      final current = matchedAccount(name);
                       final picked = await _choose(
                         existing: [for (final a in accounts) (a.id, a.name)],
                         newLabel: l10n.importNewAccount,
@@ -289,23 +346,22 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
               ]),
               title(l10n.importCategoriesTitle),
               card([
-                for (final name in file.categories.keys)
+                for (final name in categoryKeys)
                   matchRow(
                     rowKey: Key('import.category.$name'),
                     fileName: name,
                     shown: () {
-                      final id = _categories.containsKey(name)
-                          ? _categories[name]
-                          : preview.categoryMatches[name];
+                      final id = matchedCategory(name);
                       return id == null
                           ? l10n.importNewCategory
                           : categoryNames[id] ?? id;
                     }(),
                     onTap: () async {
-                      final current = _categories.containsKey(name)
-                          ? _categories[name]
-                          : preview.categoryMatches[name];
-                      final type = file.expenses.any((e) => e.category == name)
+                      final current = matchedCategory(name);
+                      final isExpense = file != null
+                          ? file.expenses.any((e) => e.category == name)
+                          : !(legacy?.isIncomeCategory(name) ?? false);
+                      final type = isExpense
                           ? CategoryType.expense
                           : CategoryType.income;
                       final picked = await _choose(
@@ -322,7 +378,7 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
                     },
                   ),
               ]),
-              ...[
+              if (preview != null) ...[
                 const SizedBox(height: 12),
                 Row(
                   children: [
@@ -342,7 +398,42 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
                   ],
                 ),
               ],
-              if (file.errors.isNotEmpty) ...[
+              if (legacy != null) ...[
+                for (final name in accountKeys)
+                  if (legacy.balanceGapFor(name, _accounts) case final gap?)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: KeyedSubtree(
+                        key: Key('import.balanceGap.$name'),
+                        child: Text(
+                          '$name · ${l10n.importBalanceGap(Money(gap.legacyBalance).format(locale), Money(gap.balanceAfterImport).format(locale))}',
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: p.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ),
+                if (accountKeys.any(
+                  (name) => legacy.balanceGapFor(name, _accounts) != null,
+                ))
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l10n.importAdjustOpening,
+                          style: TextStyle(fontSize: 14, color: p.ink),
+                        ),
+                      ),
+                      Switch(
+                        key: const Key('import.adjustOpening'),
+                        value: _adjustOpening,
+                        onChanged: (v) => setState(() => _adjustOpening = v),
+                      ),
+                    ],
+                  ),
+              ],
+              if (errors.isNotEmpty) ...[
                 const SizedBox(height: 8),
                 InkWell(
                   key: const Key('import.rejected'),
@@ -356,7 +447,7 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
                           children: [
                             Expanded(
                               child: Text(
-                                l10n.importRejected(file.errors.length),
+                                l10n.importRejected(errors.length),
                                 style: TextStyle(fontSize: 14, color: p.ink),
                               ),
                             ),
@@ -370,7 +461,7 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
                         ),
                       ),
                       if (_rejectedOpen)
-                        for (final e in file.errors)
+                        for (final e in errors)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 4),
                             child: Text(
@@ -399,7 +490,7 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
                     ),
                   ),
                 ),
-                if (preview != null) ...[
+                if (data != null) ...[
                   const SizedBox(width: 12),
                   Expanded(
                     flex: 2,
@@ -409,7 +500,7 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
                         key: const Key('import.confirm'),
                         onPressed: _busy || count == 0
                             ? null
-                            : () => _import(preview),
+                            : () => _import(data),
                         child: Text(l10n.importAction(count)),
                       ),
                     ),

@@ -1529,7 +1529,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsImportSpreadsheet.
   ///
   /// In fr, this message translates to:
-  /// **'Importer un tableur'**
+  /// **'Importer depuis une autre app'**
   String get settingsImportSpreadsheet;
 
   /// No description provided for @backupExportTitle.
@@ -1685,7 +1685,7 @@ abstract class AppLocalizations {
   /// No description provided for @importTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Importer un tableur'**
+  /// **'Importer depuis une autre app'**
   String get importTitle;
 
   /// No description provided for @importSummary.
@@ -1781,8 +1781,38 @@ abstract class AppLocalizations {
   /// No description provided for @importUnreadable.
   ///
   /// In fr, this message translates to:
-  /// **'Ce fichier n\'a pas pu être lu comme un tableur'**
+  /// **'Fichier non reconnu'**
   String get importUnreadable;
+
+  /// No description provided for @importScheduled.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 paiement régulier} other{{count} paiements réguliers}}'**
+  String importScheduled(int count);
+
+  /// No description provided for @importUncategorized.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 opération sans catégorie} other{{count} opérations sans catégorie}}'**
+  String importUncategorized(int count);
+
+  /// No description provided for @importAlreadyImported.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 déjà importée} other{{count} déjà importées}}'**
+  String importAlreadyImported(int count);
+
+  /// No description provided for @importBalanceGap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ancienne app : {legacy} · ici après l\'import : {after}'**
+  String importBalanceGap(String legacy, String after);
+
+  /// No description provided for @importAdjustOpening.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajuster le solde d\'ouverture'**
+  String get importAdjustOpening;
 }
 
 class _AppLocalizationsDelegate

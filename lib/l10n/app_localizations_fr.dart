@@ -803,7 +803,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsRestoreBackup => 'Restaurer une sauvegarde';
 
   @override
-  String get settingsImportSpreadsheet => 'Importer un tableur';
+  String get settingsImportSpreadsheet => 'Importer depuis une autre app';
 
   @override
   String get backupExportTitle => 'Exporter une sauvegarde';
@@ -904,7 +904,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sourceImported => 'Importé';
 
   @override
-  String get importTitle => 'Importer un tableur';
+  String get importTitle => 'Importer depuis une autre app';
 
   @override
   String importSummary(int expenses, int incomes, int transfers) {
@@ -1005,6 +1005,46 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get importUnreadable =>
-      'Ce fichier n\'a pas pu être lu comme un tableur';
+  String get importUnreadable => 'Fichier non reconnu';
+
+  @override
+  String importScheduled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count paiements réguliers',
+      one: '1 paiement régulier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importUncategorized(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opérations sans catégorie',
+      one: '1 opération sans catégorie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importAlreadyImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count déjà importées',
+      one: '1 déjà importée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importBalanceGap(String legacy, String after) {
+    return 'Ancienne app : $legacy · ici après l\'import : $after';
+  }
+
+  @override
+  String get importAdjustOpening => 'Ajuster le solde d\'ouverture';
 }

@@ -25,6 +25,9 @@ class FakeFileGateway implements FileGateway {
 
   final List<SavedFile> saved = [];
 
+  /// The `extensions` of each [pickFile] call, in order.
+  final List<List<String>> pickRequests = [];
+
   @override
   Future<bool> saveFile({
     required String suggestedName,
@@ -38,6 +41,8 @@ class FakeFileGateway implements FileGateway {
   }
 
   @override
-  Future<PickedFile?> pickFile({required List<String> extensions}) async =>
-      pickResult;
+  Future<PickedFile?> pickFile({required List<String> extensions}) async {
+    pickRequests.add(extensions);
+    return pickResult;
+  }
 }

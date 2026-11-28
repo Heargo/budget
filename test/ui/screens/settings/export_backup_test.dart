@@ -42,7 +42,7 @@ void main() {
       'Données',
       'Exporter une sauvegarde',
       'Restaurer une sauvegarde',
-      'Importer un tableur',
+      'Importer depuis une autre app',
     ]) {
       await tester.ensureVisible(find.text(text));
       expect(find.text(text), findsOneWidget);

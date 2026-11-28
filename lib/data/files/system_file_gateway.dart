@@ -25,8 +25,8 @@ class SystemFileGateway implements FileGateway {
   @override
   Future<PickedFile?> pickFile({required List<String> extensions}) async {
     final file = await FilePicker.pickFile(
-      type: FileType.custom,
-      allowedExtensions: extensions,
+      type: extensions.isEmpty ? FileType.any : FileType.custom,
+      allowedExtensions: extensions.isEmpty ? null : extensions,
     );
     if (file == null) return null;
     return PickedFile(name: file.name, bytes: await file.readAsBytes());

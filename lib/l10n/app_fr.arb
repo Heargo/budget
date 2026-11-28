@@ -504,7 +504,7 @@
   "settingsDataTitle": "Données",
   "settingsExportBackup": "Exporter une sauvegarde",
   "settingsRestoreBackup": "Restaurer une sauvegarde",
-  "settingsImportSpreadsheet": "Importer un tableur",
+  "settingsImportSpreadsheet": "Importer depuis une autre app",
   "backupExportTitle": "Exporter une sauvegarde",
   "backupCountAccounts": "Comptes",
   "backupCountCategories": "Catégories",
@@ -576,7 +576,7 @@
     }
   },
   "sourceImported": "Importé",
-  "importTitle": "Importer un tableur",
+  "importTitle": "Importer depuis une autre app",
   "importSummary": "{expenses, plural, =1{1 dépense} other{{expenses} dépenses}} · {incomes, plural, =1{1 revenu} other{{incomes} revenus}} · {transfers, plural, =1{1 virement} other{{transfers} virements}}",
   "@importSummary": {"placeholders": {"expenses": {"type": "int"}, "incomes": {"type": "int"}, "transfers": {"type": "int"}}},
   "importPeriod": "Du {from} au {to}",
@@ -600,5 +600,14 @@
   "@importAction": {"placeholders": {"count": {"type": "int"}}},
   "importDone": "{count, plural, =1{1 opération importée} other{{count} opérations importées}}",
   "@importDone": {"placeholders": {"count": {"type": "int"}}},
-  "importUnreadable": "Ce fichier n'a pas pu être lu comme un tableur"
+  "importUnreadable": "Fichier non reconnu",
+  "importScheduled": "{count, plural, =1{1 paiement régulier} other{{count} paiements réguliers}}",
+  "@importScheduled": {"placeholders": {"count": {"type": "int"}}},
+  "importUncategorized": "{count, plural, =1{1 opération sans catégorie} other{{count} opérations sans catégorie}}",
+  "@importUncategorized": {"placeholders": {"count": {"type": "int"}}},
+  "importAlreadyImported": "{count, plural, =1{1 déjà importée} other{{count} déjà importées}}",
+  "@importAlreadyImported": {"placeholders": {"count": {"type": "int"}}},
+  "importBalanceGap": "Ancienne app : {legacy} · ici après l'import : {after}",
+  "@importBalanceGap": {"placeholders": {"legacy": {"type": "String"}, "after": {"type": "String"}}},
+  "importAdjustOpening": "Ajuster le solde d'ouverture"
 }
