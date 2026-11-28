@@ -715,5 +715,13 @@
         "type": "int"
       }
     }
-  }
+  },
+  "habitDelete": "Delete habit",
+  "habitDeleteTitle": "Delete this habit?",
+  "habitDeleted": "Habit deleted",
+  "habitDeletedCount": "{count, plural, one{{count} deleted habit} other{{count} deleted habits}}",
+  "@habitDeletedCount": {"placeholders": {"count": {"type": "int"}}},
+  "habitRestore": "Restore",
+  "habitDeletedSheetTitle": "Deleted habits",
+  "habitUndo": "Undo"
 }

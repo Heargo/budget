@@ -2323,6 +2323,48 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count, plural, =1{1 opération à venir} other{{count} opérations à venir}}'**
   String operationsUpcoming(int count);
+
+  /// No description provided for @habitDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer l\'habitude'**
+  String get habitDelete;
+
+  /// No description provided for @habitDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette habitude ?'**
+  String get habitDeleteTitle;
+
+  /// No description provided for @habitDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Habitude supprimée'**
+  String get habitDeleted;
+
+  /// No description provided for @habitDeletedCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} habitude supprimée} other{{count} habitudes supprimées}}'**
+  String habitDeletedCount(int count);
+
+  /// No description provided for @habitRestore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restaurer'**
+  String get habitRestore;
+
+  /// No description provided for @habitDeletedSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Habitudes supprimées'**
+  String get habitDeletedSheetTitle;
+
+  /// No description provided for @habitUndo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get habitUndo;
 }
 
 class _AppLocalizationsDelegate

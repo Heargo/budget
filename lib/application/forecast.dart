@@ -34,11 +34,26 @@ final disabledHabitsProvider = StreamProvider.autoDispose<Set<String>>(
   (ref) => ref.watch(annualHabitRepositoryProvider).watchDisabled(),
 );
 
-/// Watches the stream (to rebuild on change) but reads the stored set, which
-/// is never older than the write that triggered a rebuild.
-Future<Set<String>> _disabledHabits(Ref ref) {
-  ref.watch(disabledHabitsProvider);
-  return ref.read(annualHabitRepositoryProvider).disabled();
+/// Keys of the habits the user deleted.
+final deletedHabitsProvider = StreamProvider.autoDispose<Set<String>>(
+  (ref) => ref.watch(annualHabitRepositoryProvider).watchDeleted(),
+);
+
+/// Keys of the habits that do not count (switched off or deleted). Watches the
+/// streams (to rebuild on change) but reads the stored sets, which are never
+/// older than the write that triggered a rebuild.
+Future<Set<String>> _disabledHabits(Ref ref) async {
+  ref
+    ..watch(disabledHabitsProvider)
+    ..watch(deletedHabitsProvider);
+  final repo = ref.read(annualHabitRepositoryProvider);
+  final (disabled, deleted) = await (repo.disabled(), repo.deleted()).wait;
+  return {...disabled, ...deleted};
+}
+
+Future<Set<String>> _deletedHabits(Ref ref) {
+  ref.watch(deletedHabitsProvider);
+  return ref.read(annualHabitRepositoryProvider).deleted();
 }
 
 Future<List<ScheduledPayment>> _scheduled(Ref ref) async {
@@ -102,16 +117,37 @@ Future<List<AnnualHabitState>> computeAnnualHabits(Ref ref) async {
   final today = ref.watch(clockProvider).now();
   final transactionsFuture = _history(ref);
   final disabledFuture = _disabledHabits(ref);
+  final deletedFuture = _deletedHabits(ref);
   final scheduled = await _scheduled(ref);
   final transactions = await transactionsFuture;
   final disabled = await disabledFuture;
+  final deleted = await deletedFuture;
   return [
     for (final habit in detectAnnualHabits(
       transactions,
       today,
       scheduled: scheduled,
     ))
-      AnnualHabitState(habit: habit, enabled: !disabled.contains(habit.key)),
+      if (!deleted.contains(habit.key))
+        AnnualHabitState(habit: habit, enabled: !disabled.contains(habit.key)),
+  ];
+}
+
+/// Detected yearly habits the user deleted, for the "restore" sheet.
+Future<List<AnnualHabit>> computeDeletedHabits(Ref ref) async {
+  final today = ref.watch(clockProvider).now();
+  final transactionsFuture = _history(ref);
+  final deletedFuture = _deletedHabits(ref);
+  final scheduled = await _scheduled(ref);
+  final transactions = await transactionsFuture;
+  final deleted = await deletedFuture;
+  return [
+    for (final habit in detectAnnualHabits(
+      transactions,
+      today,
+      scheduled: scheduled,
+    ))
+      if (deleted.contains(habit.key)) habit,
   ];
 }
 

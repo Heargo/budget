@@ -4358,22 +4358,17 @@ class $AnnualHabitsTable extends AnnualHabits
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _enabledMeta = const VerificationMeta(
-    'enabled',
-  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
   @override
-  late final GeneratedColumn<bool> enabled = GeneratedColumn<bool>(
-    'enabled',
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
     aliasedName,
     false,
-    type: DriftSqlType.bool,
+    type: DriftSqlType.string,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("enabled" IN (0, 1))',
-    ),
   );
   @override
-  List<GeneratedColumn> get $columns => [key, enabled];
+  List<GeneratedColumn> get $columns => [key, state];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -4394,13 +4389,13 @@ class $AnnualHabitsTable extends AnnualHabits
     } else if (isInserting) {
       context.missing(_keyMeta);
     }
-    if (data.containsKey('enabled')) {
+    if (data.containsKey('state')) {
       context.handle(
-        _enabledMeta,
-        enabled.isAcceptableOrUnknown(data['enabled']!, _enabledMeta),
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
       );
     } else if (isInserting) {
-      context.missing(_enabledMeta);
+      context.missing(_stateMeta);
     }
     return context;
   }
@@ -4415,9 +4410,9 @@ class $AnnualHabitsTable extends AnnualHabits
         DriftSqlType.string,
         data['${effectivePrefix}key'],
       )!,
-      enabled: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}enabled'],
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
       )!,
     );
   }
@@ -4430,18 +4425,20 @@ class $AnnualHabitsTable extends AnnualHabits
 
 class AnnualHabitRow extends DataClass implements Insertable<AnnualHabitRow> {
   final String key;
-  final bool enabled;
-  const AnnualHabitRow({required this.key, required this.enabled});
+
+  /// `enabled`, `disabled` or `deleted`.
+  final String state;
+  const AnnualHabitRow({required this.key, required this.state});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['key'] = Variable<String>(key);
-    map['enabled'] = Variable<bool>(enabled);
+    map['state'] = Variable<String>(state);
     return map;
   }
 
   AnnualHabitsCompanion toCompanion(bool nullToAbsent) {
-    return AnnualHabitsCompanion(key: Value(key), enabled: Value(enabled));
+    return AnnualHabitsCompanion(key: Value(key), state: Value(state));
   }
 
   factory AnnualHabitRow.fromJson(
@@ -4451,7 +4448,7 @@ class AnnualHabitRow extends DataClass implements Insertable<AnnualHabitRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return AnnualHabitRow(
       key: serializer.fromJson<String>(json['key']),
-      enabled: serializer.fromJson<bool>(json['enabled']),
+      state: serializer.fromJson<String>(json['state']),
     );
   }
   @override
@@ -4459,16 +4456,16 @@ class AnnualHabitRow extends DataClass implements Insertable<AnnualHabitRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'key': serializer.toJson<String>(key),
-      'enabled': serializer.toJson<bool>(enabled),
+      'state': serializer.toJson<String>(state),
     };
   }
 
-  AnnualHabitRow copyWith({String? key, bool? enabled}) =>
-      AnnualHabitRow(key: key ?? this.key, enabled: enabled ?? this.enabled);
+  AnnualHabitRow copyWith({String? key, String? state}) =>
+      AnnualHabitRow(key: key ?? this.key, state: state ?? this.state);
   AnnualHabitRow copyWithCompanion(AnnualHabitsCompanion data) {
     return AnnualHabitRow(
       key: data.key.present ? data.key.value : this.key,
-      enabled: data.enabled.present ? data.enabled.value : this.enabled,
+      state: data.state.present ? data.state.value : this.state,
     );
   }
 
@@ -4476,56 +4473,56 @@ class AnnualHabitRow extends DataClass implements Insertable<AnnualHabitRow> {
   String toString() {
     return (StringBuffer('AnnualHabitRow(')
           ..write('key: $key, ')
-          ..write('enabled: $enabled')
+          ..write('state: $state')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(key, enabled);
+  int get hashCode => Object.hash(key, state);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is AnnualHabitRow &&
           other.key == this.key &&
-          other.enabled == this.enabled);
+          other.state == this.state);
 }
 
 class AnnualHabitsCompanion extends UpdateCompanion<AnnualHabitRow> {
   final Value<String> key;
-  final Value<bool> enabled;
+  final Value<String> state;
   final Value<int> rowid;
   const AnnualHabitsCompanion({
     this.key = const Value.absent(),
-    this.enabled = const Value.absent(),
+    this.state = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   AnnualHabitsCompanion.insert({
     required String key,
-    required bool enabled,
+    required String state,
     this.rowid = const Value.absent(),
   }) : key = Value(key),
-       enabled = Value(enabled);
+       state = Value(state);
   static Insertable<AnnualHabitRow> custom({
     Expression<String>? key,
-    Expression<bool>? enabled,
+    Expression<String>? state,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (key != null) 'key': key,
-      if (enabled != null) 'enabled': enabled,
+      if (state != null) 'state': state,
       if (rowid != null) 'rowid': rowid,
     });
   }
 
   AnnualHabitsCompanion copyWith({
     Value<String>? key,
-    Value<bool>? enabled,
+    Value<String>? state,
     Value<int>? rowid,
   }) {
     return AnnualHabitsCompanion(
       key: key ?? this.key,
-      enabled: enabled ?? this.enabled,
+      state: state ?? this.state,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -4536,8 +4533,8 @@ class AnnualHabitsCompanion extends UpdateCompanion<AnnualHabitRow> {
     if (key.present) {
       map['key'] = Variable<String>(key.value);
     }
-    if (enabled.present) {
-      map['enabled'] = Variable<bool>(enabled.value);
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
     }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
@@ -4549,7 +4546,7 @@ class AnnualHabitsCompanion extends UpdateCompanion<AnnualHabitRow> {
   String toString() {
     return (StringBuffer('AnnualHabitsCompanion(')
           ..write('key: $key, ')
-          ..write('enabled: $enabled, ')
+          ..write('state: $state, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -7517,13 +7514,13 @@ typedef $$ScheduledPaymentsTableProcessedTableManager =
 typedef $$AnnualHabitsTableCreateCompanionBuilder =
     AnnualHabitsCompanion Function({
       required String key,
-      required bool enabled,
+      required String state,
       Value<int> rowid,
     });
 typedef $$AnnualHabitsTableUpdateCompanionBuilder =
     AnnualHabitsCompanion Function({
       Value<String> key,
-      Value<bool> enabled,
+      Value<String> state,
       Value<int> rowid,
     });
 
@@ -7541,8 +7538,8 @@ class $$AnnualHabitsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<bool> get enabled => $composableBuilder(
-    column: $table.enabled,
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -7561,8 +7558,8 @@ class $$AnnualHabitsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<bool> get enabled => $composableBuilder(
-    column: $table.enabled,
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
     builder: (column) => ColumnOrderings(column),
   );
 }
@@ -7579,8 +7576,8 @@ class $$AnnualHabitsTableAnnotationComposer
   GeneratedColumn<String> get key =>
       $composableBuilder(column: $table.key, builder: (column) => column);
 
-  GeneratedColumn<bool> get enabled =>
-      $composableBuilder(column: $table.enabled, builder: (column) => column);
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
 }
 
 class $$AnnualHabitsTableTableManager
@@ -7614,17 +7611,17 @@ class $$AnnualHabitsTableTableManager
               $$AnnualHabitsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback: ({
             Value<String> key = const Value.absent(),
-            Value<bool> enabled = const Value.absent(),
+            Value<String> state = const Value.absent(),
             Value<int> rowid = const Value.absent(),
-          }) => AnnualHabitsCompanion(key: key, enabled: enabled, rowid: rowid),
+          }) => AnnualHabitsCompanion(key: key, state: state, rowid: rowid),
           createCompanionCallback:
               ({
                 required String key,
-                required bool enabled,
+                required String state,
                 Value<int> rowid = const Value.absent(),
               }) => AnnualHabitsCompanion.insert(
                 key: key,
-                enabled: enabled,
+                state: state,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

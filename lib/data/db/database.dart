@@ -88,11 +88,18 @@ class ScheduledPayments extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
-/// Yearly habits the user switched off or on (absent row: enabled).
+/// States of a yearly habit (column `state`).
+const habitEnabled = 'enabled';
+const habitDisabled = 'disabled';
+const habitDeleted = 'deleted';
+
+/// Yearly habits the user switched off or deleted (absent row: enabled).
 @DataClassName('AnnualHabitRow')
 class AnnualHabits extends Table {
   TextColumn get key => text()();
-  BoolColumn get enabled => boolean()();
+
+  /// `enabled`, `disabled` or `deleted`.
+  TextColumn get state => text()();
 
   @override
   Set<Column<Object>> get primaryKey => {key};
@@ -177,7 +184,7 @@ class AppDatabase extends _$AppDatabase {
     : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -200,7 +207,19 @@ class AppDatabase extends _$AppDatabase {
         );
         await m.addColumn(scheduledPayments, scheduledPayments.anchorDate);
       }
-      if (from < 4) await m.createTable(annualHabits);
+      if (from < 4) {
+        await m.createTable(annualHabits);
+        // Created in its current shape; migration tests stop at an older
+        // version, where the column is still `enabled`.
+        if (to < 7) {
+          await customStatement('ALTER TABLE annual_habits DROP COLUMN state');
+          await customStatement(
+            'ALTER TABLE annual_habits '
+            'ADD COLUMN enabled INTEGER NOT NULL DEFAULT 1 '
+            'CHECK (enabled IN (0, 1))',
+          );
+        }
+      }
       if (from < 5) {
         await m.createTable(bankTransactions);
         await m.createTable(reconciliationItems);
@@ -210,6 +229,18 @@ class AppDatabase extends _$AppDatabase {
       // From 1 the table is created with the column already.
       if (from >= 2 && from < 6 && to >= 6) {
         await m.addColumn(scheduledPayments, scheduledPayments.active);
+      }
+      if (from >= 4 && from < 7 && to >= 7) {
+        await customStatement(
+          'ALTER TABLE annual_habits RENAME TO annual_habits_v6',
+        );
+        await m.createTable(annualHabits);
+        await customStatement(
+          'INSERT INTO annual_habits (key, state) SELECT key, '
+          "CASE WHEN enabled = 0 THEN 'disabled' ELSE 'enabled' END "
+          'FROM annual_habits_v6',
+        );
+        await customStatement('DROP TABLE annual_habits_v6');
       }
     },
   );

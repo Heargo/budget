@@ -7,9 +7,12 @@ import '../../../application/entry.dart';
 import '../../../application/forecast.dart';
 import '../../../application/providers.dart';
 import '../../../application/stats.dart';
+import '../../../domain/forecast/annual_habits.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
+import '../../widgets/bottom_sheet_scaffold.dart';
 import '../../widgets/dark_card.dart';
+import '../../widgets/habit_actions.dart';
 
 /// Seasonality of the spending: one bar per month and the yearly habits.
 class SeasonTab extends ConsumerStatefulWidget {
@@ -90,7 +93,75 @@ class _SeasonTabState extends ConsumerState<SeasonTab> {
               ),
             ),
         ],
+        if (season.deletedHabits.isNotEmpty)
+          InkWell(
+            key: const Key('stats.season.deletedHabits'),
+            borderRadius: BorderRadius.circular(22),
+            onTap: () => showModalBottomSheet<void>(
+              context: context,
+              isScrollControlled: true,
+              backgroundColor: Colors.transparent,
+              builder: (_) => const _DeletedHabitsSheet(),
+            ),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 48),
+              alignment: Alignment.center,
+              child: Text(
+                l10n.habitDeletedCount(season.deletedHabits.length),
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: context.palette.textSecondary,
+                ),
+              ),
+            ),
+          ),
       ],
+    );
+  }
+}
+
+/// The deleted habits, each with a button that restores it (enabled).
+class _DeletedHabitsSheet extends ConsumerWidget {
+  const _DeletedHabitsSheet();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final p = context.palette;
+    final l10n = AppLocalizations.of(context);
+    final filter = ref.watch(accountFilterProvider);
+    final deleted =
+        ref.watch(seasonProvider(filter)).value?.deletedHabits ??
+        const <AnnualHabit>[];
+    return BottomSheetScaffold(
+      title: l10n.habitDeletedSheetTitle,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final h in deleted)
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    h.label,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: p.ink,
+                    ),
+                  ),
+                ),
+                TextButton(
+                  key: Key('habit.${h.key}.restore'),
+                  style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                  onPressed: () =>
+                      ref.read(annualHabitRepositoryProvider).restore(h.key),
+                  child: Text(l10n.habitRestore),
+                ),
+              ],
+            ),
+        ],
+      ),
     );
   }
 }
@@ -170,58 +241,88 @@ class _HabitRow extends ConsumerWidget {
       ?accountName,
     ].join(' · ');
     final key = 'stats.season.habit.${habit.key}';
-    return Container(
+    return Dismissible(
       key: Key(key),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: p.card,
-        borderRadius: BorderRadius.circular(22),
+      direction: DismissDirection.endToStart,
+      confirmDismiss: (_) => deleteHabitWithUndo(
+        context,
+        ref,
+        habitKey: habit.key,
+        wasEnabled: state.enabled,
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  habit.label,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: p.ink,
+      background: Container(
+        decoration: BoxDecoration(
+          color: p.negative,
+          borderRadius: BorderRadius.circular(22),
+        ),
+        alignment: Alignment.centerRight,
+        padding: const EdgeInsets.only(right: 20),
+        child: Icon(Icons.delete_outline_rounded, color: p.card),
+      ),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: p.card,
+          borderRadius: BorderRadius.circular(22),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    habit.label,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: p.ink,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  detail,
-                  style: TextStyle(fontSize: 12, color: p.textSecondary),
-                ),
-                Text(
-                  history,
-                  style: TextStyle(fontSize: 12, color: p.textSecondary),
-                ),
-              ],
+                  const SizedBox(height: 2),
+                  Text(
+                    detail,
+                    style: TextStyle(fontSize: 12, color: p.textSecondary),
+                  ),
+                  Text(
+                    history,
+                    style: TextStyle(fontSize: 12, color: p.textSecondary),
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            l10n.statsSeasonEstimate(
-              habit.estimate.format(locale, dropZeroCents: true),
+            const SizedBox(width: 8),
+            Text(
+              l10n.statsSeasonEstimate(
+                habit.estimate.format(locale, dropZeroCents: true),
+              ),
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: p.ink,
+              ),
             ),
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-              color: p.ink,
+            Switch(
+              key: Key('$key.switch'),
+              value: state.enabled,
+              onChanged: (v) => ref
+                  .read(annualHabitRepositoryProvider)
+                  .setEnabled(habit.key, enabled: v),
             ),
-          ),
-          Switch(
-            key: Key('$key.switch'),
-            value: state.enabled,
-            onChanged: (v) => ref
-                .read(annualHabitRepositoryProvider)
-                .setEnabled(habit.key, enabled: v),
-          ),
-        ],
+            IconButton(
+              key: Key('habit.${habit.key}.delete'),
+              tooltip: l10n.habitDelete,
+              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+              icon: Icon(Icons.delete_outline_rounded, color: p.textSecondary),
+              onPressed: () => deleteHabitWithUndo(
+                context,
+                ref,
+                habitKey: habit.key,
+                wasEnabled: state.enabled,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

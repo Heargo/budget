@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/forecast/account_filter.dart';
+import '../domain/forecast/annual_habits.dart';
 import '../domain/model/category.dart';
 import '../domain/model/transaction.dart';
 import '../domain/money.dart';
@@ -108,6 +109,7 @@ class Season {
     required this.currentMonth,
     required this.nextMonth,
     required this.habits,
+    required this.deletedHabits,
     required this.forecast,
   });
 
@@ -116,6 +118,9 @@ class Season {
   final int currentMonth;
   final int nextMonth;
   final List<AnnualHabitState> habits;
+
+  /// Habits the user deleted, offered for restoring.
+  final List<AnnualHabit> deletedHabits;
 
   /// Forecast of the current month.
   final Money forecast;
@@ -141,10 +146,13 @@ final seasonProvider = FutureProvider.family<Season, AccountFilter>((
 ) async {
   final today = ref.watch(clockProvider).now();
   // Rebuilds when a habit is switched.
-  ref.watch(disabledHabitsProvider);
-  final (forecast, habits, coefficients) = await (
+  ref
+    ..watch(disabledHabitsProvider)
+    ..watch(deletedHabitsProvider);
+  final (forecast, habits, deletedHabits, coefficients) = await (
     computeMonthForecast(ref, filter),
     computeAnnualHabits(ref),
+    computeDeletedHabits(ref),
     computeSeasonCoefficients(ref),
   ).wait;
   return Season(
@@ -155,6 +163,7 @@ final seasonProvider = FutureProvider.family<Season, AccountFilter>((
     habits: [
       ...habits,
     ]..sort((a, b) => b.habit.estimate.cents.compareTo(a.habit.estimate.cents)),
+    deletedHabits: deletedHabits,
     forecast: forecast.total,
   );
 });
