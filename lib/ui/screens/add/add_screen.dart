@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../application/categories.dart' show useCaseRefProvider;
+import '../../../application/default_account.dart';
 import '../../../application/entry.dart';
 import '../../../application/providers.dart';
 import '../../../application/scheduled.dart';
@@ -16,9 +17,9 @@ import '../../../domain/money.dart';
 import '../../../domain/recurrence/recurrence.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
+import '../../widgets/account_picker_sheet.dart';
 import '../../widgets/new_category_sheet.dart';
 import '../../widgets/operation_dialogs.dart';
-import 'account_sheet.dart';
 import 'category_grid.dart';
 import 'repeat_sheet.dart';
 import 'repeat_summary_logic.dart';
@@ -197,7 +198,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     required String? selectedId,
     required ValueChanged<String> onChosen,
   }) async {
-    final id = await showAccountSheet(
+    final id = await showAccountPickerSheet(
       context,
       accounts: accounts,
       selectedId: selectedId,
@@ -458,7 +459,10 @@ class _AddScreenState extends ConsumerState<AddScreen> {
             (c) => c.id == _categoryId,
             orElse: () => categories.first,
           );
-    final account = _pick(accounts, _accountId);
+    final account = _pick(
+      accounts,
+      _accountId ?? ref.watch(defaultAccountIdProvider),
+    );
     final toAccount = _pick(accounts, _toAccountId, excluding: account?.id);
 
     final editing = widget.editing;

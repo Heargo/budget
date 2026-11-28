@@ -1,16 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../application/entry.dart';
-import '../../../domain/model/account.dart';
-import '../../../l10n/app_localizations.dart';
-import '../../theme/palettes.dart';
-import '../../widgets/bottom_sheet_scaffold.dart';
-import '../../widgets/icon_circle.dart';
-import '../../widgets/pastel_card.dart';
+import '../../application/entry.dart';
+import '../../domain/model/account.dart';
+import '../../l10n/app_localizations.dart';
+import '../theme/palettes.dart';
+import 'bottom_sheet_scaffold.dart';
+import 'icon_circle.dart';
+import 'pastel_card.dart';
 
 /// Opens the account sheet; resolves to the chosen account id, if any.
-Future<String?> showAccountSheet(
+Future<String?> showAccountPickerSheet(
   BuildContext context, {
   required List<Account> accounts,
   required String? selectedId,
@@ -18,11 +18,12 @@ Future<String?> showAccountSheet(
   context: context,
   isScrollControlled: true,
   backgroundColor: Colors.transparent,
-  builder: (_) => _AccountSheet(accounts: accounts, selectedId: selectedId),
+  builder: (_) =>
+      _AccountPickerSheet(accounts: accounts, selectedId: selectedId),
 );
 
-class _AccountSheet extends StatelessWidget {
-  const _AccountSheet({required this.accounts, required this.selectedId});
+class _AccountPickerSheet extends StatelessWidget {
+  const _AccountPickerSheet({required this.accounts, required this.selectedId});
 
   final List<Account> accounts;
   final String? selectedId;

@@ -1,15 +1,21 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../application/default_account.dart';
 import '../../../application/entry.dart';
 import '../../../application/palette.dart';
+import '../../../application/providers.dart';
 import '../../../application/settings.dart';
+import '../../../domain/model/account.dart';
 import '../../../domain/model/category.dart';
+import '../../../domain/settings_repository.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
+import '../../widgets/account_picker_sheet.dart';
 import '../../widgets/category_icons.dart';
 import '../../widgets/icon_circle.dart';
 import '../../widgets/new_category_sheet.dart';
+import '../../widgets/segmented_toggle.dart';
 import 'export_backup_sheet.dart';
 import 'import_spreadsheet_sheet.dart';
 import 'restore_backup_sheet.dart';
@@ -83,6 +89,11 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ];
                 final second = <Widget>[
+                  _Title(l10n.settingsAccountsTitle),
+                  const _DefaultAccountRow(),
+                  const SizedBox(height: 12),
+                  const _HomeFilterRow(),
+                  const SizedBox(height: 22),
                   _Title(l10n.settingsSyncTitle),
                   _Card(
                     child: Column(
@@ -465,6 +476,104 @@ class _ActionRow extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The default account: opens the account sheet to change it.
+class _DefaultAccountRow extends ConsumerWidget {
+  const _DefaultAccountRow();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final p = context.palette;
+    final l10n = AppLocalizations.of(context);
+    final accounts = ref.watch(accountsProvider).value ?? const <Account>[];
+    final id = ref.watch(defaultAccountIdProvider);
+    final name = accounts.where((a) => a.id == id).firstOrNull?.name ?? '';
+    return _Card(
+      child: InkWell(
+        key: const Key('settings.defaultAccount'),
+        borderRadius: BorderRadius.circular(16),
+        onTap: accounts.isEmpty
+            ? null
+            : () async {
+                final chosen = await showAccountPickerSheet(
+                  context,
+                  accounts: accounts,
+                  selectedId: id,
+                );
+                if (chosen == null) return;
+                await ref
+                    .read(settingsRepositoryProvider)
+                    .setDefaultAccountId(chosen);
+              },
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Row(
+            children: [
+              IconCircle(
+                icon: Icons.account_balance_wallet_rounded,
+                color: p.a1,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  l10n.settingsDefaultAccount,
+                  style: TextStyle(fontSize: 15, color: p.ink),
+                ),
+              ),
+              Text(
+                name,
+                style: TextStyle(fontSize: 13, color: p.textSecondary),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// "Accueil ouvert sur": all accounts or the default account.
+class _HomeFilterRow extends ConsumerWidget {
+  const _HomeFilterRow();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final p = context.palette;
+    final l10n = AppLocalizations.of(context);
+    final current =
+        ref.watch(homeAccountFilterSettingProvider).value ??
+        HomeAccountFilter.all;
+    return _Card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.settingsHomeFilter,
+            style: TextStyle(fontSize: 15, color: p.ink),
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            key: const Key('settings.homeFilter'),
+            child: SegmentedToggle(
+              labels: [
+                l10n.settingsHomeFilterAll,
+                l10n.settingsHomeFilterDefault,
+              ],
+              selected: current == HomeAccountFilter.all ? 0 : 1,
+              onSelect: (i) => ref
+                  .read(settingsRepositoryProvider)
+                  .setHomeAccountFilter(
+                    i == 0
+                        ? HomeAccountFilter.all
+                        : HomeAccountFilter.defaultAccount,
+                  ),
+            ),
+          ),
+        ],
       ),
     );
   }

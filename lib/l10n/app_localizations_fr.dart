@@ -1397,4 +1397,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get habitUndo => 'Annuler';
+
+  @override
+  String get settingsAccountsTitle => 'Comptes et budget';
+
+  @override
+  String get settingsDefaultAccount => 'Compte par défaut';
+
+  @override
+  String get settingsHomeFilter => 'Accueil ouvert sur';
+
+  @override
+  String get settingsHomeFilterAll => 'Tous les comptes';
+
+  @override
+  String get settingsHomeFilterDefault => 'Compte par défaut';
 }

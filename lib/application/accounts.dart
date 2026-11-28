@@ -5,6 +5,7 @@ import '../domain/budget_error.dart';
 import '../domain/model/account.dart';
 import '../domain/model/color_ref.dart';
 import '../domain/money.dart';
+import 'default_account.dart';
 import 'entry.dart';
 import 'providers.dart';
 
@@ -85,7 +86,7 @@ final accountsTotalProvider = Provider.autoDispose<Money?>((ref) {
 });
 
 /// The account whose sections are shown on the Comptes screen (and used by
-/// scheduled payments); the current account until another is tapped.
+/// scheduled payments); the default account until another is tapped.
 final selectedAccountProvider =
     NotifierProvider<SelectedAccountNotifier, String?>(
       SelectedAccountNotifier.new,
@@ -99,10 +100,7 @@ class SelectedAccountNotifier extends Notifier<String?> {
     final accounts = ref.watch(accountsProvider).value ?? const <Account>[];
     final chosen = _chosen;
     if (chosen != null && accounts.any((a) => a.id == chosen)) return chosen;
-    for (final a in accounts) {
-      if (a.kind == AccountKind.current) return a.id;
-    }
-    return accounts.isEmpty ? null : accounts.first.id;
+    return ref.watch(defaultAccountIdProvider);
   }
 
   void select(String id) {

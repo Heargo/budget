@@ -2425,6 +2425,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Annuler'**
   String get habitUndo;
+
+  /// No description provided for @settingsAccountsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes et budget'**
+  String get settingsAccountsTitle;
+
+  /// No description provided for @settingsDefaultAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte par défaut'**
+  String get settingsDefaultAccount;
+
+  /// No description provided for @settingsHomeFilter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accueil ouvert sur'**
+  String get settingsHomeFilter;
+
+  /// No description provided for @settingsHomeFilterAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les comptes'**
+  String get settingsHomeFilterAll;
+
+  /// No description provided for @settingsHomeFilterDefault.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte par défaut'**
+  String get settingsHomeFilterDefault;
 }
 
 class _AppLocalizationsDelegate
