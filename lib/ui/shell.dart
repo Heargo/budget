@@ -55,7 +55,15 @@ class _ShellState extends ConsumerState<Shell> {
           context,
         ).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),
         onOpenOperations: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => const OperationsScreen()),
+          MaterialPageRoute<void>(
+            builder: (_) => OperationsScreen(
+              onOpenScheduled: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const ScheduledScreen(),
+                ),
+              ),
+            ),
+          ),
         ),
       ),
       MainTab.stats => const StatsScreen(),

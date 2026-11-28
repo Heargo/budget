@@ -190,3 +190,38 @@ Future<void> scheduleRepeat({
     ),
   );
 }
+
+/// Programs an entry dated in the future as a scheduled payment: one
+/// occurrence on [date] without [recurrence], else the repetition, which
+/// starts at [date]. Nothing is materialized until the day comes.
+Future<void> scheduleEntry({
+  required ScheduledPaymentRepository repository,
+  required DateTime date,
+  Recurrence? recurrence,
+  required String accountId,
+  required Money amount,
+  required String label,
+  String? categoryId,
+  String? toAccountId,
+}) => repository.upsert(
+  ScheduledPayment(
+    id: _uuid.v4(),
+    accountId: accountId,
+    amount: amount,
+    categoryId: categoryId,
+    label: label,
+    kind: toAccountId != null
+        ? ScheduledPaymentKind.transfer
+        : amount.cents < 0
+        ? ScheduledPaymentKind.bill
+        : ScheduledPaymentKind.income,
+    recurrence:
+        recurrence ??
+        Recurrence(
+          start: date,
+          interval: const Interval(1, IntervalUnit.month),
+          end: const RecurrenceEnd.count(1),
+        ),
+    toAccountId: toAccountId,
+  ),
+);

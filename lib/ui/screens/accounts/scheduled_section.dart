@@ -223,10 +223,7 @@ class _ScheduledRow extends ConsumerWidget {
       ScheduledPaymentKind.subscription => p.a3,
       ScheduledPaymentKind.bill => p.a1,
     };
-    final frequency = scheduledFrequencyLabel(
-      l10n,
-      payment.recurrence.interval,
-    );
+    final frequency = scheduledFrequencyLabel(l10n, payment.recurrence);
     final income = payment.amount.cents > 0;
     return Dismissible(
       key: Key('scheduled.${payment.id}'),

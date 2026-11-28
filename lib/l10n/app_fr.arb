@@ -696,5 +696,24 @@
   "scheduledAllAccounts": "Tous",
   "editScheduledTitle": "Modifier le paiement programmé",
   "scheduledSwitchTooltip": "Mettre en pause",
-  "scheduledListTitle": "Paiements programmés"
+  "scheduledListTitle": "Paiements programmés",
+  "scheduledFreqOnce": "une fois",
+  "scheduleButton": "Programmer",
+  "dateTomorrow": "Demain",
+  "scheduledSaved": "Programmé pour le {date}",
+  "@scheduledSaved": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "operationsUpcoming": "{count, plural, =1{1 opération à venir} other{{count} opérations à venir}}",
+  "@operationsUpcoming": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

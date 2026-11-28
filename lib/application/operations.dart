@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../domain/forecast/account_filter.dart';
 import '../domain/operations/operations_list.dart';
+import '../domain/operations/upcoming_count.dart';
 import 'entry.dart';
 import 'providers.dart';
 
@@ -28,5 +30,20 @@ final operationsProvider =
         transactions: transactions,
         categories: categories,
         filter: filter,
+      );
+    });
+
+/// How many scheduled payments are still to come for an account filter.
+final upcomingOperationsCountProvider = FutureProvider.autoDispose
+    .family<int, AccountFilter>((ref, filter) async {
+      final payments = await valueOrFirst(
+        ref.watch(scheduledPaymentsProvider),
+        ref.read(scheduledPaymentRepositoryProvider).watchAll,
+      );
+      final now = ref.read(clockProvider).now();
+      return upcomingOperationsCount(
+        payments: payments,
+        filter: filter,
+        today: DateTime(now.year, now.month, now.day),
       );
     });

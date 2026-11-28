@@ -696,5 +696,24 @@
   "scheduledAllAccounts": "All",
   "editScheduledTitle": "Edit scheduled payment",
   "scheduledSwitchTooltip": "Pause",
-  "scheduledListTitle": "Scheduled payments"
+  "scheduledListTitle": "Scheduled payments",
+  "scheduledFreqOnce": "once",
+  "scheduleButton": "Schedule",
+  "dateTomorrow": "Tomorrow",
+  "scheduledSaved": "Scheduled for {date}",
+  "@scheduledSaved": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "operationsUpcoming": "{count, plural, =1{1 upcoming operation} other{{count} upcoming operations}}",
+  "@operationsUpcoming": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

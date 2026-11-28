@@ -2293,6 +2293,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Paiements programmés'**
   String get scheduledListTitle;
+
+  /// No description provided for @scheduledFreqOnce.
+  ///
+  /// In fr, this message translates to:
+  /// **'une fois'**
+  String get scheduledFreqOnce;
+
+  /// No description provided for @scheduleButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programmer'**
+  String get scheduleButton;
+
+  /// No description provided for @dateTomorrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demain'**
+  String get dateTomorrow;
+
+  /// No description provided for @scheduledSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programmé pour le {date}'**
+  String scheduledSaved(String date);
+
+  /// No description provided for @operationsUpcoming.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 opération à venir} other{{count} opérations à venir}}'**
+  String operationsUpcoming(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -11,8 +11,11 @@ String scheduledKindLabel(AppLocalizations l10n, ScheduledPaymentKind kind) =>
       ScheduledPaymentKind.subscription => l10n.scheduledKindSubscription,
     };
 
-/// "chaque mois", "chaque trimestre"… for a recurrence [i].
-String scheduledFrequencyLabel(AppLocalizations l10n, Interval i) {
+/// "chaque mois", "chaque trimestre", "une fois"… for a recurrence [r].
+String scheduledFrequencyLabel(AppLocalizations l10n, Recurrence r) {
+  final i = r.interval;
+  final end = r.end;
+  if (end is CountEnd && end.n == 1) return l10n.scheduledFreqOnce;
   switch ((i.unit, i.n)) {
     case (IntervalUnit.day, 1):
       return l10n.scheduledFreqDaily;
