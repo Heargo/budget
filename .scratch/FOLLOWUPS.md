@@ -101,3 +101,4 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - [ ] **G04** Branche `if (to < 7)` de la migration (`lib/data/db/database.dart`) faite pour les tests ; manque un test de migration v4 → v7 avec une ligne `enabled = 0`. Fond de balayage visible pendant le dialogue de confirmation (`confirmDismiss` renvoie false) : à vérifier à l'œil.
 - [ ] **G05** `visibleLabels` (`lib/ui/widgets/chart_labels.dart`) sans test unitaire. Corps 9 pt de Saison non adapté à un grand `textScaler`. Contraste `accent` sur carte sombre de Saison non vérifié à l'écran.
 - [ ] **G06** `_CurveState.build` (~200 lignes) dans `balance_forecast_card.dart` : extraire axe et infobulle, calcul des bornes en fonction pure testable. Abscisse `[0, 10, 20, 30]` en dur.
+- [ ] **G10** Texte d'en-tête de Statistiques calculé dans `build` (`stats_screen.dart`) : fonction pure à extraire. Pas de test de sémantique sur la barre de navigation (`shell.navBar`).

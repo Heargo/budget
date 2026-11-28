@@ -51,6 +51,8 @@ class _ShellState extends ConsumerState<Shell> {
     final openCount = ref.watch(openItemsProvider).value?.length ?? 0;
     final body = switch (tab) {
       MainTab.home => HomeScreen(
+        onOpenSync: () =>
+            ref.read(mainTabProvider.notifier).select(MainTab.sync),
         onOpenSettings: () => Navigator.of(
           context,
         ).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),
@@ -66,7 +68,11 @@ class _ShellState extends ConsumerState<Shell> {
           ),
         ),
       ),
-      MainTab.stats => const StatsScreen(),
+      MainTab.stats => StatsScreen(
+        onOpenSettings: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),
+      ),
       MainTab.accounts => AccountsScreen(
         onOpenScheduled: () => Navigator.of(context).push(
           MaterialPageRoute<void>(builder: (_) => const ScheduledScreen()),
@@ -131,6 +137,7 @@ class _NavBar extends StatelessWidget {
       final active = tab == current;
       return _BarButton(
         tooltip: tooltip,
+        semanticLabel: l10n.navTabSemantics(tooltip),
         background: active ? p.card : null,
         onPressed: () => onSelect(tab),
         child: Badge(
@@ -183,9 +190,13 @@ class _BarButton extends StatelessWidget {
     required this.child,
     required this.onPressed,
     this.background,
+    this.semanticLabel,
   });
 
   final String tooltip;
+
+  /// Spoken label when it must differ from the [tooltip].
+  final String? semanticLabel;
   final Widget child;
   final Color? background;
   final VoidCallback onPressed;
@@ -196,7 +207,7 @@ class _BarButton extends StatelessWidget {
       message: tooltip,
       child: Semantics(
         button: true,
-        label: tooltip,
+        label: semanticLabel ?? tooltip,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onPressed,

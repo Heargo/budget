@@ -7,6 +7,8 @@
   "navAdd": "Ajouter une opération",
   "navAccounts": "Comptes",
   "navSync": "Synchro",
+  "navTabSemantics": "{name}, onglet",
+  "@navTabSemantics": {"placeholders": {"name": {"type": "String"}}},
   "statsTitle": "Statistiques",
   "accountsTitle": "Mes comptes",
   "syncTitle": "Régularisation",

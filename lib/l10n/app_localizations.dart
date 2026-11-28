@@ -140,6 +140,12 @@ abstract class AppLocalizations {
   /// **'Synchro'**
   String get navSync;
 
+  /// No description provided for @navTabSemantics.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name}, onglet'**
+  String navTabSemantics(String name);
+
   /// No description provided for @statsTitle.
   ///
   /// In fr, this message translates to:
