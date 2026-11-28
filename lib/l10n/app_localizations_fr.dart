@@ -1297,4 +1297,29 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get scheduledListTitle => 'Paiements programmés';
+
+  @override
+  String get scheduledFreqOnce => 'une fois';
+
+  @override
+  String get scheduleButton => 'Programmer';
+
+  @override
+  String get dateTomorrow => 'Demain';
+
+  @override
+  String scheduledSaved(String date) {
+    return 'Programmé pour le $date';
+  }
+
+  @override
+  String operationsUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opérations à venir',
+      one: '1 opération à venir',
+    );
+    return '$_temp0';
+  }
 }

@@ -1305,4 +1305,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduledListTitle => 'Scheduled payments';
+
+  @override
+  String get scheduledFreqOnce => 'once';
+
+  @override
+  String get scheduleButton => 'Schedule';
+
+  @override
+  String get dateTomorrow => 'Tomorrow';
+
+  @override
+  String scheduledSaved(String date) {
+    return 'Scheduled for $date';
+  }
+
+  @override
+  String operationsUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count upcoming operations',
+      one: '1 upcoming operation',
+    );
+    return '$_temp0';
+  }
 }

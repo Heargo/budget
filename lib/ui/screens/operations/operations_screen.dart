@@ -22,7 +22,10 @@ import '../add/add_screen.dart';
 
 /// Every operation of a month: filter, edit, delete.
 class OperationsScreen extends ConsumerStatefulWidget {
-  const OperationsScreen({super.key});
+  const OperationsScreen({super.key, this.onOpenScheduled});
+
+  /// Opens the scheduled payments screen.
+  final VoidCallback? onOpenScheduled;
 
   @override
   ConsumerState<OperationsScreen> createState() => _OperationsScreenState();
@@ -75,6 +78,8 @@ class _OperationsScreenState extends ConsumerState<OperationsScreen> {
         )
         .value;
 
+    final upcoming = ref.watch(upcomingOperationsCountProvider(_account)).value;
+
     return Scaffold(
       backgroundColor: p.bg,
       body: SafeArea(
@@ -112,7 +117,35 @@ class _OperationsScreenState extends ConsumerState<OperationsScreen> {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            if (upcoming != null && upcoming > 0) ...[
+              const SizedBox(height: 8),
+              GestureDetector(
+                key: const Key('operations.upcoming'),
+                behavior: HitTestBehavior.opaque,
+                onTap: widget.onOpenScheduled,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: Row(
+                    children: [
+                      Icon(Icons.schedule_rounded, color: p.ink, size: 18),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          l10n.operationsUpcoming(upcoming),
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: p.ink,
+                          ),
+                        ),
+                      ),
+                      Icon(Icons.chevron_right_rounded, color: p.textSecondary),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+            const SizedBox(height: 8),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(

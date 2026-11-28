@@ -210,13 +210,22 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     return DateTime(now.year, now.month, now.day);
   }
 
+  /// A new entry dated after today is programmed, not recorded.
+  bool get _isFuture =>
+      widget.editing == null &&
+      widget.editingScheduled == null &&
+      _date.isAfter(_today);
+
   Future<void> _chooseDate() async {
     final today = _today;
+    final lastDate = widget.editing == null
+        ? DateTime(today.year + 1, 12, 31)
+        : today;
     final chosen = await showDatePicker(
       context: context,
-      initialDate: _date.isAfter(today) ? today : _date,
+      initialDate: _date.isAfter(lastDate) ? lastDate : _date,
       firstDate: DateTime(2000),
-      lastDate: today,
+      lastDate: lastDate,
     );
     if (chosen == null || !mounted) return;
     final date = DateTime(chosen.year, chosen.month, chosen.day);
@@ -278,6 +287,8 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       );
       return;
     }
+    final future = _isFuture;
+    final locale = Localizations.localeOf(context).languageCode;
     setState(() => _saving = true);
     try {
       await _write(
@@ -294,7 +305,10 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       messenger.showSnackBar(SnackBar(content: Text(l10n.transactionLocked)));
       return;
     }
-    messenger.showSnackBar(SnackBar(content: Text(l10n.transactionSaved)));
+    final message = future
+        ? l10n.scheduledSaved(DateFormat.MMMd(locale).format(_date))
+        : l10n.transactionSaved;
+    messenger.showSnackBar(SnackBar(content: Text(message)));
     navigator.pop();
   }
 
@@ -356,6 +370,22 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     final clock = ref.read(clockProvider);
     final repeat = _repeat;
     final scheduled = ref.read(scheduledPaymentRepositoryProvider);
+    if (_isFuture) {
+      final isTransfer = _type == _EntryType.transfer;
+      await scheduleEntry(
+        repository: scheduled,
+        date: _date,
+        recurrence: repeat,
+        accountId: account.id,
+        toAccountId: isTransfer ? toAccount?.id : null,
+        amount: Money(_type == _EntryType.income ? cents : -cents),
+        label: isTransfer
+            ? l10n.transferLabel
+            : categoryName ?? l10n.segmentExpense,
+        categoryId: isTransfer ? null : categoryId,
+      );
+      return;
+    }
     if (_type == _EntryType.transfer) {
       await addTransfer(
         repository: repository,
@@ -495,7 +525,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
             shape: const StadiumBorder(),
           ),
           child: Text(
-            l10n.saveButton,
+            _isFuture ? l10n.scheduleButton : l10n.saveButton,
             style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
           ),
         ),
@@ -831,6 +861,9 @@ String _dateLabel(
   if (date == today) return l10n.dateToday;
   if (date == DateTime(today.year, today.month, today.day - 1)) {
     return l10n.dateYesterday;
+  }
+  if (date == DateTime(today.year, today.month, today.day + 1)) {
+    return l10n.dateTomorrow;
   }
   return DateFormat.yMMMd(locale).format(date);
 }

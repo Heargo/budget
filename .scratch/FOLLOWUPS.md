@@ -97,3 +97,4 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 
 - [ ] **G01** Titre et sous-titre d'un virement (« Courant → Joint ») calculés dans le `build` de `operations_screen.dart` : à sortir en fonction pure. Libellé « Voir tout » au lieu de « Tout voir » (doublon à l'accueil) : à confirmer.
 - [ ] **G03** Migration : branche `if (to < 6) DROP COLUMN active` (`lib/data/db/database.dart`) qui ne sert qu'aux tests v1 → v3 ; passer à `stepByStep`. L'édition d'un paiement programmé ne change ni libellé, ni date, ni compte. `AddScreen` cumule trois modes (création, opération, programmé).
+- [ ] **G02** `lib/domain/operations/upcoming_count.dart` sans test de domaine dédié (pause, terminé, filtre de compte). Borne haute de date en modification d'un paiement programmé non testée.

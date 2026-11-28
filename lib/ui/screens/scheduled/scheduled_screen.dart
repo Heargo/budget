@@ -361,10 +361,7 @@ class _Row extends ConsumerWidget {
                   Text(
                     l10n.scheduledTypeFrequency(
                       scheduledKindLabel(l10n, payment.kind),
-                      scheduledFrequencyLabel(
-                        l10n,
-                        payment.recurrence.interval,
-                      ),
+                      scheduledFrequencyLabel(l10n, payment.recurrence),
                     ),
                     style: TextStyle(fontSize: 11, color: p.textSecondary),
                   ),
