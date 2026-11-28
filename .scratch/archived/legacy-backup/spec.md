@@ -1,6 +1,6 @@
 # Spec : import de la sauvegarde de l'ancienne app (L)
 
-Status: ready-for-agent
+Status: resolved
 Date: 2026-11-28
 
 ## But
