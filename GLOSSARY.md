@@ -11,10 +11,10 @@ Le vocabulaire de budget. Les décisions qui le fondent sont dans `docs/adr/`.
 
 ## Récurrence et prévision
 
-- **Paiement programmé** : une opération qui se répète selon une **récurrence** (intervalle de N jours, semaines ou mois ; fin jamais, à une date, ou après N fois). Une **échéance** est une occurrence datée.
+- **Paiement programmé** : une opération qui se répète selon une **récurrence** (intervalle de N jours, semaines ou mois ; fin jamais, à une date, ou après N fois). Une **échéance** est une occurrence datée. Un paiement programmé peut être **en pause** : il ne crée plus d'opération et ne compte plus dans les prévisions. Une saisie datée dans le futur devient un paiement programmé à une seule échéance.
 - **Dépenses variables** : les dépenses qui ne viennent pas d'un paiement programmé. Leur **moyenne journalière** est calculée sur les 3 mois précédents.
 - **Coefficient saisonnier** : pour un mois de l'année, le rapport entre ses dépenses et le mois moyen de la même année, moyenné sur les années précédentes.
-- **Habitude annuelle** : une dépense qui revient à la même période deux années de suite au moins (Noël, anniversaire, soldes, vacances). Activée, elle s'ajoute aux prévisions.
+- **Habitude annuelle** : une dépense qui revient à la même période deux années de suite au moins (Noël, anniversaire, soldes, vacances). Activée, elle s'ajoute aux prévisions ; désactivée ou **supprimée** (retirée des listes pour de bon), ses dépenses redeviennent variables.
 - **Prévision du mois** : dépenses passées + moyenne journalière × jours restants × coefficient saisonnier + échéances restantes + habitudes annuelles du reste du mois.
 - **Solde prévu** : le solde d'un compte jour par jour sur 30 jours, avec échéances, virements, habitudes annuelles et (au choix) dépenses variables estimées.
 
@@ -24,7 +24,7 @@ Le vocabulaire de budget. Les décisions qui le fondent sont dans `docs/adr/`.
 - **Accès bancaire** : le consentement donné à la banque via Enable Banking, valable une durée limitée (jusqu'à 180 jours) ; il faut le **renouveler**.
 - **Synchro** : récupération des transactions bancaires, au lancement si la dernière a plus de 24 h et à la demande ; jamais en arrière-plan (ADR 0005).
 - **Transaction bancaire** : un mouvement tel que la banque le rapporte (libellé brut, montant, date, référence).
-- **Rapprochement** : lier une transaction bancaire à une saisie manuelle. Une opération rapprochée a la source **rapprochée**.
+- **Rapprochement** : lier une transaction bancaire à une saisie manuelle. Une opération rapprochée a la source **rapprochée**. Une opération de source banque ou rapprochée est **validée par la banque** : la modifier ou la supprimer demande une confirmation.
 - **Régularisation** : l'écran où l'utilisateur traite ce que le rapprochement automatique n'a pas su décider : nouvelle transaction, écart de montant, libellé à lier, virement interne, saisie non trouvée.
 - **Règle apprise** : un motif de libellé bancaire (`PAYPAL *SPOTIFY*`) associé à une catégorie ou à une saisie récurrente, appliqué automatiquement aux synchros suivantes.
 

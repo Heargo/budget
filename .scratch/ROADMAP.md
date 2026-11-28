@@ -2,7 +2,7 @@
 
 Status: proposed (2026-11-27)
 
-Tickets répartis en 16 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai), `legacy-backup/` (L, sauvegarde de l'ancienne app), `habits/` (H, habitudes sans double comptage), `icons/` (I, icônes de catégorie). `S02` = `.scratch/entry/issues/02-*.md`.
+Tickets répartis en 17 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai), `legacy-backup/` (L, sauvegarde de l'ancienne app), `habits/` (H, habitudes sans double comptage), `icons/` (I, icônes de catégorie), `management/` (G, gérer opérations, paiements programmés et habitudes). `S02` = `.scratch/entry/issues/02-*.md`.
 
 L'ordre suit les lignes `Blocked by:`, et à l'intérieur :
 
@@ -117,6 +117,19 @@ Avec l'historique importé, les fausses habitudes et les doubles comptes faussen
 | - | - | --- | --- | --- |
 | ✓ | 28k | **H01** Habitudes annuelles : détection resserrée, sans double comptage | **Une dépense ne compte qu'une fois dans la prévision.** | L03 |
 | ✓ | 28l | **I01** Plus d'icônes de catégorie, en groupes | Retour d'essai : pas assez d'icônes, catégories importées sans équivalent. | aucun |
+
+## Phase 8e : gérer ses saisies
+
+Retours d'usage avec l'historique importé : retrouver, corriger et planifier ses opérations, et lire les graphiques.
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+|   | 28m | **G01** Liste des opérations : filtrer, modifier, supprimer | Retrouver et corriger une saisie, avertissement sur les opérations validées par la banque. | aucun |
+|   | 28n | **G03** Paiements programmés : liste, modification, pause | Gérer ses récurrences sans les supprimer. | aucun |
+|   | 28o | **G02** Saisir une opération dans le futur | Une saisie future devient un paiement programmé, modifiable depuis G03. | G01, G03 |
+|   | 28p | **G04** Supprimer une habitude annuelle | Retirer une fausse habitude pour de bon. | aucun |
+|   | 28q | **G05** Statistiques : chiffres sur les graphiques | Graphiques lisibles sans deviner les valeurs. | aucun |
+|   | 28r | **G06** Solde prévu : chiffres sur la courbe | | G05 |
 
 ## Phase 9 : open banking (Enable Banking)
 
