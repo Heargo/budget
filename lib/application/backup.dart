@@ -144,7 +144,7 @@ Future<BackupData> exportBackup(Ref ref) async {
     annualHabits: sortedBy<AnnualHabitRow, Map<String, Object?>>(
       habits,
       (r) => r.key,
-      (r) => {'key': r.key, 'enabled': r.enabled},
+      (r) => {'key': r.key, 'state': r.state},
     ),
     settings: _sorted({for (final r in settings) r.key: r.value}),
     learnedRules: sortedBy<LearnedRuleRow, Map<String, Object?>>(
@@ -384,7 +384,7 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
           .insert(
             AnnualHabitsCompanion.insert(
               key: h['key']! as String,
-              enabled: h['enabled']! as bool,
+              state: _habitState(h),
             ),
           );
     }
@@ -463,3 +463,8 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
     ..invalidate(selectedAccountProvider)
     ..invalidate(accountFilterProvider);
 }
+
+/// State of a backed-up habit: `state`, or the boolean `enabled` of old files.
+String _habitState(Map<String, Object?> h) =>
+    (h['state'] as String?) ??
+    ((h['enabled']! as bool) ? 'enabled' : 'disabled');

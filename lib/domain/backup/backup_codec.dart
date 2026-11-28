@@ -127,7 +127,8 @@ abstract final class BackupCodec {
       ]),
       annualHabits: _list(root, 'annualHabits', [
         ('key', _Type.string),
-        ('enabled', _Type.boolean),
+        ('state', _Type.stringOrNull),
+        ('enabled', _Type.booleanOrNull),
       ]),
       settings: _strings(root, 'settings'),
       learnedRules: _list(root, 'learnedRules', [

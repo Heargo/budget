@@ -715,5 +715,13 @@
         "type": "int"
       }
     }
-  }
+  },
+  "habitDelete": "Supprimer l'habitude",
+  "habitDeleteTitle": "Supprimer cette habitude ?",
+  "habitDeleted": "Habitude supprimée",
+  "habitDeletedCount": "{count, plural, one{{count} habitude supprimée} other{{count} habitudes supprimées}}",
+  "@habitDeletedCount": {"placeholders": {"count": {"type": "int"}}},
+  "habitRestore": "Restaurer",
+  "habitDeletedSheetTitle": "Habitudes supprimées",
+  "habitUndo": "Annuler"
 }

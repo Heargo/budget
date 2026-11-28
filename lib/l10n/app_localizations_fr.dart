@@ -1322,4 +1322,33 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get habitDelete => 'Supprimer l\'habitude';
+
+  @override
+  String get habitDeleteTitle => 'Supprimer cette habitude ?';
+
+  @override
+  String get habitDeleted => 'Habitude supprimée';
+
+  @override
+  String habitDeletedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count habitudes supprimées',
+      one: '$count habitude supprimée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitRestore => 'Restaurer';
+
+  @override
+  String get habitDeletedSheetTitle => 'Habitudes supprimées';
+
+  @override
+  String get habitUndo => 'Annuler';
 }
