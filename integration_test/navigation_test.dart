@@ -42,4 +42,29 @@ void main() {
       expect(find.text(title), findsOneWidget, reason: 'after "$tooltip"');
     }
   });
+
+  testWidgets('Comptes → bouton Retour → Accueil', (tester) async {
+    final db = await demoDatabase();
+    addTearDown(db.close);
+    addTearDown(() => tester.pumpWidget(const SizedBox()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          clockProvider.overrideWithValue(FixedClock(testNow)),
+        ],
+        child: const BudgetApp(locale: Locale('fr')),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Comptes'));
+    await tester.pumpAndSettle();
+    expect(find.text('Mes comptes'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Retour'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Dépenses du mois'), findsOneWidget);
+  });
 }

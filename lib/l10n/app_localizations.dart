@@ -188,11 +188,17 @@ abstract class AppLocalizations {
   /// **'Virement'**
   String get segmentTransfer;
 
-  /// No description provided for @todayHint.
+  /// No description provided for @dateToday.
   ///
   /// In fr, this message translates to:
-  /// **'Aujourd\'hui · saisie manuelle, rapprochée à la synchro'**
-  String get todayHint;
+  /// **'Aujourd\'hui'**
+  String get dateToday;
+
+  /// No description provided for @dateYesterday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hier'**
+  String get dateYesterday;
 
   /// No description provided for @categoryOfExpense.
   ///
@@ -301,12 +307,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Virement'**
   String get transferLabel;
-
-  /// No description provided for @deleteKeyTooltip.
-  ///
-  /// In fr, this message translates to:
-  /// **'Effacer'**
-  String get deleteKeyTooltip;
 
   /// No description provided for @accountNumberMask.
   ///
@@ -895,6 +895,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Modifier le compte'**
   String get editAccountTitle;
+
+  /// No description provided for @editAccountTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get editAccountTooltip;
 
   /// No description provided for @shortNameLabel.
   ///
@@ -1523,7 +1529,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsImportSpreadsheet.
   ///
   /// In fr, this message translates to:
-  /// **'Importer un tableur'**
+  /// **'Importer depuis une autre app'**
   String get settingsImportSpreadsheet;
 
   /// No description provided for @backupExportTitle.
@@ -1679,7 +1685,7 @@ abstract class AppLocalizations {
   /// No description provided for @importTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Importer un tableur'**
+  /// **'Importer depuis une autre app'**
   String get importTitle;
 
   /// No description provided for @importSummary.
@@ -1775,8 +1781,44 @@ abstract class AppLocalizations {
   /// No description provided for @importUnreadable.
   ///
   /// In fr, this message translates to:
-  /// **'Ce fichier n\'a pas pu être lu comme un tableur'**
+  /// **'Fichier non reconnu'**
   String get importUnreadable;
+
+  /// No description provided for @importScheduled.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 paiement régulier} other{{count} paiements réguliers}}'**
+  String importScheduled(int count);
+
+  /// No description provided for @importUncategorized.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 opération sans catégorie} other{{count} opérations sans catégorie}}'**
+  String importUncategorized(int count);
+
+  /// No description provided for @importAlreadyImported.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 déjà importée} other{{count} déjà importées}}'**
+  String importAlreadyImported(int count);
+
+  /// No description provided for @importBalanceGap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ancienne app : {legacy} · ici après l\'import : {after}'**
+  String importBalanceGap(String legacy, String after);
+
+  /// No description provided for @importAdjustOpening.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajuster le solde d\'ouverture'**
+  String get importAdjustOpening;
+
+  /// No description provided for @importIncludeDisabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer les paiements désactivés'**
+  String get importIncludeDisabled;
 }
 
 class _AppLocalizationsDelegate

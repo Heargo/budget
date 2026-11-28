@@ -61,4 +61,39 @@ void main() {
     expect(find.text('Total sur 4 comptes'), findsOneWidget);
     expect(find.text('12 032,72 €'), findsOneWidget);
   });
+
+  testWidgets('Comptes → crayon de Compte courant → renommer en Compte perso '
+      '→ la carte porte le nouveau nom', (tester) async {
+    final db = await demoDatabase();
+    addTearDown(db.close);
+    addTearDown(() => tester.pumpWidget(const SizedBox()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          clockProvider.overrideWithValue(FixedClock(testNow)),
+        ],
+        child: const BudgetApp(locale: Locale('fr')),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Comptes'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('account.edit.acc-current')));
+    await tester.pumpAndSettle();
+    expect(find.text('Modifier le compte'), findsOneWidget);
+
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Nom'),
+      'Compte perso',
+    );
+    await tester.pump();
+    await tester.tap(find.text('Enregistrer'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Modifier le compte'), findsNothing);
+    expect(find.text('Compte perso'), findsOneWidget);
+    expect(find.text('Compte courant'), findsNothing);
+  });
 }

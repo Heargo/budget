@@ -24,10 +24,7 @@ Future<void> _tapText(WidgetTester tester, String text) async {
 }
 
 Future<void> _typeAmount(WidgetTester tester, String keys) async {
-  for (final key in keys.split('')) {
-    await tester.tap(find.text(key));
-    await tester.pump();
-  }
+  await tester.enterText(find.byKey(const Key('add.amount')), keys);
   await tester.pumpAndSettle();
 }
 
@@ -136,4 +133,58 @@ void main() {
       expect(await _transactions(tester, db), hasLength(before.length));
     },
   );
+
+  testWidgets('opening a new entry focuses the amount field, no keypad', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await _openAddScreen(tester);
+
+    final field = tester.widget<TextField>(find.byKey(const Key('add.amount')));
+    expect(field.keyboardType.decimal, isTrue);
+    expect(field.focusNode?.hasFocus, isTrue);
+    expect(find.text('7'), findsNothing);
+    expect(find.byTooltip('Effacer'), findsNothing);
+  });
+
+  for (final (input, label) in [('12,5', 'comma'), ('12.50', 'dot')]) {
+    testWidgets('typing "$input" ($label) saves an expense of -1250', (
+      tester,
+    ) async {
+      final db = await pumpApp(tester);
+      final before = (await _transactions(tester, db)).map((t) => t.id).toSet();
+      await _openAddScreen(tester);
+
+      await _typeAmount(tester, input);
+      await _tapText(tester, 'Courses');
+      await _tapText(tester, 'Enregistrer');
+      await _settle(tester);
+
+      final added = (await _transactions(
+        tester,
+        db,
+      )).where((t) => !before.contains(t.id)).toList();
+      expect(added, hasLength(1));
+      expect(added.single.amount, -1250);
+    });
+  }
+
+  for (final input in ['abc', '0']) {
+    testWidgets('typing "$input" saves nothing and shows the message', (
+      tester,
+    ) async {
+      final db = await pumpApp(tester);
+      final before = await _transactions(tester, db);
+      await _openAddScreen(tester);
+
+      await _typeAmount(tester, input);
+      await _tapText(tester, 'Courses');
+      await _tapText(tester, 'Enregistrer');
+      await _settle(tester);
+
+      expect(find.text('Saisissez un montant'), findsOneWidget);
+      expect(find.text('Nouvelle opération'), findsOneWidget);
+      expect(await _transactions(tester, db), hasLength(before.length));
+    });
+  }
 }

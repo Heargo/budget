@@ -11,6 +11,7 @@ import '../../../domain/model/transaction_source.dart';
 import '../../../domain/money.dart';
 import '../../../domain/reconciliation/reconciliation.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/dark_card.dart';
 import '../../widgets/pastel_card.dart';
@@ -91,7 +92,7 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
 
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 110),
+        padding: EdgeInsets.fromLTRB(20, 20, 20, navBarClearance(context)),
         children: [
           Row(
             children: [
@@ -159,9 +160,12 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
                           ),
                           const SizedBox(width: 10),
                         ],
-                        Text(
-                          _running ? l10n.syncRunning : l10n.syncNow,
-                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        Flexible(
+                          child: Text(
+                            _running ? l10n.syncRunning : l10n.syncNow,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
                         ),
                       ],
                     ),

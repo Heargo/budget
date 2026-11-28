@@ -49,6 +49,7 @@ class MonthSummary {
     required this.topCategories,
     required this.upcoming,
     required this.recent,
+    this.hasForecast = true,
   });
 
   final Money spent;
@@ -61,6 +62,9 @@ class MonthSummary {
   final List<CategorySpend> topCategories;
   final List<UpcomingPayment> upcoming;
   final List<Transaction> recent;
+
+  /// False for a past month: real figures only.
+  final bool hasForecast;
 }
 
 ForecastStatus forecastStatusOf(Money forecast, Money budget) {
@@ -78,10 +82,15 @@ MonthSummary summarizeMonth({
   required List<ScheduledPayment> scheduled,
   required List<Category> categories,
   required MonthForecast forecast,
+  DateTime? month,
 }) {
   final day = DateTime(today.year, today.month, today.day);
-  final monthStart = DateTime(day.year, day.month);
-  final nextMonthStart = DateTime(day.year, day.month + 1);
+  final currentMonth = DateTime(day.year, day.month);
+  final monthStart = month == null
+      ? currentMonth
+      : DateTime(month.year, month.month);
+  final nextMonthStart = DateTime(monthStart.year, monthStart.month + 1);
+  final isCurrent = monthStart == currentMonth;
 
   final expenseCategories = categories.where(
     (c) => c.type == CategoryType.expense && !c.archived,
@@ -96,7 +105,11 @@ MonthSummary summarizeMonth({
   for (final t in matching) {
     if (t.transferId != null || t.amount.cents >= 0) continue;
     final d = DateTime(t.date.year, t.date.month, t.date.day);
-    if (d.isBefore(monthStart) || d.isAfter(day)) continue;
+    if (d.isBefore(monthStart) ||
+        (isCurrent && d.isAfter(day)) ||
+        !d.isBefore(nextMonthStart)) {
+      continue;
+    }
     spent -= t.amount.cents;
     final id = t.categoryId;
     if (id != null) {
@@ -124,7 +137,7 @@ MonthSummary summarizeMonth({
   final daysLeft = forecast.remainingDays + 1;
 
   final upcoming = <UpcomingPayment>[];
-  for (final p in scheduled) {
+  for (final p in isCurrent ? scheduled : const <ScheduledPayment>[]) {
     if (!filter.matches(p.accountId) || p.amount.cents >= 0) continue;
     if (p.kind != ScheduledPaymentKind.bill &&
         p.kind != ScheduledPaymentKind.subscription) {
@@ -145,16 +158,27 @@ MonthSummary summarizeMonth({
   }
   upcoming.sort((a, b) => a.date.compareTo(b.date));
 
+  final recent = isCurrent
+      ? matching
+      : matching.where(
+          (t) =>
+              !t.date.isBefore(monthStart) && t.date.isBefore(nextMonthStart),
+        );
+
   return MonthSummary(
+    hasForecast: isCurrent,
     spent: Money(spent),
     budget: budget,
     budgetPercent: percent(spent, budget.cents) ?? 0,
-    forecast: forecast.total,
-    forecastStatus: forecastStatusOf(forecast.total, budget),
-    remaining: remaining,
-    perDay: Money(remaining.cents ~/ daysLeft),
+    forecast: isCurrent ? forecast.total : Money(spent),
+    forecastStatus: forecastStatusOf(
+      isCurrent ? forecast.total : Money(spent),
+      budget,
+    ),
+    remaining: isCurrent ? remaining : const Money(0),
+    perDay: isCurrent ? Money(remaining.cents ~/ daysLeft) : const Money(0),
     topCategories: top.take(4).toList(),
     upcoming: upcoming,
-    recent: matching.take(6).toList(),
+    recent: recent.take(6).toList(),
   );
 }

@@ -4,11 +4,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../application/dashboard/account_filter.dart';
 import '../../../application/dashboard/month_summary.dart';
+import '../../../application/dashboard/shown_month.dart';
 import '../../../application/entry.dart';
 import '../../../application/navigation.dart';
-import '../../../application/providers.dart';
 import '../../../domain/forecast/account_filter.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/section_header.dart';
 import 'month_card.dart';
@@ -30,12 +31,9 @@ class HomeScreen extends ConsumerWidget {
     final accounts = ref.watch(accountsProvider).value ?? const [];
     final categories = ref.watch(categoriesProvider).value ?? const [];
     final summary = ref.watch(monthSummaryProvider(filter)).value;
-    final now = ref.watch(clockProvider).now();
+    final now = ref.watch(shownMonthProvider);
     final monthName = DateFormat.MMMM(locale).format(now);
-    final monthLabel = toBeginningOfSentenceCase(
-      DateFormat.yMMMM(locale).format(now),
-      locale,
-    );
+    final monthLabel = _monthLabel(locale, now);
     final accountNames = {for (final a in accounts) a.id: a.shortName};
 
     return ColoredBox(
@@ -44,11 +42,14 @@ class HomeScreen extends ConsumerWidget {
       child: SafeArea(
         bottom: false,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 112),
+          padding: EdgeInsets.fromLTRB(20, 12, 20, navBarClearance(context)),
           children: [
             Row(
               children: [
-                _MonthButton(label: monthLabel),
+                _MonthButton(
+                  label: monthLabel,
+                  onTap: () => _pickMonth(context, ref, now),
+                ),
                 const Spacer(),
                 _RoundButton(
                   icon: Icons.sync_rounded,
@@ -146,35 +147,95 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-class _MonthButton extends StatelessWidget {
-  const _MonthButton({required this.label});
+Future<void> _pickMonth(
+  BuildContext context,
+  WidgetRef ref,
+  DateTime shown,
+) async {
+  final months = await ref.read(selectableMonthsProvider.future);
+  if (!context.mounted) return;
+  final picked = await showModalBottomSheet<DateTime>(
+    context: context,
+    isScrollControlled: true,
+    builder: (_) => _MonthPickerSheet(months: months, shown: shown),
+  );
+  if (picked != null) ref.read(shownMonthProvider.notifier).select(picked);
+}
 
-  final String label;
+String _monthLabel(String locale, DateTime month) =>
+    toBeginningOfSentenceCase(DateFormat.yMMMM(locale).format(month), locale);
+
+class _MonthPickerSheet extends StatelessWidget {
+  const _MonthPickerSheet({required this.months, required this.shown});
+
+  final List<DateTime> months;
+  final DateTime shown;
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    return Container(
-      height: 44,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(
-        color: p.card,
-        borderRadius: BorderRadius.circular(22),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+    final locale = Localizations.localeOf(context).languageCode;
+    return SafeArea(
+      child: ListView(
+        shrinkWrap: true,
         children: [
-          Icon(Icons.calendar_month_rounded, size: 20, color: p.ink),
-          const SizedBox(width: 8),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: p.ink,
+          for (final m in months)
+            ListTile(
+              key: Key('home.monthPicker.${DateFormat('yyyy-MM').format(m)}'),
+              minTileHeight: 48,
+              title: Text(_monthLabel(locale, m)),
+              selected: m == shown,
+              selectedColor: p.ink,
+              trailing: m == shown ? const Icon(Icons.check_rounded) : null,
+              onTap: () => Navigator.of(context).pop(m),
             ),
-          ),
         ],
+      ),
+    );
+  }
+}
+
+class _MonthButton extends StatelessWidget {
+  const _MonthButton({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: GestureDetector(
+        key: const Key('home.month'),
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          decoration: BoxDecoration(
+            color: p.card,
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.calendar_month_rounded, size: 20, color: p.ink),
+              const SizedBox(width: 8),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: p.ink,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

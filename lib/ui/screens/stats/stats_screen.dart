@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../application/navigation.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/segmented_toggle.dart';
 import 'categories_tab.dart';
@@ -21,7 +22,7 @@ class StatsScreen extends ConsumerWidget {
     return SafeArea(
       bottom: false,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 112),
+        padding: EdgeInsets.fromLTRB(20, 20, 20, navBarClearance(context)),
         children: [
           Text(
             l10n.statsTitle,

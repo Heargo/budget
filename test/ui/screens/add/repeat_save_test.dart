@@ -40,10 +40,8 @@ Future<void> _pickInSheet(WidgetTester tester, String text) async {
 }
 
 Future<void> _enterAndSave(WidgetTester tester, String amount) async {
-  for (final key in amount.split('')) {
-    await tester.tap(find.text(key));
-    await tester.pump();
-  }
+  await tester.enterText(find.byKey(const Key('add.amount')), amount);
+  await tester.pump();
   await tester.tap(find.text('Enregistrer'));
   await tester.pumpAndSettle();
   await tester.runAsync(

@@ -35,7 +35,7 @@ void main() {
   ) async {
     await _openSheet(tester);
 
-    expect(find.text('Importer un tableur'), findsWidgets);
+    expect(find.text('Importer depuis une autre app'), findsWidgets);
     expect(find.text('sample.xlsx'), findsOneWidget);
     expect(find.text('12 dépenses · 2 revenus · 2 virements'), findsOneWidget);
     expect(_in('import.period', '2026'), findsOneWidget);

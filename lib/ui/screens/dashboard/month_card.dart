@@ -64,68 +64,70 @@ class MonthCard extends StatelessWidget {
               _Ring(percent: summary.budgetPercent, arc: p.a1),
             ],
           ),
-          const SizedBox(height: 18),
-          Divider(height: 1, color: p.card.withValues(alpha: 0.12)),
-          const SizedBox(height: 18),
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.forecastTitle,
-                      style: TextStyle(fontSize: 13, color: muted),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      summary.forecast.format(locale),
-                      style: const TextStyle(
-                        fontSize: 21,
-                        fontWeight: FontWeight.w700,
+          if (summary.hasForecast) ...[
+            const SizedBox(height: 18),
+            Divider(height: 1, color: p.card.withValues(alpha: 0.12)),
+            const SizedBox(height: 18),
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.forecastTitle,
+                        style: TextStyle(fontSize: 13, color: muted),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  color: statusColor,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Text(
-                  statusLabel,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: p.ink,
+                      const SizedBox(height: 2),
+                      Text(
+                        summary.forecast.format(locale),
+                        style: const TextStyle(
+                          fontSize: 21,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: _Tile(
-                  label: l10n.remainingTile,
-                  value: summary.remaining.format(locale),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: statusColor,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Text(
+                    statusLabel,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: p.ink,
+                    ),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _Tile(
-                  label: l10n.perDayTile,
-                  value: summary.perDay.format(locale),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: _Tile(
+                    label: l10n.remainingTile,
+                    value: summary.remaining.format(locale),
+                  ),
                 ),
-              ),
-            ],
-          ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _Tile(
+                    label: l10n.perDayTile,
+                    value: summary.perDay.format(locale),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ],
       ),
     );

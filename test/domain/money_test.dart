@@ -95,6 +95,10 @@ void main() {
       }
     });
 
+    test('rejects non-numeric text', () {
+      expect(parseEuroCents('abc'), isNull);
+    });
+
     test('rejects more than two decimals', () {
       expect(parseEuroCents('1,234'), isNull);
       expect(parseEuroCents('0.001'), isNull);

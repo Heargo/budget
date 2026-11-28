@@ -68,11 +68,12 @@ Future<void> addTransaction({
   required Money amount,
   required String label,
   String? categoryId,
+  DateTime? date,
 }) => repository.add(
   Transaction(
     id: _uuid.v4(),
     accountId: accountId,
-    date: _today(clock),
+    date: date ?? _today(clock),
     amount: amount,
     categoryId: categoryId,
     label: label,
@@ -88,6 +89,7 @@ Future<void> addTransfer({
   required String toAccountId,
   required Money amount,
   required String label,
+  DateTime? date,
 }) => repository.addTransfer(
   transferId: _uuid.v4(),
   fromTransactionId: _uuid.v4(),
@@ -95,7 +97,7 @@ Future<void> addTransfer({
   fromAccountId: fromAccountId,
   toAccountId: toAccountId,
   amount: amount,
-  date: _today(clock),
+  date: date ?? _today(clock),
   label: label,
 );
 

@@ -55,7 +55,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get segmentTransfer => 'Transfer';
 
   @override
-  String get todayHint => 'Today · manual entry, matched at next sync';
+  String get dateToday => 'Today';
+
+  @override
+  String get dateYesterday => 'Yesterday';
 
   @override
   String get categoryOfExpense => 'Expense category';
@@ -111,9 +114,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get transferLabel => 'Transfer';
-
-  @override
-  String get deleteKeyTooltip => 'Delete';
 
   @override
   String accountNumberMask(String number) {
@@ -451,6 +451,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editAccountTitle => 'Edit account';
+
+  @override
+  String get editAccountTooltip => 'Edit';
 
   @override
   String get shortNameLabel => 'Short name';
@@ -809,7 +812,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsRestoreBackup => 'Restore a backup';
 
   @override
-  String get settingsImportSpreadsheet => 'Import a spreadsheet';
+  String get settingsImportSpreadsheet => 'Import from another app';
 
   @override
   String get backupExportTitle => 'Export a backup';
@@ -909,7 +912,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sourceImported => 'Imported';
 
   @override
-  String get importTitle => 'Import a spreadsheet';
+  String get importTitle => 'Import from another app';
 
   @override
   String importSummary(int expenses, int incomes, int transfers) {
@@ -1010,5 +1013,49 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get importUnreadable => 'This file could not be read as a spreadsheet';
+  String get importUnreadable => 'File not recognised';
+
+  @override
+  String importScheduled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count regular payments',
+      one: '1 regular payment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importUncategorized(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count operations without category',
+      one: '1 operation without category',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importAlreadyImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count already imported',
+      one: '1 already imported',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importBalanceGap(String legacy, String after) {
+    return 'Old app: $legacy · here after the import: $after';
+  }
+
+  @override
+  String get importAdjustOpening => 'Adjust the opening balance';
+
+  @override
+  String get importIncludeDisabled => 'Import disabled payments';
 }

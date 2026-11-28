@@ -15,7 +15,8 @@
   "segmentExpense": "Expense",
   "segmentIncome": "Income",
   "segmentTransfer": "Transfer",
-  "todayHint": "Today · manual entry, matched at next sync",
+  "dateToday": "Today",
+  "dateYesterday": "Yesterday",
   "categoryOfExpense": "Expense category",
   "categoryOfIncome": "Income category",
   "newCategoryButton": "+ New",
@@ -34,7 +35,6 @@
   "amountRequired": "Enter an amount",
   "transactionSaved": "Transaction saved",
   "transferLabel": "Transfer",
-  "deleteKeyTooltip": "Delete",
   "accountNumberMask": "•• {number}",
   "@accountNumberMask": {
     "placeholders": {
@@ -232,6 +232,7 @@
   "addAccountButton": "Add an account",
   "newAccountTitle": "New account",
   "editAccountTitle": "Edit account",
+  "editAccountTooltip": "Edit",
   "shortNameLabel": "Short name",
   "accountDigitsLabel": "Last 4 digits",
   "euroSuffix": "€",
@@ -503,7 +504,7 @@
   "settingsDataTitle": "Data",
   "settingsExportBackup": "Export a backup",
   "settingsRestoreBackup": "Restore a backup",
-  "settingsImportSpreadsheet": "Import a spreadsheet",
+  "settingsImportSpreadsheet": "Import from another app",
   "backupExportTitle": "Export a backup",
   "backupCountAccounts": "Accounts",
   "backupCountCategories": "Categories",
@@ -575,7 +576,7 @@
     }
   },
   "sourceImported": "Imported",
-  "importTitle": "Import a spreadsheet",
+  "importTitle": "Import from another app",
   "importSummary": "{expenses, plural, =1{1 expense} other{{expenses} expenses}} · {incomes, plural, =1{1 income} other{{incomes} incomes}} · {transfers, plural, =1{1 transfer} other{{transfers} transfers}}",
   "@importSummary": {"placeholders": {"expenses": {"type": "int"}, "incomes": {"type": "int"}, "transfers": {"type": "int"}}},
   "importPeriod": "From {from} to {to}",
@@ -599,5 +600,15 @@
   "@importAction": {"placeholders": {"count": {"type": "int"}}},
   "importDone": "{count, plural, =1{1 operation imported} other{{count} operations imported}}",
   "@importDone": {"placeholders": {"count": {"type": "int"}}},
-  "importUnreadable": "This file could not be read as a spreadsheet"
+  "importUnreadable": "File not recognised",
+  "importScheduled": "{count, plural, =1{1 regular payment} other{{count} regular payments}}",
+  "@importScheduled": {"placeholders": {"count": {"type": "int"}}},
+  "importUncategorized": "{count, plural, =1{1 operation without category} other{{count} operations without category}}",
+  "@importUncategorized": {"placeholders": {"count": {"type": "int"}}},
+  "importAlreadyImported": "{count, plural, =1{1 already imported} other{{count} already imported}}",
+  "@importAlreadyImported": {"placeholders": {"count": {"type": "int"}}},
+  "importBalanceGap": "Old app: {legacy} · here after the import: {after}",
+  "@importBalanceGap": {"placeholders": {"legacy": {"type": "String"}, "after": {"type": "String"}}},
+  "importAdjustOpening": "Adjust the opening balance",
+  "importIncludeDisabled": "Import disabled payments"
 }

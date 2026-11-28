@@ -47,10 +47,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Nouvelle catégorie'), findsNothing);
 
-    for (final key in ['4', '0']) {
-      await tester.tap(find.text(key));
-      await tester.pump();
-    }
+    await tester.enterText(find.byKey(const Key('add.amount')), '40');
+    await tester.pump();
     await tester.tap(find.text('Enregistrer'));
     await tester.pumpAndSettle();
 

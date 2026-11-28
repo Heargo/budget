@@ -16,6 +16,11 @@ import 'screens/stats/stats_screen.dart';
 import 'screens/sync/sync_screen.dart';
 import 'theme/palettes.dart';
 
+/// Bottom padding for tab screens so the last item clears the floating bar:
+/// bar height (68) + its margin (16) + system inset + breathing room (24).
+double navBarClearance(BuildContext context) =>
+    68 + 16 + MediaQuery.viewPaddingOf(context).bottom + 24;
+
 /// Main screen: the current tab plus the floating black navigation bar.
 class Shell extends ConsumerStatefulWidget {
   const Shell({super.key});
@@ -52,27 +57,35 @@ class _ShellState extends ConsumerState<Shell> {
       MainTab.accounts => const AccountsScreen(),
       MainTab.sync => const SyncScreen(),
     };
-    return Scaffold(
-      body: Stack(
-        children: [
-          Positioned.fill(child: body),
-          Positioned(
-            left: 16,
-            right: 16,
-            bottom: 16,
-            child: SafeArea(
-              top: false,
-              child: _NavBar(
-                current: tab,
-                syncBadge: openCount,
-                onSelect: ref.read(mainTabProvider.notifier).select,
-                onAdd: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(builder: (_) => const AddScreen()),
+    return PopScope(
+      canPop: tab == MainTab.home,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) {
+          ref.read(mainTabProvider.notifier).select(MainTab.home);
+        }
+      },
+      child: Scaffold(
+        body: Stack(
+          children: [
+            Positioned.fill(child: body),
+            Positioned(
+              left: 16,
+              right: 16,
+              bottom: 16,
+              child: SafeArea(
+                top: false,
+                child: _NavBar(
+                  current: tab,
+                  syncBadge: openCount,
+                  onSelect: ref.read(mainTabProvider.notifier).select,
+                  onAdd: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const AddScreen()),
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -112,6 +125,7 @@ class _NavBar extends StatelessWidget {
     }
 
     return Container(
+      key: const Key('shell.navBar'),
       height: 68,
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(

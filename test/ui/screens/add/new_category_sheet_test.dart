@@ -157,10 +157,8 @@ void main() {
     final txBefore = (await tester.runAsync(
       () => db.select(db.transactions).get(),
     ))!.map((t) => t.id).toSet();
-    for (final key in ['1', '2']) {
-      await tester.tap(find.text(key));
-      await tester.pump();
-    }
+    await tester.enterText(find.byKey(const Key('add.amount')), '12');
+    await tester.pump();
     await tester.tap(find.text('Enregistrer'));
     await _settle(tester);
     final txs = (await tester.runAsync(() => db.select(db.transactions).get()))!

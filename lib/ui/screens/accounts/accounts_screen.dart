@@ -3,8 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../application/accounts.dart';
 import '../../../application/entry.dart';
+import '../../../application/navigation.dart';
 import '../../../domain/model/account.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/dark_card.dart';
 import '../../widgets/dashed_border_painter.dart';
@@ -30,7 +32,7 @@ class AccountsScreen extends ConsumerWidget {
       bottom: false,
       // Not a lazy ListView: every row of the page exists in the tree.
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 112),
+        padding: EdgeInsets.fromLTRB(20, 12, 20, navBarClearance(context)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -38,10 +40,8 @@ class AccountsScreen extends ConsumerWidget {
               children: [
                 _RoundBack(
                   tooltip: l10n.backTooltip,
-                  onPressed: () {
-                    final navigator = Navigator.of(context);
-                    if (navigator.canPop()) navigator.pop();
-                  },
+                  onPressed: () =>
+                      ref.read(mainTabProvider.notifier).select(MainTab.home),
                 ),
                 const Spacer(),
                 _TransferPill(
@@ -214,7 +214,7 @@ class _AccountCard extends ConsumerWidget {
       onLongPress: () =>
           showAccountSheet(context, account: account, balance: balance),
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 13, 8, 13),
         decoration: BoxDecoration(
           color: p.resolve(account.colorRef),
           borderRadius: BorderRadius.circular(22),
@@ -261,6 +261,27 @@ class _AccountCard extends ConsumerWidget {
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
                 color: p.ink,
+              ),
+            ),
+            Tooltip(
+              message: AppLocalizations.of(context).editAccountTooltip,
+              child: Semantics(
+                button: true,
+                label: AppLocalizations.of(context).editAccountTooltip,
+                child: GestureDetector(
+                  key: Key('account.edit.${account.id}'),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => showAccountSheet(
+                    context,
+                    account: account,
+                    balance: balance,
+                  ),
+                  child: SizedBox(
+                    width: 48,
+                    height: 48,
+                    child: Icon(Icons.edit_rounded, size: 18, color: p.ink),
+                  ),
+                ),
               ),
             ),
           ],

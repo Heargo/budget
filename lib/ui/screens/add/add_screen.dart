@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../application/entry.dart';
@@ -14,8 +15,6 @@ import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/new_category_sheet.dart';
 import 'account_sheet.dart';
-import 'amount_input_logic.dart';
-import 'amount_keypad.dart';
 import 'category_grid.dart';
 import 'repeat_sheet.dart';
 import 'repeat_summary_logic.dart';
@@ -54,10 +53,13 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     final t? => t.amount.cents >= 0 ? _EntryType.income : _EntryType.expense,
     null => widget.startAsTransfer ? _EntryType.transfer : _EntryType.expense,
   };
-  late String _amount = switch (widget.editing) {
-    final t? => _typedAmount(t.amount.cents.abs()),
-    null => '',
-  };
+  final _amountController = TextEditingController();
+  final _amountFocus = FocusNode();
+
+  /// Editing and not yet touched: the field shows the formatted amount
+  /// (`−4,20 €`); focusing it swaps in the plain number to retype.
+  late bool _pristine = widget.editing != null;
+  bool _shown = false;
   late String? _categoryId = widget.editing?.categoryId;
   late String? _accountId = widget.editing?.accountId ?? widget.accountId;
   String? _toAccountId;
@@ -72,9 +74,57 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   @override
   void initState() {
     super.initState();
+    _amountFocus.addListener(_onAmountFocus);
     final transferId = widget.editing?.transferId;
     if (transferId != null) _loadOtherMovement(transferId);
   }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final editing = widget.editing;
+    if (editing != null && !_shown) {
+      _shown = true;
+      final locale = Localizations.localeOf(context).languageCode;
+      _amountController.text = _displayAmount(
+        _sign,
+        editing.amount.cents.abs(),
+        locale,
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _amountFocus.dispose();
+    _amountController.dispose();
+    super.dispose();
+  }
+
+  String get _sign => switch (_type) {
+    _EntryType.expense => '−',
+    _EntryType.income => '+',
+    _EntryType.transfer => '',
+  };
+
+  void _onAmountFocus() {
+    if (!_amountFocus.hasFocus || !_pristine || _fixedByBank) return;
+    final cents = widget.editing!.amount.cents.abs();
+    setState(() {
+      _pristine = false;
+      _amountController.value = TextEditingValue(
+        text: formatEuroInput(cents),
+        selection: TextSelection(
+          baseOffset: 0,
+          extentOffset: formatEuroInput(cents).length,
+        ),
+      );
+    });
+  }
+
+  int? get _cents => _pristine
+      ? widget.editing!.amount.cents.abs()
+      : parseEuroCents(_amountController.text);
 
   Future<void> _loadOtherMovement(String transferId) async {
     final movements = await ref
@@ -90,8 +140,10 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     });
   }
 
+  late DateTime _date = widget.editing?.date ?? _today;
+
   late Recurrence? _repeat = widget.startRepeating
-      ? RecurrencePreset.monthly.toRecurrence(start: _today)
+      ? RecurrencePreset.monthly.toRecurrence(start: _date)
       : null;
 
   CategoryType get _categoryType =>
@@ -128,12 +180,35 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     return DateTime(now.year, now.month, now.day);
   }
 
-  Future<void> _chooseRepeat() async {
+  Future<void> _chooseDate() async {
     final today = _today;
+    final chosen = await showDatePicker(
+      context: context,
+      initialDate: _date.isAfter(today) ? today : _date,
+      firstDate: DateTime(2000),
+      lastDate: today,
+    );
+    if (chosen == null || !mounted) return;
+    final date = DateTime(chosen.year, chosen.month, chosen.day);
+    setState(() {
+      _date = date;
+      final repeat = _repeat;
+      if (repeat != null) {
+        _repeat = Recurrence(
+          start: date,
+          interval: repeat.interval,
+          end: repeat.end,
+        );
+      }
+    });
+  }
+
+  Future<void> _chooseRepeat() async {
+    final date = _date;
     final chosen = await showRepeatSheet(
       context,
-      today: today,
-      initial: _repeat ?? RecurrencePreset.once.toRecurrence(start: today),
+      today: date,
+      initial: _repeat ?? RecurrencePreset.once.toRecurrence(start: date),
     );
     if (chosen != null && mounted) setState(() => _repeat = chosen);
   }
@@ -161,7 +236,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
-    final cents = amountToCents(_amount);
+    final cents = _cents;
     if (cents == null || cents <= 0) {
       messenger.showSnackBar(SnackBar(content: Text(l10n.amountRequired)));
       return;
@@ -215,7 +290,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         transaction: Transaction(
           id: editing.id,
           accountId: editing.accountId,
-          date: editing.date,
+          date: _fixedByBank ? editing.date : _date,
           amount: _fixedByBank ? editing.amount : Money(signed),
           categoryId: editing.transferId != null ? null : categoryId,
           label: editing.label,
@@ -239,6 +314,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         toAccountId: toAccount!.id,
         amount: Money(cents),
         label: l10n.transferLabel,
+        date: _date,
       );
     } else {
       await addTransaction(
@@ -248,6 +324,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         amount: Money(_type == _EntryType.expense ? -cents : cents),
         label: categoryName ?? l10n.segmentExpense,
         categoryId: categoryId,
+        date: _date,
       );
     }
     if (repeat != null) {
@@ -312,13 +389,19 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       fixedByBank: _fixedByBank,
       onDelete: _delete,
       type: _type,
-      amount: _amount,
+      amountController: _amountController,
+      amountFocus: _amountFocus,
+      plainAmount: !_pristine,
+      sign: _sign,
       categories: categories,
       selectedCategory: category,
       account: account,
       toAccount: toAccount,
       repeat: _repeat,
-      today: _today,
+      today: _date,
+      date: _date,
+      todayDate: _today,
+      onDate: _fixedByBank ? null : _chooseDate,
       onRepeat: _chooseRepeat,
       onType: (t) => setState(() => _type = t),
       onCategory: (c) => setState(() => _categoryId = c.id),
@@ -338,18 +421,32 @@ class _AddScreenState extends ConsumerState<AddScreen> {
               onChosen: (id) => setState(() => _toAccountId = id),
             ),
     );
-    final bottom = AmountKeypad(
-      onKey: _fixedByBank
-          ? null
-          : (k) => setState(() => _amount = applyKey(_amount, k)),
-      onSave: _saving
-          ? null
-          : () => _save(
-              account: account,
-              toAccount: toAccount,
-              categoryId: category?.id,
-              categoryName: category?.name,
-            ),
+    final bottom = Padding(
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+      child: SizedBox(
+        width: double.infinity,
+        height: 56,
+        child: FilledButton(
+          key: const Key('add.save'),
+          onPressed: _saving
+              ? null
+              : () => _save(
+                  account: account,
+                  toAccount: toAccount,
+                  categoryId: category?.id,
+                  categoryName: category?.name,
+                ),
+          style: FilledButton.styleFrom(
+            backgroundColor: p.ink,
+            foregroundColor: p.card,
+            shape: const StadiumBorder(),
+          ),
+          child: Text(
+            l10n.saveButton,
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+          ),
+        ),
+      ),
     );
 
     return Scaffold(
@@ -363,27 +460,8 @@ class _AddScreenState extends ConsumerState<AddScreen> {
                   : l10n.newTransactionTitle,
               closeTooltip: l10n.closeTooltip,
             ),
-            Expanded(
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  // Wide windows (desktop, tablet): keypad beside the form.
-                  if (constraints.maxWidth >= 640) {
-                    return Row(
-                      children: [
-                        Expanded(child: SingleChildScrollView(child: top)),
-                        SizedBox(width: 340, child: bottom),
-                      ],
-                    );
-                  }
-                  return Column(
-                    children: [
-                      Expanded(child: SingleChildScrollView(child: top)),
-                      bottom,
-                    ],
-                  );
-                },
-              ),
-            ),
+            Expanded(child: SingleChildScrollView(child: top)),
+            bottom,
           ],
         ),
       ),
@@ -453,13 +531,19 @@ class _TopContent extends StatelessWidget {
     required this.fixedByBank,
     required this.onDelete,
     required this.type,
-    required this.amount,
+    required this.amountController,
+    required this.amountFocus,
+    required this.plainAmount,
+    required this.sign,
     required this.categories,
     required this.selectedCategory,
     required this.account,
     required this.toAccount,
     required this.repeat,
     required this.today,
+    required this.date,
+    required this.todayDate,
+    required this.onDate,
     required this.onRepeat,
     required this.onType,
     required this.onCategory,
@@ -472,13 +556,19 @@ class _TopContent extends StatelessWidget {
   final bool fixedByBank;
   final VoidCallback onDelete;
   final _EntryType type;
-  final String amount;
+  final TextEditingController amountController;
+  final FocusNode amountFocus;
+  final bool plainAmount;
+  final String sign;
   final List<Category> categories;
   final Category? selectedCategory;
   final Account? account;
   final Account? toAccount;
   final Recurrence? repeat;
   final DateTime today;
+  final DateTime date;
+  final DateTime todayDate;
+  final VoidCallback? onDate;
   final VoidCallback onRepeat;
   final ValueChanged<_EntryType> onType;
   final ValueChanged<Category> onCategory;
@@ -492,11 +582,12 @@ class _TopContent extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final repeating = repeat != null && repeat!.occurrence(1) != null;
     final locale = Localizations.localeOf(context).languageCode;
-    final sign = switch (type) {
-      _EntryType.expense => '−',
-      _EntryType.income => '+',
-      _EntryType.transfer => '',
-    };
+    final euroFirst = locale != 'fr';
+    final amountStyle = TextStyle(
+      fontSize: 34,
+      fontWeight: FontWeight.w700,
+      color: p.ink,
+    );
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
       child: Column(
@@ -513,26 +604,36 @@ class _TopContent extends StatelessWidget {
               onSelect: (i) => onType(_EntryType.values[i]),
             ),
           const SizedBox(height: 8),
+          TextField(
+            key: const Key('add.amount'),
+            controller: amountController,
+            focusNode: amountFocus,
+            autofocus: !editing,
+            readOnly: fixedByBank,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            textAlign: TextAlign.center,
+            style: amountStyle,
+            decoration: InputDecoration(
+              border: InputBorder.none,
+              prefixText: plainAmount ? (euroFirst ? '$sign€' : sign) : null,
+              suffixText: plainAmount && !euroFirst ? '€' : null,
+              prefixStyle: amountStyle,
+              suffixStyle: amountStyle,
+            ),
+          ),
           Center(
-            child: Text(
-              _displayAmount(sign, amount, locale),
-              style: TextStyle(
-                fontSize: 34,
-                fontWeight: FontWeight.w700,
-                color: p.ink,
+            child: _DatePill(
+              label: _dateLabel(l10n, locale, date, todayDate),
+              onTap: onDate,
+            ),
+          ),
+          if (fixedByBank)
+            Center(
+              child: Text(
+                l10n.fixedByBankHint,
+                style: TextStyle(fontSize: 12, color: p.textSecondary),
               ),
             ),
-          ),
-          Center(
-            child: Text(
-              fixedByBank
-                  ? l10n.fixedByBankHint
-                  : editing
-                  ? ''
-                  : l10n.todayHint,
-              style: TextStyle(fontSize: 12, color: p.textSecondary),
-            ),
-          ),
           const SizedBox(height: 12),
           if (type != _EntryType.transfer) ...[
             Row(
@@ -622,17 +723,60 @@ class _TopContent extends StatelessWidget {
   }
 }
 
-/// The keypad text of [cents]: `4,2`, `12`, `0,05`; no trailing zeros.
-String _typedAmount(int cents) {
-  final whole = cents ~/ 100;
-  final frac = (cents % 100).toString().padLeft(2, '0');
-  final trimmed = frac.endsWith('0') ? frac.substring(0, 1) : frac;
-  return cents % 100 == 0 ? '$whole' : '$whole,$trimmed';
+String _dateLabel(
+  AppLocalizations l10n,
+  String locale,
+  DateTime date,
+  DateTime today,
+) {
+  if (date == today) return l10n.dateToday;
+  if (date == DateTime(today.year, today.month, today.day - 1)) {
+    return l10n.dateYesterday;
+  }
+  return DateFormat.yMMMd(locale).format(date);
 }
 
-/// The typed amount, shaped for the language: `−4,20 €` / `−€4.20`.
-String _displayAmount(String sign, String amount, String locale) {
-  final money = Money(amountToCents(amount) ?? 0);
+class _DatePill extends StatelessWidget {
+  const _DatePill({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return GestureDetector(
+      key: const Key('add.date'),
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Center(
+          widthFactor: 1,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            decoration: BoxDecoration(
+              color: p.bg,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: p.ink,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The amount shaped for the language: `−4,20 €` / `−€4.20`.
+String _displayAmount(String sign, int cents, String locale) {
+  final money = Money(cents);
   return (sign == '−' ? -money : money).format(locale, signed: sign == '+');
 }
 

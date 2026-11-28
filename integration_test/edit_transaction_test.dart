@@ -1,5 +1,7 @@
 import 'dart:ui' show Size;
 
+import 'package:flutter/widgets.dart' show Key;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
@@ -20,16 +22,9 @@ void main() {
     await tester.tap(find.text('Boulangerie'));
     await tester.pumpAndSettle();
     expect(find.text("Modifier l'opération"), findsOneWidget);
-    expect(find.text('−4,20 €'), findsOneWidget);
 
-    for (var i = 0; i < 3; i++) {
-      await tester.tap(find.byTooltip('Effacer'));
-      await tester.pump();
-    }
-    for (final key in ['5', ',', '0', '0']) {
-      await tester.tap(find.text(key));
-      await tester.pump();
-    }
+    await tester.enterText(find.byKey(const Key('add.amount')), '5,00');
+    await tester.pump();
     await tester.tap(find.text('Enregistrer'));
     await tester.pumpAndSettle();
 

@@ -40,10 +40,8 @@ void main() {
     expect(find.textContaining('Chaque mois'), findsOneWidget);
     await tester.tap(find.text('Abonnements'));
     await tester.pumpAndSettle();
-    for (final key in '9,99'.split('')) {
-      await tester.tap(find.text(key));
-      await tester.pump();
-    }
+    await tester.enterText(find.byKey(const Key('add.amount')), '9,99');
+    await tester.pump();
     await tester.tap(find.text('Enregistrer'));
     await tester.pumpAndSettle();
 

@@ -33,6 +33,26 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 
 ## Tests manquants
 
+- [ ] **L03** `applyLegacyImport` grossit : extraire l'écriture des paiements (`_importScheduled`). Un paiement dont le compte n'est pas importé est ignoré sans être signalé.
+
+- [ ] **L02** `lib/application/import.dart` : déduplication et création de comptes / catégories en double entre tableur et sauvegarde ; `ImportSession` à deux champs nullables (une `sealed class` serait plus nette) ; `SpreadsheetFormatError('unrecognised file')` pour un fichier non reconnu ; `showImportSpreadsheetSheet` / `settingsImportSpreadsheet` à renommer.
+
+- [ ] **L01** `lib/domain/import/import_format.dart` importe `package:archive` (comme `spreadsheet_parser.dart`) : l'officialiser dans `docs/dev/rules.md` ou déplacer le zip vers `lib/data/`. Le rattrapage d'offsets absolus (`_missingPrefix`) n'est plus testé. Branches d'erreur du lecteur non testées (devise de virement, lien manquant, période inconnue) ; une colonne mal formée lève une erreur non typée. `_read` (~170 lignes) à découper par table.
+
+- [ ] **U07** Constantes de fenêtre publiques alors que seul `reconcile` les lit ; tri des paires de virements par `(k, (out, inn, gap))` peu lisible (`lib/domain/reconciliation/reconciliation.dart`).
+
+- [ ] **U03** Mois passé : `MonthSummary` garde `forecast` / `remaining` / `perDay` factices à côté de `hasForecast: false` (`lib/domain/dashboard/month_summary.dart`) ; un type optionnel serait plus juste. `selectableMonthsProvider` inclut toujours le mois en cours : à documenter. La feuille de mois ne se met pas à jour pendant qu'elle est ouverte.
+
+- [ ] **U02** Non testés : l'édition de la date d'un virement (les deux jambes) et la date initiale du sélecteur. Noms trompeurs `today` / `todayDate` dans `_TopContent` et `late DateTime _date` isolé (`add_screen.dart`).
+
+- [ ] **U01** Le texte du champ montant n'est posé qu'une fois (`didChangeDependencies`, `_shown`) : un changement de langue en cours d'édition garde l'ancien format. `Key('add.save')` n'est utilisée par aucun test. Les tests de montant doivent utiliser les espaces de `intl` (U+202F, U+00A0), pas des espaces ASCII.
+
+- [ ] **U06** Crayon de compte : Tooltip et Semantics portent le même libellé (annonce doublée possible), `editAccountTooltip` lu deux fois (`accounts_screen.dart`) ; le test ne vérifie le solde prérempli que par `isNotEmpty`.
+
+- [ ] **U04** `navBarClearance` (`lib/ui/shell.dart`) répète 68 et 16, la hauteur et la marge de `_NavBar` : en faire des constantes partagées. Le test `bottom_inset_screens_test.dart` ne mesure que les `Text` du premier `Scrollable`.
+
+- [ ] **U05** Pas de test du retour système depuis l'onglet Synchro (même code que Comptes et Statistiques).
+
 - [ ] **P02** Pas de test unitaire du cas `categoryId == null` de `upcomingHabitOccurrences` (habitude groupée par libellé).
 - [ ] **T03** L'ordre des habitudes (mois courant d'abord) n'est vérifié nulle part (`lib/application/stats.dart`, `seasonProvider`).
 - [ ] **P03** Le test widget de la carte « Solde prévu » sur la démo de base ne vérifie aucune valeur de tuile.
@@ -45,7 +65,9 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - [ ] **R02** Pas de désarchivage : une catégorie archivée reste affichée dans Réglages et rouvre la feuille avec « Archiver » (`lib/ui/screens/settings/settings_screen.dart`). Prévoir « Désarchiver », ou masquer les archivées.
 - [ ] **T03** Clé ARB `statsSeasonHabitToggle` ajoutée mais inutilisée : s'en servir comme libellé d'accessibilité du `Switch` d'habitude (`lib/ui/screens/stats/season_tab.dart`), ou la retirer.
 
-## Logique dans l'UI (à sortir vers le domaine, testée)
+## Logique dans l'UI
+
+- [ ] **L02** `import_spreadsheet_sheet.dart` assemble `'$name · ${l10n.importBalanceGap(...)}'` hors ARB : passer le nom en placeholder. (à sortir vers le domaine, testée)
 
 - [ ] **T01** Formatage du pourcentage signé (signe, « – » en dur, « % ») dans `lib/ui/screens/stats/evolution_tab.dart` ; mettre « – » dans l'ARB.
 - [ ] **T02** Reste du budget (`budget - spent`) et signe de l'écart calculés dans `lib/ui/screens/stats/categories_tab.dart`.
