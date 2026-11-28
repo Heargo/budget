@@ -130,6 +130,9 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 |   | 28p | **G04** Supprimer une habitude annuelle | Retirer une fausse habitude pour de bon. | aucun |
 |   | 28q | **G05** Statistiques : chiffres sur les graphiques | Graphiques lisibles sans deviner les valeurs. | aucun |
 |   | 28r | **G06** Solde prévu : chiffres sur la courbe | | G05 |
+|   | 28s | **G08** Compte par défaut | Ne plus changer de compte à chaque saisie. | aucun |
+|   | 28t | **G09** Budget mensuel par compte et répartition | Un budget par compte, et des catégories qui le respectent. | G08 |
+|   | 28u | **G07** Période affichée : jour, semaine, mois, année | Le budget par période s'appuie sur G09. | G01, G09 |
 
 ## Phase 9 : open banking (Enable Banking)
 

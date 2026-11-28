@@ -14,6 +14,9 @@ Retours d'usage, une fois l'historique importé :
 3. On ne peut pas supprimer une habitude annuelle.
 4. La plupart des graphiques n'ont pas de valeurs numériques visibles, ce qui les rend moins lisibles.
 5. Il manque une liste des paiements programmés qu'on peut modifier, activer, désactiver, etc.
+6. Cliquer sur la date doit proposer un choix par jour, semaine, mois ou année.
+7. Il faut pouvoir configurer le compte sélectionné par défaut.
+8. Il faut pouvoir définir un budget mensuel par compte, avec un écran qui vérifie que la somme des budgets des catégories respecte ce budget.
 
 ## Constat (code actuel)
 
@@ -22,6 +25,9 @@ Retours d'usage, une fois l'historique importé :
 - La pastille date de l'écran Ajout (U02) est bornée à aujourd'hui.
 - Les paiements programmés se voient compte par compte dans Comptes (`ScheduledSection`), triés par échéance, supprimables par balayage. On ne peut ni les modifier ni les mettre en pause : `ScheduledPayment` n'a pas d'état actif.
 - Les habitudes annuelles sont détectées à chaque calcul (H01). Seul l'état désactivé est stocké (`AnnualHabits(key, enabled)`). Une habitude désactivée reste dans la liste.
+- Le bouton date de l'accueil (U03) ouvre une liste de mois passés ; l'accueil ne sait afficher qu'un mois.
+- Ajout s'ouvre sur le premier compte (ou celui passé par l'appelant) ; l'accueil s'ouvre sur « Tous les comptes ». Rien n'est réglable.
+- Le budget affiché (accueil, Tendance) est la somme des budgets des catégories de dépense, le même quel que soit le compte filtré. `Account` n'a pas de budget.
 - Graphiques sans chiffres : courbe du cumul (Évolution), barres des 7 derniers jours (Évolution), donut (Catégories), coefficients mensuels (Saison), barres des 6 mois (Tendance), courbe du solde prévu (Comptes). Les valeurs existent en `Semantics` pour certains, jamais à l'écran.
 
 ## Décisions
@@ -74,9 +80,39 @@ Retours d'usage, une fois l'historique importé :
 - **Tendance, 6 mois** : total au-dessus de chaque barre ; pour le mois en cours, réel + « prévu » (« 1 180 € · +320 € prévu »).
 - **Comptes, solde prévu (G06)** : axe des montants à gauche (bas, haut, et 0 s'il est dans l'intervalle, en rouge), dates en abscisse (aujourd'hui, J+10, J+20, J+30). Point bas marqué et étiqueté de son montant. Toucher la courbe : infobulle date + solde, et l'échéance du jour s'il y en a une.
 
+### Période affichée : jour, semaine, mois, année (G07)
+
+- Le bouton date de l'accueil ouvre une feuille : segments **Jour / Semaine / Mois / Année**, puis la liste des périodes de cette granularité, la plus récente en haut (aujourd'hui et les 13 jours d'avant ; les 8 dernières semaines, du lundi au dimanche ; les mois depuis la première opération, comme U03 ; les années depuis la première opération). Pas de période future. « Revenir à aujourd'hui » ramène au mois en cours.
+- L'accueil affiche la période choisie : titre (« Dépenses du jour / de la semaine / du mois / de l'année »), dépensé, catégories, dernières opérations de la période.
+- **Budget de la période** : jour = budget mensuel ÷ nombre de jours du mois ; semaine = somme, jour par jour, des budgets journaliers (une semaine à cheval sur deux mois prend la part de chacun) ; année = budget mensuel × 12. L'anneau et « reste » se calculent sur ce budget.
+- **Prévision** : seulement pour le mois en cours, comme U03. Pour le jour, la semaine et l'année en cours : dépensé, budget, reste et « par jour » restant, sans prévision. Pour une période passée : le réel seul.
+- L'année montre en plus « Moyenne par mois » (dépensé ÷ mois écoulés).
+- La période choisie ne survit pas au redémarrage : l'app s'ouvre sur le mois en cours. L'écran Opérations (G01) utilise la même feuille.
+
+### Compte par défaut (G08)
+
+- Réglages, section **Comptes et budget** : « Compte par défaut » (un compte, non archivé) et « Accueil ouvert sur » (Tous les comptes, ou le compte par défaut).
+- Le compte par défaut est présélectionné dans Ajout (dépense, revenu ; « Depuis » d'un virement) et sélectionné dans Comptes à l'ouverture. Un écran ouvert depuis un compte précis (« + Ajouter un paiement programmé ») garde ce compte.
+- « Accueil ouvert sur » fixe le filtre de l'accueil et des Statistiques au lancement ; l'utilisateur le change ensuite librement avec les pastilles.
+- Archiver le compte par défaut fait retomber sur le premier compte actif. Défaut à l'installation : le premier compte, accueil sur Tous les comptes.
+- Stocké dans les réglages (`SettingsRepository`), inclus dans la sauvegarde JSON.
+
+### Budget mensuel par compte (G09)
+
+- `Account.monthlyBudget` (optionnel, positif), saisi dans la feuille du compte (U06) et dans l'écran Budget. Migration Drift et sauvegarde JSON (champ absent : pas de budget).
+- **Budget affiché** : un compte filtré → son budget s'il en a un, sinon la somme des budgets des catégories (comportement actuel) ; Tous les comptes → la somme des budgets des comptes s'il y en a au moins un, sinon la somme des catégories. Même règle pour l'accueil, Évolution, Catégories et Tendance.
+- **Écran Budget** (Réglages › Comptes et budget › Budget mensuel, et le lien « Budget » de la carte noire de Comptes) :
+  - carte de synthèse : budget des comptes (somme), budgets des catégories (somme), jauge de la part répartie, et l'état : « N € non répartis » (catégories < comptes), « Réparti » (égal), « Dépassement de N € » en couleur négative (catégories > comptes) ;
+  - liste des comptes avec leur budget, modifiable ;
+  - liste des catégories de dépense avec leur budget, modifiable, triées par budget décroissant ; ligne « N catégories sans budget » ;
+  - les catégories sont communes à tous les comptes : la comparaison se fait toujours contre la somme des budgets des comptes. Avec un seul compte budgété, c'est son budget.
+- La vérification **avertit, elle ne bloque pas** : on peut enregistrer un dépassement. L'écran Catégories des statistiques garde l'écart par catégorie.
+
 ## Hors périmètre
 
 - Modifier ou supprimer plusieurs opérations à la fois.
 - Export de la liste des opérations.
 - Une opération future créée comme opération en attente (sans passer par un paiement programmé).
 - Modifier une seule échéance d'un paiement programmé (« cette fois seulement »).
+- Prévision de la semaine ou de l'année ; période personnalisée (du … au …).
+- Budget d'une catégorie propre à un compte.

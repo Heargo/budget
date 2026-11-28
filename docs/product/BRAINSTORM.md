@@ -28,6 +28,8 @@ Maquette interactive validée : [docs/product/maquette/index.html](maquette/inde
 - **Opérations** (Accueil › Tout voir, `?screen=ops`) : toutes les opérations par jour, recherche, filtres type et compte, total ; toucher pour modifier ou supprimer ; une opération validée par la banque montre un bandeau et demande confirmation avant d'être modifiée ou supprimée ; ligne « N à venir » vers les paiements programmés.
 - **Paiements programmés** (Comptes › Tout voir, `?screen=sched`) : actifs, en pause, terminés ; interrupteur de pause ; toucher pour modifier. Une saisie datée dans le futur (pastille date de l'écran Ajout, bouton « Programmer ») devient un paiement programmé.
 - **Graphiques chiffrés** : axes et valeurs arrondies à l'euro (cumul, jours, donut, coefficients, tendance, solde prévu avec point bas et lecture au toucher) ; habitudes annuelles supprimables et restaurables.
+- **Période** : le bouton date de l'accueil choisit jour, semaine, mois ou année ; budget au prorata, prévision pour le mois en cours seulement.
+- **Budget** (Réglages › Comptes et budget, `?screen=budget`) : budget mensuel par compte, budgets des catégories, état de la répartition (non réparti, réparti, dépassement). Compte par défaut et filtre de l'accueil au lancement dans la même section.
 - **Réglages** : palette (Pastel, Océan, Sunset, Sauge), catégories de dépenses et de revenus (+ Ajouter), synchro au lancement, verrouillage biométrique, **données** (exporter une sauvegarde, restaurer, importer un tableur avec aperçu et correspondances des comptes et catégories), accès bancaire (renouveler, ajouter une banque).
 
 ## Hors périmètre pour l'instant

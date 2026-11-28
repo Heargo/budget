@@ -7,7 +7,8 @@ Le vocabulaire de budget. Les décisions qui le fondent sont dans `docs/adr/`.
 - **Compte** : un compte bancaire suivi par l'app (courant, joint, livret). Il a un solde, éventuellement lié à un compte Enable Banking.
 - **Opération** : un mouvement sur un compte. Trois types : **dépense** (montant négatif, catégorie de dépense), **revenu** (positif, catégorie de revenu), **virement** (paire de mouvements opposés entre deux comptes de l'utilisateur, exclue des dépenses et des revenus).
 - **Catégorie** : classe d'opérations, de type dépense ou revenu, avec une icône, une couleur et un budget mensuel optionnel (dépense seulement).
-- **Budget** : plafond mensuel de dépenses, global, par compte ou par catégorie.
+- **Budget** : plafond mensuel de dépenses, par compte ou par catégorie. Le budget global est la somme des budgets des comptes (à défaut, celle des catégories). La **répartition** compare la somme des budgets des catégories à celle des comptes : non réparti, réparti ou dépassement. Rapporté à une **période** (jour, semaine, mois, année) au prorata des jours.
+- **Compte par défaut** : le compte présélectionné à la saisie et dans Comptes ; l'accueil peut s'ouvrir dessus.
 
 ## Récurrence et prévision
 

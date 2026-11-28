@@ -25,7 +25,7 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <div class="meta">
   <h1>Budget · maquette interactive</h1>
-  Navigation par la barre du bas ; palette, sauvegarde et import dans Réglages (icône curseurs) ; <code>?screen=settings&amp;sheet=export|restore|import</code> ouvre une feuille ; <code>?screen=ops</code> (opérations) et <code>?screen=sched</code> (paiements programmés). Données fictives, date figée au 27/11/2026.
+  Navigation par la barre du bas ; palette, sauvegarde et import dans Réglages (icône curseurs) ; <code>?screen=settings&amp;sheet=export|restore|import</code> ouvre une feuille ; <code>?screen=ops</code> (opérations) et <code>?screen=sched</code> (paiements programmés), <code>?screen=budget</code> (budget mensuel). Données fictives, date figée au 27/11/2026.
   Source : <code>docs/product/maquette/index.html</code> (généré depuis le canevas de design, logique d'origine conservée).
 </div>
 <div class="frame"><div id="app"></div></div>
@@ -36,9 +36,9 @@ button{font-family:inherit;cursor:pointer}
 <sc-if value="{{show.dash}}" hint-placeholder-val="{{true}}">
 <div class="hs" style="position: absolute; inset: 0; overflow-y: auto; padding: 22px 20px 112px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px;">
   <div style="display: flex; align-items: center; justify-content: space-between;">
-    <button aria-label="Changer de mois" style="height: 44px; padding: 0 16px; border-radius: 22px; border: none; background: #FFFFFF; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #141416;">
+    <button onClick="{{per.open}}" aria-label="Changer de période" style="height: 44px; padding: 0 16px; border-radius: 22px; border: none; background: #FFFFFF; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #141416;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg>
-      Novembre 2026
+      {{per.label}}
     </button>
     <div style="display: flex; gap: 8px;">
       <button onClick="{{go.sync}}" aria-label="Synchronisation" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #141416;">
@@ -50,7 +50,7 @@ button{font-family:inherit;cursor:pointer}
     </div>
   </div>
 
-  <h1 style="margin: 0; font-size: 31px; line-height: 1.12; font-weight: 700; letter-spacing: -0.6px;">Dépenses<br>du mois</h1>
+  <h1 style="margin: 0; font-size: 31px; line-height: 1.12; font-weight: 700; letter-spacing: -0.6px;">Dépenses<br>{{per.title2}}</h1>
 
   <div class="hs" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px;">
     <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
@@ -61,7 +61,7 @@ button{font-family:inherit;cursor:pointer}
   <div style="background: #141416; color: #FFFFFF; border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 16px;">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
       <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0;">
-        <span style="font-size: 12px; color: #B4B4BC;">Dépensé en novembre</span>
+        <span style="font-size: 12px; color: #B4B4BC;">{{per.spentLbl}}</span>
         <span style="font-size: 32px; font-weight: 600; letter-spacing: -1px; white-space: nowrap;">{{m.spentTxt}}</span>
         <span style="font-size: 12px; color: #B4B4BC;">sur {{m.budgetTxt}} de budget</span>
       </div>
@@ -74,6 +74,10 @@ button{font-family:inherit;cursor:pointer}
       </div>
     </div>
     <div style="height: 1px; background: #2C2C31;"></div>
+    <sc-if value="{{per.noFc}}" hint-placeholder-val="{{false}}">
+      <span style="font-size: 11px; color: #B4B4BC; line-height: 1.4;">{{per.noFcTxt}}</span>
+    </sc-if>
+    <sc-if value="{{per.fc}}" hint-placeholder-val="{{true}}">
     <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;">
       <div style="display: flex; flex-direction: column; gap: 2px;">
         <span style="font-size: 12px; color: #B4B4BC;">Prévision fin de mois</span>
@@ -82,16 +86,19 @@ button{font-family:inherit;cursor:pointer}
       </div>
       <span style="padding: 7px 12px; border-radius: 14px; font-size: 11px; font-weight: 600; background: {{m.statusBg}}; color: #141416;">{{m.statusTxt}}</span>
     </div>
+    </sc-if>
+    <sc-if value="{{per.tiles}}" hint-placeholder-val="{{true}}">
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
       <div style="background: #232327; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;">
-        <span style="font-size: 11px; color: #B4B4BC;">Reste à dépenser</span>
+        <span style="font-size: 11px; color: #B4B4BC;">{{per.leftLbl}}</span>
         <span style="font-size: 14px; font-weight: 600;">{{m.leftTxt}}</span>
       </div>
       <div style="background: #232327; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;">
-        <span style="font-size: 11px; color: #B4B4BC;">Soit par jour (3 j)</span>
-        <span style="font-size: 14px; font-weight: 600;">{{m.perDayTxt}}</span>
+        <span style="font-size: 11px; color: #B4B4BC;">{{per.tile2Lbl}}</span>
+        <span style="font-size: 14px; font-weight: 600;">{{per.tile2Txt}}</span>
       </div>
     </div>
+    </sc-if>
   </div>
 
   <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -551,7 +558,10 @@ button{font-family:inherit;cursor:pointer}
       <span style="font-size: 12px; color: #B4B4BC;">Total sur 3 comptes</span>
       <span style="font-size: 28px; font-weight: 600; letter-spacing: -0.8px;">{{totalTxt}}</span>
     </div>
-    <span style="padding: 7px 12px; border-radius: 14px; font-size: 11px; font-weight: 600; background: {{p.a2}}; color: #141416;">Synchro OK</span>
+    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
+      <span style="padding: 7px 12px; border-radius: 14px; font-size: 11px; font-weight: 600; background: {{p.a2}}; color: #141416;">Synchro OK</span>
+      <button onClick="{{go.budget}}" style="height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #45454D; background: transparent; color: #FFFFFF; font-size: 11px; font-weight: 600;">Budget {{bd.acctTxt}}/mois</button>
+    </div>
   </div>
 
   <div style="display: flex; flex-direction: column; gap: 10px;">
@@ -563,6 +573,7 @@ button{font-family:inherit;cursor:pointer}
         <span style="flex: 1; display: flex; flex-direction: column; gap: 1px;">
           <span style="font-size: 14px; font-weight: 600;">{{a.name}}</span>
           <span style="font-size: 11px; color: #45454D;">{{a.num}} · prévu fin déc. {{a.endTxt}}</span>
+          <span style="font-size: 11px; color: #45454D;">{{a.budgetTxt}}</span>
         </span>
         <span style="font-size: 15px; font-weight: 600;">{{a.balTxt}}</span>
       </button>
@@ -756,6 +767,42 @@ button{font-family:inherit;cursor:pointer}
     </sc-for>
   </div>
 
+  <h2 style="margin: 4px 0 0; font-size: 15px; font-weight: 600;">Comptes et budget</h2>
+  <div style="background: #FFFFFF; border-radius: 24px; padding: 4px 16px; margin-top: -6px;">
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px solid #EFEFF2;">
+      <span style="display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 13px; font-weight: 500;">Compte par défaut</span>
+        <span style="font-size: 11px; color: #66666E;">Présélectionné à la saisie et dans Comptes</span>
+      </span>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+        <sc-for list="{{defs.accts}}" as="a" hint-placeholder-count="3">
+          <button onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1.5px solid {{a.border}}; background: {{a.bg}}; font-size: 12px; font-weight: 600; color: #141416;">{{a.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px solid #EFEFF2;">
+      <span style="display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 13px; font-weight: 500;">Accueil ouvert sur</span>
+        <span style="font-size: 11px; color: #66666E;">Filtre de l'accueil et des statistiques au lancement</span>
+      </span>
+      <div style="display: flex; background: {{p.bg}}; border-radius: 20px; padding: 3px; gap: 3px;">
+        <sc-for list="{{defs.home}}" as="h" hint-placeholder-count="2">
+          <button onClick="{{h.pick}}" aria-pressed="{{h.on}}" style="flex: 1; height: 36px; border-radius: 17px; border: none; font-size: 12px; font-weight: 500; background: {{h.bg}}; color: {{h.fg}};">{{h.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <button onClick="{{go.budget}}" style="width: 100%; border: none; background: transparent; display: flex; align-items: center; gap: 12px; padding: 12px 0; text-align: left; color: #141416;">
+      <span style="width: 40px; height: 40px; border-radius: 20px; background: {{defs.budgetBg}}; display: flex; align-items: center; justify-content: center; flex: none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z M14 3.3A9 9 0 0 1 20.7 10H14z"></path></svg>
+      </span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 13px; font-weight: 500;">Budget mensuel</span>
+        <span style="font-size: 11px; color: #66666E;">{{defs.budgetSub}}</span>
+      </span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8A92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </button>
+  </div>
+
   <h2 style="margin: 4px 0 0; font-size: 15px; font-weight: 600;">Catégories</h2>
   <div style="background: #FFFFFF; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 16px; margin-top: -6px;">
     <sc-for list="{{catGroups}}" as="g" hint-placeholder-count="2">
@@ -826,6 +873,79 @@ button{font-family:inherit;cursor:pointer}
       <button onClick="{{addBank}}" style="flex: 1; height: 44px; border-radius: 22px; border: 1px solid #45454D; background: transparent; color: #FFFFFF; font-size: 12px; font-weight: 600;">Ajouter une banque</button>
     </div>
   </div>
+</div>
+</sc-if>
+
+<!-- ================= BUDGET ================= -->
+<sc-if value="{{show.budget}}" hint-placeholder-val="{{false}}">
+<div class="hs addc" style="position: absolute; inset: 0; overflow-y: auto; padding: 22px 20px 112px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px;">
+  <div style="display: flex; align-items: center; justify-content: space-between;">
+    <button onClick="{{bd.back}}" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #141416;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </button>
+  </div>
+  <h1 style="margin: 0; font-size: 31px; line-height: 1.12; font-weight: 700; letter-spacing: -0.6px;">Budget<br>mensuel</h1>
+  <div style="background: #141416; color: #FFFFFF; border-radius: 28px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <span style="font-size: 12px; color: #B4B4BC;">Budget des comptes</span>
+        <span style="font-size: 28px; font-weight: 600; letter-spacing: -0.8px;">{{bd.acctTxt}}</span>
+      </div>
+      <span style="padding: 7px 12px; border-radius: 14px; font-size: 11px; font-weight: 600; background: {{bd.statusBg}}; color: {{bd.statusFg}};">{{bd.statusTxt}}</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <div style="position: relative; height: 12px; border-radius: 6px; background: #2C2C31; overflow: hidden;">
+        <div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{bd.fillW}}; border-radius: 6px; background: {{bd.fillBg}};"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 11px; color: #B4B4BC;">
+        <span>Catégories {{bd.catTxt}}</span>
+        <span>{{bd.restTxt}}</span>
+      </div>
+    </div>
+  </div>
+  <span style="font-size: 13px; font-weight: 600; padding: 0 4px;">Comptes</span>
+  <div style="background: #FFFFFF; border-radius: 22px; padding: 2px 16px; margin-top: -6px;">
+    <sc-for list="{{bd.accts}}" as="a" hint-placeholder-count="3">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: {{a.border}};">
+        <span style="width: 38px; height: 38px; border-radius: 19px; background: {{a.bg}}; display: flex; align-items: center; justify-content: center; flex: none;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.bank}}"></path></svg>
+        </span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;">
+          <span style="font-size: 13px; font-weight: 600;">{{a.name}}</span>
+          <span style="font-size: 11px; color: #66666E;">{{a.sub}}</span>
+        </span>
+        <button onClick="{{a.dec}}" aria-label="Moins 50 €" style="width: 36px; height: 36px; border-radius: 18px; border: none; background: {{p.bg}}; font-size: 16px; color: #141416;">−</button>
+        <span style="min-width: 64px; text-align: center; font-size: 13px; font-weight: 600;">{{a.amtTxt}}</span>
+        <button onClick="{{a.inc}}" aria-label="Plus 50 €" style="width: 36px; height: 36px; border-radius: 18px; border: none; background: {{p.bg}}; font-size: 16px; color: #141416;">+</button>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px;">
+    <span style="font-size: 13px; font-weight: 600;">Catégories de dépense</span>
+    <span style="font-size: 12px; color: #55555D;">{{bd.catTxt}}</span>
+  </div>
+  <div style="background: #FFFFFF; border-radius: 22px; padding: 2px 16px; margin-top: -6px;">
+    <sc-for list="{{bd.cats}}" as="c" hint-placeholder-count="6">
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 10px 0; border-bottom: {{c.border}};">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="width: 34px; height: 34px; border-radius: 17px; background: {{c.bg}}; display: flex; align-items: center; justify-content: center; flex: none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg>
+          </span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;">
+            <span style="font-size: 13px; font-weight: 500;">{{c.name}}</span>
+            <span style="font-size: 10px; color: #66666E;">{{c.sub}}</span>
+          </span>
+          <button onClick="{{c.dec}}" aria-label="Moins 10 €" style="width: 36px; height: 36px; border-radius: 18px; border: none; background: {{p.bg}}; font-size: 16px; color: #141416;">−</button>
+          <span style="min-width: 56px; text-align: center; font-size: 13px; font-weight: 600; color: {{c.fg}};">{{c.amtTxt}}</span>
+          <button onClick="{{c.inc}}" aria-label="Plus 10 €" style="width: 36px; height: 36px; border-radius: 18px; border: none; background: {{p.bg}}; font-size: 16px; color: #141416;">+</button>
+        </div>
+        <div style="height: 5px; border-radius: 3px; background: #EFEFF2; overflow: hidden; margin-left: 44px;">
+          <div style="height: 5px; border-radius: 3px; background: #141416; width: {{c.shareW}};"></div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <span style="font-size: 11px; color: #55555D; line-height: 1.45; padding: 0 4px;">Les catégories sont communes à tous les comptes : leur total se compare à la somme des budgets des comptes. Un dépassement est signalé, pas bloqué. Dans l'app, touchez un montant pour le saisir au clavier.</span>
 </div>
 </sc-if>
 
@@ -920,6 +1040,36 @@ button{font-family:inherit;cursor:pointer}
   </div>
   <button onClick="{{save}}" style="height: 56px; border-radius: 28px; border: none; background: #141416; color: #FFFFFF; font-size: 15px; font-weight: 600;">{{form.saveLbl}}</button>
 </div>
+</sc-if>
+
+<!-- ================= FEUILLE : PÉRIODE ================= -->
+<sc-if value="{{per.sheet}}" hint-placeholder-val="{{false}}">
+  <div style="position: absolute; inset: 0; background: rgba(20,20,22,0.45); display: flex; flex-direction: column; justify-content: flex-end; z-index: 2;">
+    <button onClick="{{per.close}}" aria-label="Fermer" style="flex: 1; min-height: 40px; border: none; background: transparent;"></button>
+    <div style="background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 12px;">
+      <div style="width: 40px; height: 4px; border-radius: 2px; background: #CFCFD5; align-self: center;"></div>
+      <span style="font-size: 18px; font-weight: 600;">Période affichée</span>
+      <div style="display: flex; background: {{p.bg}}; border-radius: 24px; padding: 4px; gap: 4px;">
+        <sc-for list="{{per.units}}" as="u" hint-placeholder-count="4">
+          <button onClick="{{u.pick}}" aria-pressed="{{u.on}}" style="flex: 1; height: 40px; border-radius: 20px; border: none; font-size: 12px; font-weight: 500; background: {{u.bg}}; color: {{u.fg}};">{{u.label}}</button>
+        </sc-for>
+      </div>
+      <div class="hs" style="max-height: 300px; overflow-y: auto; background: {{p.bg}}; border-radius: 20px; padding: 0 14px;">
+        <sc-for list="{{per.items}}" as="it" hint-placeholder-count="6">
+          <button onClick="{{it.pick}}" aria-pressed="{{it.on}}" style="width: 100%; height: 50px; border: none; border-bottom: {{it.border}}; background: transparent; display: flex; align-items: center; gap: 10px; padding: 0; text-align: left; color: #141416;">
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 1px;">
+              <span style="font-size: 13px; font-weight: {{it.weight}};">{{it.label}}</span>
+              <span style="font-size: 10px; color: #66666E;">{{it.sub}}</span>
+            </span>
+            <span style="font-size: 12px; font-weight: 600; color: #45454D;">{{it.amtTxt}}</span>
+            <span style="width: 22px; height: 22px; border-radius: 11px; border: 1.5px solid #141416; background: {{it.checkBg}}; flex: none;"></span>
+          </button>
+        </sc-for>
+      </div>
+      <button onClick="{{per.today}}" style="height: 48px; border-radius: 24px; border: 1px solid #D5D5DB; background: #FFFFFF; font-size: 13px; font-weight: 600; color: #141416;">Revenir à aujourd'hui</button>
+      <span style="font-size: 11px; color: #55555D; line-height: 1.45;">Budget de la période au prorata du budget mensuel. La prévision n'existe que pour le mois en cours.</span>
+    </div>
+  </div>
 </sc-if>
 
 <!-- ================= FEUILLE : DATE ================= -->
@@ -1656,6 +1806,8 @@ class Component extends DCLogic {
       season: { bf: true, anniv: true, noel: true, soldes: true, ski: true },
       habDel: { rentree: true }, habDelOpen: false,
       paused: {}, extraSched: [], slAcct: 'all', slEnded: false, fTip: null,
+      period: { unit: 'month', idx: 0 }, perSheet: false, perUnit: null,
+      defAcct: 'cc', homeOn: 'all', acctBudget: { cc: 2000, joint: 600, la: 0 },
       ops: { q: '', type: 'all' }, edit: null, editSched: null, back: null, dlg: null, undo: null,
       catSheet: null, sheet: null,
       dataSheet: this.props.sheet || null, resFile: 0, imported: 0, exported: null,
@@ -1723,7 +1875,7 @@ class Component extends DCLogic {
     this.toastMsg(msg);
   }
 
-  blankForm() { return { type: 'exp', amt: '', cat: 'courses', acct: 'cc', to: 'la', freq: 'once', every: 10, unit: 0, endMode: 'never', endCount: 12, endMonths: 12, day: 0 }; }
+  blankForm() { var d = (this.state && this.state.defAcct) || 'cc'; return { type: 'exp', amt: '', cat: 'courses', acct: d, to: d === 'la' ? 'cc' : 'la', freq: 'once', every: 10, unit: 0, endMode: 'never', endCount: 12, endMonths: 12, day: 0 }; }
   closeForm() { this.setState({ screen: this.state.back || 'dash', back: null, edit: null, editSched: null, sheet: null, form: this.blankForm() }); }
 
   // effet d'une opération sur les dépenses du mois et les soldes ; k = +1 ajoute, -1 retire
@@ -1919,7 +2071,10 @@ class Component extends DCLogic {
     var bf = (acct === 'all' || acct === 'cc') && st.season.bf && !st.habDel.bf ? ANNUAL[0].est : 0;
     var pred = spent + daily * 3 * SEAS[10] + sched + bf;
     var avg = (prev[2] + prev[3] + prev[4]) / 3;
-    return { byCat: byCat, spent: spent, pred: pred, budget: BUDGET[acct], avg: avg, sched: sched, prev: prev, daily: daily, bf: bf, ly: LASTYEAR[acct] };
+    var catSum = CATS.reduce(function (s2, c) { return s2 + (c.budget || 0); }, 0);
+    var ab = st.acctBudget, abAll = ab.cc + ab.joint + ab.la;
+    var budget = acct === 'all' ? (abAll || catSum) : (ab[acct] || catSum);
+    return { byCat: byCat, spent: spent, pred: pred, budget: budget, avg: avg, sched: sched, prev: prev, daily: daily, bf: bf, ly: LASTYEAR[acct] };
   }
 
   forecast(acctId, inclVar) {
@@ -1969,6 +2124,64 @@ class Component extends DCLogic {
       predNote: M.bf ? 'dont ~' + fmt(M.bf, 0) + ' Black Friday (habitude annuelle)' : 'saisonnalité de novembre incluse'
     };
 
+    // ---- période affichée (jour, semaine, mois, année)
+    var PU = st.period.unit, PI = st.period.idx, cur = PI === 0;
+    var inA = function (t) { return st.acct === 'all' || t.acct === st.acct; };
+    var spentRange = function (a, b) {
+      var byC = {}, tot = 0;
+      st.txs.forEach(function (t) { if (inA(t) && t.cat !== 'transfer' && t.amt < 0 && t.day >= a && t.day <= b) { byC[t.cat] = (byC[t.cat] || 0) - t.amt; tot -= t.amt; } });
+      return { tot: tot, byC: byC };
+    };
+    var yearBase = M.spent + M.prev.reduce(function (s2, v) { return s2 + v; }, 0) + M.avg * 5;
+    var periodOf = function (unit, i) {
+      if (unit === 'day') { var r = spentRange(-i, -i), dd = new Date(2026, 10, 27 - i); return { label: i === 0 ? "Aujourd'hui" : dayLabel(-i), sub: WD[dd.getDay()] + ' ' + dd.getDate() + ' ' + MONTHS[dd.getMonth()], spent: r.tot, byC: r.byC, budget: M.budget / 30, range: [-i, -i] }; }
+      if (unit === 'week') {
+        var a = -4 - 7 * i, b = a + 6, r2 = spentRange(a, Math.min(b, 0)), da = dayDate(a), db = dayDate(b);
+        if (a < -26) { r2 = { tot: M.avg * 7 / 30 * (0.85 + ((i * 37) % 7) / 20), byC: null }; } // avant les données de démo
+        return { label: da.day + (da.mon === db.mon ? '' : ' ' + da.mon) + '–' + db.day + ' ' + db.mon, sub: i === 0 ? 'Cette semaine' : i === 1 ? 'Semaine dernière' : 'Lundi au dimanche', spent: r2.tot, byC: r2.byC, budget: M.budget * 7 / 30, range: [a, b] };
+      }
+      if (unit === 'year') { var y = 2026 - i, f = [1, 1.03, 0.97][i] || 0.95; return { label: String(y), sub: i === 0 ? 'Année en cours · 11 mois' : '12 mois', spent: i === 0 ? yearBase : yearBase / 11 * 12 * f, budget: M.budget * 12, mo: i === 0 ? 11 : 12 }; }
+      var md = new Date(2026, 10 - i, 1), lbl = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'][md.getMonth()] + ' ' + md.getFullYear();
+      return { label: lbl, sub: i === 0 ? 'Mois en cours · prévision' : 'Réel', spent: i === 0 ? M.spent : (M.prev[5 - i] || M.avg), budget: M.budget };
+    };
+    var PD = periodOf(PU, PI);
+    var perLeft = Math.max(0, PD.budget - PD.spent);
+    var daysLeft = PU === 'week' ? 2 : PU === 'year' ? 34 : PU === 'day' ? 1 : 3;
+    var unitSheet = st.perUnit || PU;
+    var per = {
+      label: PU === 'month' ? PD.label : PU === 'year' ? 'Année ' + PD.label : PU === 'week' ? 'Sem. ' + PD.label : PD.label,
+      title2: { day: 'du jour', week: 'de la semaine', month: 'du mois', year: "de l'année" }[PU],
+      spentLbl: PU === 'day' ? (cur ? "Dépensé aujourd'hui" : PI === 1 ? 'Dépensé hier' : 'Dépensé le ' + PD.label) : PU === 'week' ? (cur ? 'Dépensé cette semaine' : 'Dépensé du ' + PD.label) : PU === 'year' ? 'Dépensé en ' + PD.label : 'Dépensé en ' + PD.label.split(' ')[0].toLowerCase(),
+      fc: PU === 'month' && cur, noFc: !(PU === 'month' && cur), tiles: cur,
+      noFcTxt: !cur ? 'Période passée : dépenses réelles, sans prévision.' : PU === 'year' ? 'Budget annuel = budget mensuel × 12. Pas de prévision sur l\'année.' : PU === 'week' ? 'Budget de la semaine = 7 jours au prorata du budget mensuel. Pas de prévision sur la semaine.' : 'Budget du jour = budget mensuel ÷ 30. Pas de prévision sur la journée.',
+      leftLbl: 'Reste à dépenser',
+      tile2Lbl: PU === 'year' ? 'Moyenne par mois' : PU === 'day' ? 'Budget du jour' : 'Soit par jour (' + daysLeft + ' j)',
+      tile2Txt: PU === 'year' ? fmt(PD.spent / PD.mo) : PU === 'day' ? fmt(PD.budget) : fmt(perLeft / daysLeft),
+      sheet: st.perSheet,
+      open: function () { self.setState({ perSheet: true, perUnit: null }); },
+      close: function () { self.setState({ perSheet: false }); },
+      today: function () { self.setState({ period: { unit: 'month', idx: 0 }, perSheet: false }); },
+      units: [['day', 'Jour'], ['week', 'Semaine'], ['month', 'Mois'], ['year', 'Année']].map(function (u) {
+        var on = unitSheet === u[0];
+        return { label: u[1], on: on, bg: on ? INK : 'transparent', fg: on ? '#FFFFFF' : INK, pick: function () { self.setState({ perUnit: u[0] }); } };
+      }),
+      items: (function () {
+        var n = { day: 14, week: 8, month: 6, year: 3 }[unitSheet], out = [];
+        for (var i = 0; i < n; i++) (function (i) {
+          var q = periodOf(unitSheet, i), on = unitSheet === PU && i === PI;
+          out.push({ label: q.label, sub: q.sub, amtTxt: fmt(q.spent, 0), on: on, weight: on ? 700 : 500, checkBg: on ? INK : '#FFFFFF',
+            border: i === n - 1 ? 'none' : '1px solid rgba(20,20,22,0.08)',
+            pick: function () { self.setState({ period: { unit: unitSheet, idx: i }, perSheet: false }); } });
+        })(i);
+        return out;
+      })()
+    };
+    if (!(PU === 'month' && cur)) {
+      var ppct = PD.budget ? PD.spent / PD.budget : 0;
+      m.spentTxt = fmt(PD.spent); m.budgetTxt = fmt(PD.budget, 0); m.pctTxt = Math.round(ppct * 100) + ' %';
+      m.ringDash = (Math.min(ppct, 1) * C).toFixed(1) + ' ' + C.toFixed(1); m.leftTxt = fmt(perLeft);
+    }
+
     var chipsSrc = [{ id: 'all', label: 'Tous les comptes' }].concat(ACCTS.map(function (a) { return { id: a.id, label: a.short }; }));
     var chips = chipsSrc.map(function (c) {
       var on = st.acct === c.id;
@@ -1976,9 +2189,11 @@ class Component extends DCLogic {
     });
     var acctLabel = st.acct === 'all' ? 'Tous les comptes' : acctById(st.acct).name;
 
-    var ratio = st.acct === 'all' ? 1 : (M.budget / BUDGET.all);
+    var ratio = st.acct === 'all' ? 1 : Math.min(1, M.budget / (st.acctBudget.cc + st.acctBudget.joint + st.acctBudget.la || M.budget));
+    var pScale = PU === 'year' ? 12 : PU === 'week' ? 7 / 30 : PU === 'day' ? 1 / 30 : 1;
     var cats = CATS.map(function (c) {
-      var amt = M.byCat[c.id] || 0, b = c.budget * ratio;
+      var onDash = screen === 'dash';
+      var amt = onDash && PD.byC ? (PD.byC[c.id] || 0) : onDash && PU === 'year' ? (M.byCat[c.id] || 0) * PD.spent / (M.spent || 1) : onDash && !cur ? (M.byCat[c.id] || 0) * PD.spent / (M.spent || 1) : (M.byCat[c.id] || 0), b = c.budget * ratio * (screen === 'dash' ? pScale : 1);
       return { c: c, amt: amt, b: b };
     }).sort(function (x, y) { return y.amt - x.amt; });
     var catCards = cats.slice(0, 4).map(function (x, i) {
@@ -2062,7 +2277,7 @@ class Component extends DCLogic {
 
     // ---- recent
     var inAcct = function (t) { return st.acct === 'all' || t.acct === st.acct || t.to === st.acct; };
-    var recent = st.txs.filter(inAcct).slice(0, 6);
+    var recent = st.txs.filter(inAcct).filter(function (t) { return !PD.range || (t.day >= PD.range[0] && t.day <= PD.range[1]); }).slice(0, 6);
     var SRC = { manual: ['Manuel', '#EDEDF0'], bank: ['Banque', p.a2], matched: ['Rapproché', p.a1], imported: ['Importé', p.a3] };
     var txRow = function (t, i, arr, withDate) {
       var c = catById(t.cat), tr = t.cat === 'transfer';
@@ -2150,6 +2365,7 @@ class Component extends DCLogic {
       var on = st.fAcct === a.id, fpts = self.forecast(a.id, st.tg.inclVar);
       return {
         name: a.name, num: a.num, balTxt: fmt(st.bal[a.id]), endTxt: fmt(fpts[30], 0), on: on,
+        budgetTxt: st.acctBudget[a.id] ? 'Budget ' + fmt(st.acctBudget[a.id], 0) + ' / mois' : 'Sans budget',
         bg: tone(a.tone), border: on ? INK : 'transparent',
         pick: function () { self.setState({ fAcct: a.id }); }
       };
@@ -2413,7 +2629,7 @@ class Component extends DCLogic {
 
     // ---- nav
     var navDef = [['dash', 'Accueil', IC.home], ['stats', 'Statistiques', IC.stats], ['add', 'Ajouter une opération', IC.plus], ['accts', 'Comptes', IC.wallet], ['sync', 'Synchro', IC.sync]];
-    var navScreen = screen === 'ops' ? 'dash' : screen === 'sched' ? 'accts' : screen;
+    var navScreen = screen === 'ops' ? 'dash' : screen === 'sched' ? 'accts' : screen === 'budget' ? 'settings' : screen;
     var nav = navDef.map(function (n) {
       var on = navScreen === n[0], isAdd = n[0] === 'add';
       return {
@@ -2536,15 +2752,55 @@ class Component extends DCLogic {
       return { label: k === 'del' ? '' : k, isDel: k === 'del', aria: k === 'del' ? 'Effacer' : k, press: function () { self.press(k); } };
     });
 
+    // ---- budget mensuel : comptes et répartition dans les catégories
+    var abd = st.acctBudget, accTot = abd.cc + abd.joint + abd.la;
+    var catTot = CATS.reduce(function (s2, c) { return s2 + (c.budget || 0); }, 0);
+    var gap = accTot - catTot, mAll = this.monthFor('all');
+    var bStatus = gap > 0 ? [fmt(gap, 0) + ' non répartis', p.a2, INK] : gap === 0 ? ['Réparti', p.a2, INK] : ['Dépassement de ' + fmt(-gap, 0), '#B42318', '#FFFFFF'];
+    var setAB = function (id, d) { var o = clone(st.acctBudget); o[id] = Math.max(0, o[id] + d); self.setState({ acctBudget: o }); };
+    var setCB = function (c, d) { c.budget = Math.max(0, (c.budget || 0) + d); self.forceUpdate(); };
+    var noBudget = CATS.filter(function (c) { return !c.budget; }).length;
+    var bd = {
+      back: function () { self.setState({ screen: st.back || 'settings', back: null }); },
+      acctTxt: fmt(accTot, 0), catTxt: fmt(catTot, 0),
+      statusTxt: bStatus[0], statusBg: bStatus[1], statusFg: bStatus[2],
+      fillW: (accTot ? Math.min(100, catTot / accTot * 100) : 100).toFixed(0) + '%', fillBg: gap < 0 ? '#B42318' : p.a2,
+      restTxt: gap >= 0 ? 'Non réparti ' + fmt(gap, 0) : 'Au-delà ' + fmt(-gap, 0),
+      accts: ACCTS.map(function (a, i, arr) {
+        return { name: a.name, sub: abd[a.id] ? 'dépensé ce mois ' + fmt(self.monthFor(a.id).spent, 0) : 'Sans budget', amtTxt: abd[a.id] ? fmt(abd[a.id], 0) : '—', bg: tone(a.tone),
+          border: i === arr.length - 1 ? 'none' : '1px solid #EFEFF2', dec: function () { setAB(a.id, -50); }, inc: function () { setAB(a.id, 50); } };
+      }),
+      cats: CATS.slice().sort(function (x, y) { return (y.budget || 0) - (x.budget || 0); }).map(function (c, i, arr) {
+        var sp = mAll.byCat[c.id] || 0;
+        return { name: c.name, icon: c.icon, bg: tone(c.tone), amtTxt: c.budget ? fmt(c.budget, 0) : '—',
+          sub: c.budget ? Math.round(c.budget / (catTot || 1) * 100) + ' % du total · dépensé ' + fmt(sp, 0) : 'Sans budget' + (sp ? ' · dépensé ' + fmt(sp, 0) : ''),
+          fg: c.budget && sp > c.budget ? '#B42318' : INK, shareW: (c.budget / (catTot || 1) * 100).toFixed(0) + '%',
+          border: i === arr.length - 1 ? 'none' : '1px solid #EFEFF2', dec: function () { setCB(c, -10); }, inc: function () { setCB(c, 10); } };
+      })
+    };
+    var defs = {
+      accts: ACCTS.map(function (a) {
+        var on = st.defAcct === a.id;
+        return { label: a.short, on: on, bg: on ? tone(a.tone) : '#FFFFFF', border: on ? INK : '#D5D5DB', pick: function () { self.setState({ defAcct: a.id, fAcct: a.id }); self.toastMsg('Compte par défaut : ' + a.name); } };
+      }),
+      home: [['all', 'Tous les comptes'], ['def', 'Compte par défaut']].map(function (h) {
+        var on = st.homeOn === h[0];
+        return { label: h[1], on: on, bg: on ? INK : 'transparent', fg: on ? '#FFFFFF' : INK, pick: function () { self.setState({ homeOn: h[0] }); self.toastMsg(h[0] === 'all' ? 'Au lancement : tous les comptes' : 'Au lancement : ' + acctById(st.defAcct).name); } };
+      }),
+      budgetBg: gap < 0 ? '#F9D3CF' : p.a2,
+      budgetSub: fmt(accTot, 0) + ' / mois · ' + bStatus[0].toLowerCase() + (noBudget ? ' · ' + plural(noBudget, 'catégorie sans budget', 'catégories sans budget') : '')
+    };
+    go.budget = function () { self.setState({ screen: 'budget', back: screen }); };
+
     var dl = st.dlg;
     var dlg = { open: !!dl, title: dl ? dl.title : '', msg: dl ? dl.msg : '', bank: !!(dl && dl.bank), okLbl: dl ? dl.okLbl : '',
       okBg: dl && dl.danger ? '#B42318' : INK, ok: dl ? dl.ok : function () {}, cancel: function () { self.setState({ dlg: null }); } };
 
     return {
-      p: p, ic: IC, go: go, ops: ops, sl: sl, hd: hd, dlg: dlg,
+      p: p, ic: IC, go: go, ops: ops, sl: sl, hd: hd, dlg: dlg, per: per, bd: bd, defs: defs,
       hasUndo: !!st.undo, undo: st.undo || function () {},
       upAssur: !st.paused.cc0 && FUTURE.cc.some(function (e) { return e.id === 'cc0'; }), noUpAssur: !(!st.paused.cc0 && FUTURE.cc.some(function (e) { return e.id === 'cc0'; })),
-      show: { dash: screen === 'dash', stats: screen === 'stats', accts: screen === 'accts', sync: screen === 'sync', settings: screen === 'settings', add: screen === 'add', ops: screen === 'ops', sched: screen === 'sched' },
+      show: { dash: screen === 'dash', stats: screen === 'stats', accts: screen === 'accts', sync: screen === 'sync', settings: screen === 'settings', add: screen === 'add', ops: screen === 'ops', sched: screen === 'sched', budget: screen === 'budget' },
       tab: { evo: st.statsTab === 'evo', cats: st.statsTab === 'cats', season: st.statsTab === 'season', trend: st.statsTab === 'trend' },
       seasonBars: seasonBars, seasonBaseY: seasonBaseY, annual: annual, decPredTxt: decPredTxt, decLyTxt: decLyTxt,
       cs: cs, catGroups: catGroups, newCat: function () { self.openCat(f.type === 'inc' ? 'inc' : 'exp'); },
