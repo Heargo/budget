@@ -82,6 +82,10 @@ class Recurrence {
     return date;
   }
 
+  /// The [k]th occurrence of the recurrence extended before [start] (negative
+  /// [k]) or past its end: no end is applied.
+  DateTime extendedOccurrence(int k) => _raw(k);
+
   DateTime _raw(int k) {
     final steps = interval.n * k;
     switch (interval.unit) {

@@ -28,7 +28,7 @@ Retour d'essai : la liste des habitudes annuelles (Statistiques › Saison) est 
   - `habit` : la dépense appartient au groupe d'une habitude annuelle détectée (règles ci-dessous).
   - `variable` : tout le reste (hors virements et revenus, ignorés comme aujourd'hui).
 - **Détection des habitudes**, appliquée aux seules dépenses qui ne sont pas `scheduled` :
-  - un groupe (catégorie, ou libellé normalisé sans catégorie) est **régulier** s'il a des dépenses dans au moins 6 des 12 mois calendaires précédant aujourd'hui. Un groupe régulier ne produit **aucune** habitude : sa dépense est couverte par la moyenne journalière et la saisonnalité ;
+  - un groupe (catégorie, ou libellé normalisé sans catégorie) est **régulier** s'il a des dépenses dans au moins 6 des 12 mois calendaires précédant aujourd'hui, en comptant aussi les dépenses rattachées à un paiement programmé (une catégorie à prélèvement mensuel programmé plus deux factures de régularisation par an est régulière). Ces dépenses `scheduled` restent exclues du calcul des occurrences d'une habitude. Un groupe régulier ne produit **aucune** habitude : sa dépense est couverte par la moyenne journalière et la saisonnalité ;
   - une habitude doit avoir une moyenne par occurrence d'au moins **30 €** ;
   - le reste des règles ne change pas : fenêtre de 15 jours, au moins deux années, montant estimé = moyenne des occurrences.
 - **Chaque composante sur sa part** :

@@ -1,7 +1,9 @@
+import '../model/scheduled_payment.dart';
 import '../model/transaction.dart';
 import '../money.dart';
 import 'account_filter.dart';
 import 'month_forecast.dart';
+import 'scheduled_match.dart';
 
 /// Days around which yearly occurrences must fall to count as one habit.
 const _windowDays = 15;
@@ -32,6 +34,7 @@ class AnnualHabit {
     required this.estimate,
     required this.occurrences,
     this.accountId,
+    this.transactionIds = const {},
   });
 
   /// Stable identifier, used to enable or disable the habit.
@@ -48,7 +51,16 @@ class AnnualHabit {
 
   /// Account of the latest occurrence.
   final String? accountId;
+
+  /// Ids of the operations the habit is made of.
+  final Set<String> transactionIds;
 }
+
+/// Months (of the 12 before today's) with spending for a group to be regular.
+const _regularMonths = 6;
+
+/// Minimum mean amount per occurrence of a habit.
+const _minEstimateCents = 3000;
 
 int _dayOfYear(DateTime d) {
   var n = d.day;
@@ -74,26 +86,35 @@ String _normalize(String label) => label
 
 /// Expenses that came back, in the same category (or under the same
 /// normalized label when uncategorized), within 15 days of each other, in at
-/// least two different years. Scheduled payments, transfers, income and
+/// least two different years, averaging at least 30 EUR. A group with
+/// spending in 6 or more of the 12 months before [today]'s is regular and
+/// gives no habit. Operations of [scheduled] payments, transfers, income and
 /// anything after [today] are ignored.
 List<AnnualHabit> detectAnnualHabits(
   List<Transaction> history,
-  DateTime today,
-) {
+  DateTime today, {
+  List<ScheduledPayment> scheduled = const [],
+}) {
   final day = DateTime(today.year, today.month, today.day);
   final groups = <String, List<Transaction>>{};
+  // Months with spending per group, scheduled operations included.
+  final spentMonths = <String, Set<int>>{};
+  final current = today.year * 12 + today.month;
   for (final t in history) {
     if (t.transferId != null || t.amount.cents >= 0) continue;
-    if (t.scheduledPaymentId != null) continue;
     if (DateTime(t.date.year, t.date.month, t.date.day).isAfter(day)) continue;
     final group = t.categoryId != null
         ? 'cat:${t.categoryId}'
         : 'label:${_normalize(t.label)}';
+    final m = t.date.year * 12 + t.date.month;
+    if (m >= current - 12 && m < current) (spentMonths[group] ??= {}).add(m);
+    if (isScheduledOccurrence(t, scheduled)) continue;
     (groups[group] ??= []).add(t);
   }
 
   final habits = <AnnualHabit>[];
   for (final MapEntry(key: group, value: list) in groups.entries) {
+    if ((spentMonths[group]?.length ?? 0) >= _regularMonths) continue;
     list.sort((a, b) => _dayOfYear(a.date).compareTo(_dayOfYear(b.date)));
     var i = 0;
     while (i < list.length) {
@@ -125,6 +146,8 @@ AnnualHabit? _habitOf(String group, List<Transaction> cluster) {
   final (lastMonth, lastDay) = _monthDay(days.reduce((a, b) => a > b ? a : b));
   final latest = cluster.reduce((a, b) => a.date.isAfter(b.date) ? a : b);
   final total = perYear.values.reduce((a, b) => a + b);
+  final estimate = (total / perYear.length).round();
+  if (estimate < _minEstimateCents) return null;
   return AnnualHabit(
     key: '$group@$month',
     label: latest.label,
@@ -134,9 +157,10 @@ AnnualHabit? _habitOf(String group, List<Transaction> cluster) {
       startDay: firstDay,
       endDay: lastMonth == month ? lastDay : _monthLengths[month - 1],
     ),
-    estimate: Money((total / perYear.length).round()),
+    estimate: Money(estimate),
     occurrences: {for (final e in perYear.entries) e.key: Money(e.value)},
     accountId: latest.accountId,
+    transactionIds: {for (final t in cluster) t.id},
   );
 }
 

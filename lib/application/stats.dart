@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/forecast/account_filter.dart';
-import '../domain/forecast/seasonality.dart';
 import '../domain/model/category.dart';
 import '../domain/model/transaction.dart';
 import '../domain/money.dart';
@@ -120,35 +119,42 @@ class Season {
 
   /// Forecast of the current month.
   final Money forecast;
+
+  /// Habits worth showing (at least 50 EUR), largest first.
+  List<AnnualHabitState> get visibleHabits => [
+    for (final h in habits)
+      if (h.habit.estimate.cents >= _visibleHabitCents) h,
+  ];
+
+  /// Habits folded under "N other habits".
+  List<AnnualHabitState> get foldedHabits => [
+    for (final h in habits)
+      if (h.habit.estimate.cents < _visibleHabitCents) h,
+  ];
 }
+
+const _visibleHabitCents = 5000;
 
 final seasonProvider = FutureProvider.family<Season, AccountFilter>((
   ref,
   filter,
 ) async {
   final today = ref.watch(clockProvider).now();
-  final transactionsNow = ref.watch(transactionsProvider);
   // Rebuilds when a habit is switched.
   ref.watch(disabledHabitsProvider);
-  final (forecast, habits, all) = await (
+  final (forecast, habits, coefficients) = await (
     computeMonthForecast(ref, filter),
     computeAnnualHabits(ref),
-    valueOrFirst(
-      transactionsNow,
-      ref.read(transactionRepositoryProvider).watchAll,
-    ),
+    computeSeasonCoefficients(ref),
   ).wait;
   return Season(
-    coefficients: seasonalCoefficients(all),
+    coefficients: coefficients,
     currentMonth: today.month,
     nextMonth: today.month % 12 + 1,
-    // Soonest window first, starting with the current month.
-    habits: [...habits]
-      ..sort(
-        (a, b) => ((a.habit.window.month - today.month) % 12).compareTo(
-          (b.habit.window.month - today.month) % 12,
-        ),
-      ),
+    // Largest estimate first.
+    habits: [
+      ...habits,
+    ]..sort((a, b) => b.habit.estimate.cents.compareTo(a.habit.estimate.cents)),
     forecast: forecast.total,
   );
 });

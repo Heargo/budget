@@ -12,11 +12,18 @@ import '../../theme/palettes.dart';
 import '../../widgets/dark_card.dart';
 
 /// Seasonality of the spending: one bar per month and the yearly habits.
-class SeasonTab extends ConsumerWidget {
+class SeasonTab extends ConsumerStatefulWidget {
   const SeasonTab({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SeasonTab> createState() => _SeasonTabState();
+}
+
+class _SeasonTabState extends ConsumerState<SeasonTab> {
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final filter = ref.watch(accountFilterProvider);
     final season = ref.watch(seasonProvider(filter)).value;
@@ -54,9 +61,34 @@ class SeasonTab extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 10),
-        for (final h in season.habits) ...[
+        for (final h in season.visibleHabits) ...[
           _HabitRow(state: h, accountName: accountNames[h.habit.accountId]),
           const SizedBox(height: 10),
+        ],
+        if (season.foldedHabits.isNotEmpty) ...[
+          if (_expanded)
+            for (final h in season.foldedHabits) ...[
+              _HabitRow(state: h, accountName: accountNames[h.habit.accountId]),
+              const SizedBox(height: 10),
+            ]
+          else
+            InkWell(
+              key: const Key('stats.season.moreHabits'),
+              borderRadius: BorderRadius.circular(22),
+              onTap: () => setState(() => _expanded = true),
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 48),
+                alignment: Alignment.center,
+                child: Text(
+                  l10n.statsSeasonMoreHabits(season.foldedHabits.length),
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: context.palette.ink,
+                  ),
+                ),
+              ),
+            ),
         ],
       ],
     );

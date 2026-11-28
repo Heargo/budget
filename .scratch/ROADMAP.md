@@ -115,7 +115,7 @@ Avec l'historique importé, les fausses habitudes et les doubles comptes faussen
 
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
-|   | 28k | **H01** Habitudes annuelles : détection resserrée, sans double comptage | **Une dépense ne compte qu'une fois dans la prévision.** | L03 |
+| ✓ | 28k | **H01** Habitudes annuelles : détection resserrée, sans double comptage | **Une dépense ne compte qu'une fois dans la prévision.** | L03 |
 |   | 28l | **I01** Plus d'icônes de catégorie, en groupes | Retour d'essai : pas assez d'icônes, catégories importées sans équivalent. | aucun |
 
 ## Phase 9 : open banking (Enable Banking)

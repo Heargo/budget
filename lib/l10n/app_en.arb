@@ -413,6 +413,14 @@
       }
     }
   },
+  "statsSeasonMoreHabits": "{count, plural, one{{count} other habit} other{{count} other habits}}",
+  "@statsSeasonMoreHabits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "statsTabTrend": "Trend",
   "statsTrendTitle": "Last 6 months",
   "statsTrendBudget": "Budget",

@@ -37,6 +37,7 @@ MonthForecast forecastMonth({
   required AccountFilter accountFilter,
   double seasonalCoefficient = 1,
   List<AnnualHabitOccurrence> annualHabits = const [],
+  Set<String>? variableIds,
 }) {
   final day = DateTime(today.year, today.month, today.day);
   final monthStart = DateTime(day.year, day.month);
@@ -55,7 +56,9 @@ MonthForecast forecastMonth({
       spent -= t.amount.cents;
     } else if (!d.isBefore(historyStart) &&
         d.isBefore(monthStart) &&
-        t.scheduledPaymentId == null) {
+        (variableIds != null
+            ? variableIds.contains(t.id)
+            : t.scheduledPaymentId == null)) {
       variableHistory -= t.amount.cents;
     }
   }

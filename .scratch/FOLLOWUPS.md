@@ -33,6 +33,8 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 
 ## Tests manquants
 
+- [ ] **H01** `detectAnnualHabits` tourne deux fois par calcul (dans `classifySpending` et pour les habitudes, `lib/application/forecast.dart`) ; `balanceForecastProvider` mêle `today` et `day` ; le repli `variableIds == null` de `forecastMonth` peut disparaître ; « N autres habitudes » ne se replie plus une fois déplié.
+
 - [ ] **L03** `applyLegacyImport` grossit : extraire l'écriture des paiements (`_importScheduled`). Un paiement dont le compte n'est pas importé est ignoré sans être signalé.
 
 - [ ] **L02** `lib/application/import.dart` : déduplication et création de comptes / catégories en double entre tableur et sauvegarde ; `ImportSession` à deux champs nullables (une `sealed class` serait plus nette) ; `SpreadsheetFormatError('unrecognised file')` pour un fichier non reconnu ; `showImportSpreadsheetSheet` / `settingsImportSpreadsheet` à renommer.

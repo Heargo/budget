@@ -628,6 +628,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String statsSeasonMoreHabits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count autres habitudes',
+      one: '$count autre habitude',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get statsTabTrend => 'Tendance';
 
   @override

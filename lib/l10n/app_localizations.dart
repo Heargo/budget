@@ -1208,6 +1208,12 @@ abstract class AppLocalizations {
   /// **'Compter {habit} dans la prévision'**
   String statsSeasonHabitToggle(String habit);
 
+  /// No description provided for @statsSeasonMoreHabits.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} autre habitude} other{{count} autres habitudes}}'**
+  String statsSeasonMoreHabits(int count);
+
   /// No description provided for @statsTabTrend.
   ///
   /// In fr, this message translates to:
