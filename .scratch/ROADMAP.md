@@ -96,7 +96,7 @@ Retours de l'essai de l'APK, avant la vraie banque. U07 avant B04 : le rapproche
 | ✓ | 28c | **U06** Modifier un compte depuis sa carte | L'appui long ne se découvre pas. | aucun |
 | ✓ | 28d | **U01** Saisie du montant au clavier natif | Remplace le pavé custom. | aucun |
 | ✓ | 28e | **U02** Choisir la date d'une saisie | Saisir après coup. | U01 |
-|   | 28f | **U03** Accueil : choisir le mois affiché | Le bouton date ne fait rien. | aucun |
+| ✓ | 28f | **U03** Accueil : choisir le mois affiché | Le bouton date ne fait rien. | aucun |
 |   | 28g | **U07** Tolérance des dates bancaires au rapprochement | Écarts de 1 à 3 jours selon les banques. | aucun |
 
 ## Phase 8c : sauvegarde de l'ancienne app

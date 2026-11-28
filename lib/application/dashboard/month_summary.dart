@@ -5,12 +5,14 @@ import '../../domain/forecast/account_filter.dart';
 import '../entry.dart';
 import '../forecast.dart';
 import '../providers.dart';
+import 'shown_month.dart';
 
 export '../../domain/dashboard/month_summary.dart';
 
 final monthSummaryProvider = FutureProvider.family<MonthSummary, AccountFilter>(
   (ref, filter) async {
     final today = ref.watch(clockProvider).now();
+    final month = ref.watch(shownMonthProvider);
     // All reads start together: one wait instead of several.
     final transactionsNow = ref.watch(transactionsProvider);
     final scheduledNow = ref.watch(scheduledPaymentsProvider);
@@ -37,6 +39,7 @@ final monthSummaryProvider = FutureProvider.family<MonthSummary, AccountFilter>(
       scheduled: scheduled,
       categories: categories,
       forecast: forecast,
+      month: month,
     );
   },
 );

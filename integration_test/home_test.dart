@@ -1,6 +1,9 @@
 import 'package:budget/application/providers.dart';
+import 'package:budget/data/db/database.dart';
+import 'package:budget/data/demo/history.dart';
 import 'package:budget/domain/clock.dart';
 import 'package:budget/ui/app.dart';
+import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -40,5 +43,39 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('2 042,57 €'), findsOneWidget);
     expect(find.text('310,30 €'), findsNothing);
+  });
+
+  testWidgets('Accueil → mois précédent : le réel d\'octobre, sans prévision', (
+    tester,
+  ) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    await seedDemoWithHistory(db);
+    addTearDown(db.close);
+    addTearDown(() => tester.pumpWidget(const SizedBox()));
+    tester.view.physicalSize = const Size(800, 3200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          clockProvider.overrideWithValue(FixedClock(testNow)),
+        ],
+        child: const BudgetApp(locale: Locale('fr')),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Prévision fin de mois'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('home.month')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('home.monthPicker.2026-10')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Octobre 2026'), findsOneWidget);
+    expect(find.text('Dépensé en octobre'), findsOneWidget);
+    expect(find.text('960,00 €'), findsWidgets);
+    expect(find.text('Dépenses 2026-10 #3'), findsOneWidget);
+    expect(find.text('Prévision fin de mois'), findsNothing);
   });
 }

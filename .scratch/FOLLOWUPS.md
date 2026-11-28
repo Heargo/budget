@@ -33,6 +33,8 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 
 ## Tests manquants
 
+- [ ] **U03** Mois passé : `MonthSummary` garde `forecast` / `remaining` / `perDay` factices à côté de `hasForecast: false` (`lib/domain/dashboard/month_summary.dart`) ; un type optionnel serait plus juste. `selectableMonthsProvider` inclut toujours le mois en cours : à documenter. La feuille de mois ne se met pas à jour pendant qu'elle est ouverte.
+
 - [ ] **U02** Non testés : l'édition de la date d'un virement (les deux jambes) et la date initiale du sélecteur. Noms trompeurs `today` / `todayDate` dans `_TopContent` et `late DateTime _date` isolé (`add_screen.dart`).
 
 - [ ] **U01** Le texte du champ montant n'est posé qu'une fois (`didChangeDependencies`, `_shown`) : un changement de langue en cours d'édition garde l'ancien format. `Key('add.save')` n'est utilisée par aucun test. Les tests de montant doivent utiliser les espaces de `intl` (U+202F, U+00A0), pas des espaces ASCII.
