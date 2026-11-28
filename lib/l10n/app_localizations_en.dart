@@ -1055,4 +1055,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importAdjustOpening => 'Adjust the opening balance';
+
+  @override
+  String get importIncludeDisabled => 'Import disabled payments';
 }

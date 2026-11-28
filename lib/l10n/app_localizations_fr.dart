@@ -1047,4 +1047,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get importAdjustOpening => 'Ajuster le solde d\'ouverture';
+
+  @override
+  String get importIncludeDisabled => 'Importer les paiements désactivés';
 }

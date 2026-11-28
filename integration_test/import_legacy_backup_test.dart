@@ -13,7 +13,9 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('Réglages → Importer depuis une autre app → sample.mmbackup → '
-      'Importer → Comptes montre le livret à 150,00 €', (tester) async {
+      'Importer → Comptes montre le livret à 150,00 € et le loyer programmé', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(800, 3200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -41,6 +43,10 @@ void main() {
     await tester.tap(find.byKey(const Key('settings.data.import')));
     await tester.pumpAndSettle();
     expect(find.text('sample.mmbackup'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('import.account.Principal')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('import.choice.acc-current')));
+    await tester.pumpAndSettle();
     expect(find.text('Importer 7 opérations'), findsOneWidget);
     await tester.tap(find.text('Importer 7 opérations'));
     await tester.pumpAndSettle();

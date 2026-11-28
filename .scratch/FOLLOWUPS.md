@@ -33,6 +33,8 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 
 ## Tests manquants
 
+- [ ] **L03** `applyLegacyImport` grossit : extraire l'écriture des paiements (`_importScheduled`). Un paiement dont le compte n'est pas importé est ignoré sans être signalé.
+
 - [ ] **L02** `lib/application/import.dart` : déduplication et création de comptes / catégories en double entre tableur et sauvegarde ; `ImportSession` à deux champs nullables (une `sealed class` serait plus nette) ; `SpreadsheetFormatError('unrecognised file')` pour un fichier non reconnu ; `showImportSpreadsheetSheet` / `settingsImportSpreadsheet` à renommer.
 
 - [ ] **L01** `lib/domain/import/import_format.dart` importe `package:archive` (comme `spreadsheet_parser.dart`) : l'officialiser dans `docs/dev/rules.md` ou déplacer le zip vers `lib/data/`. Le rattrapage d'offsets absolus (`_missingPrefix`) n'est plus testé. Branches d'erreur du lecteur non testées (devise de virement, lien manquant, période inconnue) ; une colonne mal formée lève une erreur non typée. `_read` (~170 lignes) à découper par table.

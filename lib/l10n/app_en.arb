@@ -609,5 +609,6 @@
   "@importAlreadyImported": {"placeholders": {"count": {"type": "int"}}},
   "importBalanceGap": "Old app: {legacy} · here after the import: {after}",
   "@importBalanceGap": {"placeholders": {"legacy": {"type": "String"}, "after": {"type": "String"}}},
-  "importAdjustOpening": "Adjust the opening balance"
+  "importAdjustOpening": "Adjust the opening balance",
+  "importIncludeDisabled": "Import disabled payments"
 }

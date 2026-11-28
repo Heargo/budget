@@ -59,6 +59,7 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
   final Map<String, String?> _categories = {};
   bool _skipEntered = true;
   bool _adjustOpening = false;
+  bool _includeDisabled = false;
   bool _rejectedOpen = false;
   bool _busy = false;
 
@@ -86,6 +87,7 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
           accounts: _accounts,
           categories: _categories,
           adjustOpeningBalance: _adjustOpening,
+          includeDisabledScheduled: _includeDisabled,
         ),
       );
     } else {
@@ -298,9 +300,29 @@ class _ImportSheetState extends ConsumerState<_ImportSheet> {
                   KeyedSubtree(
                     key: const Key('import.scheduled'),
                     child: Text(
-                      l10n.importScheduled(legacy.scheduled),
+                      l10n.importScheduled(
+                        legacy.scheduledCount(
+                          includeDisabled: _includeDisabled,
+                        ),
+                      ),
                       style: TextStyle(fontSize: 13, color: p.textSecondary),
                     ),
+                  ),
+                if (legacy.hasDisabledScheduled)
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l10n.importIncludeDisabled,
+                          style: TextStyle(fontSize: 14, color: p.ink),
+                        ),
+                      ),
+                      Switch(
+                        key: const Key('import.includeDisabled'),
+                        value: _includeDisabled,
+                        onChanged: (v) => setState(() => _includeDisabled = v),
+                      ),
+                    ],
                   ),
                 if (legacy.uncategorized > 0)
                   KeyedSubtree(

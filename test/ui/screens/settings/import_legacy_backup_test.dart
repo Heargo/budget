@@ -77,7 +77,7 @@ void main() {
       _in('import.period', 'Du 15 oct. 2026 au 20 nov. 2026'),
       findsOneWidget,
     );
-    expect(_in('import.scheduled', '2 paiements réguliers'), findsOneWidget);
+    expect(_in('import.scheduled', '1 paiement régulier'), findsOneWidget);
     expect(
       _in('import.uncategorized', '1 opération sans catégorie'),
       findsOneWidget,

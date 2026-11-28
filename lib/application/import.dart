@@ -7,10 +7,12 @@ import '../domain/import/spreadsheet_parser.dart';
 import '../domain/model/account.dart';
 import '../domain/model/category.dart';
 import '../domain/model/color_ref.dart';
+import '../domain/model/scheduled_payment.dart';
 import '../domain/model/transaction.dart';
 import '../domain/model/transaction_source.dart';
 import '../domain/money.dart';
 import '../domain/reconciliation/reconciliation.dart';
+import '../domain/recurrence/recurrence.dart';
 import 'categories.dart' show useCaseRefProvider;
 import 'providers.dart';
 
@@ -354,6 +356,13 @@ class LegacyImportPreview {
   int get incomes => backup.entries.where((e) => e.amount >= 0).length;
   int get transfers => backup.transfers.length;
   int get scheduled => backup.scheduled.length;
+
+  /// Whether the backup has disabled payments (not imported by default).
+  bool get hasDisabledScheduled => backup.scheduled.any((s) => !s.enabled);
+
+  /// Payments that [applyLegacyImport] writes: the enabled ones, or all.
+  int scheduledCount({bool includeDisabled = false}) =>
+      backup.scheduled.where((s) => includeDisabled || s.enabled).length;
   int get uncategorized =>
       backup.entries.where((e) => e.categoryUid == null).length;
   int get rejected => backup.errors.length;
@@ -479,12 +488,22 @@ class LegacyImportChoices {
     this.accounts = const {},
     this.categories = const {},
     this.adjustOpeningBalance = false,
+    this.includeDisabledScheduled = false,
   });
 
   final Map<String, String?> accounts;
   final Map<String, String?> categories;
   final bool adjustOpeningBalance;
+  final bool includeDisabledScheduled;
 }
+
+Interval _legacyInterval(LegacyPeriod period) => switch (period) {
+  LegacyPeriod.day => const Interval(1, IntervalUnit.day),
+  LegacyPeriod.week => const Interval(1, IntervalUnit.week),
+  LegacyPeriod.month => const Interval(1, IntervalUnit.month),
+  LegacyPeriod.quarter => const Interval(3, IntervalUnit.month),
+  LegacyPeriod.year => const Interval(12, IntervalUnit.month),
+};
 
 /// Proposes matches and counts the operations already known. Writes nothing.
 Future<LegacyImportPreview> previewLegacyImport(
@@ -658,6 +677,41 @@ Future<ImportResult> applyLegacyImport(
         );
       }
       imported++;
+    }
+
+    final scheduledRepository = ref.read(scheduledPaymentRepositoryProvider);
+    final knownPayments = {
+      for (final p in await scheduledRepository.getAll()) p.id,
+    };
+    final now = ref.read(clockProvider).now();
+    final today = DateTime(now.year, now.month, now.day);
+    for (final s in backup.scheduled) {
+      final id = s.id;
+      if (!s.enabled && !choices.includeDisabledScheduled) continue;
+      if (knownPayments.contains(id)) continue;
+      final accountId = accountIds[s.accountUid];
+      if (accountId == null) continue;
+      final categoryUid = s.categoryUid;
+      await scheduledRepository.upsert(
+        ScheduledPayment(
+          id: id,
+          accountId: accountId,
+          amount: Money(s.amount),
+          categoryId: categoryUid == null ? null : categoryIds[categoryUid],
+          label: s.label,
+          kind: s.amount < 0
+              ? ScheduledPaymentKind.bill
+              : ScheduledPaymentKind.income,
+          recurrence: Recurrence(
+            start: s.start,
+            interval: _legacyInterval(s.period),
+            end: s.end == null
+                ? const RecurrenceEnd.never()
+                : RecurrenceEnd.until(s.end!),
+          ),
+          materializedThrough: today,
+        ),
+      );
     }
 
     for (final MapEntry(key: legacy, value: id) in adjusted.entries) {

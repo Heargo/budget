@@ -107,7 +107,7 @@ L'historique complet et les vrais soldes, que l'export tableur ne donne pas.
 | - | - | --- | --- | --- |
 | ✓ | 28h | **L01** Lecture de la sauvegarde de l'ancienne app | Format rétro-ingénié, fixture synthétique. | aucun |
 | ✓ | 28i | **L02** Importer la sauvegarde de l'ancienne app | **Historique complet et soldes justes.** | L01 |
-|   | 28j | **L03** Paiements réguliers de l'ancienne app | Prévisions dès l'import. | L02, A02 |
+| ✓ | 28j | **L03** Paiements réguliers de l'ancienne app | Prévisions dès l'import. | L02, A02 |
 
 ## Phase 9 : open banking (Enable Banking)
 

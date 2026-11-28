@@ -1813,6 +1813,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ajuster le solde d\'ouverture'**
   String get importAdjustOpening;
+
+  /// No description provided for @importIncludeDisabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer les paiements désactivés'**
+  String get importIncludeDisabled;
 }
 
 class _AppLocalizationsDelegate
