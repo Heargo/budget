@@ -16,7 +16,8 @@ Retours d'usage, une fois l'historique importé :
 5. Il manque une liste des paiements programmés qu'on peut modifier, activer, désactiver, etc.
 6. Cliquer sur la date doit proposer un choix par jour, semaine, mois ou année.
 7. Il faut pouvoir configurer le compte sélectionné par défaut.
-8. Il faut pouvoir définir un budget mensuel par compte, avec un écran qui vérifie que la somme des budgets des catégories respecte ce budget.
+8. Incohérences entre l'app et la maquette : icône des réglages, affichage des palettes.
+9. Il faut pouvoir définir un budget mensuel par compte, avec un écran qui vérifie que la somme des budgets des catégories respecte ce budget.
 
 ## Constat (code actuel)
 
@@ -107,6 +108,16 @@ Retours d'usage, une fois l'historique importé :
   - liste des catégories de dépense avec leur budget, modifiable, triées par budget décroissant ; ligne « N catégories sans budget » ;
   - les catégories sont communes à tous les comptes : la comparaison se fait toujours contre la somme des budgets des comptes. Avec un seul compte budgété, c'est son budget.
 - La vérification **avertit, elle ne bloque pas** : on peut enregistrer un dépassement. L'écran Catégories des statistiques garde l'écart par catégorie.
+
+### Conformité à la maquette : en-têtes et palettes (G10)
+
+Écarts constatés entre l'app et `docs/product/maquette/index.html`. La maquette fait foi.
+
+- **Icône des réglages** : l'app affiche un engrenage (`Icons.settings_rounded`) sur l'accueil ; la maquette, des curseurs (`Icons.tune_rounded`) sur fond `a3`. Même bouton partout où la maquette le place : accueil et en-tête des Statistiques.
+- **Bouton synchro de l'accueil** : présent mais sans action. Il ouvre l'onglet Synchro (`mainTabProvider`), comme dans la maquette.
+- **En-tête des Statistiques** : la maquette a une bande noire avec retour (vers l'accueil), le contexte « <compte filtré> · <période> » et le bouton réglages, puis une feuille claire arrondie avec la poignée et le titre. L'app n'a que le titre.
+- **Palettes (Réglages)** : la maquette montre une grille de 2 × 2 cartes blanches, chacune avec 4 pastilles (`a1`, `a2`, `a3`, `accent`) et le nom ; la palette choisie a une bordure encre de 2 px. L'app montre un rond `a1` avec un point `accent` et le nom dessous : on ne voit pas la palette.
+- Un bouton commun (`RoundIconButton`, 48 dp, tooltip) remplace les ronds recopiés écran par écran (`_RoundButton`, `_RoundBack`).
 
 ## Hors périmètre
 
