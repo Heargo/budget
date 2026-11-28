@@ -2,7 +2,7 @@
 
 Status: proposed (2026-11-27)
 
-Tickets répartis en 15 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai), `legacy-backup/` (L, sauvegarde de l'ancienne app), `habits/` (H, habitudes sans double comptage). `S02` = `.scratch/entry/issues/02-*.md`.
+Tickets répartis en 16 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai), `legacy-backup/` (L, sauvegarde de l'ancienne app), `habits/` (H, habitudes sans double comptage), `icons/` (I, icônes de catégorie). `S02` = `.scratch/entry/issues/02-*.md`.
 
 L'ordre suit les lignes `Blocked by:`, et à l'intérieur :
 
@@ -116,6 +116,7 @@ Avec l'historique importé, les fausses habitudes et les doubles comptes faussen
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
 |   | 28k | **H01** Habitudes annuelles : détection resserrée, sans double comptage | **Une dépense ne compte qu'une fois dans la prévision.** | L03 |
+|   | 28l | **I01** Plus d'icônes de catégorie, en groupes | Retour d'essai : pas assez d'icônes, catégories importées sans équivalent. | aucun |
 
 ## Phase 9 : open banking (Enable Banking)
 
