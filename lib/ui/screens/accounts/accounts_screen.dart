@@ -6,6 +6,7 @@ import '../../../application/entry.dart';
 import '../../../application/navigation.dart';
 import '../../../domain/model/account.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/dark_card.dart';
 import '../../widgets/dashed_border_painter.dart';
@@ -31,7 +32,7 @@ class AccountsScreen extends ConsumerWidget {
       bottom: false,
       // Not a lazy ListView: every row of the page exists in the tree.
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 112),
+        padding: EdgeInsets.fromLTRB(20, 12, 20, navBarClearance(context)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

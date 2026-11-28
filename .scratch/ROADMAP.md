@@ -92,7 +92,7 @@ Retours de l'essai de l'APK, avant la vraie banque. U07 avant B04 : le rapproche
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
 | ✓ | 28a | **U05** Retour depuis l'onglet Comptes | Bug : le bouton ne fait rien. | aucun |
-|   | 28b | **U04** Marge de fin de page sous la barre de navigation | Bug : fin des listes masquée sur Android. | aucun |
+| ✓ | 28b | **U04** Marge de fin de page sous la barre de navigation | Bug : fin des listes masquée sur Android. | aucun |
 |   | 28c | **U06** Modifier un compte depuis sa carte | L'appui long ne se découvre pas. | aucun |
 |   | 28d | **U01** Saisie du montant au clavier natif | Remplace le pavé custom. | aucun |
 |   | 28e | **U02** Choisir la date d'une saisie | Saisir après coup. | U01 |

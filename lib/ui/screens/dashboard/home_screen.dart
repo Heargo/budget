@@ -9,6 +9,7 @@ import '../../../application/navigation.dart';
 import '../../../application/providers.dart';
 import '../../../domain/forecast/account_filter.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shell.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/section_header.dart';
 import 'month_card.dart';
@@ -44,7 +45,7 @@ class HomeScreen extends ConsumerWidget {
       child: SafeArea(
         bottom: false,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 112),
+          padding: EdgeInsets.fromLTRB(20, 12, 20, navBarClearance(context)),
           children: [
             Row(
               children: [

@@ -33,6 +33,8 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 
 ## Tests manquants
 
+- [ ] **U04** `navBarClearance` (`lib/ui/shell.dart`) répète 68 et 16, la hauteur et la marge de `_NavBar` : en faire des constantes partagées. Le test `bottom_inset_screens_test.dart` ne mesure que les `Text` du premier `Scrollable`.
+
 - [ ] **U05** Pas de test du retour système depuis l'onglet Synchro (même code que Comptes et Statistiques).
 
 - [ ] **P02** Pas de test unitaire du cas `categoryId == null` de `upcomingHabitOccurrences` (habitude groupée par libellé).
