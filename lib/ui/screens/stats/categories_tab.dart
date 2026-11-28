@@ -4,18 +4,34 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../application/dashboard/account_filter.dart';
 import '../../../application/stats.dart';
+import '../../../domain/stats/category_breakdown.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/dark_card.dart';
 
 /// The month's spending by category: donut, legend and one row per category.
-class CategoriesTab extends ConsumerWidget {
+class CategoriesTab extends ConsumerStatefulWidget {
   const CategoriesTab({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<CategoriesTab> createState() => _CategoriesTabState();
+}
+
+class _CategoriesTabState extends ConsumerState<CategoriesTab> {
+  /// Index of the slice being touched; its tooltip replaces the total.
+  final _touched = ValueNotifier<int?>(null);
+
+  @override
+  void dispose() {
+    _touched.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
     final filter = ref.watch(accountFilterProvider);
     final items = ref.watch(categoryBreakdownProvider(filter)).value;
     if (items == null) return const SizedBox.shrink();
@@ -39,21 +55,83 @@ class CategoriesTab extends ConsumerWidget {
               SizedBox(
                 key: const Key('stats.categories.donut'),
                 height: 180,
-                child: PieChart(
-                  PieChartData(
-                    sectionsSpace: 2,
-                    centerSpaceRadius: 54,
-                    pieTouchData: PieTouchData(enabled: false),
-                    sections: [
-                      for (final c in items)
-                        PieChartSectionData(
-                          value: c.spent.cents.toDouble(),
-                          color: p.resolve(c.category.colorRef),
-                          radius: 30,
-                          showTitle: false,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    PieChart(
+                      PieChartData(
+                        sectionsSpace: 2,
+                        centerSpaceRadius: 54,
+                        pieTouchData: PieTouchData(
+                          enabled: true,
+                          touchCallback: (event, response) {
+                            final index =
+                                response?.touchedSection?.touchedSectionIndex;
+                            final next = event.isInterestedForInteractions
+                                ? index
+                                : null;
+                            if (next != null && next < 0) return;
+                            if (next != _touched.value) _touched.value = next;
+                          },
                         ),
-                    ],
-                  ),
+                        sections: [
+                          for (final c in items)
+                            PieChartSectionData(
+                              value: c.spent.cents.toDouble(),
+                              color: p.resolve(c.category.colorRef),
+                              radius: 30,
+                              showTitle: false,
+                            ),
+                        ],
+                      ),
+                    ),
+                    ValueListenableBuilder<int?>(
+                      valueListenable: _touched,
+                      builder: (context, index, _) {
+                        final c = index == null || index >= items.length
+                            ? null
+                            : items[index];
+                        return ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 96),
+                          child: c == null
+                              ? Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      categoriesTotal(items)
+                                          .formatRounded(locale),
+                                      key: const Key('stats.categories.total'),
+                                      style: const TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    Text(
+                                      l10n.statsCategoriesSpent,
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        color: p.card.withValues(alpha: 0.7),
+                                      ),
+                                    ),
+                                  ],
+                                )
+                              : Text(
+                                  key: const Key('stats.categories.touched'),
+                                  l10n.statsCategoriesTooltip(
+                                    c.category.name,
+                                    c.spent.format(locale),
+                                    '${c.share}',
+                                  ),
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                        );
+                      },
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 16),

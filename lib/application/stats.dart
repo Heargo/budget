@@ -22,6 +22,7 @@ class Evolution {
     required this.today,
     required this.spent,
     required this.forecast,
+    required this.budget,
     required this.series,
     required this.vsAverage,
     required this.vsLastYear,
@@ -31,6 +32,9 @@ class Evolution {
   final DateTime today;
   final Money spent;
   final Money forecast;
+
+  /// Sum of the monthly budgets of the expense categories.
+  final Money budget;
   final CumulativeSeries series;
   final int? vsAverage;
   final int? vsLastYear;
@@ -44,12 +48,14 @@ final evolutionProvider = FutureProvider.family<Evolution, AccountFilter>((
   final now = ref.watch(clockProvider).now();
   final today = DateTime(now.year, now.month, now.day);
   final transactionsNow = ref.watch(transactionsProvider);
-  final (forecast, all) = await (
+  final categoriesNow = ref.watch(categoriesProvider);
+  final (forecast, all, categories) = await (
     ref.watch(monthForecastProvider(filter).future),
     valueOrFirst(
       transactionsNow,
       ref.read(transactionRepositoryProvider).watchAll,
     ),
+    valueOrFirst(categoriesNow, ref.read(categoryRepositoryProvider).watchAll),
   ).wait;
   final transactions = <Transaction>[
     for (final t in all)
@@ -59,6 +65,7 @@ final evolutionProvider = FutureProvider.family<Evolution, AccountFilter>((
     today: today,
     spent: forecast.spent,
     forecast: forecast.total,
+    budget: _expenseBudget(categories),
     series: cumulativeSeries(
       transactions,
       DateTime(today.year, today.month),
@@ -203,10 +210,12 @@ final trendProvider = FutureProvider.family<Trend, AccountFilter>((
       today,
       forecast: forecast.total,
     ),
-    budget: Money(
-      categories
-          .where((c) => c.type == CategoryType.expense && !c.archived)
-          .fold(0, (sum, c) => sum + (c.monthlyBudget?.cents ?? 0)),
-    ),
+    budget: _expenseBudget(categories),
   );
 });
+
+Money _expenseBudget(List<Category> categories) => Money(
+  categories
+      .where((c) => c.type == CategoryType.expense && !c.archived)
+      .fold(0, (sum, c) => sum + (c.monthlyBudget?.cents ?? 0)),
+);

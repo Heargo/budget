@@ -106,7 +106,7 @@ class _Bars extends StatelessWidget {
         ),
         if (trend.budget.cents > 0)
           Positioned(
-            right: 0,
+            left: 0,
             bottom: 28 + h(trend.budget.cents),
             child: Text(
               '${l10n.statsTrendBudget} ${trend.budget.format(locale, dropZeroCents: true)}',
@@ -122,6 +122,16 @@ class _Bars extends StatelessWidget {
                   key: Key('stats.trend.bar.${key(m.month)}'),
                   mainAxisSize: MainAxisSize.min,
                   children: [
+                    Text(
+                      m.projected.cents > 0
+                          ? '${m.actual.formatRounded(locale)}\n'
+                                '${l10n.statsTrendProjected(m.projected.formatRounded(locale))}'
+                          : m.actual.formatRounded(locale),
+                      key: Key('stats.trend.bar.${key(m.month)}.value'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 10),
+                    ),
+                    const SizedBox(height: 2),
                     if (m.projected.cents > 0)
                       Container(
                         height: h(m.projected.cents),
