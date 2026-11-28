@@ -123,6 +123,7 @@ abstract final class BackupCodec {
         ('recurrence', _Type.recurrence),
         ('toAccountId', _Type.stringOrNull),
         ('materializedThrough', _Type.dayOrNull),
+        ('active', _Type.booleanOrNull),
       ]),
       annualHabits: _list(root, 'annualHabits', [
         ('key', _Type.string),
@@ -272,6 +273,7 @@ enum _Type {
   integer,
   integerOrNull,
   boolean,
+  booleanOrNull,
   day,
   dayOrNull,
   stringsOrNull,
@@ -290,6 +292,8 @@ enum _Type {
         return v == null || v is int;
       case boolean:
         return v is bool;
+      case booleanOrNull:
+        return v == null || v is bool;
       case day:
         return v is String && _isDay(v);
       case dayOrNull:

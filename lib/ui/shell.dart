@@ -12,6 +12,7 @@ import 'screens/accounts/accounts_screen.dart';
 import 'screens/add/add_screen.dart';
 import 'screens/dashboard/home_screen.dart';
 import 'screens/operations/operations_screen.dart';
+import 'screens/scheduled/scheduled_screen.dart';
 import 'screens/settings/settings_screen.dart';
 import 'screens/stats/stats_screen.dart';
 import 'screens/sync/sync_screen.dart';
@@ -58,7 +59,11 @@ class _ShellState extends ConsumerState<Shell> {
         ),
       ),
       MainTab.stats => const StatsScreen(),
-      MainTab.accounts => const AccountsScreen(),
+      MainTab.accounts => AccountsScreen(
+        onOpenScheduled: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const ScheduledScreen()),
+        ),
+      ),
       MainTab.sync => const SyncScreen(),
     };
     return PopScope(

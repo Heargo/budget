@@ -3567,6 +3567,19 @@ class $ScheduledPaymentsTable extends ScheduledPayments
         type: DriftSqlType.dateTime,
         requiredDuringInsert: false,
       );
+  static const VerificationMeta _activeMeta = const VerificationMeta('active');
+  @override
+  late final GeneratedColumn<bool> active = GeneratedColumn<bool>(
+    'active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("active" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
   static const VerificationMeta _anchorDateMeta = const VerificationMeta(
     'anchorDate',
   );
@@ -3594,6 +3607,7 @@ class $ScheduledPaymentsTable extends ScheduledPayments
     endCount,
     toAccountId,
     materializedThrough,
+    active,
     anchorDate,
   ];
   @override
@@ -3716,6 +3730,12 @@ class $ScheduledPaymentsTable extends ScheduledPayments
         ),
       );
     }
+    if (data.containsKey('active')) {
+      context.handle(
+        _activeMeta,
+        active.isAcceptableOrUnknown(data['active']!, _activeMeta),
+      );
+    }
     if (data.containsKey('anchor_date')) {
       context.handle(
         _anchorDateMeta,
@@ -3787,6 +3807,10 @@ class $ScheduledPaymentsTable extends ScheduledPayments
         DriftSqlType.dateTime,
         data['${effectivePrefix}materialized_through'],
       ),
+      active: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}active'],
+      )!,
       anchorDate: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}anchor_date'],
@@ -3819,6 +3843,9 @@ class ScheduledPaymentRow extends DataClass
   /// Last occurrence already turned into a transaction.
   final DateTime? materializedThrough;
 
+  /// False while the payment is paused.
+  final bool active;
+
   /// Recurrence anchor when [startDate] holds the first due date instead.
   final DateTime? anchorDate;
   const ScheduledPaymentRow({
@@ -3836,6 +3863,7 @@ class ScheduledPaymentRow extends DataClass
     this.endCount,
     this.toAccountId,
     this.materializedThrough,
+    required this.active,
     this.anchorDate,
   });
   @override
@@ -3865,6 +3893,7 @@ class ScheduledPaymentRow extends DataClass
     if (!nullToAbsent || materializedThrough != null) {
       map['materialized_through'] = Variable<DateTime>(materializedThrough);
     }
+    map['active'] = Variable<bool>(active);
     if (!nullToAbsent || anchorDate != null) {
       map['anchor_date'] = Variable<DateTime>(anchorDate);
     }
@@ -3897,6 +3926,7 @@ class ScheduledPaymentRow extends DataClass
       materializedThrough: materializedThrough == null && nullToAbsent
           ? const Value.absent()
           : Value(materializedThrough),
+      active: Value(active),
       anchorDate: anchorDate == null && nullToAbsent
           ? const Value.absent()
           : Value(anchorDate),
@@ -3925,6 +3955,7 @@ class ScheduledPaymentRow extends DataClass
       materializedThrough: serializer.fromJson<DateTime?>(
         json['materializedThrough'],
       ),
+      active: serializer.fromJson<bool>(json['active']),
       anchorDate: serializer.fromJson<DateTime?>(json['anchorDate']),
     );
   }
@@ -3946,6 +3977,7 @@ class ScheduledPaymentRow extends DataClass
       'endCount': serializer.toJson<int?>(endCount),
       'toAccountId': serializer.toJson<String?>(toAccountId),
       'materializedThrough': serializer.toJson<DateTime?>(materializedThrough),
+      'active': serializer.toJson<bool>(active),
       'anchorDate': serializer.toJson<DateTime?>(anchorDate),
     };
   }
@@ -3965,6 +3997,7 @@ class ScheduledPaymentRow extends DataClass
     Value<int?> endCount = const Value.absent(),
     Value<String?> toAccountId = const Value.absent(),
     Value<DateTime?> materializedThrough = const Value.absent(),
+    bool? active,
     Value<DateTime?> anchorDate = const Value.absent(),
   }) => ScheduledPaymentRow(
     id: id ?? this.id,
@@ -3983,6 +4016,7 @@ class ScheduledPaymentRow extends DataClass
     materializedThrough: materializedThrough.present
         ? materializedThrough.value
         : this.materializedThrough,
+    active: active ?? this.active,
     anchorDate: anchorDate.present ? anchorDate.value : this.anchorDate,
   );
   ScheduledPaymentRow copyWithCompanion(ScheduledPaymentsCompanion data) {
@@ -4009,6 +4043,7 @@ class ScheduledPaymentRow extends DataClass
       materializedThrough: data.materializedThrough.present
           ? data.materializedThrough.value
           : this.materializedThrough,
+      active: data.active.present ? data.active.value : this.active,
       anchorDate: data.anchorDate.present
           ? data.anchorDate.value
           : this.anchorDate,
@@ -4032,6 +4067,7 @@ class ScheduledPaymentRow extends DataClass
           ..write('endCount: $endCount, ')
           ..write('toAccountId: $toAccountId, ')
           ..write('materializedThrough: $materializedThrough, ')
+          ..write('active: $active, ')
           ..write('anchorDate: $anchorDate')
           ..write(')'))
         .toString();
@@ -4053,6 +4089,7 @@ class ScheduledPaymentRow extends DataClass
     endCount,
     toAccountId,
     materializedThrough,
+    active,
     anchorDate,
   );
   @override
@@ -4073,6 +4110,7 @@ class ScheduledPaymentRow extends DataClass
           other.endCount == this.endCount &&
           other.toAccountId == this.toAccountId &&
           other.materializedThrough == this.materializedThrough &&
+          other.active == this.active &&
           other.anchorDate == this.anchorDate);
 }
 
@@ -4091,6 +4129,7 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
   final Value<int?> endCount;
   final Value<String?> toAccountId;
   final Value<DateTime?> materializedThrough;
+  final Value<bool> active;
   final Value<DateTime?> anchorDate;
   final Value<int> rowid;
   const ScheduledPaymentsCompanion({
@@ -4108,6 +4147,7 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
     this.endCount = const Value.absent(),
     this.toAccountId = const Value.absent(),
     this.materializedThrough = const Value.absent(),
+    this.active = const Value.absent(),
     this.anchorDate = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -4126,6 +4166,7 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
     this.endCount = const Value.absent(),
     this.toAccountId = const Value.absent(),
     this.materializedThrough = const Value.absent(),
+    this.active = const Value.absent(),
     this.anchorDate = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -4152,6 +4193,7 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
     Expression<int>? endCount,
     Expression<String>? toAccountId,
     Expression<DateTime>? materializedThrough,
+    Expression<bool>? active,
     Expression<DateTime>? anchorDate,
     Expression<int>? rowid,
   }) {
@@ -4171,6 +4213,7 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
       if (toAccountId != null) 'to_account_id': toAccountId,
       if (materializedThrough != null)
         'materialized_through': materializedThrough,
+      if (active != null) 'active': active,
       if (anchorDate != null) 'anchor_date': anchorDate,
       if (rowid != null) 'rowid': rowid,
     });
@@ -4191,6 +4234,7 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
     Value<int?>? endCount,
     Value<String?>? toAccountId,
     Value<DateTime?>? materializedThrough,
+    Value<bool>? active,
     Value<DateTime?>? anchorDate,
     Value<int>? rowid,
   }) {
@@ -4209,6 +4253,7 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
       endCount: endCount ?? this.endCount,
       toAccountId: toAccountId ?? this.toAccountId,
       materializedThrough: materializedThrough ?? this.materializedThrough,
+      active: active ?? this.active,
       anchorDate: anchorDate ?? this.anchorDate,
       rowid: rowid ?? this.rowid,
     );
@@ -4261,6 +4306,9 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
         materializedThrough.value,
       );
     }
+    if (active.present) {
+      map['active'] = Variable<bool>(active.value);
+    }
     if (anchorDate.present) {
       map['anchor_date'] = Variable<DateTime>(anchorDate.value);
     }
@@ -4287,6 +4335,7 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
           ..write('endCount: $endCount, ')
           ..write('toAccountId: $toAccountId, ')
           ..write('materializedThrough: $materializedThrough, ')
+          ..write('active: $active, ')
           ..write('anchorDate: $anchorDate, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -6931,6 +6980,7 @@ typedef $$ScheduledPaymentsTableCreateCompanionBuilder =
       Value<int?> endCount,
       Value<String?> toAccountId,
       Value<DateTime?> materializedThrough,
+      Value<bool> active,
       Value<DateTime?> anchorDate,
       Value<int> rowid,
     });
@@ -6950,6 +7000,7 @@ typedef $$ScheduledPaymentsTableUpdateCompanionBuilder =
       Value<int?> endCount,
       Value<String?> toAccountId,
       Value<DateTime?> materializedThrough,
+      Value<bool> active,
       Value<DateTime?> anchorDate,
       Value<int> rowid,
     });
@@ -7059,6 +7110,11 @@ class $$ScheduledPaymentsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<bool> get active => $composableBuilder(
+    column: $table.active,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<DateTime> get anchorDate => $composableBuilder(
     column: $table.anchorDate,
     builder: (column) => ColumnFilters(column),
@@ -7162,6 +7218,11 @@ class $$ScheduledPaymentsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get active => $composableBuilder(
+    column: $table.active,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get anchorDate => $composableBuilder(
     column: $table.anchorDate,
     builder: (column) => ColumnOrderings(column),
@@ -7247,6 +7308,9 @@ class $$ScheduledPaymentsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<bool> get active =>
+      $composableBuilder(column: $table.active, builder: (column) => column);
+
   GeneratedColumn<DateTime> get anchorDate => $composableBuilder(
     column: $table.anchorDate,
     builder: (column) => column,
@@ -7323,6 +7387,7 @@ class $$ScheduledPaymentsTableTableManager
                 Value<int?> endCount = const Value.absent(),
                 Value<String?> toAccountId = const Value.absent(),
                 Value<DateTime?> materializedThrough = const Value.absent(),
+                Value<bool> active = const Value.absent(),
                 Value<DateTime?> anchorDate = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ScheduledPaymentsCompanion(
@@ -7340,6 +7405,7 @@ class $$ScheduledPaymentsTableTableManager
                 endCount: endCount,
                 toAccountId: toAccountId,
                 materializedThrough: materializedThrough,
+                active: active,
                 anchorDate: anchorDate,
                 rowid: rowid,
               ),
@@ -7359,6 +7425,7 @@ class $$ScheduledPaymentsTableTableManager
                 Value<int?> endCount = const Value.absent(),
                 Value<String?> toAccountId = const Value.absent(),
                 Value<DateTime?> materializedThrough = const Value.absent(),
+                Value<bool> active = const Value.absent(),
                 Value<DateTime?> anchorDate = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ScheduledPaymentsCompanion.insert(
@@ -7376,6 +7443,7 @@ class $$ScheduledPaymentsTableTableManager
                 endCount: endCount,
                 toAccountId: toAccountId,
                 materializedThrough: materializedThrough,
+                active: active,
                 anchorDate: anchorDate,
                 rowid: rowid,
               ),

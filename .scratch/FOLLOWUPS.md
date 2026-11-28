@@ -94,3 +94,6 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - [ ] **R02** Le test du refus de changement de type vérifie la SnackBar mais pas son texte.
 - [ ] **R01** `settings_screen.dart` : `build` d'environ 160 lignes avec `LayoutBuilder` imbriqué (extraire en-tête et colonnes) ; `Scaffold(backgroundColor)` et `ColoredBox` en double emploi (garder le `ColoredBox` à clé).
 - [ ] **R01** `lib/application/settings.dart` : `build` mêle `watch` du flux et `get` ponctuel ; commenter ce double chemin. Commentaire du réchauffage dans `lib/ui/shell.dart` à reformuler sur la vraie raison (éviter un flash « faux » des interrupteurs).
+
+- [ ] **G01** Titre et sous-titre d'un virement (« Courant → Joint ») calculés dans le `build` de `operations_screen.dart` : à sortir en fonction pure. Libellé « Voir tout » au lieu de « Tout voir » (doublon à l'accueil) : à confirmer.
+- [ ] **G03** Migration : branche `if (to < 6) DROP COLUMN active` (`lib/data/db/database.dart`) qui ne sert qu'aux tests v1 → v3 ; passer à `stepByStep`. L'édition d'un paiement programmé ne change ni libellé, ni date, ni compte. `AddScreen` cumule trois modes (création, opération, programmé).

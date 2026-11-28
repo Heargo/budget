@@ -2,11 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../application/categories.dart' show useCaseRefProvider;
 import '../../../application/entry.dart';
 import '../../../application/providers.dart';
+import '../../../application/scheduled.dart';
 import '../../../domain/budget_error.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/category.dart';
+import '../../../domain/model/scheduled_payment.dart';
 import '../../../domain/model/transaction.dart';
 import '../../../domain/model/transaction_source.dart';
 import '../../../domain/money.dart';
@@ -30,10 +33,14 @@ class AddScreen extends ConsumerStatefulWidget {
     this.startRepeating = false,
     this.accountId,
     this.editing,
+    this.editingScheduled,
   });
 
   /// The transaction being edited; null when adding a new one.
   final Transaction? editing;
+
+  /// The scheduled payment being edited; null otherwise.
+  final ScheduledPayment? editingScheduled;
 
   /// Opens with Répétition set to "Chaque mois" (adding a scheduled payment).
   final bool startRepeating;
@@ -52,18 +59,31 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   late _EntryType _type = switch (widget.editing) {
     final t? when t.transferId != null => _EntryType.transfer,
     final t? => t.amount.cents >= 0 ? _EntryType.income : _EntryType.expense,
-    null => widget.startAsTransfer ? _EntryType.transfer : _EntryType.expense,
+    null => switch (widget.editingScheduled) {
+      final s? when s.kind == ScheduledPaymentKind.transfer =>
+        _EntryType.transfer,
+      final s? => s.amount.cents >= 0 ? _EntryType.income : _EntryType.expense,
+      null => widget.startAsTransfer ? _EntryType.transfer : _EntryType.expense,
+    },
   };
+
+  /// The amount being edited, of a transaction or a scheduled payment.
+  Money? get _editedAmount =>
+      widget.editing?.amount ?? widget.editingScheduled?.amount;
   final _amountController = TextEditingController();
   final _amountFocus = FocusNode();
 
   /// Editing and not yet touched: the field shows the formatted amount
   /// (`−4,20 €`); focusing it swaps in the plain number to retype.
-  late bool _pristine = widget.editing != null;
+  late bool _pristine = _editedAmount != null;
   bool _shown = false;
-  late String? _categoryId = widget.editing?.categoryId;
-  late String? _accountId = widget.editing?.accountId ?? widget.accountId;
-  String? _toAccountId;
+  late String? _categoryId =
+      widget.editing?.categoryId ?? widget.editingScheduled?.categoryId;
+  late String? _accountId =
+      widget.editing?.accountId ??
+      widget.editingScheduled?.accountId ??
+      widget.accountId;
+  late String? _toAccountId = widget.editingScheduled?.toAccountId;
   bool _saving = false;
 
   /// Amount and date of a bank-sourced entry cannot be changed.
@@ -87,13 +107,13 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final editing = widget.editing;
-    if (editing != null && !_shown) {
+    final edited = _editedAmount;
+    if (edited != null && !_shown) {
       _shown = true;
       final locale = Localizations.localeOf(context).languageCode;
       _amountController.text = _displayAmount(
         _sign,
-        editing.amount.cents.abs(),
+        edited.cents.abs(),
         locale,
       );
     }
@@ -114,7 +134,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
 
   void _onAmountFocus() {
     if (!_amountFocus.hasFocus || !_pristine || _fixedByBank) return;
-    final cents = widget.editing!.amount.cents.abs();
+    final cents = _editedAmount!.cents.abs();
     setState(() {
       _pristine = false;
       _amountController.value = TextEditingValue(
@@ -128,7 +148,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   }
 
   int? get _cents => _pristine
-      ? widget.editing!.amount.cents.abs()
+      ? _editedAmount!.cents.abs()
       : parseEuroCents(_amountController.text);
 
   Future<void> _loadOtherMovement(String transferId) async {
@@ -145,11 +165,16 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     });
   }
 
-  late DateTime _date = widget.editing?.date ?? _today;
+  late DateTime _date =
+      widget.editing?.date ??
+      widget.editingScheduled?.recurrence.start ??
+      _today;
 
-  late Recurrence? _repeat = widget.startRepeating
-      ? RecurrencePreset.monthly.toRecurrence(start: _date)
-      : null;
+  late Recurrence? _repeat =
+      widget.editingScheduled?.recurrence ??
+      (widget.startRepeating
+          ? RecurrencePreset.monthly.toRecurrence(start: _date)
+          : null);
 
   CategoryType get _categoryType =>
       _type == _EntryType.income ? CategoryType.income : CategoryType.expense;
@@ -281,6 +306,25 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     required String? categoryId,
     required String? categoryName,
   }) async {
+    final scheduledEdit = widget.editingScheduled;
+    if (scheduledEdit != null) {
+      await updateScheduledPayment(
+        ref.read(useCaseRefProvider),
+        ScheduledPayment(
+          id: scheduledEdit.id,
+          accountId: scheduledEdit.accountId,
+          amount: Money(_type == _EntryType.income ? cents : -cents),
+          categoryId: _type == _EntryType.transfer ? null : categoryId,
+          label: scheduledEdit.label,
+          kind: scheduledEdit.kind,
+          recurrence: _repeat ?? scheduledEdit.recurrence,
+          toAccountId: scheduledEdit.toAccountId,
+          materializedThrough: scheduledEdit.materializedThrough,
+          active: scheduledEdit.active,
+        ),
+      );
+      return;
+    }
     final editing = widget.editing;
     if (editing != null) {
       final signed = editing.transferId != null
@@ -351,6 +395,14 @@ class _AddScreenState extends ConsumerState<AddScreen> {
 
   Future<void> _delete() async {
     final navigator = Navigator.of(context);
+    final scheduledEdit = widget.editingScheduled;
+    if (scheduledEdit != null) {
+      final repository = ref.read(scheduledPaymentRepositoryProvider);
+      if (!await confirmDeleteScheduled(context)) return;
+      await repository.delete(scheduledEdit.id);
+      navigator.pop();
+      return;
+    }
     final repository = ref.read(transactionRepositoryProvider);
     final confirmed = await confirmDeleteOperation(context, widget.editing!);
     if (!confirmed) return;
@@ -380,8 +432,10 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     final toAccount = _pick(accounts, _toAccountId, excluding: account?.id);
 
     final editing = widget.editing;
+    final scheduledEdit = widget.editingScheduled;
     final top = _TopContent(
-      editing: editing != null,
+      editing: editing != null || scheduledEdit != null,
+      showRepeat: editing == null,
       fixedByBank: _fixedByBank,
       bankBanner: editing != null && isBankValidated(editing),
       unlocked: _unlocked,
@@ -398,21 +452,21 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       toAccount: toAccount,
       repeat: _repeat,
       today: _date,
-      date: _date,
+      date: scheduledEdit?.nextDue ?? _date,
       todayDate: _today,
-      onDate: _fixedByBank ? null : _chooseDate,
+      onDate: _fixedByBank || scheduledEdit != null ? null : _chooseDate,
       onRepeat: _chooseRepeat,
       onType: (t) => setState(() => _type = t),
       onCategory: (c) => setState(() => _categoryId = c.id),
       onNewCategory: _newCategory,
-      onAccount: editing != null
+      onAccount: editing != null || scheduledEdit != null
           ? null
           : () => _chooseAccount(
               accounts: accounts,
               selectedId: account?.id,
               onChosen: (id) => setState(() => _accountId = id),
             ),
-      onToAccount: editing != null
+      onToAccount: editing != null || scheduledEdit != null
           ? null
           : () => _chooseAccount(
               accounts: accounts.where((a) => a.id != account?.id).toList(),
@@ -454,7 +508,9 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         child: Column(
           children: [
             _Header(
-              title: editing != null
+              title: scheduledEdit != null
+                  ? l10n.editScheduledTitle
+                  : editing != null
                   ? l10n.editTransactionTitle
                   : l10n.newTransactionTitle,
               closeTooltip: l10n.closeTooltip,
@@ -527,6 +583,7 @@ class _Header extends StatelessWidget {
 class _TopContent extends StatelessWidget {
   const _TopContent({
     required this.editing,
+    required this.showRepeat,
     required this.fixedByBank,
     required this.bankBanner,
     required this.unlocked,
@@ -555,6 +612,9 @@ class _TopContent extends StatelessWidget {
   });
 
   final bool editing;
+
+  /// Whether the Répétition row shows (new entry or scheduled payment edit).
+  final bool showRepeat;
   final bool fixedByBank;
   final bool bankBanner;
   final bool unlocked;
@@ -729,7 +789,7 @@ class _TopContent extends StatelessWidget {
                   account: account,
                   onTap: onAccount,
                 ),
-              if (!editing)
+              if (showRepeat)
                 _OptionRow(
                   leading: Icon(Icons.repeat_rounded, color: p.ink, size: 16),
                   leadingColor: repeating ? p.a2 : p.card,

@@ -138,6 +138,7 @@ Future<BackupData> exportBackup(Ref ref) async {
         'materializedThrough': r.materializedThrough == null
             ? null
             : _day(r.materializedThrough!),
+        'active': r.active,
       },
     ),
     annualHabits: sortedBy<AnnualHabitRow, Map<String, Object?>>(
@@ -373,6 +374,7 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
               endUntil: Value(_optDay(end['date'])),
               endCount: Value(end['count'] as int?),
               toAccountId: Value(p['toAccountId'] as String?),
+              active: Value(p['active'] as bool? ?? true),
             ),
           );
     }

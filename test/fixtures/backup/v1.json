@@ -351,7 +351,8 @@
         }
       },
       "toAccountId": null,
-      "materializedThrough": null
+      "materializedThrough": null,
+      "active": true
     },
     {
       "id": "sp-02",
@@ -369,7 +370,8 @@
         }
       },
       "toAccountId": null,
-      "materializedThrough": null
+      "materializedThrough": null,
+      "active": true
     },
     {
       "id": "sp-03",
@@ -387,7 +389,8 @@
         }
       },
       "toAccountId": "acc-joint",
-      "materializedThrough": null
+      "materializedThrough": null,
+      "active": true
     },
     {
       "id": "sp-04",
@@ -405,7 +408,8 @@
         }
       },
       "toAccountId": null,
-      "materializedThrough": null
+      "materializedThrough": null,
+      "active": true
     },
     {
       "id": "sp-05",
@@ -424,7 +428,8 @@
         }
       },
       "toAccountId": "acc-savings",
-      "materializedThrough": null
+      "materializedThrough": null,
+      "active": true
     },
     {
       "id": "sp-06",
@@ -442,7 +447,8 @@
         }
       },
       "toAccountId": null,
-      "materializedThrough": null
+      "materializedThrough": null,
+      "active": true
     },
     {
       "id": "sp-07",
@@ -460,7 +466,8 @@
         }
       },
       "toAccountId": null,
-      "materializedThrough": null
+      "materializedThrough": null,
+      "active": true
     },
     {
       "id": "sp-08",
@@ -478,7 +485,8 @@
         }
       },
       "toAccountId": null,
-      "materializedThrough": null
+      "materializedThrough": null,
+      "active": true
     },
     {
       "id": "sp-09",
@@ -496,7 +504,8 @@
         }
       },
       "toAccountId": null,
-      "materializedThrough": null
+      "materializedThrough": null,
+      "active": true
     },
     {
       "id": "sp-10",
@@ -514,7 +523,8 @@
         }
       },
       "toAccountId": null,
-      "materializedThrough": null
+      "materializedThrough": null,
+      "active": true
     },
     {
       "id": "sp-11",
@@ -532,7 +542,8 @@
         }
       },
       "toAccountId": null,
-      "materializedThrough": null
+      "materializedThrough": null,
+      "active": true
     },
     {
       "id": "sp-12",
@@ -550,7 +561,8 @@
         }
       },
       "toAccountId": null,
-      "materializedThrough": null
+      "materializedThrough": null,
+      "active": true
     }
   ],
   "annualHabits": [],

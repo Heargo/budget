@@ -688,5 +688,13 @@
   "editAnywayButton": "Modifier quand même",
   "editAnywayTitle": "Modifier une opération validée ?",
   "editAnywayBody": "Cette opération figure sur votre relevé bancaire. Si vous changez le montant ou la date, le solde du compte sera décalé par rapport à la banque.",
-  "operationsSeeAll": "Voir tout"
+  "operationsSeeAll": "Voir tout",
+  "scheduledSeeAll": "Tout voir",
+  "scheduledGroupActive": "Actifs",
+  "scheduledGroupPaused": "En pause",
+  "scheduledGroupEnded": "Terminés",
+  "scheduledAllAccounts": "Tous",
+  "editScheduledTitle": "Modifier le paiement programmé",
+  "scheduledSwitchTooltip": "Mettre en pause",
+  "scheduledListTitle": "Paiements programmés"
 }

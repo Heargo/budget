@@ -688,5 +688,13 @@
   "editAnywayButton": "Edit anyway",
   "editAnywayTitle": "Edit a validated operation?",
   "editAnywayBody": "This operation is on your bank statement. If you change the amount or the date, the account balance will no longer match the bank.",
-  "operationsSeeAll": "View all"
+  "operationsSeeAll": "View all",
+  "scheduledSeeAll": "See all",
+  "scheduledGroupActive": "Active",
+  "scheduledGroupPaused": "Paused",
+  "scheduledGroupEnded": "Ended",
+  "scheduledAllAccounts": "All",
+  "editScheduledTitle": "Edit scheduled payment",
+  "scheduledSwitchTooltip": "Pause",
+  "scheduledListTitle": "Scheduled payments"
 }

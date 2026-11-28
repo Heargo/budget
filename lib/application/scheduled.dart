@@ -27,6 +27,7 @@ Future<void> materializeDueOccurrences(Ref ref, DateTime today) async {
   final payments = ref.read(scheduledPaymentRepositoryProvider);
   final all = await payments.getAll();
   for (final p in all) {
+    if (!p.active) continue;
     // A transfer without a destination cannot be made into transactions
     // (the app never creates one): leave it untouched rather than fail the
     // whole run.
@@ -70,3 +71,26 @@ List<Transaction> _transactionsFor(ScheduledPayment p, DateTime date) {
   }
   return [make(p.accountId, p.amount)];
 }
+
+/// Pauses or resumes a payment. Resuming moves `materializedThrough` to the
+/// eve of today, so the pause is not caught up.
+Future<void> setScheduledPaymentActive(Ref ref, String id, bool active) async {
+  final repository = ref.read(scheduledPaymentRepositoryProvider);
+  final payment = (await repository.getAll()).firstWhere((p) => p.id == id);
+  if (payment.active == active) return;
+  if (!active) {
+    await repository.upsert(payment.copyWith(active: false));
+    return;
+  }
+  final now = ref.read(clockProvider).now();
+  await repository.upsert(
+    payment.copyWith(
+      active: true,
+      materializedThrough: DateTime(now.year, now.month, now.day - 1),
+    ),
+  );
+}
+
+/// Replaces the payment; transactions already created are left as they are.
+Future<void> updateScheduledPayment(Ref ref, ScheduledPayment payment) =>
+    ref.read(scheduledPaymentRepositoryProvider).upsert(payment);

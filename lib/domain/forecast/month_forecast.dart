@@ -68,6 +68,7 @@ MonthForecast forecastMonth({
   var remainingScheduled = 0;
   final tomorrow = DateTime(day.year, day.month, day.day + 1);
   for (final p in scheduled) {
+    if (!p.active) continue;
     if (!accountFilter.matches(p.accountId)) continue;
     if (p.amount.cents >= 0) continue;
     if (p.kind == ScheduledPaymentKind.transfer ||

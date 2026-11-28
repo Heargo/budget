@@ -138,7 +138,9 @@ MonthSummary summarizeMonth({
 
   final upcoming = <UpcomingPayment>[];
   for (final p in isCurrent ? scheduled : const <ScheduledPayment>[]) {
-    if (!filter.matches(p.accountId) || p.amount.cents >= 0) continue;
+    if (!p.active || !filter.matches(p.accountId) || p.amount.cents >= 0) {
+      continue;
+    }
     if (p.kind != ScheduledPaymentKind.bill &&
         p.kind != ScheduledPaymentKind.subscription) {
       continue;
