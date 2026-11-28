@@ -1,5 +1,7 @@
+import '../budget/budget_allocation.dart';
 import '../forecast/account_filter.dart';
 import '../forecast/month_forecast.dart';
+import '../model/account.dart';
 import '../model/category.dart';
 import '../model/scheduled_payment.dart';
 import '../model/transaction.dart';
@@ -81,6 +83,7 @@ MonthSummary summarizeMonth({
   required List<Transaction> transactions,
   required List<ScheduledPayment> scheduled,
   required List<Category> categories,
+  List<Account> accounts = const [],
   required MonthForecast forecast,
   DateTime? month,
 }) {
@@ -95,9 +98,7 @@ MonthSummary summarizeMonth({
   final expenseCategories = categories.where(
     (c) => c.type == CategoryType.expense && !c.archived,
   );
-  final budget = Money(
-    expenseCategories.fold(0, (sum, c) => sum + (c.monthlyBudget?.cents ?? 0)),
-  );
+  final budget = shownBudget(filter, accounts, categories);
 
   final matching = transactions.where((t) => filter.matches(t.accountId));
   final spentByCategory = <String, int>{};

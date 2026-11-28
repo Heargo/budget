@@ -746,5 +746,20 @@
   "settingsDefaultAccount": "Compte par défaut",
   "settingsHomeFilter": "Accueil ouvert sur",
   "settingsHomeFilterAll": "Tous les comptes",
-  "settingsHomeFilterDefault": "Compte par défaut"
+  "settingsHomeFilterDefault": "Compte par défaut",
+  "budgetTitle": "Budget",
+  "budgetOpenTooltip": "Ouvrir la répartition du budget",
+  "settingsBudget": "Répartition du budget",
+  "accountsBudgetButton": "Budget",
+  "budgetAccountsTotalLabel": "Budgets des comptes",
+  "budgetCategoriesTotalLabel": "Budgets des catégories",
+  "budgetUnallocated": "{amount} non répartis",
+  "@budgetUnallocated": {"placeholders": {"amount": {"type": "String"}}},
+  "budgetBalanced": "Réparti",
+  "budgetOver": "Dépassement de {amount}",
+  "@budgetOver": {"placeholders": {"amount": {"type": "String"}}},
+  "budgetAccountsSection": "Comptes",
+  "budgetCategoriesSection": "Catégories de dépense",
+  "budgetWithoutBudget": "{count, plural, one{{count} catégorie sans budget} other{{count} catégories sans budget}}",
+  "@budgetWithoutBudget": {"placeholders": {"count": {"type": "int"}}}
 }

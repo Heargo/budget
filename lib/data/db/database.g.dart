@@ -100,6 +100,17 @@ class $AccountsTable extends Accounts
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _monthlyBudgetMeta = const VerificationMeta(
+    'monthlyBudget',
+  );
+  @override
+  late final GeneratedColumn<int> monthlyBudget = GeneratedColumn<int>(
+    'monthly_budget',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -111,6 +122,7 @@ class $AccountsTable extends Accounts
     colorArgb,
     openingBalance,
     bankAccountUid,
+    monthlyBudget,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -193,6 +205,15 @@ class $AccountsTable extends Accounts
         ),
       );
     }
+    if (data.containsKey('monthly_budget')) {
+      context.handle(
+        _monthlyBudgetMeta,
+        monthlyBudget.isAcceptableOrUnknown(
+          data['monthly_budget']!,
+          _monthlyBudgetMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -238,6 +259,10 @@ class $AccountsTable extends Accounts
         DriftSqlType.string,
         data['${effectivePrefix}bank_account_uid'],
       ),
+      monthlyBudget: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}monthly_budget'],
+      ),
     );
   }
 
@@ -257,6 +282,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
   final int? colorArgb;
   final int openingBalance;
   final String? bankAccountUid;
+  final int? monthlyBudget;
   const AccountRow({
     required this.id,
     required this.name,
@@ -267,6 +293,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     this.colorArgb,
     required this.openingBalance,
     this.bankAccountUid,
+    this.monthlyBudget,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -285,6 +312,9 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     map['opening_balance'] = Variable<int>(openingBalance);
     if (!nullToAbsent || bankAccountUid != null) {
       map['bank_account_uid'] = Variable<String>(bankAccountUid);
+    }
+    if (!nullToAbsent || monthlyBudget != null) {
+      map['monthly_budget'] = Variable<int>(monthlyBudget);
     }
     return map;
   }
@@ -306,6 +336,9 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
       bankAccountUid: bankAccountUid == null && nullToAbsent
           ? const Value.absent()
           : Value(bankAccountUid),
+      monthlyBudget: monthlyBudget == null && nullToAbsent
+          ? const Value.absent()
+          : Value(monthlyBudget),
     );
   }
 
@@ -324,6 +357,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
       colorArgb: serializer.fromJson<int?>(json['colorArgb']),
       openingBalance: serializer.fromJson<int>(json['openingBalance']),
       bankAccountUid: serializer.fromJson<String?>(json['bankAccountUid']),
+      monthlyBudget: serializer.fromJson<int?>(json['monthlyBudget']),
     );
   }
   @override
@@ -339,6 +373,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
       'colorArgb': serializer.toJson<int?>(colorArgb),
       'openingBalance': serializer.toJson<int>(openingBalance),
       'bankAccountUid': serializer.toJson<String?>(bankAccountUid),
+      'monthlyBudget': serializer.toJson<int?>(monthlyBudget),
     };
   }
 
@@ -352,6 +387,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     Value<int?> colorArgb = const Value.absent(),
     int? openingBalance,
     Value<String?> bankAccountUid = const Value.absent(),
+    Value<int?> monthlyBudget = const Value.absent(),
   }) => AccountRow(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -364,6 +400,9 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     bankAccountUid: bankAccountUid.present
         ? bankAccountUid.value
         : this.bankAccountUid,
+    monthlyBudget: monthlyBudget.present
+        ? monthlyBudget.value
+        : this.monthlyBudget,
   );
   AccountRow copyWithCompanion(AccountsCompanion data) {
     return AccountRow(
@@ -382,6 +421,9 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
       bankAccountUid: data.bankAccountUid.present
           ? data.bankAccountUid.value
           : this.bankAccountUid,
+      monthlyBudget: data.monthlyBudget.present
+          ? data.monthlyBudget.value
+          : this.monthlyBudget,
     );
   }
 
@@ -396,7 +438,8 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
           ..write('colorIndex: $colorIndex, ')
           ..write('colorArgb: $colorArgb, ')
           ..write('openingBalance: $openingBalance, ')
-          ..write('bankAccountUid: $bankAccountUid')
+          ..write('bankAccountUid: $bankAccountUid, ')
+          ..write('monthlyBudget: $monthlyBudget')
           ..write(')'))
         .toString();
   }
@@ -412,6 +455,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     colorArgb,
     openingBalance,
     bankAccountUid,
+    monthlyBudget,
   );
   @override
   bool operator ==(Object other) =>
@@ -425,7 +469,8 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
           other.colorIndex == this.colorIndex &&
           other.colorArgb == this.colorArgb &&
           other.openingBalance == this.openingBalance &&
-          other.bankAccountUid == this.bankAccountUid);
+          other.bankAccountUid == this.bankAccountUid &&
+          other.monthlyBudget == this.monthlyBudget);
 }
 
 class AccountsCompanion extends UpdateCompanion<AccountRow> {
@@ -438,6 +483,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
   final Value<int?> colorArgb;
   final Value<int> openingBalance;
   final Value<String?> bankAccountUid;
+  final Value<int?> monthlyBudget;
   final Value<int> rowid;
   const AccountsCompanion({
     this.id = const Value.absent(),
@@ -449,6 +495,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     this.colorArgb = const Value.absent(),
     this.openingBalance = const Value.absent(),
     this.bankAccountUid = const Value.absent(),
+    this.monthlyBudget = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   AccountsCompanion.insert({
@@ -461,6 +508,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     this.colorArgb = const Value.absent(),
     required int openingBalance,
     this.bankAccountUid = const Value.absent(),
+    this.monthlyBudget = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name),
@@ -478,6 +526,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     Expression<int>? colorArgb,
     Expression<int>? openingBalance,
     Expression<String>? bankAccountUid,
+    Expression<int>? monthlyBudget,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -490,6 +539,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
       if (colorArgb != null) 'color_argb': colorArgb,
       if (openingBalance != null) 'opening_balance': openingBalance,
       if (bankAccountUid != null) 'bank_account_uid': bankAccountUid,
+      if (monthlyBudget != null) 'monthly_budget': monthlyBudget,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -504,6 +554,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     Value<int?>? colorArgb,
     Value<int>? openingBalance,
     Value<String?>? bankAccountUid,
+    Value<int?>? monthlyBudget,
     Value<int>? rowid,
   }) {
     return AccountsCompanion(
@@ -516,6 +567,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
       colorArgb: colorArgb ?? this.colorArgb,
       openingBalance: openingBalance ?? this.openingBalance,
       bankAccountUid: bankAccountUid ?? this.bankAccountUid,
+      monthlyBudget: monthlyBudget ?? this.monthlyBudget,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -550,6 +602,9 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     if (bankAccountUid.present) {
       map['bank_account_uid'] = Variable<String>(bankAccountUid.value);
     }
+    if (monthlyBudget.present) {
+      map['monthly_budget'] = Variable<int>(monthlyBudget.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -568,6 +623,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
           ..write('colorArgb: $colorArgb, ')
           ..write('openingBalance: $openingBalance, ')
           ..write('bankAccountUid: $bankAccountUid, ')
+          ..write('monthlyBudget: $monthlyBudget, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -4598,6 +4654,7 @@ typedef $$AccountsTableCreateCompanionBuilder = AccountsCompanion Function({
   Value<int?> colorArgb,
   required int openingBalance,
   Value<String?> bankAccountUid,
+  Value<int?> monthlyBudget,
   Value<int> rowid,
 });
 typedef $$AccountsTableUpdateCompanionBuilder = AccountsCompanion Function({
@@ -4610,6 +4667,7 @@ typedef $$AccountsTableUpdateCompanionBuilder = AccountsCompanion Function({
   Value<int?> colorArgb,
   Value<int> openingBalance,
   Value<String?> bankAccountUid,
+  Value<int?> monthlyBudget,
   Value<int> rowid,
 });
 
@@ -4728,6 +4786,11 @@ class $$AccountsTableFilterComposer
 
   ColumnFilters<String> get bankAccountUid => $composableBuilder(
     column: $table.bankAccountUid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get monthlyBudget => $composableBuilder(
+    column: $table.monthlyBudget,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4860,6 +4923,11 @@ class $$AccountsTableOrderingComposer
     column: $table.bankAccountUid,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get monthlyBudget => $composableBuilder(
+    column: $table.monthlyBudget,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$AccountsTableAnnotationComposer
@@ -4901,6 +4969,11 @@ class $$AccountsTableAnnotationComposer
 
   GeneratedColumn<String> get bankAccountUid => $composableBuilder(
     column: $table.bankAccountUid,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get monthlyBudget => $composableBuilder(
+    column: $table.monthlyBudget,
     builder: (column) => column,
   );
 
@@ -5022,6 +5095,7 @@ class $$AccountsTableTableManager
                 Value<int?> colorArgb = const Value.absent(),
                 Value<int> openingBalance = const Value.absent(),
                 Value<String?> bankAccountUid = const Value.absent(),
+                Value<int?> monthlyBudget = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AccountsCompanion(
                 id: id,
@@ -5033,6 +5107,7 @@ class $$AccountsTableTableManager
                 colorArgb: colorArgb,
                 openingBalance: openingBalance,
                 bankAccountUid: bankAccountUid,
+                monthlyBudget: monthlyBudget,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -5046,6 +5121,7 @@ class $$AccountsTableTableManager
                 Value<int?> colorArgb = const Value.absent(),
                 required int openingBalance,
                 Value<String?> bankAccountUid = const Value.absent(),
+                Value<int?> monthlyBudget = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AccountsCompanion.insert(
                 id: id,
@@ -5057,6 +5133,7 @@ class $$AccountsTableTableManager
                 colorArgb: colorArgb,
                 openingBalance: openingBalance,
                 bankAccountUid: bankAccountUid,
+                monthlyBudget: monthlyBudget,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

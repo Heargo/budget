@@ -746,6 +746,7 @@ Future<ImportResult> applyLegacyImport(
           openingBalance:
               existing.openingBalance + (Money(legacy.balance) - present),
           bankAccountUid: existing.bankAccountUid,
+          monthlyBudget: existing.monthlyBudget,
         ),
       );
     }

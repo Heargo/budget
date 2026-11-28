@@ -50,6 +50,7 @@ class DriftAccountRepository implements AccountRepository {
           colorArgb: Value(a.colorRef.argb),
           openingBalance: a.openingBalance.cents,
           bankAccountUid: Value(a.bankAccountUid),
+          monthlyBudget: Value(a.monthlyBudget?.cents),
         ),
       );
 
@@ -64,6 +65,7 @@ class DriftAccountRepository implements AccountRepository {
           colorIndex: Value(a.colorRef.paletteIndex),
           colorArgb: Value(a.colorRef.argb),
           openingBalance: Value(a.openingBalance.cents),
+          monthlyBudget: Value(a.monthlyBudget?.cents),
         ),
       );
 
@@ -90,5 +92,6 @@ class DriftAccountRepository implements AccountRepository {
         : ColorRef.palette(r.colorIndex ?? 0),
     openingBalance: Money(r.openingBalance),
     bankAccountUid: r.bankAccountUid,
+    monthlyBudget: r.monthlyBudget == null ? null : Money(r.monthlyBudget!),
   );
 }

@@ -87,6 +87,7 @@ Future<BackupData> exportBackup(Ref ref) async {
         'color': _color(r.colorIndex, r.colorArgb),
         'openingBalanceCents': r.openingBalance,
         'bankAccountUid': r.bankAccountUid,
+        if (r.monthlyBudget != null) 'monthlyBudgetCents': r.monthlyBudget,
       },
     ),
     categories: sortedBy<CategoryRow, Map<String, Object?>>(
@@ -286,6 +287,7 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
               colorArgb: _argb(a['color']),
               openingBalance: a['openingBalanceCents']! as int,
               bankAccountUid: Value(a['bankAccountUid'] as String?),
+              monthlyBudget: Value(a['monthlyBudgetCents'] as int?),
             ),
           );
     }

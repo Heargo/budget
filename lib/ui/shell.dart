@@ -10,6 +10,7 @@ import '../application/sync.dart';
 import '../l10n/app_localizations.dart';
 import 'screens/accounts/accounts_screen.dart';
 import 'screens/add/add_screen.dart';
+import 'screens/budget/budget_screen.dart';
 import 'screens/dashboard/home_screen.dart';
 import 'screens/operations/operations_screen.dart';
 import 'screens/scheduled/scheduled_screen.dart';
@@ -49,13 +50,17 @@ class _ShellState extends ConsumerState<Shell> {
     ref.watch(biometricLockProvider);
     final tab = ref.watch(mainTabProvider);
     final openCount = ref.watch(openItemsProvider).value?.length ?? 0;
+    void openBudget() => Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const BudgetScreen()));
     final body = switch (tab) {
       MainTab.home => HomeScreen(
         onOpenSync: () =>
             ref.read(mainTabProvider.notifier).select(MainTab.sync),
-        onOpenSettings: () => Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),
+        onOpenSettings: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => SettingsScreen(onOpenBudget: openBudget),
+          ),
+        ),
         onOpenOperations: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => OperationsScreen(
@@ -69,14 +74,17 @@ class _ShellState extends ConsumerState<Shell> {
         ),
       ),
       MainTab.stats => StatsScreen(
-        onOpenSettings: () => Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),
+        onOpenSettings: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => SettingsScreen(onOpenBudget: openBudget),
+          ),
+        ),
       ),
       MainTab.accounts => AccountsScreen(
         onOpenScheduled: () => Navigator.of(context).push(
           MaterialPageRoute<void>(builder: (_) => const ScheduledScreen()),
         ),
+        onOpenBudget: openBudget,
       ),
       MainTab.sync => const SyncScreen(),
     };

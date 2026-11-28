@@ -1420,4 +1420,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsHomeFilterDefault => 'Default account';
+
+  @override
+  String get budgetTitle => 'Budget';
+
+  @override
+  String get budgetOpenTooltip => 'Open the budget allocation';
+
+  @override
+  String get settingsBudget => 'Budget allocation';
+
+  @override
+  String get accountsBudgetButton => 'Budget';
+
+  @override
+  String get budgetAccountsTotalLabel => 'Account budgets';
+
+  @override
+  String get budgetCategoriesTotalLabel => 'Category budgets';
+
+  @override
+  String budgetUnallocated(String amount) {
+    return '$amount unallocated';
+  }
+
+  @override
+  String get budgetBalanced => 'Allocated';
+
+  @override
+  String budgetOver(String amount) {
+    return 'Over by $amount';
+  }
+
+  @override
+  String get budgetAccountsSection => 'Accounts';
+
+  @override
+  String get budgetCategoriesSection => 'Expense categories';
+
+  @override
+  String budgetWithoutBudget(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count categories without a budget',
+      one: '$count category without a budget',
+    );
+    return '$_temp0';
+  }
 }

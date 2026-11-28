@@ -91,6 +91,7 @@ abstract final class BackupCodec {
         ('color', _Type.color),
         ('openingBalanceCents', _Type.integer),
         ('bankAccountUid', _Type.stringOrNull),
+        ('monthlyBudgetCents', _Type.integerOrNull),
       ]),
       categories: _list(root, 'categories', [
         ('id', _Type.string),
