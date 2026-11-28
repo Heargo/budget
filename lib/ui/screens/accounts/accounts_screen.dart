@@ -214,7 +214,7 @@ class _AccountCard extends ConsumerWidget {
       onLongPress: () =>
           showAccountSheet(context, account: account, balance: balance),
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 13, 8, 13),
         decoration: BoxDecoration(
           color: p.resolve(account.colorRef),
           borderRadius: BorderRadius.circular(22),
@@ -261,6 +261,27 @@ class _AccountCard extends ConsumerWidget {
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
                 color: p.ink,
+              ),
+            ),
+            Tooltip(
+              message: AppLocalizations.of(context).editAccountTooltip,
+              child: Semantics(
+                button: true,
+                label: AppLocalizations.of(context).editAccountTooltip,
+                child: GestureDetector(
+                  key: Key('account.edit.${account.id}'),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => showAccountSheet(
+                    context,
+                    account: account,
+                    balance: balance,
+                  ),
+                  child: SizedBox(
+                    width: 48,
+                    height: 48,
+                    child: Icon(Icons.edit_rounded, size: 18, color: p.ink),
+                  ),
+                ),
               ),
             ),
           ],

@@ -896,6 +896,12 @@ abstract class AppLocalizations {
   /// **'Modifier le compte'**
   String get editAccountTitle;
 
+  /// No description provided for @editAccountTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get editAccountTooltip;
+
   /// No description provided for @shortNameLabel.
   ///
   /// In fr, this message translates to:

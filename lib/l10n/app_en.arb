@@ -232,6 +232,7 @@
   "addAccountButton": "Add an account",
   "newAccountTitle": "New account",
   "editAccountTitle": "Edit account",
+  "editAccountTooltip": "Edit",
   "shortNameLabel": "Short name",
   "accountDigitsLabel": "Last 4 digits",
   "euroSuffix": "€",

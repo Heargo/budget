@@ -442,6 +442,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get editAccountTitle => 'Modifier le compte';
 
   @override
+  String get editAccountTooltip => 'Modifier';
+
+  @override
   String get shortNameLabel => 'Nom court';
 
   @override

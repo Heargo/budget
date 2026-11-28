@@ -232,6 +232,7 @@
   "addAccountButton": "Ajouter un compte",
   "newAccountTitle": "Nouveau compte",
   "editAccountTitle": "Modifier le compte",
+  "editAccountTooltip": "Modifier",
   "shortNameLabel": "Nom court",
   "accountDigitsLabel": "4 derniers chiffres",
   "euroSuffix": "€",
