@@ -33,6 +33,8 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 
 ## Tests manquants
 
+- [ ] **U05** Pas de test du retour système depuis l'onglet Synchro (même code que Comptes et Statistiques).
+
 - [ ] **P02** Pas de test unitaire du cas `categoryId == null` de `upcomingHabitOccurrences` (habitude groupée par libellé).
 - [ ] **T03** L'ordre des habitudes (mois courant d'abord) n'est vérifié nulle part (`lib/application/stats.dart`, `seasonProvider`).
 - [ ] **P03** Le test widget de la carte « Solde prévu » sur la démo de base ne vérifie aucune valeur de tuile.

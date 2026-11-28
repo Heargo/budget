@@ -52,27 +52,35 @@ class _ShellState extends ConsumerState<Shell> {
       MainTab.accounts => const AccountsScreen(),
       MainTab.sync => const SyncScreen(),
     };
-    return Scaffold(
-      body: Stack(
-        children: [
-          Positioned.fill(child: body),
-          Positioned(
-            left: 16,
-            right: 16,
-            bottom: 16,
-            child: SafeArea(
-              top: false,
-              child: _NavBar(
-                current: tab,
-                syncBadge: openCount,
-                onSelect: ref.read(mainTabProvider.notifier).select,
-                onAdd: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(builder: (_) => const AddScreen()),
+    return PopScope(
+      canPop: tab == MainTab.home,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) {
+          ref.read(mainTabProvider.notifier).select(MainTab.home);
+        }
+      },
+      child: Scaffold(
+        body: Stack(
+          children: [
+            Positioned.fill(child: body),
+            Positioned(
+              left: 16,
+              right: 16,
+              bottom: 16,
+              child: SafeArea(
+                top: false,
+                child: _NavBar(
+                  current: tab,
+                  syncBadge: openCount,
+                  onSelect: ref.read(mainTabProvider.notifier).select,
+                  onAdd: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const AddScreen()),
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

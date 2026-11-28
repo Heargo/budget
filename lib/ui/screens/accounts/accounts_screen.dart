@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../application/accounts.dart';
 import '../../../application/entry.dart';
+import '../../../application/navigation.dart';
 import '../../../domain/model/account.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
@@ -38,10 +39,8 @@ class AccountsScreen extends ConsumerWidget {
               children: [
                 _RoundBack(
                   tooltip: l10n.backTooltip,
-                  onPressed: () {
-                    final navigator = Navigator.of(context);
-                    if (navigator.canPop()) navigator.pop();
-                  },
+                  onPressed: () =>
+                      ref.read(mainTabProvider.notifier).select(MainTab.home),
                 ),
                 const Spacer(),
                 _TransferPill(
