@@ -5,7 +5,7 @@ Type: task
 Blocked by: aucun
 UI: oui
 
-Spec: `../spec.md` (Date de l'accueil — décision à confirmer)
+Spec: `../spec.md` (Date de l'accueil)
 
 ## À faire
 
