@@ -188,11 +188,17 @@ abstract class AppLocalizations {
   /// **'Virement'**
   String get segmentTransfer;
 
-  /// No description provided for @todayHint.
+  /// No description provided for @dateToday.
   ///
   /// In fr, this message translates to:
-  /// **'Aujourd\'hui · saisie manuelle, rapprochée à la synchro'**
-  String get todayHint;
+  /// **'Aujourd\'hui'**
+  String get dateToday;
+
+  /// No description provided for @dateYesterday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hier'**
+  String get dateYesterday;
 
   /// No description provided for @categoryOfExpense.
   ///

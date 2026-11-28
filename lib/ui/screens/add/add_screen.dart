@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../application/entry.dart';
@@ -139,8 +140,10 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     });
   }
 
+  late DateTime _date = widget.editing?.date ?? _today;
+
   late Recurrence? _repeat = widget.startRepeating
-      ? RecurrencePreset.monthly.toRecurrence(start: _today)
+      ? RecurrencePreset.monthly.toRecurrence(start: _date)
       : null;
 
   CategoryType get _categoryType =>
@@ -177,12 +180,35 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     return DateTime(now.year, now.month, now.day);
   }
 
-  Future<void> _chooseRepeat() async {
+  Future<void> _chooseDate() async {
     final today = _today;
+    final chosen = await showDatePicker(
+      context: context,
+      initialDate: _date.isAfter(today) ? today : _date,
+      firstDate: DateTime(2000),
+      lastDate: today,
+    );
+    if (chosen == null || !mounted) return;
+    final date = DateTime(chosen.year, chosen.month, chosen.day);
+    setState(() {
+      _date = date;
+      final repeat = _repeat;
+      if (repeat != null) {
+        _repeat = Recurrence(
+          start: date,
+          interval: repeat.interval,
+          end: repeat.end,
+        );
+      }
+    });
+  }
+
+  Future<void> _chooseRepeat() async {
+    final date = _date;
     final chosen = await showRepeatSheet(
       context,
-      today: today,
-      initial: _repeat ?? RecurrencePreset.once.toRecurrence(start: today),
+      today: date,
+      initial: _repeat ?? RecurrencePreset.once.toRecurrence(start: date),
     );
     if (chosen != null && mounted) setState(() => _repeat = chosen);
   }
@@ -264,7 +290,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         transaction: Transaction(
           id: editing.id,
           accountId: editing.accountId,
-          date: editing.date,
+          date: _fixedByBank ? editing.date : _date,
           amount: _fixedByBank ? editing.amount : Money(signed),
           categoryId: editing.transferId != null ? null : categoryId,
           label: editing.label,
@@ -288,6 +314,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         toAccountId: toAccount!.id,
         amount: Money(cents),
         label: l10n.transferLabel,
+        date: _date,
       );
     } else {
       await addTransaction(
@@ -297,6 +324,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         amount: Money(_type == _EntryType.expense ? -cents : cents),
         label: categoryName ?? l10n.segmentExpense,
         categoryId: categoryId,
+        date: _date,
       );
     }
     if (repeat != null) {
@@ -370,7 +398,10 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       account: account,
       toAccount: toAccount,
       repeat: _repeat,
-      today: _today,
+      today: _date,
+      date: _date,
+      todayDate: _today,
+      onDate: _fixedByBank ? null : _chooseDate,
       onRepeat: _chooseRepeat,
       onType: (t) => setState(() => _type = t),
       onCategory: (c) => setState(() => _categoryId = c.id),
@@ -510,6 +541,9 @@ class _TopContent extends StatelessWidget {
     required this.toAccount,
     required this.repeat,
     required this.today,
+    required this.date,
+    required this.todayDate,
+    required this.onDate,
     required this.onRepeat,
     required this.onType,
     required this.onCategory,
@@ -532,6 +566,9 @@ class _TopContent extends StatelessWidget {
   final Account? toAccount;
   final Recurrence? repeat;
   final DateTime today;
+  final DateTime date;
+  final DateTime todayDate;
+  final VoidCallback? onDate;
   final VoidCallback onRepeat;
   final ValueChanged<_EntryType> onType;
   final ValueChanged<Category> onCategory;
@@ -585,15 +622,18 @@ class _TopContent extends StatelessWidget {
             ),
           ),
           Center(
-            child: Text(
-              fixedByBank
-                  ? l10n.fixedByBankHint
-                  : editing
-                  ? ''
-                  : l10n.todayHint,
-              style: TextStyle(fontSize: 12, color: p.textSecondary),
+            child: _DatePill(
+              label: _dateLabel(l10n, locale, date, todayDate),
+              onTap: onDate,
             ),
           ),
+          if (fixedByBank)
+            Center(
+              child: Text(
+                l10n.fixedByBankHint,
+                style: TextStyle(fontSize: 12, color: p.textSecondary),
+              ),
+            ),
           const SizedBox(height: 12),
           if (type != _EntryType.transfer) ...[
             Row(
@@ -678,6 +718,57 @@ class _TopContent extends StatelessWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+String _dateLabel(
+  AppLocalizations l10n,
+  String locale,
+  DateTime date,
+  DateTime today,
+) {
+  if (date == today) return l10n.dateToday;
+  if (date == DateTime(today.year, today.month, today.day - 1)) {
+    return l10n.dateYesterday;
+  }
+  return DateFormat.yMMMd(locale).format(date);
+}
+
+class _DatePill extends StatelessWidget {
+  const _DatePill({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return GestureDetector(
+      key: const Key('add.date'),
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Center(
+          widthFactor: 1,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            decoration: BoxDecoration(
+              color: p.bg,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: p.ink,
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

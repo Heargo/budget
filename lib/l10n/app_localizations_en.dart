@@ -55,7 +55,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get segmentTransfer => 'Transfer';
 
   @override
-  String get todayHint => 'Today · manual entry, matched at next sync';
+  String get dateToday => 'Today';
+
+  @override
+  String get dateYesterday => 'Yesterday';
 
   @override
   String get categoryOfExpense => 'Expense category';

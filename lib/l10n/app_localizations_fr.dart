@@ -55,8 +55,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get segmentTransfer => 'Virement';
 
   @override
-  String get todayHint =>
-      'Aujourd\'hui · saisie manuelle, rapprochée à la synchro';
+  String get dateToday => 'Aujourd\'hui';
+
+  @override
+  String get dateYesterday => 'Hier';
 
   @override
   String get categoryOfExpense => 'Catégorie de dépense';
