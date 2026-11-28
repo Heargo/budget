@@ -62,6 +62,8 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 
 ## Produit et spec
 
+- [ ] **I01** Zone d'icônes du sélecteur à 120 dp (2 à 3 lignes visibles pour 60 icônes) : à juger sur l'appareil. Un libellé d'icône manquant afficherait l'id brut (`new_category_sheet.dart`, `_ => id`).
+
 - [ ] **S04** Pas de champ libellé dans l'écran Modifier : le libellé est conservé (le cas d'usage sait le changer, le ticket le voulait « modifiable »).
 - [ ] **P02** Incohérence du spec : les coefficients de la maquette ont une moyenne de 1,097, irréproductibles avec la définition de l'ADR 0006 (moyenne 1). Ajuster la maquette ou accepter les valeurs de la démo (nov. ≈ 0,97, déc. ≈ 1,22).
 - [ ] **R02** Pas de désarchivage : une catégorie archivée reste affichée dans Réglages et rouvre la feuille avec « Archiver » (`lib/ui/screens/settings/settings_screen.dart`). Prévoir « Désarchiver », ou masquer les archivées.

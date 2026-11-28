@@ -41,106 +41,110 @@ class HomeScreen extends ConsumerWidget {
       color: p.bg,
       child: SafeArea(
         bottom: false,
-        child: ListView(
+        // A short fixed set of sections: built all at once, not lazily.
+        child: SingleChildScrollView(
           padding: EdgeInsets.fromLTRB(20, 12, 20, navBarClearance(context)),
-          children: [
-            Row(
-              children: [
-                _MonthButton(
-                  label: monthLabel,
-                  onTap: () => _pickMonth(context, ref, now),
-                ),
-                const Spacer(),
-                _RoundButton(
-                  icon: Icons.sync_rounded,
-                  tooltip: l10n.navSync,
-                  color: p.card,
-                ),
-                const SizedBox(width: 10),
-                _RoundButton(
-                  icon: Icons.settings_rounded,
-                  tooltip: l10n.settingsTooltip,
-                  color: p.a3,
-                  onTap: onOpenSettings,
-                ),
-              ],
-            ),
-            const SizedBox(height: 18),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 190),
-                child: Text(
-                  l10n.monthSpendingTitle,
-                  style: TextStyle(
-                    fontSize: 31,
-                    height: 1.15,
-                    fontWeight: FontWeight.w700,
-                    color: p.ink,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 18),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
                 children: [
-                  _AccountPill(
-                    label: l10n.allAccountsPill,
-                    selected: filter == const AccountFilter.all(),
-                    onTap: () => ref
-                        .read(accountFilterProvider.notifier)
-                        .select(const AccountFilter.all()),
+                  _MonthButton(
+                    label: monthLabel,
+                    onTap: () => _pickMonth(context, ref, now),
                   ),
-                  for (final a in accounts) ...[
-                    const SizedBox(width: 8),
-                    _AccountPill(
-                      label: a.shortName,
-                      selected: filter == AccountFilter.account(a.id),
-                      onTap: () => ref
-                          .read(accountFilterProvider.notifier)
-                          .select(AccountFilter.account(a.id)),
-                    ),
-                  ],
+                  const Spacer(),
+                  _RoundButton(
+                    icon: Icons.sync_rounded,
+                    tooltip: l10n.navSync,
+                    color: p.card,
+                  ),
+                  const SizedBox(width: 10),
+                  _RoundButton(
+                    icon: Icons.settings_rounded,
+                    tooltip: l10n.settingsTooltip,
+                    color: p.a3,
+                    onTap: onOpenSettings,
+                  ),
                 ],
               ),
-            ),
-            const SizedBox(height: 18),
-            if (summary != null) ...[
-              MonthCard(summary: summary, monthName: monthName),
-              const SizedBox(height: 26),
-              SectionHeader(
-                title: l10n.byCategoryTitle,
-                actionLabel: l10n.seeAll,
-                onAction: () {
-                  ref
-                      .read(statsTabProvider.notifier)
-                      .select(StatsTab.categories);
-                  ref.read(mainTabProvider.notifier).select(MainTab.stats);
-                },
+              const SizedBox(height: 18),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 190),
+                  child: Text(
+                    l10n.monthSpendingTitle,
+                    style: TextStyle(
+                      fontSize: 31,
+                      height: 1.15,
+                      fontWeight: FontWeight.w700,
+                      color: p.ink,
+                    ),
+                  ),
+                ),
               ),
-              const SizedBox(height: 8),
-              CategoryGrid(items: summary.topCategories),
-              if (summary.upcoming.isNotEmpty) ...[
+              const SizedBox(height: 18),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    _AccountPill(
+                      label: l10n.allAccountsPill,
+                      selected: filter == const AccountFilter.all(),
+                      onTap: () => ref
+                          .read(accountFilterProvider.notifier)
+                          .select(const AccountFilter.all()),
+                    ),
+                    for (final a in accounts) ...[
+                      const SizedBox(width: 8),
+                      _AccountPill(
+                        label: a.shortName,
+                        selected: filter == AccountFilter.account(a.id),
+                        onTap: () => ref
+                            .read(accountFilterProvider.notifier)
+                            .select(AccountFilter.account(a.id)),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: 18),
+              if (summary != null) ...[
+                MonthCard(summary: summary, monthName: monthName),
                 const SizedBox(height: 26),
-                SectionHeader(title: l10n.upcomingTitle),
+                SectionHeader(
+                  title: l10n.byCategoryTitle,
+                  actionLabel: l10n.seeAll,
+                  onAction: () {
+                    ref
+                        .read(statsTabProvider.notifier)
+                        .select(StatsTab.categories);
+                    ref.read(mainTabProvider.notifier).select(MainTab.stats);
+                  },
+                ),
                 const SizedBox(height: 8),
-                UpcomingList(
-                  items: summary.upcoming,
+                CategoryGrid(items: summary.topCategories),
+                if (summary.upcoming.isNotEmpty) ...[
+                  const SizedBox(height: 26),
+                  SectionHeader(title: l10n.upcomingTitle),
+                  const SizedBox(height: 8),
+                  UpcomingList(
+                    items: summary.upcoming,
+                    accountNames: accountNames,
+                  ),
+                ],
+                const SizedBox(height: 26),
+                SectionHeader(title: l10n.latestOperationsTitle),
+                const SizedBox(height: 8),
+                RecentOperations(
+                  items: summary.recent,
+                  categories: categories,
                   accountNames: accountNames,
                 ),
               ],
-              const SizedBox(height: 26),
-              SectionHeader(title: l10n.latestOperationsTitle),
-              const SizedBox(height: 8),
-              RecentOperations(
-                items: summary.recent,
-                categories: categories,
-                accountNames: accountNames,
-              ),
             ],
-          ],
+          ),
         ),
       ),
     );

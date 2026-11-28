@@ -369,6 +369,83 @@ void main() {
     expect(pay.monthlyBudget, isNull);
   });
 
+  test('every icon of the old app maps to its own icon, never the default '
+      'one', () async {
+    const mapping = <String, String>{
+      'products': 'courses',
+      'cafe': 'cafe',
+      'transport': 'transport',
+      'home': 'maison',
+      'present': 'cadeau',
+      'heart': 'sante',
+      'sport': 'sport',
+      'family': 'famille',
+      'education': 'education',
+      'travels': 'voyage',
+      'bank': 'banque',
+      'investing': 'investissement',
+      'prepaid': 'frais',
+      'clothes': 'vetements',
+      'green_energy': 'energie',
+      'friends': 'amis',
+      'chandelier': 'sorties',
+      'purse': 'epargne',
+      'electronics1': 'electronique',
+      'return': 'remboursement',
+      'repairs': 'bricolage',
+      'other': 'autre',
+    };
+    final icons = mapping.keys.toList();
+    final backup = LegacyBackup(
+      accounts: const [
+        LegacyAccount(
+          uid: 'a1',
+          name: 'Compte X',
+          colorArgb: 0xFF2196F3,
+          balance: 0,
+          isSavings: false,
+          isActive: true,
+          isArchived: false,
+          icon: 'wallet',
+        ),
+      ],
+      categories: [
+        for (var i = 0; i < icons.length; i++)
+          LegacyCategory(
+            uid: 'c$i',
+            name: 'Cat ${icons[i]}',
+            isIncome: false,
+            icon: icons[i],
+            colorArgb: 0xFF9E9E9E,
+            monthlyLimit: null,
+            isArchived: false,
+          ),
+      ],
+      entries: [
+        for (var i = 0; i < icons.length; i++)
+          LegacyEntry(
+            id: 'imp-mm-e$i',
+            date: DateTime(2026, 11, 2),
+            accountUid: 'a1',
+            categoryUid: 'c$i',
+            amount: -100,
+            comment: 'x$i',
+          ),
+      ],
+      transfers: const [],
+      scheduled: const [],
+      errors: const [],
+    );
+
+    await apply(await preview(backup));
+
+    final cats = await categories();
+    for (final entry in mapping.entries) {
+      final c = cats.singleWhere((c) => c.name == 'Cat ${entry.key}');
+      expect(c.iconId, entry.value, reason: entry.key);
+    }
+  });
+
   test('an archived category of the old app is created archived, with the '
       'default icon mapping and the operation filed under it', () async {
     await apply(await preview(_archivedCategoryBackup()));

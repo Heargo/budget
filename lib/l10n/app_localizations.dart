@@ -1825,6 +1825,342 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Importer les paiements désactivés'**
   String get importIncludeDisabled;
+
+  /// No description provided for @categoryGroup_quotidien.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quotidien'**
+  String get categoryGroup_quotidien;
+
+  /// No description provided for @categoryIcon_cafe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Café'**
+  String get categoryIcon_cafe;
+
+  /// No description provided for @categoryIcon_bar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bar'**
+  String get categoryIcon_bar;
+
+  /// No description provided for @categoryIcon_boulangerie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boulangerie'**
+  String get categoryIcon_boulangerie;
+
+  /// No description provided for @categoryIcon_tabac.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tabac'**
+  String get categoryIcon_tabac;
+
+  /// No description provided for @categoryGroup_maison.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maison'**
+  String get categoryGroup_maison;
+
+  /// No description provided for @categoryIcon_loyer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Loyer'**
+  String get categoryIcon_loyer;
+
+  /// No description provided for @categoryIcon_eau.
+  ///
+  /// In fr, this message translates to:
+  /// **'Eau'**
+  String get categoryIcon_eau;
+
+  /// No description provided for @categoryIcon_internet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Internet'**
+  String get categoryIcon_internet;
+
+  /// No description provided for @categoryIcon_telephone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone'**
+  String get categoryIcon_telephone;
+
+  /// No description provided for @categoryIcon_meubles.
+  ///
+  /// In fr, this message translates to:
+  /// **'Meubles'**
+  String get categoryIcon_meubles;
+
+  /// No description provided for @categoryIcon_bricolage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bricolage'**
+  String get categoryIcon_bricolage;
+
+  /// No description provided for @categoryIcon_jardin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jardin'**
+  String get categoryIcon_jardin;
+
+  /// No description provided for @categoryIcon_menage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ménage'**
+  String get categoryIcon_menage;
+
+  /// No description provided for @categoryGroup_transport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transport'**
+  String get categoryGroup_transport;
+
+  /// No description provided for @categoryIcon_voiture.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voiture'**
+  String get categoryIcon_voiture;
+
+  /// No description provided for @categoryIcon_carburant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carburant'**
+  String get categoryIcon_carburant;
+
+  /// No description provided for @categoryIcon_parking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parking'**
+  String get categoryIcon_parking;
+
+  /// No description provided for @categoryIcon_train.
+  ///
+  /// In fr, this message translates to:
+  /// **'Train'**
+  String get categoryIcon_train;
+
+  /// No description provided for @categoryIcon_bus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bus'**
+  String get categoryIcon_bus;
+
+  /// No description provided for @categoryIcon_velo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vélo'**
+  String get categoryIcon_velo;
+
+  /// No description provided for @categoryIcon_avion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avion'**
+  String get categoryIcon_avion;
+
+  /// No description provided for @categoryIcon_taxi.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taxi'**
+  String get categoryIcon_taxi;
+
+  /// No description provided for @categoryGroup_sante.
+  ///
+  /// In fr, this message translates to:
+  /// **'Santé et soin'**
+  String get categoryGroup_sante;
+
+  /// No description provided for @categoryIcon_sante.
+  ///
+  /// In fr, this message translates to:
+  /// **'Santé'**
+  String get categoryIcon_sante;
+
+  /// No description provided for @categoryIcon_pharmacie.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pharmacie'**
+  String get categoryIcon_pharmacie;
+
+  /// No description provided for @categoryIcon_sport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sport'**
+  String get categoryIcon_sport;
+
+  /// No description provided for @categoryIcon_beaute.
+  ///
+  /// In fr, this message translates to:
+  /// **'Beauté'**
+  String get categoryIcon_beaute;
+
+  /// No description provided for @categoryIcon_coiffeur.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coiffeur'**
+  String get categoryIcon_coiffeur;
+
+  /// No description provided for @categoryGroup_loisirs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Loisirs'**
+  String get categoryGroup_loisirs;
+
+  /// No description provided for @categoryIcon_cinema.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cinéma'**
+  String get categoryIcon_cinema;
+
+  /// No description provided for @categoryIcon_musique.
+  ///
+  /// In fr, this message translates to:
+  /// **'Musique'**
+  String get categoryIcon_musique;
+
+  /// No description provided for @categoryIcon_jeux.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeux'**
+  String get categoryIcon_jeux;
+
+  /// No description provided for @categoryIcon_livres.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livres'**
+  String get categoryIcon_livres;
+
+  /// No description provided for @categoryIcon_sorties.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sorties'**
+  String get categoryIcon_sorties;
+
+  /// No description provided for @categoryGroup_famille.
+  ///
+  /// In fr, this message translates to:
+  /// **'Famille et proches'**
+  String get categoryGroup_famille;
+
+  /// No description provided for @categoryIcon_famille.
+  ///
+  /// In fr, this message translates to:
+  /// **'Famille'**
+  String get categoryIcon_famille;
+
+  /// No description provided for @categoryIcon_enfants.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enfants'**
+  String get categoryIcon_enfants;
+
+  /// No description provided for @categoryIcon_bebe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bébé'**
+  String get categoryIcon_bebe;
+
+  /// No description provided for @categoryIcon_animaux.
+  ///
+  /// In fr, this message translates to:
+  /// **'Animaux'**
+  String get categoryIcon_animaux;
+
+  /// No description provided for @categoryIcon_amis.
+  ///
+  /// In fr, this message translates to:
+  /// **'Amis'**
+  String get categoryIcon_amis;
+
+  /// No description provided for @categoryIcon_anniversaire.
+  ///
+  /// In fr, this message translates to:
+  /// **'Anniversaire'**
+  String get categoryIcon_anniversaire;
+
+  /// No description provided for @categoryGroup_argent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Argent'**
+  String get categoryGroup_argent;
+
+  /// No description provided for @categoryIcon_salaire.
+  ///
+  /// In fr, this message translates to:
+  /// **'Salaire'**
+  String get categoryIcon_salaire;
+
+  /// No description provided for @categoryIcon_banque.
+  ///
+  /// In fr, this message translates to:
+  /// **'Banque'**
+  String get categoryIcon_banque;
+
+  /// No description provided for @categoryIcon_epargne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épargne'**
+  String get categoryIcon_epargne;
+
+  /// No description provided for @categoryIcon_investissement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Investissement'**
+  String get categoryIcon_investissement;
+
+  /// No description provided for @categoryIcon_impots.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impôts'**
+  String get categoryIcon_impots;
+
+  /// No description provided for @categoryIcon_assurance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Assurance'**
+  String get categoryIcon_assurance;
+
+  /// No description provided for @categoryIcon_remboursement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remboursement'**
+  String get categoryIcon_remboursement;
+
+  /// No description provided for @categoryIcon_dons.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dons'**
+  String get categoryIcon_dons;
+
+  /// No description provided for @categoryIcon_abonnements.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnements'**
+  String get categoryIcon_abonnements;
+
+  /// No description provided for @categoryIcon_frais.
+  ///
+  /// In fr, this message translates to:
+  /// **'Frais'**
+  String get categoryIcon_frais;
+
+  /// No description provided for @categoryGroup_divers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Divers'**
+  String get categoryGroup_divers;
+
+  /// No description provided for @categoryIcon_electronique.
+  ///
+  /// In fr, this message translates to:
+  /// **'Électronique'**
+  String get categoryIcon_electronique;
+
+  /// No description provided for @categoryIcon_autre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get categoryIcon_autre;
 }
 
 class _AppLocalizationsDelegate
