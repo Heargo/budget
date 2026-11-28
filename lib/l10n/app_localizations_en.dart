@@ -548,6 +548,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get balanceAxisToday => 'today';
+
+  @override
   String get balanceIn30 => 'In 30 days';
 
   @override
