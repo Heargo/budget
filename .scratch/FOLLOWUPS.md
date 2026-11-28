@@ -33,6 +33,8 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 
 ## Tests manquants
 
+- [ ] **L01** `lib/domain/import/import_format.dart` importe `package:archive` (comme `spreadsheet_parser.dart`) : l'officialiser dans `docs/dev/rules.md` ou déplacer le zip vers `lib/data/`. Le rattrapage d'offsets absolus (`_missingPrefix`) n'est plus testé. Branches d'erreur du lecteur non testées (devise de virement, lien manquant, période inconnue) ; une colonne mal formée lève une erreur non typée. `_read` (~170 lignes) à découper par table.
+
 - [ ] **U07** Constantes de fenêtre publiques alors que seul `reconcile` les lit ; tri des paires de virements par `(k, (out, inn, gap))` peu lisible (`lib/domain/reconciliation/reconciliation.dart`).
 
 - [ ] **U03** Mois passé : `MonthSummary` garde `forecast` / `remaining` / `perDay` factices à côté de `hasForecast: false` (`lib/domain/dashboard/month_summary.dart`) ; un type optionnel serait plus juste. `selectableMonthsProvider` inclut toujours le mois en cours : à documenter. La feuille de mois ne se met pas à jour pendant qu'elle est ouverte.
