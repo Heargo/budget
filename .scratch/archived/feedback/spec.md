@@ -1,6 +1,6 @@
 # Spec : retours du premier essai (U)
 
-Status: ready-for-agent
+Status: resolved
 Date: 2026-11-28
 
 ## But
