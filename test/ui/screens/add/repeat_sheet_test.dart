@@ -192,10 +192,8 @@ void main() {
     await _tapInSheet(tester, 'Chaque mois');
     await _tapInSheet(tester, 'Valider');
 
-    for (final key in '9,99'.split('')) {
-      await tester.tap(find.text(key));
-      await tester.pump();
-    }
+    await tester.enterText(find.byKey(const Key('add.amount')), '9,99');
+    await tester.pump();
     await tester.tap(find.text('Enregistrer'));
     await tester.pumpAndSettle();
     await _settle(tester);

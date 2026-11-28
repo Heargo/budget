@@ -33,6 +33,8 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 
 ## Tests manquants
 
+- [ ] **U01** Le texte du champ montant n'est posé qu'une fois (`didChangeDependencies`, `_shown`) : un changement de langue en cours d'édition garde l'ancien format. `Key('add.save')` n'est utilisée par aucun test. Les tests de montant doivent utiliser les espaces de `intl` (U+202F, U+00A0), pas des espaces ASCII.
+
 - [ ] **U06** Crayon de compte : Tooltip et Semantics portent le même libellé (annonce doublée possible), `editAccountTooltip` lu deux fois (`accounts_screen.dart`) ; le test ne vérifie le solde prérempli que par `isNotEmpty`.
 
 - [ ] **U04** `navBarClearance` (`lib/ui/shell.dart`) répète 68 et 16, la hauteur et la marge de `_NavBar` : en faire des constantes partagées. Le test `bottom_inset_screens_test.dart` ne mesure que les `Text` du premier `Scrollable`.

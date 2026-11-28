@@ -34,7 +34,6 @@
   "amountRequired": "Enter an amount",
   "transactionSaved": "Transaction saved",
   "transferLabel": "Transfer",
-  "deleteKeyTooltip": "Delete",
   "accountNumberMask": "•• {number}",
   "@accountNumberMask": {
     "placeholders": {

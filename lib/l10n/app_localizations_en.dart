@@ -113,9 +113,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transferLabel => 'Transfer';
 
   @override
-  String get deleteKeyTooltip => 'Delete';
-
-  @override
   String accountNumberMask(String number) {
     return '•• $number';
   }

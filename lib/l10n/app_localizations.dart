@@ -302,12 +302,6 @@ abstract class AppLocalizations {
   /// **'Virement'**
   String get transferLabel;
 
-  /// No description provided for @deleteKeyTooltip.
-  ///
-  /// In fr, this message translates to:
-  /// **'Effacer'**
-  String get deleteKeyTooltip;
-
   /// No description provided for @accountNumberMask.
   ///
   /// In fr, this message translates to:

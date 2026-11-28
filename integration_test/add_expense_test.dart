@@ -34,10 +34,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Nouvelle opération'), findsOneWidget);
 
-    for (final key in ['1', '2', ',', '5', '0']) {
-      await tester.tap(find.text(key));
-      await tester.pump();
-    }
+    await tester.enterText(find.byKey(const Key('add.amount')), '12,50');
+    await tester.pump();
     await tester.tap(find.text('Restaurants'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Enregistrer'));
@@ -45,5 +43,39 @@ void main() {
 
     expect(find.text('Nouvelle opération'), findsNothing);
     expect(find.text('Dépenses du mois'), findsOneWidget);
+  });
+
+  testWidgets('Accueil → + → clavier : 4,20 € en Courses → total mis à jour', (
+    tester,
+  ) async {
+    final db = await demoDatabase();
+    addTearDown(db.close);
+    addTearDown(() => tester.pumpWidget(const SizedBox()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          clockProvider.overrideWithValue(FixedClock(testNow)),
+        ],
+        child: const BudgetApp(locale: Locale('fr')),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('2 042,57 €'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Ajouter une opération'));
+    await tester.pumpAndSettle();
+    final field = tester.widget<TextField>(find.byKey(const Key('add.amount')));
+    expect(field.focusNode?.hasFocus, isTrue);
+
+    await tester.enterText(find.byKey(const Key('add.amount')), '4,20');
+    await tester.pump();
+    await tester.tap(find.text('Courses'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Enregistrer'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Nouvelle opération'), findsNothing);
+    expect(find.text('2 046,77 €'), findsOneWidget);
   });
 }

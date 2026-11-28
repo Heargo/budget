@@ -34,7 +34,6 @@
   "amountRequired": "Saisissez un montant",
   "transactionSaved": "Opération enregistrée",
   "transferLabel": "Virement",
-  "deleteKeyTooltip": "Effacer",
   "accountNumberMask": "•• {number}",
   "@accountNumberMask": {
     "placeholders": {

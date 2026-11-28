@@ -94,14 +94,8 @@ void main() {
     expect(find.text(spentAll), findsOneWidget);
 
     await _openEdit(tester, 'Boulangerie');
-    for (var i = 0; i < 3; i++) {
-      await tester.tap(find.byTooltip('Effacer'));
-      await tester.pump();
-    }
-    for (final key in ['5', ',', '0', '0']) {
-      await tester.tap(find.text(key));
-      await tester.pump();
-    }
+    await tester.enterText(find.byKey(const Key('add.amount')), '5,00');
+    await tester.pump();
     await _tapText(tester, 'Enregistrer');
     await _settle(tester);
 
@@ -114,8 +108,8 @@ void main() {
     expect(find.text(spentAll), findsNothing);
   });
 
-  testWidgets('a matched entry has no active keypad and says why; its '
-      'category stays editable', (tester) async {
+  testWidgets('a matched entry has a read-only amount field and says why; '
+      'its category stays editable', (tester) async {
     final db = await _pumpHome(tester);
 
     await _openEdit(tester, 'Carrefour City');
@@ -123,11 +117,12 @@ void main() {
     expect(find.text("Modifier l'opération"), findsOneWidget);
     expect(_inAdd('−23,40 €'), findsOneWidget);
     expect(_inAdd('Montant et date fixés par la banque'), findsOneWidget);
-    await tester.tap(find.text('7'));
-    await tester.pump();
-    await tester.tap(find.byTooltip('Effacer'));
-    await tester.pumpAndSettle();
-    expect(_inAdd('−23,40 €'), findsOneWidget);
+    final field = tester.widget<TextField>(find.byKey(const Key('add.amount')));
+    expect(field.readOnly, isTrue);
+    expect(field.focusNode?.hasFocus ?? false, isFalse);
+    expect(find.text('7'), findsNothing);
+    expect(find.byTooltip('Effacer'), findsNothing);
+    expect(field.controller?.text, contains('23,40'));
 
     await _tapText(tester, 'Restaurants');
     await _tapText(tester, 'Enregistrer');

@@ -147,10 +147,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Dépense'));
     await tester.pumpAndSettle();
-    for (final key in ['1', '2', ',', '5', '0']) {
-      await tester.tap(find.text(key));
-      await tester.pump();
-    }
+    await tester.enterText(find.byKey(const Key('add.amount')), '12,50');
+    await tester.pump();
     await tester.pumpAndSettle();
     await tester.tap(find.text('Restaurants'));
     await tester.pumpAndSettle();
