@@ -639,6 +639,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String statsSeasonMoreHabits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count other habits',
+      one: '$count other habit',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get statsTabTrend => 'Trend';
 
   @override
@@ -1058,4 +1069,172 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importIncludeDisabled => 'Import disabled payments';
+
+  @override
+  String get categoryGroup_quotidien => 'Daily';
+
+  @override
+  String get categoryIcon_cafe => 'Coffee';
+
+  @override
+  String get categoryIcon_bar => 'Bar';
+
+  @override
+  String get categoryIcon_boulangerie => 'Bakery';
+
+  @override
+  String get categoryIcon_tabac => 'Tobacco';
+
+  @override
+  String get categoryGroup_maison => 'Home';
+
+  @override
+  String get categoryIcon_loyer => 'Rent';
+
+  @override
+  String get categoryIcon_eau => 'Water';
+
+  @override
+  String get categoryIcon_internet => 'Internet';
+
+  @override
+  String get categoryIcon_telephone => 'Phone';
+
+  @override
+  String get categoryIcon_meubles => 'Furniture';
+
+  @override
+  String get categoryIcon_bricolage => 'DIY';
+
+  @override
+  String get categoryIcon_jardin => 'Garden';
+
+  @override
+  String get categoryIcon_menage => 'Cleaning';
+
+  @override
+  String get categoryGroup_transport => 'Transport';
+
+  @override
+  String get categoryIcon_voiture => 'Car';
+
+  @override
+  String get categoryIcon_carburant => 'Fuel';
+
+  @override
+  String get categoryIcon_parking => 'Parking';
+
+  @override
+  String get categoryIcon_train => 'Train';
+
+  @override
+  String get categoryIcon_bus => 'Bus';
+
+  @override
+  String get categoryIcon_velo => 'Bike';
+
+  @override
+  String get categoryIcon_avion => 'Plane';
+
+  @override
+  String get categoryIcon_taxi => 'Taxi';
+
+  @override
+  String get categoryGroup_sante => 'Health and care';
+
+  @override
+  String get categoryIcon_sante => 'Health';
+
+  @override
+  String get categoryIcon_pharmacie => 'Pharmacy';
+
+  @override
+  String get categoryIcon_sport => 'Sport';
+
+  @override
+  String get categoryIcon_beaute => 'Beauty';
+
+  @override
+  String get categoryIcon_coiffeur => 'Hairdresser';
+
+  @override
+  String get categoryGroup_loisirs => 'Leisure';
+
+  @override
+  String get categoryIcon_cinema => 'Cinema';
+
+  @override
+  String get categoryIcon_musique => 'Music';
+
+  @override
+  String get categoryIcon_jeux => 'Games';
+
+  @override
+  String get categoryIcon_livres => 'Books';
+
+  @override
+  String get categoryIcon_sorties => 'Going out';
+
+  @override
+  String get categoryGroup_famille => 'Family and friends';
+
+  @override
+  String get categoryIcon_famille => 'Family';
+
+  @override
+  String get categoryIcon_enfants => 'Children';
+
+  @override
+  String get categoryIcon_bebe => 'Baby';
+
+  @override
+  String get categoryIcon_animaux => 'Pets';
+
+  @override
+  String get categoryIcon_amis => 'Friends';
+
+  @override
+  String get categoryIcon_anniversaire => 'Birthday';
+
+  @override
+  String get categoryGroup_argent => 'Money';
+
+  @override
+  String get categoryIcon_salaire => 'Salary';
+
+  @override
+  String get categoryIcon_banque => 'Bank';
+
+  @override
+  String get categoryIcon_epargne => 'Savings';
+
+  @override
+  String get categoryIcon_investissement => 'Investment';
+
+  @override
+  String get categoryIcon_impots => 'Taxes';
+
+  @override
+  String get categoryIcon_assurance => 'Insurance';
+
+  @override
+  String get categoryIcon_remboursement => 'Refund';
+
+  @override
+  String get categoryIcon_dons => 'Donations';
+
+  @override
+  String get categoryIcon_abonnements => 'Subscriptions';
+
+  @override
+  String get categoryIcon_frais => 'Fees';
+
+  @override
+  String get categoryGroup_divers => 'Other';
+
+  @override
+  String get categoryIcon_electronique => 'Electronics';
+
+  @override
+  String get categoryIcon_autre => 'Other';
 }

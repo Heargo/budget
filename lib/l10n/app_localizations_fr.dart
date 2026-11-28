@@ -628,6 +628,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String statsSeasonMoreHabits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count autres habitudes',
+      one: '$count autre habitude',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get statsTabTrend => 'Tendance';
 
   @override
@@ -1050,4 +1061,172 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get importIncludeDisabled => 'Importer les paiements désactivés';
+
+  @override
+  String get categoryGroup_quotidien => 'Quotidien';
+
+  @override
+  String get categoryIcon_cafe => 'Café';
+
+  @override
+  String get categoryIcon_bar => 'Bar';
+
+  @override
+  String get categoryIcon_boulangerie => 'Boulangerie';
+
+  @override
+  String get categoryIcon_tabac => 'Tabac';
+
+  @override
+  String get categoryGroup_maison => 'Maison';
+
+  @override
+  String get categoryIcon_loyer => 'Loyer';
+
+  @override
+  String get categoryIcon_eau => 'Eau';
+
+  @override
+  String get categoryIcon_internet => 'Internet';
+
+  @override
+  String get categoryIcon_telephone => 'Téléphone';
+
+  @override
+  String get categoryIcon_meubles => 'Meubles';
+
+  @override
+  String get categoryIcon_bricolage => 'Bricolage';
+
+  @override
+  String get categoryIcon_jardin => 'Jardin';
+
+  @override
+  String get categoryIcon_menage => 'Ménage';
+
+  @override
+  String get categoryGroup_transport => 'Transport';
+
+  @override
+  String get categoryIcon_voiture => 'Voiture';
+
+  @override
+  String get categoryIcon_carburant => 'Carburant';
+
+  @override
+  String get categoryIcon_parking => 'Parking';
+
+  @override
+  String get categoryIcon_train => 'Train';
+
+  @override
+  String get categoryIcon_bus => 'Bus';
+
+  @override
+  String get categoryIcon_velo => 'Vélo';
+
+  @override
+  String get categoryIcon_avion => 'Avion';
+
+  @override
+  String get categoryIcon_taxi => 'Taxi';
+
+  @override
+  String get categoryGroup_sante => 'Santé et soin';
+
+  @override
+  String get categoryIcon_sante => 'Santé';
+
+  @override
+  String get categoryIcon_pharmacie => 'Pharmacie';
+
+  @override
+  String get categoryIcon_sport => 'Sport';
+
+  @override
+  String get categoryIcon_beaute => 'Beauté';
+
+  @override
+  String get categoryIcon_coiffeur => 'Coiffeur';
+
+  @override
+  String get categoryGroup_loisirs => 'Loisirs';
+
+  @override
+  String get categoryIcon_cinema => 'Cinéma';
+
+  @override
+  String get categoryIcon_musique => 'Musique';
+
+  @override
+  String get categoryIcon_jeux => 'Jeux';
+
+  @override
+  String get categoryIcon_livres => 'Livres';
+
+  @override
+  String get categoryIcon_sorties => 'Sorties';
+
+  @override
+  String get categoryGroup_famille => 'Famille et proches';
+
+  @override
+  String get categoryIcon_famille => 'Famille';
+
+  @override
+  String get categoryIcon_enfants => 'Enfants';
+
+  @override
+  String get categoryIcon_bebe => 'Bébé';
+
+  @override
+  String get categoryIcon_animaux => 'Animaux';
+
+  @override
+  String get categoryIcon_amis => 'Amis';
+
+  @override
+  String get categoryIcon_anniversaire => 'Anniversaire';
+
+  @override
+  String get categoryGroup_argent => 'Argent';
+
+  @override
+  String get categoryIcon_salaire => 'Salaire';
+
+  @override
+  String get categoryIcon_banque => 'Banque';
+
+  @override
+  String get categoryIcon_epargne => 'Épargne';
+
+  @override
+  String get categoryIcon_investissement => 'Investissement';
+
+  @override
+  String get categoryIcon_impots => 'Impôts';
+
+  @override
+  String get categoryIcon_assurance => 'Assurance';
+
+  @override
+  String get categoryIcon_remboursement => 'Remboursement';
+
+  @override
+  String get categoryIcon_dons => 'Dons';
+
+  @override
+  String get categoryIcon_abonnements => 'Abonnements';
+
+  @override
+  String get categoryIcon_frais => 'Frais';
+
+  @override
+  String get categoryGroup_divers => 'Divers';
+
+  @override
+  String get categoryIcon_electronique => 'Électronique';
+
+  @override
+  String get categoryIcon_autre => 'Autre';
 }

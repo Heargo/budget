@@ -4,7 +4,7 @@ import '../../../domain/model/category.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/category_icons.dart';
 
-class CategoryGrid extends StatelessWidget {
+class CategoryGrid extends StatefulWidget {
   const CategoryGrid({
     super.key,
     required this.categories,
@@ -13,10 +13,52 @@ class CategoryGrid extends StatelessWidget {
   });
 
   static const _tile = 58.0;
+  static const _gap = 6.0;
 
   final List<Category> categories;
   final Category? selected;
   final ValueChanged<Category> onSelect;
+
+  @override
+  State<CategoryGrid> createState() => _CategoryGridState();
+}
+
+class _CategoryGridState extends State<CategoryGrid> {
+  final _controller = ScrollController();
+  double _columnWidth = 0;
+  double _viewport = 0;
+  String? _revealId;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(CategoryGrid old) {
+    super.didUpdateWidget(old);
+    final selectedId = widget.selected?.id;
+    if (selectedId != old.selected?.id) _revealId = selectedId;
+    final id = _revealId;
+    if (id == null) return;
+    // Bring the newly selected tile into view (e.g. a category just created,
+    // which may reach the list one frame after the selection).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_controller.hasClients) return;
+      final index = widget.categories.indexWhere((c) => c.id == id);
+      if (index < 0) return;
+      _revealId = null;
+      final start = (index ~/ 2) * (_columnWidth + CategoryGrid._gap);
+      final end = start + _columnWidth;
+      final pos = _controller.position;
+      if (start < pos.pixels) {
+        _controller.jumpTo(start.clamp(0, pos.maxScrollExtent));
+      } else if (end > pos.pixels + _viewport) {
+        _controller.jumpTo((end - _viewport).clamp(0, pos.maxScrollExtent));
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,14 +66,17 @@ class CategoryGrid extends StatelessWidget {
       builder: (context, constraints) {
         // Mockup: two 58 px rows, four tiles across the width, 6 px gaps;
         // more categories scroll horizontally.
-        const gap = 6.0;
+        const gap = CategoryGrid._gap;
         final width = (constraints.maxWidth - 3 * gap) / 4;
+        _columnWidth = width;
+        _viewport = constraints.maxWidth;
         return SizedBox(
-          height: 2 * _tile + gap,
+          height: 2 * CategoryGrid._tile + gap,
           child: GridView.builder(
+            controller: _controller,
             scrollDirection: Axis.horizontal,
             padding: EdgeInsets.zero,
-            itemCount: categories.length,
+            itemCount: widget.categories.length,
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               mainAxisExtent: width,
@@ -39,9 +84,9 @@ class CategoryGrid extends StatelessWidget {
               crossAxisSpacing: gap,
             ),
             itemBuilder: (context, i) => CategoryTile(
-              category: categories[i],
-              selected: categories[i].id == selected?.id,
-              onTap: () => onSelect(categories[i]),
+              category: widget.categories[i],
+              selected: widget.categories[i].id == widget.selected?.id,
+              onTap: () => widget.onSelect(widget.categories[i]),
             ),
           ),
         );

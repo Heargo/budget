@@ -5,6 +5,8 @@ import '../domain/forecast/annual_habits.dart';
 import '../domain/forecast/balance_forecast.dart';
 import '../domain/forecast/month_forecast.dart';
 import '../domain/forecast/seasonality.dart';
+import '../domain/forecast/spending_classification.dart';
+import '../domain/model/scheduled_payment.dart';
 import '../domain/model/transaction.dart';
 import '../domain/money.dart';
 import 'entry.dart';
@@ -39,6 +41,56 @@ Future<Set<String>> _disabledHabits(Ref ref) {
   return ref.read(annualHabitRepositoryProvider).disabled();
 }
 
+Future<List<ScheduledPayment>> _scheduled(Ref ref) async {
+  final launched = ref.watch(launchMaterializationProvider.future);
+  final scheduledNow = ref.watch(scheduledPaymentsProvider);
+  await launched;
+  return valueOrFirst(
+    scheduledNow,
+    ref.read(scheduledPaymentRepositoryProvider).watchAll,
+  );
+}
+
+/// Class of every past expense (scheduled, habit or variable), keyed by
+/// transaction id.
+final spendingClassesProvider = FutureProvider<Map<String, SpendingClass>>(
+  computeSpendingClasses,
+);
+
+/// The body of [spendingClassesProvider], computed fresh.
+Future<Map<String, SpendingClass>> computeSpendingClasses(Ref ref) async {
+  final today = ref.watch(clockProvider).now();
+  final transactionsFuture = _history(ref);
+  final disabledFuture = _disabledHabits(ref);
+  final scheduled = await _scheduled(ref);
+  return classifySpending(
+    await transactionsFuture,
+    scheduled,
+    await disabledFuture,
+    today,
+  );
+}
+
+/// Seasonal coefficients of the variable spending, from [transactions]
+/// before [before] (all of them when null).
+List<double> _variableCoefficients(
+  List<Transaction> transactions,
+  Map<String, SpendingClass> classes, {
+  DateTime? before,
+}) => seasonalCoefficients([
+  for (final t in transactions)
+    if (classes[t.id] == SpendingClass.variable &&
+        (before == null || t.date.isBefore(before)))
+      t,
+]);
+
+/// Seasonal coefficients of the variable spending over the whole history.
+Future<List<double>> computeSeasonCoefficients(Ref ref) async {
+  final transactionsFuture = _history(ref);
+  final classes = await computeSpendingClasses(ref);
+  return _variableCoefficients(await transactionsFuture, classes);
+}
+
 /// Yearly habits detected in the history, each with its on/off switch.
 final annualHabitsProvider = FutureProvider<List<AnnualHabitState>>(
   computeAnnualHabits,
@@ -50,10 +102,15 @@ Future<List<AnnualHabitState>> computeAnnualHabits(Ref ref) async {
   final today = ref.watch(clockProvider).now();
   final transactionsFuture = _history(ref);
   final disabledFuture = _disabledHabits(ref);
+  final scheduled = await _scheduled(ref);
   final transactions = await transactionsFuture;
   final disabled = await disabledFuture;
   return [
-    for (final habit in detectAnnualHabits(transactions, today))
+    for (final habit in detectAnnualHabits(
+      transactions,
+      today,
+      scheduled: scheduled,
+    ))
       AnnualHabitState(habit: habit, enabled: !disabled.contains(habit.key)),
   ];
 }
@@ -82,12 +139,18 @@ Future<MonthForecast> computeMonthForecast(
   ).wait;
   final disabled = await disabledFuture;
   final monthStart = DateTime(today.year, today.month);
-  final coefficients = seasonalCoefficients([
-    for (final t in transactions)
-      if (t.date.isBefore(monthStart)) t,
-  ]);
+  final classes = classifySpending(transactions, scheduled, disabled, today);
+  final coefficients = _variableCoefficients(
+    transactions,
+    classes,
+    before: monthStart,
+  );
   final habits = [
-    for (final h in detectAnnualHabits(transactions, today))
+    for (final h in detectAnnualHabits(
+      transactions,
+      today,
+      scheduled: scheduled,
+    ))
       if (!disabled.contains(h.key)) h,
   ];
   return forecastMonth(
@@ -96,6 +159,10 @@ Future<MonthForecast> computeMonthForecast(
     scheduled: scheduled,
     accountFilter: filter,
     seasonalCoefficient: coefficients[today.month - 1],
+    variableIds: {
+      for (final e in classes.entries)
+        if (e.value == SpendingClass.variable) e.key,
+    },
     annualHabits: upcomingHabitOccurrences(
       habits: habits,
       transactions: transactions,
@@ -157,12 +224,23 @@ final balanceForecastProvider = FutureProvider.autoDispose
       final disabled = await disabledFuture;
       final account = accounts.firstWhere((a) => a.id == accountId);
       final monthStart = DateTime(day.year, day.month);
-      final coefficients = seasonalCoefficients([
-        for (final t in transactions)
-          if (t.date.isBefore(monthStart)) t,
-      ]);
+      final classes = classifySpending(
+        transactions,
+        scheduled,
+        disabled,
+        today,
+      );
+      final coefficients = _variableCoefficients(
+        transactions,
+        classes,
+        before: monthStart,
+      );
       final habits = [
-        for (final h in detectAnnualHabits(transactions, day))
+        for (final h in detectAnnualHabits(
+          transactions,
+          day,
+          scheduled: scheduled,
+        ))
           if (!disabled.contains(h.key)) h,
       ];
       final filter = AccountFilter.account(accountId);

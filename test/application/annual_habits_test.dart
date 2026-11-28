@@ -65,7 +65,7 @@ void main() {
     expect(f.habitsPart.cents, 12000);
   });
 
-  test('disabling Black Friday removes ~120 EUR from the forecast', () async {
+  test('disabling Black Friday removes its 120 EUR habit and turns it back into variable spending', () async {
     final before = await newContainer().read(
       monthForecastProvider(const AccountFilter.all()).future,
     );
@@ -82,7 +82,11 @@ void main() {
       monthForecastProvider(const AccountFilter.all()).future,
     );
     expect(after.habitsPart.cents, 0);
-    expect((before.total - after.total).cents, 12000);
+    // Not 12 000 any more: the two past Black Friday operations become
+    // variable again and raise the November coefficient (0,9616 to 1,0734):
+    // 232 088 (before) - 12 000 (habit) + (11 621 - 10 411) (variable part).
+    expect(before.total.cents, 232088);
+    expect(after.total.cents, 221298);
     final again = await c.read(annualHabitsProvider.future);
     expect(
       again.firstWhere((h) => h.habit.label == 'Black Friday').enabled,

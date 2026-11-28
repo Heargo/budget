@@ -33,6 +33,8 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 
 ## Tests manquants
 
+- [ ] **H01** `detectAnnualHabits` tourne deux fois par calcul (dans `classifySpending` et pour les habitudes, `lib/application/forecast.dart`) ; `balanceForecastProvider` mêle `today` et `day` ; le repli `variableIds == null` de `forecastMonth` peut disparaître ; « N autres habitudes » ne se replie plus une fois déplié.
+
 - [ ] **L03** `applyLegacyImport` grossit : extraire l'écriture des paiements (`_importScheduled`). Un paiement dont le compte n'est pas importé est ignoré sans être signalé.
 
 - [ ] **L02** `lib/application/import.dart` : déduplication et création de comptes / catégories en double entre tableur et sauvegarde ; `ImportSession` à deux champs nullables (une `sealed class` serait plus nette) ; `SpreadsheetFormatError('unrecognised file')` pour un fichier non reconnu ; `showImportSpreadsheetSheet` / `settingsImportSpreadsheet` à renommer.
@@ -59,6 +61,8 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - [ ] **T04** Le test widget de l'onglet Tendance ne vérifie que la présence des barres : ni leur hauteur, ni la part prévue, ni la somme du budget. Une inversion réel/prévu passerait au vert (`test/ui/screens/stats/trend_test.dart`).
 
 ## Produit et spec
+
+- [ ] **I01** Zone d'icônes du sélecteur à 120 dp (2 à 3 lignes visibles pour 60 icônes) : à juger sur l'appareil. Un libellé d'icône manquant afficherait l'id brut (`new_category_sheet.dart`, `_ => id`).
 
 - [ ] **S04** Pas de champ libellé dans l'écran Modifier : le libellé est conservé (le cas d'usage sait le changer, le ticket le voulait « modifiable »).
 - [ ] **P02** Incohérence du spec : les coefficients de la maquette ont une moyenne de 1,097, irréproductibles avec la définition de l'ADR 0006 (moyenne 1). Ajuster la maquette ou accepter les valeurs de la démo (nov. ≈ 0,97, déc. ≈ 1,22).

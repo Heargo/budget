@@ -319,10 +319,27 @@ String _key(String accountId, DateTime date, int cents, String label) =>
 /// Icon of the old app -> our category icon.
 String _legacyIcon(String icon) => switch (icon) {
   'products' => 'courses',
-  'cafe' => 'restaurant',
+  'cafe' => 'cafe',
   'transport' => 'transport',
   'home' => 'maison',
   'present' => 'cadeau',
+  'heart' => 'sante',
+  'sport' => 'sport',
+  'family' => 'famille',
+  'education' => 'education',
+  'travels' => 'voyage',
+  'bank' => 'banque',
+  'investing' => 'investissement',
+  'prepaid' => 'frais',
+  'clothes' => 'vetements',
+  'green_energy' => 'energie',
+  'friends' => 'amis',
+  'chandelier' => 'sorties',
+  'purse' => 'epargne',
+  'electronics1' => 'electronique',
+  'return' => 'remboursement',
+  'repairs' => 'bricolage',
+  'other' => 'autre',
   _ => _defaultIcon,
 };
 

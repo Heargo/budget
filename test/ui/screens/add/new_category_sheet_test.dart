@@ -2,6 +2,8 @@ import 'package:budget/application/palette.dart';
 import 'package:budget/data/db/database.dart';
 import 'package:budget/ui/app.dart';
 import 'package:budget/ui/theme/palettes.dart';
+import 'package:budget/ui/widgets/category_icons.dart';
+import 'package:drift/drift.dart' show Value;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -83,6 +85,26 @@ Future<Color?> _tileColor(WidgetTester tester, String name) async {
   return tester.widget<Material>(tile.first).color;
 }
 
+/// Scrolls the sheet to the icon [id] and taps it.
+Future<void> _pickIcon(WidgetTester tester, String id) async {
+  final icon = _inSheet(find.byKey(Key('category.icon.$id')));
+  await tester.ensureVisible(icon);
+  await tester.pumpAndSettle();
+  await tester.tap(icon);
+  await tester.pumpAndSettle();
+}
+
+const _groupTitlesFr = [
+  'Quotidien',
+  'Maison',
+  'Transport',
+  'Santé et soin',
+  'Loisirs',
+  'Famille et proches',
+  'Argent',
+  'Divers',
+];
+
 void main() {
   testWidgets('"+ Nouvelle" opens the sheet with its form', (tester) async {
     await pumpApp(tester);
@@ -97,21 +119,17 @@ void main() {
     expect(_inSheet(find.widgetWithText(TextField, 'Nom')), findsOneWidget);
     expect(_inSheet(find.text('Icône')), findsOneWidget);
     expect(_inSheet(find.text('Couleur')), findsOneWidget);
-    for (final icon in [
-      'Courses',
-      'Restaurant',
-      'Transport',
-      'Maison',
-      'Vacances',
-      'Voyage',
-      'Cadeau',
-      'Vêtements',
-      'Énergie',
-      'Éducation',
-      'Travail',
-      'Loisirs',
-    ]) {
-      expect(_inSheet(find.byTooltip(icon)), findsOneWidget, reason: icon);
+    for (final title in _groupTitlesFr) {
+      expect(_inSheet(find.text(title)), findsOneWidget, reason: title);
+    }
+    final ids = [for (final g in categoryIconGroups) ...g.iconIds];
+    expect(ids.length, greaterThanOrEqualTo(50));
+    for (final id in ids) {
+      expect(
+        _inSheet(find.byKey(Key('category.icon.$id'))),
+        findsOneWidget,
+        reason: id,
+      );
     }
     for (var i = 1; i <= 8; i++) {
       expect(_inSheet(find.byTooltip('Couleur $i')), findsOneWidget);
@@ -131,7 +149,7 @@ void main() {
     await _openSheet(tester);
 
     await _enterName(tester, 'Vacances');
-    await _tapInSheet(tester, find.byTooltip('Vacances'));
+    await _pickIcon(tester, 'vacances');
     await _tapInSheet(tester, find.byTooltip('Couleur 4'));
     await tester.enterText(
       _inSheet(find.widgetWithText(TextField, 'Budget mensuel')),
@@ -256,5 +274,126 @@ void main() {
       Palettes.sunset.categoryColors[3],
     );
     expect(await _tileColor(tester, 'Perso'), const Color(0xFFFF8800));
+  });
+
+  testWidgets('every icon has a tooltip label and a target of at least 48 dp', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpApp(tester);
+    await _openSheet(tester);
+
+    for (final id in [for (final g in categoryIconGroups) ...g.iconIds]) {
+      final icon = _inSheet(find.byKey(Key('category.icon.$id')));
+      await tester.ensureVisible(icon);
+      await tester.pumpAndSettle();
+      final size = tester.getSize(icon);
+      expect(size.width, greaterThanOrEqualTo(48), reason: id);
+      expect(size.height, greaterThanOrEqualTo(48), reason: id);
+      expect(tester.getSemantics(icon).label, isNotEmpty, reason: id);
+    }
+    expect(_inSheet(find.byTooltip('Animaux')), findsOneWidget);
+    expect(_inSheet(find.byTooltip('Boulangerie')), findsOneWidget);
+    expect(_inSheet(find.byTooltip('Impôts')), findsOneWidget);
+    semantics.dispose();
+  });
+
+  testWidgets('in English the group titles and the tooltips are English', (
+    tester,
+  ) async {
+    await pumpApp(tester, locale: const Locale('en'));
+    await tester.tap(find.byTooltip('Add a transaction'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('+ New'));
+    await tester.pumpAndSettle();
+
+    for (final title in [
+      'Daily',
+      'Home',
+      'Transport',
+      'Health and care',
+      'Leisure',
+      'Family and friends',
+      'Money',
+      'Other',
+    ]) {
+      expect(_inSheet(find.text(title)), findsOneWidget, reason: title);
+    }
+    expect(_inSheet(find.byTooltip('Pets')), findsOneWidget);
+    expect(_inSheet(find.byTooltip('Bakery')), findsOneWidget);
+    expect(_inSheet(find.byTooltip('Taxes')), findsOneWidget);
+  });
+
+  testWidgets('the "animaux" icon, at the bottom of the sheet, is saved and '
+      'shown on the Add screen and on the home', (tester) async {
+    final db = await pumpApp(tester);
+    final before = (await _categories(tester, db)).map((c) => c.id).toSet();
+    await _openSheet(tester);
+
+    await _enterName(tester, 'Chiens');
+    await _pickIcon(tester, 'animaux');
+    await _create(tester);
+
+    final added = (await _categories(
+      tester,
+      db,
+    )).where((c) => !before.contains(c.id)).toList();
+    expect(added, hasLength(1));
+    expect(added.single.iconId, 'animaux');
+    expect(find.byIcon(Icons.pets_rounded), findsWidgets);
+
+    await tester.enterText(find.byKey(const Key('add.amount')), '12');
+    await tester.pump();
+    await tester.tap(find.text('Enregistrer'));
+    await _settle(tester);
+    expect(find.text('Dépenses du mois'), findsOneWidget);
+    expect(find.byIcon(Icons.pets_rounded), findsWidgets);
+  });
+
+  testWidgets('a category with the "animaux" icon shows it in Réglages, and '
+      'its edit sheet reopens on that icon', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final db = await pumpApp(tester);
+    await tester.runAsync(
+      () => db
+          .into(db.categories)
+          .insert(
+            CategoriesCompanion.insert(
+              id: 'cat-pets',
+              type: 'expense',
+              name: 'Bestioles',
+              iconId: 'animaux',
+              colorIndex: const Value(2),
+            ),
+          ),
+    );
+    await tester.tap(find.byTooltip('Réglages'));
+    await _settle(tester);
+    expect(find.byIcon(Icons.pets_rounded), findsWidgets);
+
+    await tester.tap(find.byTooltip('Bestioles'));
+    await tester.pumpAndSettle();
+
+    expect(_inSheet(find.text('Modifier la catégorie')), findsOneWidget);
+    final pets = _inSheet(find.byKey(const Key('category.icon.animaux')));
+    await tester.ensureVisible(pets);
+    await tester.pumpAndSettle();
+    expect(tester.getSemantics(pets), isSemantics(isSelected: true));
+    expect(
+      tester.getSemantics(
+        _inSheet(find.byKey(const Key('category.icon.courses'))),
+      ),
+      isNot(isSemantics(isSelected: true)),
+    );
+    semantics.dispose();
+  });
+
+  testWidgets('a demo category with a former icon keeps it', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.byTooltip('Réglages'));
+    await _settle(tester);
+
+    expect(find.byIcon(Icons.shopping_cart_rounded), findsWidgets);
+    expect(find.byIcon(Icons.restaurant_rounded), findsWidgets);
   });
 }

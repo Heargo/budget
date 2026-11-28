@@ -33,16 +33,77 @@ Future<Category?> showNewCategorySheet(
 String _iconLabel(AppLocalizations l10n, String id) => switch (id) {
   'courses' => l10n.categoryIcon_courses,
   'restaurant' => l10n.categoryIcon_restaurant,
-  'transport' => l10n.categoryIcon_transport,
+  'cafe' => l10n.categoryIcon_cafe,
+  'bar' => l10n.categoryIcon_bar,
+  'boulangerie' => l10n.categoryIcon_boulangerie,
+  'tabac' => l10n.categoryIcon_tabac,
   'maison' => l10n.categoryIcon_maison,
-  'vacances' => l10n.categoryIcon_vacances,
-  'voyage' => l10n.categoryIcon_voyage,
-  'cadeau' => l10n.categoryIcon_cadeau,
-  'vetements' => l10n.categoryIcon_vetements,
+  'loyer' => l10n.categoryIcon_loyer,
   'energie' => l10n.categoryIcon_energie,
+  'eau' => l10n.categoryIcon_eau,
+  'internet' => l10n.categoryIcon_internet,
+  'telephone' => l10n.categoryIcon_telephone,
+  'meubles' => l10n.categoryIcon_meubles,
+  'bricolage' => l10n.categoryIcon_bricolage,
+  'jardin' => l10n.categoryIcon_jardin,
+  'menage' => l10n.categoryIcon_menage,
+  'voiture' => l10n.categoryIcon_voiture,
+  'carburant' => l10n.categoryIcon_carburant,
+  'parking' => l10n.categoryIcon_parking,
+  'train' => l10n.categoryIcon_train,
+  'bus' => l10n.categoryIcon_bus,
+  'velo' => l10n.categoryIcon_velo,
+  'avion' => l10n.categoryIcon_avion,
+  'taxi' => l10n.categoryIcon_taxi,
+  'sante' => l10n.categoryIcon_sante,
+  'pharmacie' => l10n.categoryIcon_pharmacie,
+  'sport' => l10n.categoryIcon_sport,
+  'beaute' => l10n.categoryIcon_beaute,
+  'coiffeur' => l10n.categoryIcon_coiffeur,
+  'loisirs' => l10n.categoryIcon_loisirs,
+  'cinema' => l10n.categoryIcon_cinema,
+  'musique' => l10n.categoryIcon_musique,
+  'jeux' => l10n.categoryIcon_jeux,
+  'livres' => l10n.categoryIcon_livres,
+  'voyage' => l10n.categoryIcon_voyage,
+  'vacances' => l10n.categoryIcon_vacances,
+  'sorties' => l10n.categoryIcon_sorties,
+  'famille' => l10n.categoryIcon_famille,
+  'enfants' => l10n.categoryIcon_enfants,
+  'bebe' => l10n.categoryIcon_bebe,
+  'animaux' => l10n.categoryIcon_animaux,
+  'cadeau' => l10n.categoryIcon_cadeau,
+  'amis' => l10n.categoryIcon_amis,
+  'anniversaire' => l10n.categoryIcon_anniversaire,
+  'salaire' => l10n.categoryIcon_salaire,
+  'banque' => l10n.categoryIcon_banque,
+  'epargne' => l10n.categoryIcon_epargne,
+  'investissement' => l10n.categoryIcon_investissement,
+  'impots' => l10n.categoryIcon_impots,
+  'assurance' => l10n.categoryIcon_assurance,
+  'remboursement' => l10n.categoryIcon_remboursement,
+  'dons' => l10n.categoryIcon_dons,
+  'abonnements' => l10n.categoryIcon_abonnements,
+  'frais' => l10n.categoryIcon_frais,
+  'vetements' => l10n.categoryIcon_vetements,
+  'electronique' => l10n.categoryIcon_electronique,
   'education' => l10n.categoryIcon_education,
   'travail' => l10n.categoryIcon_travail,
-  _ => l10n.categoryIcon_loisirs,
+  'autre' => l10n.categoryIcon_autre,
+  'transport' => l10n.categoryIcon_transport,
+  _ => id,
+};
+
+String _groupLabel(AppLocalizations l10n, String id) => switch (id) {
+  'quotidien' => l10n.categoryGroup_quotidien,
+  'maison' => l10n.categoryGroup_maison,
+  'transport' => l10n.categoryGroup_transport,
+  'sante' => l10n.categoryGroup_sante,
+  'loisirs' => l10n.categoryGroup_loisirs,
+  'famille' => l10n.categoryGroup_famille,
+  'argent' => l10n.categoryGroup_argent,
+  'divers' => l10n.categoryGroup_divers,
+  _ => id,
 };
 
 class _NewCategorySheet extends ConsumerStatefulWidget {
@@ -64,7 +125,8 @@ class _NewCategorySheetState extends ConsumerState<_NewCategorySheet> {
     },
   );
   late CategoryType _type = widget.existing?.type ?? widget.initialType;
-  late String _iconId = widget.existing?.iconId ?? categoryIconChoices.first;
+  late String _iconId =
+      widget.existing?.iconId ?? categoryIconGroups.first.iconIds.first;
   late ColorRef _color = widget.existing?.colorRef ?? const ColorRef.palette(0);
   late int? _customArgb = widget.existing?.colorRef.argb;
   bool _nameMissing = false;
@@ -193,6 +255,7 @@ class _NewCategorySheetState extends ConsumerState<_NewCategorySheet> {
                   _IconGrid(
                     selected: _iconId,
                     labelOf: (id) => _iconLabel(l10n, id),
+                    groupLabelOf: (id) => _groupLabel(l10n, id),
                     onSelect: (id) => setState(() => _iconId = id),
                   ),
                   const SizedBox(height: 16),
@@ -260,42 +323,78 @@ class _IconGrid extends StatelessWidget {
   const _IconGrid({
     required this.selected,
     required this.labelOf,
+    required this.groupLabelOf,
     required this.onSelect,
   });
 
   final String selected;
   final String Function(String id) labelOf;
+  final String Function(String id) groupLabelOf;
   final ValueChanged<String> onSelect;
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        for (final id in categoryIconChoices)
-          Tooltip(
-            message: labelOf(id),
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => onSelect(id),
-              child: Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: id == selected ? p.ink : p.card,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  categoryIcon(id),
-                  size: 20,
-                  color: id == selected ? p.card : p.ink,
+    return SizedBox(
+      height: 120,
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final group in categoryIconGroups) ...[
+              Padding(
+                padding: const EdgeInsets.only(top: 8, bottom: 4),
+                child: Text(
+                  groupLabelOf(group.id),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: p.textSecondary,
+                  ),
                 ),
               ),
-            ),
-          ),
-      ],
+              Wrap(
+                children: [
+                  for (final id in group.iconIds)
+                    Semantics(
+                      key: Key('category.icon.$id'),
+                      container: true,
+                      button: true,
+                      selected: id == selected,
+                      label: labelOf(id),
+                      child: Tooltip(
+                        message: labelOf(id),
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () => onSelect(id),
+                          child: SizedBox(
+                            width: 48,
+                            height: 48,
+                            child: Center(
+                              child: Container(
+                                width: 40,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                  color: id == selected ? p.ink : p.card,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  categoryIcon(id),
+                                  size: 20,
+                                  color: id == selected ? p.card : p.ink,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }
