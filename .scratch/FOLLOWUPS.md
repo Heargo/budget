@@ -33,6 +33,8 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 
 ## Tests manquants
 
+- [ ] **U07** Constantes de fenêtre publiques alors que seul `reconcile` les lit ; tri des paires de virements par `(k, (out, inn, gap))` peu lisible (`lib/domain/reconciliation/reconciliation.dart`).
+
 - [ ] **U03** Mois passé : `MonthSummary` garde `forecast` / `remaining` / `perDay` factices à côté de `hasForecast: false` (`lib/domain/dashboard/month_summary.dart`) ; un type optionnel serait plus juste. `selectableMonthsProvider` inclut toujours le mois en cours : à documenter. La feuille de mois ne se met pas à jour pendant qu'elle est ouverte.
 
 - [ ] **U02** Non testés : l'édition de la date d'un virement (les deux jambes) et la date initiale du sélecteur. Noms trompeurs `today` / `todayDate` dans `_TopContent` et `late DateTime _date` isolé (`add_screen.dart`).

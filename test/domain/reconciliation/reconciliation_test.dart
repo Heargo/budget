@@ -99,44 +99,101 @@ void main() {
       expect(result.items, isEmpty);
     });
 
-    test('auto-matches within 3 days, not beyond', () {
-      final manual = _manual(
-        'm1',
-        DateTime(2026, 11, 22),
-        -2340,
-        'Carrefour City',
-      );
-      final near = _bank(
-        'b1',
-        DateTime(2026, 11, 25),
-        -2340,
-        'CB CARREFOUR CITY PARIS 25/11',
-      );
-      final far = _bank(
-        'b2',
-        DateTime(2026, 11, 26),
-        -2340,
-        'CB CARREFOUR CITY PARIS 26/11',
+    for (final (offset, matched) in [
+      (-3, false),
+      (-2, true),
+      (0, true),
+      (3, true),
+      (5, true),
+      (6, false),
+    ]) {
+      test('auto-match window: bank ${offset}d from the entry '
+          '=> matched $matched', () {
+        final manual = _manual(
+          'm1',
+          DateTime(2026, 11, 10),
+          -2340,
+          'Carrefour City',
+        );
+        final bank = _bank(
+          'b1',
+          DateTime(2026, 11, 10 + offset),
+          -2340,
+          'CB CARREFOUR CITY PARIS',
+        );
+
+        final result = reconcile(
+          bank: [bank],
+          manual: [manual],
+          rules: const [],
+          today: DateTime(2026, 11, 14),
+        );
+
+        if (matched) {
+          expect(result.autoMatches.single.manual.id, 'm1');
+          expect(result.items, isEmpty);
+        } else {
+          expect(result.autoMatches, isEmpty);
+          expect(result.items.single, isA<NewTransactionItem>());
+        }
+      });
+    }
+
+    test('entry on the 10th, bank on the 16th: new transaction', () {
+      final result = reconcile(
+        bank: [_bank('b1', DateTime(2026, 11, 16), -2340, 'CB CARREFOUR CITY')],
+        manual: [
+          _manual('m1', DateTime(2026, 11, 10), -2340, 'Carrefour City'),
+        ],
+        rules: const [],
+        today: DateTime(2026, 11, 16),
       );
 
-      expect(
-        reconcile(
-          bank: [near],
-          manual: [manual],
-          rules: const [],
-          today: _today,
-        ).autoMatches,
-        hasLength(1),
+      expect(result.autoMatches, isEmpty);
+      expect(result.items.single, isA<NewTransactionItem>());
+    });
+
+    test('the closest date wins when it is alone at that distance', () {
+      final result = reconcile(
+        bank: [_bank('b1', DateTime(2026, 11, 12), -2340, 'CB CARREFOUR CITY')],
+        manual: [
+          _manual('m10', DateTime(2026, 11, 10), -2340, 'Carrefour City'),
+          _manual('m12', DateTime(2026, 11, 12), -2340, 'Carrefour City'),
+        ],
+        rules: const [],
+        today: DateTime(2026, 11, 14),
       );
-      expect(
-        reconcile(
-          bank: [far],
-          manual: [manual],
-          rules: const [],
-          today: _today,
-        ).autoMatches,
-        isEmpty,
+
+      expect(result.autoMatches.single.manual.id, 'm12');
+      expect(result.items, isEmpty);
+    });
+
+    test('two candidates at the same distance stay a label to link', () {
+      final result = reconcile(
+        bank: [_bank('b1', DateTime(2026, 11, 12), -2340, 'CB CARREFOUR CITY')],
+        manual: [
+          _manual('m10', DateTime(2026, 11, 10), -2340, 'Carrefour City'),
+          _manual('m14', DateTime(2026, 11, 14), -2340, 'Carrefour City'),
+        ],
+        rules: const [],
+        today: DateTime(2026, 11, 14),
       );
+
+      expect(result.autoMatches, isEmpty);
+      final item = result.items.single as LabelToLinkItem;
+      expect(item.candidates.map((t) => t.id), unorderedEquals(['m10', 'm14']));
+    });
+
+    test('a label to link is offered up to 5 days after the entry', () {
+      List<ReconciliationItem> itemsFor(int day) => reconcile(
+        bank: [_bank('b1', DateTime(2026, 11, day), -1250, 'CB BOULANGERIE')],
+        manual: [_manual('m1', DateTime(2026, 11, 10), -1250, 'Pain')],
+        rules: const [],
+        today: DateTime(2026, 11, 16),
+      ).items;
+
+      expect(itemsFor(15).single, isA<LabelToLinkItem>());
+      expect(itemsFor(16).single, isA<NewTransactionItem>());
     });
 
     test('does not match across accounts', () {
@@ -330,24 +387,24 @@ void main() {
       expect(item.incoming.reference, 'b2');
     });
 
-    test('manual entry without bank is not missing at 4 days', () {
+    test('manual entry of the 1st without bank is not missing on the 7th', () {
       final result = reconcile(
         bank: const [],
-        manual: [_manual('m1', DateTime(2026, 11, 23), -2500, 'Coiffeur')],
+        manual: [_manual('m1', DateTime(2026, 11, 1), -2500, 'Coiffeur')],
         rules: const [],
-        today: _today,
+        today: DateTime(2026, 11, 7),
       );
 
       expect(result.items, isEmpty);
       expect(result.autoMatches, isEmpty);
     });
 
-    test('manual entry without bank is missing at 5 days', () {
+    test('manual entry of the 1st without bank is missing on the 8th', () {
       final result = reconcile(
         bank: const [],
-        manual: [_manual('m1', DateTime(2026, 11, 22), -2500, 'Coiffeur')],
+        manual: [_manual('m1', DateTime(2026, 11, 1), -2500, 'Coiffeur')],
         rules: const [],
-        today: _today,
+        today: DateTime(2026, 11, 8),
       );
 
       final item = result.items.single as MissingEntryItem;
@@ -371,7 +428,7 @@ void main() {
         ],
         manual: [
           _manual('m1', DateTime(2026, 11, 24), -4500, 'Le Petit Bis'),
-          _manual('m2', DateTime(2026, 11, 22), -2500, 'Coiffeur'),
+          _manual('m2', DateTime(2026, 11, 20), -2500, 'Coiffeur'),
         ],
         rules: const [],
         today: _today,
@@ -385,35 +442,35 @@ void main() {
       expect(result.items, hasLength(5));
     });
 
-    test('amount mismatch is detected at 3 days apart', () {
-      final result = reconcile(
-        bank: [
-          _bank('b1', DateTime(2026, 11, 24), -5400, 'SUMUP *LE PETIT BIS'),
-        ],
-        manual: [_manual('m1', DateTime(2026, 11, 21), -4500, 'Le Petit Bis')],
-        rules: const [],
-        today: DateTime(2026, 11, 24),
-      );
+    for (final (manualDay, mismatch) in [
+      (27, false), // bank 3 days before the entry
+      (26, true), // bank 2 days before the entry
+      (19, true), // bank 5 days after the entry
+      (18, false), // bank 6 days after the entry
+    ]) {
+      test('amount mismatch with the entry on the ${manualDay}th: '
+          '$mismatch', () {
+        final result = reconcile(
+          bank: [
+            _bank('b1', DateTime(2026, 11, 24), -5400, 'SUMUP *LE PETIT BIS'),
+          ],
+          manual: [
+            _manual('m1', DateTime(2026, 11, manualDay), -4500, 'Le Petit Bis'),
+          ],
+          rules: const [],
+          today: DateTime(2026, 11, 24),
+        );
 
-      final item = result.items.single as AmountMismatchItem;
-      expect(item.bank.reference, 'b1');
-      expect(item.manual.id, 'm1');
-    });
-
-    test('no amount mismatch at 4 days apart: new transaction', () {
-      final result = reconcile(
-        bank: [
-          _bank('b1', DateTime(2026, 11, 24), -5400, 'SUMUP *LE PETIT BIS'),
-        ],
-        manual: [_manual('m1', DateTime(2026, 11, 20), -4500, 'Le Petit Bis')],
-        rules: const [],
-        today: DateTime(2026, 11, 24),
-      );
-
-      expect(result.autoMatches, isEmpty);
-      final item = result.items.single as NewTransactionItem;
-      expect(item.bank.reference, 'b1');
-    });
+        expect(result.autoMatches, isEmpty);
+        if (mismatch) {
+          final item = result.items.single as AmountMismatchItem;
+          expect(item.bank.reference, 'b1');
+          expect(item.manual.id, 'm1');
+        } else {
+          expect(result.items.single, isA<NewTransactionItem>());
+        }
+      });
+    }
 
     test('rule applies to the normalized label (CB prefix)', () {
       const rules = [
@@ -468,13 +525,13 @@ void main() {
       expect(result.items, hasLength(2));
     });
 
-    test('opposite movements one day apart are not a transfer', () {
+    test('opposite movements 3 days apart are a transfer', () {
       final result = reconcile(
         bank: [
-          _bank('b1', DateTime(2026, 11, 25), -30000, 'VIR SEPA A'),
+          _bank('b1', DateTime(2026, 11, 10), -30000, 'VIR SEPA A'),
           _bank(
             'b2',
-            DateTime(2026, 11, 26),
+            DateTime(2026, 11, 13),
             30000,
             'VIR SEPA B',
             accountId: 'acc-savings',
@@ -482,11 +539,83 @@ void main() {
         ],
         manual: const [],
         rules: const [],
-        today: _today,
+        today: DateTime(2026, 11, 14),
+      );
+
+      final item = result.items.single as InternalTransferItem;
+      expect(item.outgoing.reference, 'b1');
+      expect(item.incoming.reference, 'b2');
+    });
+
+    test('exit on the 10th, entry on the 12th is a transfer', () {
+      final result = reconcile(
+        bank: [
+          _bank('b1', DateTime(2026, 11, 10), -30000, 'VIR SEPA A'),
+          _bank(
+            'b2',
+            DateTime(2026, 11, 12),
+            30000,
+            'VIR SEPA B',
+            accountId: 'acc-savings',
+          ),
+        ],
+        manual: const [],
+        rules: const [],
+        today: DateTime(2026, 11, 14),
+      );
+
+      expect(result.items.single, isA<InternalTransferItem>());
+    });
+
+    test('opposite movements 4 days apart are not a transfer', () {
+      final result = reconcile(
+        bank: [
+          _bank('b1', DateTime(2026, 11, 10), -30000, 'VIR SEPA A'),
+          _bank(
+            'b2',
+            DateTime(2026, 11, 14),
+            30000,
+            'VIR SEPA B',
+            accountId: 'acc-savings',
+          ),
+        ],
+        manual: const [],
+        rules: const [],
+        today: DateTime(2026, 11, 14),
       );
 
       expect(result.items.whereType<NewTransactionItem>(), hasLength(2));
       expect(result.items, hasLength(2));
+    });
+
+    test('the closest leg is paired with the exit', () {
+      final result = reconcile(
+        bank: [
+          _bank('out', DateTime(2026, 11, 10), -30000, 'VIR SEPA A'),
+          _bank(
+            'far',
+            DateTime(2026, 11, 13),
+            30000,
+            'VIR SEPA B',
+            accountId: 'acc-savings',
+          ),
+          _bank(
+            'near',
+            DateTime(2026, 11, 11),
+            30000,
+            'VIR SEPA C',
+            accountId: 'acc-savings',
+          ),
+        ],
+        manual: const [],
+        rules: const [],
+        today: DateTime(2026, 11, 14),
+      );
+
+      final transfer = result.items.whereType<InternalTransferItem>().single;
+      expect(transfer.incoming.reference, 'near');
+      final other = result.items.whereType<NewTransactionItem>().single;
+      expect(other.bank.reference, 'far');
     });
 
     for (final exactFirst in [true, false]) {

@@ -78,7 +78,7 @@ void main() {
     await manual(
       'man-hair',
       DemoData.currentAccountId,
-      22,
+      20,
       -2500,
       'health',
       'Coiffeur',
@@ -137,6 +137,39 @@ void main() {
       'vir-out',
     );
     expect(items.whereType<MissingEntryItem>().single.manual.id, 'man-hair');
+  });
+
+  test('a bank transaction dated 4 days after the entry is matched '
+      'automatically', () async {
+    await container
+        .read(transactionRepositoryProvider)
+        .add(
+          Transaction(
+            id: 'man-late',
+            accountId: DemoData.currentAccountId,
+            date: DateTime(2026, 11, 23),
+            amount: const Money(-3000),
+            categoryId: 'cat-health',
+            label: 'Pharmacie',
+            source: TransactionSource.manual,
+          ),
+        );
+    source.add(
+      BankTransaction(
+        reference: 'ph-1',
+        accountId: DemoData.currentAccountId,
+        bookingDate: DateTime(2026, 11, 27),
+        amount: const Money(-3000),
+        rawLabel: 'CB PHARMACIE 27/11',
+      ),
+    );
+
+    await sync();
+
+    final late = await tx('man-late');
+    expect(late.source, TransactionSource.matched);
+    expect(late.bankReference, 'ph-1');
+    expect(await openItems(), hasLength(5));
   });
 
   test('a second runSync on the same data imports nothing', () async {

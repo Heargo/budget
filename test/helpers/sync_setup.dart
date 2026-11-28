@@ -52,7 +52,7 @@ Future<AppDatabase> syncedDemoDatabase({
   );
   await manual('man-bis', 25, -4500, 'restaurants', 'Le Petit Bis');
   await manual('man-music', 24, -1099, 'subscriptions', 'Musique');
-  await manual('man-hair', 22, -2500, 'health', 'Coiffeur');
+  await manual('man-hair', 20, -2500, 'health', 'Coiffeur');
   await container.read(runSyncProvider)();
   container.dispose();
   return db;

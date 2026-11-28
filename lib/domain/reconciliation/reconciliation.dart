@@ -129,8 +129,23 @@ class ReconciliationResult {
   final List<ReconciliationItem> items;
 }
 
-const _dateTolerance = 3;
-const _missingAfterDays = 5;
+/// How many days the bank date may precede the manual entry's date.
+const bankDateDaysBefore = 2;
+
+/// How many days the bank date may follow the manual entry's date.
+const bankDateDaysAfter = 5;
+
+/// Max days between the two legs of an internal transfer.
+const transferLegToleranceDays = 3;
+
+/// Days after which a manual entry with no bank counterpart is reported.
+const missingAfterDays = 7;
+
+/// Whether [bankDate] falls in [manualDate] - 2 days .. + 5 days.
+bool _inWindow(DateTime bankDate, DateTime manualDate) {
+  final d = _daysBetween(bankDate, manualDate);
+  return d >= -bankDateDaysBefore && d <= bankDateDaysAfter;
+}
 
 int _daysBetween(DateTime a, DateTime b) => DateTime.utc(
   a.year,
@@ -159,6 +174,15 @@ bool _sameLabel(
   return rule != null && manual.categoryId == rule.categoryId;
 }
 
+/// The entry strictly closest in date to [b], or null if none or tied.
+Transaction? _closestUnique(BankTransaction b, List<Transaction> strong) {
+  if (strong.isEmpty) return null;
+  int dist(Transaction m) => _daysBetween(b.bookingDate, m.date).abs();
+  final min = strong.map(dist).reduce((a, c) => a < c ? a : c);
+  final closest = strong.where((m) => dist(m) == min).toList();
+  return closest.length == 1 ? closest.single : null;
+}
+
 /// Matches bank transactions against manual entries as of [today].
 ReconciliationResult reconcile({
   required List<BankTransaction> bank,
@@ -182,7 +206,7 @@ ReconciliationResult reconcile({
           (m) =>
               m.accountId == b.accountId &&
               m.amount == b.amount &&
-              _daysBetween(b.bookingDate, m.date).abs() <= _dateTolerance,
+              _inWindow(b.bookingDate, m.date),
         )
         .toList();
     if (candidates.isEmpty) {
@@ -190,9 +214,10 @@ ReconciliationResult reconcile({
       continue;
     }
     final strong = candidates.where((m) => _sameLabel(b, m, rules)).toList();
-    if (strong.length == 1) {
-      claimed.add(strong.single.id);
-      autoMatches.add(AutoMatch(bank: b, manual: strong.single));
+    final best = _closestUnique(b, strong);
+    if (best != null) {
+      claimed.add(best.id);
+      autoMatches.add(AutoMatch(bank: b, manual: best));
     } else {
       referenced.addAll(candidates.map((m) => m.id));
       items.add(LabelToLinkItem(bank: b, candidates: candidates));
@@ -206,7 +231,7 @@ ReconciliationResult reconcile({
               !claimed.contains(m.id) &&
               !referenced.contains(m.id) &&
               m.accountId == b.accountId &&
-              _daysBetween(b.bookingDate, m.date).abs() <= _dateTolerance &&
+              _inWindow(b.bookingDate, m.date) &&
               _sameLabel(b, m, rules),
         )
         .toList();
@@ -219,20 +244,31 @@ ReconciliationResult reconcile({
   }
 
   final paired = <String>{};
+  final pairs = <(BankTransaction, BankTransaction, int)>[];
   for (final out in leftovers.where((b) => b.amount.cents < 0)) {
     for (final inn in leftovers.where((b) => b.amount.cents > 0)) {
-      if (paired.contains(out.reference) || paired.contains(inn.reference)) {
-        continue;
-      }
+      final gap = _daysBetween(out.bookingDate, inn.bookingDate).abs();
       if (out.accountId != inn.accountId &&
           out.amount == -inn.amount &&
-          _daysBetween(out.bookingDate, inn.bookingDate) == 0) {
-        paired
-          ..add(out.reference)
-          ..add(inn.reference);
-        items.add(InternalTransferItem(outgoing: out, incoming: inn));
+          gap <= transferLegToleranceDays) {
+        pairs.add((out, inn, gap));
       }
     }
+  }
+  // Stable sort: closest pairs first, ties keep input order.
+  final ordered = [for (var k = 0; k < pairs.length; k++) (k, pairs[k])]
+    ..sort((a, b) {
+      final c = a.$2.$3.compareTo(b.$2.$3);
+      return c != 0 ? c : a.$1.compareTo(b.$1);
+    });
+  for (final (_, (out, inn, _)) in ordered) {
+    if (paired.contains(out.reference) || paired.contains(inn.reference)) {
+      continue;
+    }
+    paired
+      ..add(out.reference)
+      ..add(inn.reference);
+    items.add(InternalTransferItem(outgoing: out, incoming: inn));
   }
   for (final b in leftovers.where((b) => !paired.contains(b.reference))) {
     items.add(
@@ -247,7 +283,7 @@ ReconciliationResult reconcile({
     if (claimed.contains(m.id) || referenced.contains(m.id)) continue;
     // An imported entry is never reported as missing: the bank may predate it.
     if (m.source != TransactionSource.imported &&
-        _daysBetween(today, m.date) >= _missingAfterDays) {
+        _daysBetween(today, m.date) >= missingAfterDays) {
       items.add(MissingEntryItem(manual: m));
     }
   }

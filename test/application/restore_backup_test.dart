@@ -211,7 +211,7 @@ void main() {
       for (final (id, day, cents, cat, label) in [
         ('man-bis', 25, -4500, 'restaurants', 'Le Petit Bis'),
         ('man-music', 24, -1099, 'subscriptions', 'Musique'),
-        ('man-hair', 22, -2500, 'health', 'Coiffeur'),
+        ('man-hair', 20, -2500, 'health', 'Coiffeur'),
       ]) {
         await db.customStatement(
           'INSERT INTO transactions (id, account_id, date, amount, '
