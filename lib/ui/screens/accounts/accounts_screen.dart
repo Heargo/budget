@@ -10,6 +10,7 @@ import '../../shell.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/dark_card.dart';
 import '../../widgets/dashed_border_painter.dart';
+import '../../widgets/round_icon_button.dart';
 import '../add/add_screen.dart';
 import 'account_sheet.dart';
 import 'balance_forecast_card.dart';
@@ -41,9 +42,11 @@ class AccountsScreen extends ConsumerWidget {
           children: [
             Row(
               children: [
-                _RoundBack(
+                RoundIconButton(
+                  icon: Icons.arrow_back_rounded,
+                  color: p.card,
                   tooltip: l10n.backTooltip,
-                  onPressed: () =>
+                  onTap: () =>
                       ref.read(mainTabProvider.notifier).select(MainTab.home),
                 ),
                 const Spacer(),
@@ -126,35 +129,6 @@ class AccountsScreen extends ConsumerWidget {
               ),
             ],
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _RoundBack extends StatelessWidget {
-  const _RoundBack({required this.tooltip, required this.onPressed});
-
-  final String tooltip;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    return Tooltip(
-      message: tooltip,
-      child: Semantics(
-        button: true,
-        label: tooltip,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onPressed,
-          child: Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(color: p.card, shape: BoxShape.circle),
-            child: Icon(Icons.arrow_back_rounded, color: p.ink),
-          ),
         ),
       ),
     );

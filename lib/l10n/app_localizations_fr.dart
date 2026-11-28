@@ -31,6 +31,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navSync => 'Synchro';
 
   @override
+  String navTabSemantics(String name) {
+    return '$name, onglet';
+  }
+
+  @override
   String get statsTitle => 'Statistiques';
 
   @override

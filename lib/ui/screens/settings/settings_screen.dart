@@ -48,21 +48,23 @@ class SettingsScreen extends ConsumerWidget {
                 final wide = constraints.maxWidth >= 600;
                 final first = <Widget>[
                   _Title(l10n.settingsPaletteTitle),
-                  _Card(
-                    child: Wrap(
-                      spacing: 16,
-                      runSpacing: 12,
-                      children: [
-                        for (final id in PaletteId.values)
-                          _PaletteChoice(
-                            id: id,
-                            label: _paletteName(l10n, id),
-                            selected: id == current,
-                            onTap: () =>
-                                ref.read(paletteProvider.notifier).select(id),
-                          ),
-                      ],
-                    ),
+                  GridView.count(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 10,
+                    crossAxisSpacing: 10,
+                    childAspectRatio: 2.2,
+                    children: [
+                      for (final id in PaletteId.values)
+                        _PaletteChoice(
+                          id: id,
+                          label: _paletteName(l10n, id),
+                          selected: id == current,
+                          onTap: () =>
+                              ref.read(paletteProvider.notifier).select(id),
+                        ),
+                    ],
                   ),
                   const SizedBox(height: 22),
                   _Title(l10n.settingsCategoriesTitle),
@@ -272,49 +274,54 @@ class _PaletteChoice extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final colors = Palettes.of(id);
+    Widget dot(Color c, {bool last = false}) => Padding(
+      padding: EdgeInsets.only(right: last ? 0 : 4),
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+        child: const SizedBox(width: 24, height: 24),
+      ),
+    );
     return Semantics(
       button: true,
       selected: selected,
       label: label,
+      excludeSemantics: true,
+      onTap: onTap,
       child: InkWell(
         key: Key('settings.palette.${id.name}'),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 64, minHeight: 48),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: colors.a1,
-                  border: Border.all(
-                    color: selected ? p.ink : Colors.transparent,
-                    width: 2,
-                  ),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: p.card,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: selected ? p.ink : p.card, width: 2),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    dot(colors.a1),
+                    dot(colors.a2),
+                    dot(colors.a3),
+                    dot(colors.accent, last: true),
+                  ],
                 ),
-                child: Center(
-                  child: Container(
-                    width: 18,
-                    height: 18,
-                    decoration: BoxDecoration(
-                      color: colors.accent,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 4),
-              ExcludeSemantics(
-                child: Text(
+                const SizedBox(height: 6),
+                Text(
                   label,
-                  style: TextStyle(fontSize: 12, color: p.textSecondary),
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: p.ink,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

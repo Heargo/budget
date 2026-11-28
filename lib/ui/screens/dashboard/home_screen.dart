@@ -13,13 +13,22 @@ import '../../shell.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/account_pill.dart';
 import '../../widgets/month_picker.dart';
+import '../../widgets/round_icon_button.dart';
 import '../../widgets/section_header.dart';
 import 'month_card.dart';
 import 'summary_sections.dart';
 
 /// The home tab: the month's spending at a glance (read-only month for now).
 class HomeScreen extends ConsumerWidget {
-  const HomeScreen({super.key, this.onOpenSettings, this.onOpenOperations});
+  const HomeScreen({
+    super.key,
+    this.onOpenSettings,
+    this.onOpenOperations,
+    this.onOpenSync,
+  });
+
+  /// Opens the sync tab (navigation is the shell's job).
+  final VoidCallback? onOpenSync;
 
   /// Opens the settings screen (navigation is the shell's job).
   final VoidCallback? onOpenSettings;
@@ -59,14 +68,17 @@ class HomeScreen extends ConsumerWidget {
                     onTap: () => _pickMonth(context, ref, now),
                   ),
                   const Spacer(),
-                  _RoundButton(
+                  RoundIconButton(
+                    key: const Key('home.sync'),
                     icon: Icons.sync_rounded,
                     tooltip: l10n.navSync,
                     color: p.card,
+                    onTap: onOpenSync,
                   ),
                   const SizedBox(width: 10),
-                  _RoundButton(
-                    icon: Icons.settings_rounded,
+                  RoundIconButton(
+                    key: const Key('home.settings'),
+                    icon: Icons.tune_rounded,
                     tooltip: l10n.settingsTooltip,
                     color: p.a3,
                     onTap: onOpenSettings,
@@ -168,35 +180,4 @@ Future<void> _pickMonth(
 ) async {
   final picked = await pickMonth(context, ref, shown);
   if (picked != null) ref.read(shownMonthProvider.notifier).select(picked);
-}
-
-class _RoundButton extends StatelessWidget {
-  const _RoundButton({
-    required this.icon,
-    required this.tooltip,
-    required this.color,
-    this.onTap,
-  });
-
-  final IconData icon;
-  final String tooltip;
-  final Color color;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: tooltip,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-          child: Icon(icon, size: 22, color: context.palette.ink),
-        ),
-      ),
-    );
-  }
 }

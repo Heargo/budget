@@ -31,6 +31,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navSync => 'Sync';
 
   @override
+  String navTabSemantics(String name) {
+    return '$name, tab';
+  }
+
+  @override
   String get statsTitle => 'Statistics';
 
   @override

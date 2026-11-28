@@ -7,6 +7,8 @@
   "navAdd": "Add a transaction",
   "navAccounts": "Accounts",
   "navSync": "Sync",
+  "navTabSemantics": "{name}, tab",
+  "@navTabSemantics": {"placeholders": {"name": {"type": "String"}}},
   "statsTitle": "Statistics",
   "accountsTitle": "My accounts",
   "syncTitle": "Reconciliation",
