@@ -1,6 +1,6 @@
 # Conformité : liste des catégories des réglages
 
-Status: ready-for-agent
+Status: claimed
 Type: task
 Blocked by: aucun
 UI: oui
@@ -26,7 +26,12 @@ Spec : `../spec.md`. Maquette : bloc `RÉGLAGES`, section « Catégories » (`?s
 
 ## Baseline
 
+`flutter test` : 1155 tests attendus verts (1144 + 11 de C01).
+
 ## Seams
+
+- **Écran Réglages en test widget** (`pumpApp`, `DemoData`, vue 390 dp de large) par les textes, les clés `settings.addCategory.*`, `settings.reorder.*`, `settings.budget` et une clé par puce (`settings.category.<id>`) : attrape toutes les catégories visibles sans défilement horizontal (puces dans un `Wrap`, ton de la catégorie), une seule carte avec deux groupes, « + Ajouter » et « Réorganiser » en pilule, la puce qui ouvre la modification, la ligne Budget mensuel déplacée dans « Comptes et budget » avec son sous-titre ; rate le rendu exact.
+- **E2E `integration_test/edit_category_test.dart`** (existant, à garder vert ; adapter seulement s'il dépend de l'ancienne liste) : toucher une puce de catégorie ouvre sa modification.
 
 ## Red
 
