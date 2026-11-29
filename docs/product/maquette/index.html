@@ -1765,15 +1765,16 @@ var IC = {
   cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
   lock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3'
 };
+// Palettes (option A « douce + », 2026-11-29) : a1–a3 et 16 couleurs de catégorie et de compte
 var PAL = {
-  pastel: { name: 'Pastel', bg: '#F2F2F4', a1: '#E3D8F6', a2: '#CDE8DF', a3: '#FBE2C4', accent: '#9F7AE0', soft: '#F1ECFA',
-    cats: ['#E3D8F6', '#CDE8DF', '#FBE2C4', '#F7D4DE', '#D3E4F7', '#F3EDC2', '#D9EEC9', '#E6E1DA'] },
-  ocean:  { name: 'Océan',  bg: '#F0F3F7', a1: '#D3E3F8', a2: '#CBECEA', a3: '#E4E0F8', accent: '#4E7FE0', soft: '#E9F1FC',
-    cats: ['#D3E3F8', '#CBECEA', '#E4E0F8', '#D6F0F7', '#DDE6EE', '#E2F1DB', '#F2E3EC', '#F6ECD5'] },
-  sunset: { name: 'Sunset', bg: '#F6F2F0', a1: '#F9D6CE', a2: '#FCE8C2', a3: '#E7DAF3', accent: '#E0704F', soft: '#FCEEEA',
-    cats: ['#F9D6CE', '#FCE8C2', '#E7DAF3', '#F8D9E6', '#FBE0C9', '#E5E9CF', '#D8E6F0', '#F1DCD3'] },
-  sauge:  { name: 'Sauge',  bg: '#F1F3EE', a1: '#DAE6CF', a2: '#F0E5CC', a3: '#D0E2E6', accent: '#5E8E4A', soft: '#ECF2E6',
-    cats: ['#DAE6CF', '#F0E5CC', '#D0E2E6', '#E8DCCB', '#DDE3F0', '#EAE2D3', '#D5EADF', '#F0D9D3'] }
+  pastel: { name: 'Pastel', bg: '#F4F3F7', a1: '#DBCDF3', a2: '#CDF3E5', a3: '#F3E0CD', accent: '#8251D6', soft: '#F0EBFA',
+    cats: ['#DBCDF3', '#CDF3E5', '#F3E0CD', '#F3CDD7', '#CDE0F3', '#F3EECD', '#DAF3CD', '#E7E0DA', '#CDEDF3', '#F3CDF3', '#F3D4CD', '#CDF3D4', '#CDD2F3', '#ECF3CD', '#F3CDE5', '#DDDBE6'] },
+  ocean: { name: 'Océan', bg: '#F3F5F7', a1: '#CDDEF3', a2: '#CDF3F0', a3: '#D1CDF3', accent: '#2F68DA', soft: '#EBF0FA',
+    cats: ['#CDDEF3', '#CDF3F0', '#D1CDF3', '#CDEAF3', '#CDF3DA', '#DAE0E7', '#D4F3CD', '#F3CDE0', '#F3E8CD', '#E7CDF3', '#CDF3E7', '#F3D7CD', '#CDD2F3', '#F3F2CD', '#F3CDF3', '#DBE4E6'] },
+  sunset: { name: 'Sunset', bg: '#F7F4F3', a1: '#F3D5CD', a2: '#F3E7CD', a3: '#E3CDF3', accent: '#DA572F', soft: '#FAEEEB',
+    cats: ['#F3D5CD', '#F3E7CD', '#E3CDF3', '#F3CDDA', '#F3DFCD', '#E4F3CD', '#E7DEDA', '#CDE4F3', '#F3CDF3', '#F3F0CD', '#CDF3F3', '#F3CDCD', '#D4CDF3', '#CDF3CD', '#F3CDE7', '#E6E2DB'] },
+  sauge: { name: 'Sauge', bg: '#F4F7F3', a1: '#DDF3CD', a2: '#F3E8CD', a3: '#CDEBF3', accent: '#519438', soft: '#EFFAEB',
+    cats: ['#DDF3CD', '#F3E8CD', '#CDEBF3', '#F3E0CD', '#CDD7F3', '#E7E3DA', '#CDF3E0', '#F3D2CD', '#EDF3CD', '#E0CDF3', '#CDF3F3', '#F3CDDA', '#CDF3CD', '#CDE0F3', '#F3F0CD', '#E0E6DB'] }
 };
 var CATS = [
   { id: 'courses', name: 'Courses', icon: IC.cart, tone: 'a1', budget: 650, last: 1.08 },

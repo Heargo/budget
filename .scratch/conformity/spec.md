@@ -29,3 +29,11 @@ Retour : « Pour le graphique d'évolution, la différence entre les différente
 - lecture d'un jour au toucher : ligne verticale, points, bulle des valeurs.
 
 Les courbes restent proches quand les mois se ressemblent : la lecture d'un jour et la mise en avant servent à les départager.
+
+## Palettes (C07), 2026-11-29
+
+Retour : « Une mise à jour légèrement plus vibrante des palettes (en gardant le côté pastel) et plus de couleurs pré-sélectionnables au sein d'une palette, pour les catégories et les comptes. » Deux niveaux comparés (A « douce + », B « vive ») : **A** est retenue.
+
+- Même teintes par palette ; couleurs principales en HSL saturation 62 %, luminosité 88 % ; fond `bg` légèrement teinté ; accent plus saturé.
+- 16 couleurs de catégorie et de compte par palette : les 8 actuelles (même ordre) + bleu ciel, orchidée, corail, vert d'eau, bleu-violet, citron vert, rose et un gris coloré.
+- Les accents de Sunset et Sauge restent sous 4,5:1 sur blanc : ils ne portent jamais de texte (anneau, repères), comme aujourd'hui.
