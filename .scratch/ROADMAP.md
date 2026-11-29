@@ -2,7 +2,7 @@
 
 Status: proposed (2026-11-27)
 
-Tickets répartis en 20 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai), `legacy-backup/` (L, sauvegarde de l'ancienne app), `habits/` (H, habitudes sans double comptage), `icons/` (I, icônes de catégorie), `management/` (G, gérer opérations, paiements programmés et habitudes), `diagnostics/` (J, journal de l'application), `labels/` (K, libellés des opérations), `conformity/` (C, conformité à la maquette). `S02` = `.scratch/entry/issues/02-*.md`.
+Tickets répartis en 21 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai), `legacy-backup/` (L, sauvegarde de l'ancienne app), `habits/` (H, habitudes sans double comptage), `icons/` (I, icônes de catégorie), `management/` (G, gérer opérations, paiements programmés et habitudes), `diagnostics/` (J, journal de l'application), `labels/` (K, libellés des opérations), `conformity/` (C, conformité à la maquette), `auto-backup/` (V, sauvegarde automatique). `S02` = `.scratch/entry/issues/02-*.md`.
 
 L'ordre suit les lignes `Blocked by:`, et à l'intérieur :
 
@@ -171,3 +171,5 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 |   | 41 | **C03** Conformité : écran Budget mensuel | | C02 |
 |   | 42 | **C04** Conformité : écran Régularisation | Titre coupé en deux. | aucun |
 |   | 43 | **C05** Conformité : Statistiques | Filtre de comptes absent. | aucun |
+|   | 44 | **V01** Sauvegarde automatique dans un dossier du téléphone | Ne plus dépendre d'un export manuel. | aucun |
+|   | 45 | **V02** Sauvegarde automatique sur Google Drive | Prérequis Google Cloud à faire à la main. | V01 |
