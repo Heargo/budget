@@ -1546,4 +1546,60 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get periodBackToToday => 'Revenir à aujourd\'hui';
+
+  @override
+  String get settingsBankConfigured => 'Accès configuré';
+
+  @override
+  String get settingsBankKeyInvalidated => 'Clé à régénérer';
+
+  @override
+  String get settingsBankConfigure => 'Configurer';
+
+  @override
+  String get settingsBankRegenerate => 'Régénérer la clé';
+
+  @override
+  String get bankConfigureTitle => 'Configurer l\'accès bancaire';
+
+  @override
+  String get bankStepGenerate => '1. Générer la clé';
+
+  @override
+  String get bankGenerateButton => 'Générer la clé';
+
+  @override
+  String get bankKeyGenerated => 'Clé générée';
+
+  @override
+  String get bankStepShare => '2. Partager le certificat';
+
+  @override
+  String get bankShareHelp =>
+      'Dans le control panel d\'Enable Banking : créez une application, choisissez « Import your own public key », importez le certificat partagé, puis copiez l\'id de l\'application.';
+
+  @override
+  String get bankShareButton => 'Partager le certificat';
+
+  @override
+  String get bankStepAppId => '3. Saisir l\'id d\'application';
+
+  @override
+  String get bankAppIdLabel => 'Id d\'application';
+
+  @override
+  String get bankAppIdInvalid => 'Id invalide : un UUID est attendu.';
+
+  @override
+  String get bankSaveButton => 'Enregistrer';
+
+  @override
+  String get bankRegenerateTitle => 'Régénérer la clé ?';
+
+  @override
+  String get bankRegenerateBody =>
+      'L\'ancien enregistrement Enable Banking deviendra inutilisable : il faudra partager le nouveau certificat et saisir un nouvel id d\'application.';
+
+  @override
+  String get bankRegenerateConfirm => 'Régénérer';
 }

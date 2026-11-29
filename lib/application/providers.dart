@@ -10,14 +10,20 @@ import '../data/repositories/drift_category_repository.dart';
 import '../data/repositories/drift_scheduled_payment_repository.dart';
 import '../data/repositories/drift_settings_repository.dart';
 import '../data/repositories/drift_transaction_repository.dart';
+import '../data/secure/android_banking_key.dart';
+import '../data/secure/secure_secret_store.dart';
+import '../data/secure/share_certificate_sharer.dart';
 import '../domain/account_repository.dart';
 import '../domain/annual_habit_repository.dart';
 import '../domain/bank_source.dart';
 import '../domain/bank_sync_repository.dart';
+import '../domain/banking_key.dart';
 import '../domain/category_repository.dart';
+import '../domain/certificate_sharer.dart';
 import '../domain/clock.dart';
 import '../domain/file_gateway.dart';
 import '../domain/scheduled_payment_repository.dart';
+import '../domain/secret_store.dart';
 import '../domain/settings_repository.dart';
 import '../domain/transaction_repository.dart';
 
@@ -63,4 +69,19 @@ final bankSourceProvider = Provider<BankSource>((ref) => FakeBankSource());
 /// The system file picker; overridden in tests.
 final fileGatewayProvider = Provider<FileGateway>(
   (ref) => const SystemFileGateway(),
+);
+
+/// The Enable Banking signing key (Android Keystore); overridden in tests.
+final bankingKeyProvider = Provider<BankingKey>(
+  (ref) => const AndroidBankingKey(),
+);
+
+/// Encrypted storage for the application id; overridden in tests.
+final secretStoreProvider = Provider<SecretStore>(
+  (ref) => const SecureSecretStore(),
+);
+
+/// The share sheet for the certificate; overridden in tests.
+final certificateSharerProvider = Provider<CertificateSharer>(
+  (ref) => const ShareCertificateSharer(),
 );

@@ -2689,6 +2689,114 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Revenir à aujourd\'hui'**
   String get periodBackToToday;
+
+  /// No description provided for @settingsBankConfigured.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès configuré'**
+  String get settingsBankConfigured;
+
+  /// No description provided for @settingsBankKeyInvalidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clé à régénérer'**
+  String get settingsBankKeyInvalidated;
+
+  /// No description provided for @settingsBankConfigure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Configurer'**
+  String get settingsBankConfigure;
+
+  /// No description provided for @settingsBankRegenerate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Régénérer la clé'**
+  String get settingsBankRegenerate;
+
+  /// No description provided for @bankConfigureTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Configurer l\'accès bancaire'**
+  String get bankConfigureTitle;
+
+  /// No description provided for @bankStepGenerate.
+  ///
+  /// In fr, this message translates to:
+  /// **'1. Générer la clé'**
+  String get bankStepGenerate;
+
+  /// No description provided for @bankGenerateButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Générer la clé'**
+  String get bankGenerateButton;
+
+  /// No description provided for @bankKeyGenerated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clé générée'**
+  String get bankKeyGenerated;
+
+  /// No description provided for @bankStepShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'2. Partager le certificat'**
+  String get bankStepShare;
+
+  /// No description provided for @bankShareHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans le control panel d\'Enable Banking : créez une application, choisissez « Import your own public key », importez le certificat partagé, puis copiez l\'id de l\'application.'**
+  String get bankShareHelp;
+
+  /// No description provided for @bankShareButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager le certificat'**
+  String get bankShareButton;
+
+  /// No description provided for @bankStepAppId.
+  ///
+  /// In fr, this message translates to:
+  /// **'3. Saisir l\'id d\'application'**
+  String get bankStepAppId;
+
+  /// No description provided for @bankAppIdLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Id d\'application'**
+  String get bankAppIdLabel;
+
+  /// No description provided for @bankAppIdInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Id invalide : un UUID est attendu.'**
+  String get bankAppIdInvalid;
+
+  /// No description provided for @bankSaveButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get bankSaveButton;
+
+  /// No description provided for @bankRegenerateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Régénérer la clé ?'**
+  String get bankRegenerateTitle;
+
+  /// No description provided for @bankRegenerateBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'ancien enregistrement Enable Banking deviendra inutilisable : il faudra partager le nouveau certificat et saisir un nouvel id d\'application.'**
+  String get bankRegenerateBody;
+
+  /// No description provided for @bankRegenerateConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Régénérer'**
+  String get bankRegenerateConfirm;
 }
 
 class _AppLocalizationsDelegate
