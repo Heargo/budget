@@ -1,6 +1,6 @@
 # Conformité : écran Budget mensuel
 
-Status: ready-for-agent
+Status: claimed
 Type: task
 Blocked by: C02
 UI: oui
@@ -26,7 +26,13 @@ Spec : `../spec.md`. Maquette : bloc `BUDGET` (`?screen=budget`). Code : `lib/ui
 
 ## Baseline
 
+`flutter test` : 1164 tests, All tests passed! (après C02)
+
 ## Seams
+
+- **`DemoData`** (base Drift en mémoire) : budgets des comptes Compte courant 2 000 €, Compte joint 600 €, Livret A sans budget ; attrape la donnée de démo ; rate l'écran.
+- **Écran Budget en test widget** (`pumpApp`, `DemoData`) par les clés `budget.*`, les textes et les boutons `−` / `+` (clés `budget.account.<id>.dec|inc`, `budget.category.<id>.dec|inc`), puis lecture du dépôt : attrape récapitulatif (total, pastille de statut, « Catégories … », « Non réparti … »), carte des comptes avec « dépensé ce mois » et stepper (pas de 50 €, plancher 0, « Sans budget »), catégories triées par budget décroissant avec part, dépensé, stepper (pas de 10 €) et jauge, dépassement en rouge, saisie au clavier au toucher du montant, note ; rate le rendu exact.
+- **E2E `integration_test/account_budget_test.dart`** (existant, complété) : `+` sur Compte courant met à jour le non réparti.
 
 ## Red
 
