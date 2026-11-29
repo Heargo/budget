@@ -1175,7 +1175,7 @@ abstract class AppLocalizations {
   /// No description provided for @statsCategoriesTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Dépenses par catégorie'**
+  /// **'Répartition des dépenses'**
   String get statsCategoriesTitle;
 
   /// No description provided for @statsCategoriesSpent.
@@ -1205,8 +1205,8 @@ abstract class AppLocalizations {
   /// No description provided for @statsSeasonTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Coefficient saisonnier'**
-  String get statsSeasonTitle;
+  /// **'Saisonnalité · {years}'**
+  String statsSeasonTitle(String years);
 
   /// No description provided for @statsSeasonHabitsTitle.
   ///
@@ -1256,6 +1256,66 @@ abstract class AppLocalizations {
   /// **'6 derniers mois'**
   String get statsTrendTitle;
 
+  /// No description provided for @statsSeasonForecastMonths.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois prévus'**
+  String get statsSeasonForecastMonths;
+
+  /// No description provided for @statsSeasonOtherMonths.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autres mois'**
+  String get statsSeasonOtherMonths;
+
+  /// No description provided for @statsSeasonAverageMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois moyen (×{value})'**
+  String statsSeasonAverageMonth(String value);
+
+  /// No description provided for @statsSeasonExplain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coefficient = dépenses du mois par rapport à un mois moyen. Chiffres affichés pour les mois prévus et les écarts marqués.'**
+  String get statsSeasonExplain;
+
+  /// No description provided for @statsSeasonNoHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore assez d\'historique pour calculer la saisonnalité.'**
+  String get statsSeasonNoHistory;
+
+  /// No description provided for @statsTrendRange.
+  ///
+  /// In fr, this message translates to:
+  /// **'{start} → {end}'**
+  String statsTrendRange(String start, String end);
+
+  /// No description provided for @statsTrendActual.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réel'**
+  String get statsTrendActual;
+
+  /// No description provided for @statsTrendForecastUntil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prévu d\'ici fin {month}'**
+  String statsTrendForecastUntil(String month);
+
+  /// No description provided for @statsTrendNoValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'—'**
+  String get statsTrendNoValue;
+
+  /// No description provided for @statsTrendNoHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore assez d\'historique pour afficher la tendance.'**
+  String get statsTrendNoHistory;
+
   /// No description provided for @statsTrendBudget.
   ///
   /// In fr, this message translates to:
@@ -1273,18 +1333,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{category} · {amount} · {share} %'**
   String statsCategoriesTooltip(String category, String amount, String share);
-
-  /// No description provided for @statsSeasonLegend.
-  ///
-  /// In fr, this message translates to:
-  /// **'Pointillés = {value}'**
-  String statsSeasonLegend(String value);
-
-  /// No description provided for @statsTrendProjected.
-  ///
-  /// In fr, this message translates to:
-  /// **'+{amount} prévu'**
-  String statsTrendProjected(String amount);
 
   /// No description provided for @statsTrendForecastTitle.
   ///

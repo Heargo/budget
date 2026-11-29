@@ -230,39 +230,35 @@ void main() {
   });
 
   group('Season', () {
-    const coefficients = {
-      1: '0,99',
+    // Numbers are only drawn for the forecast months (Nov, Dec) and the
+    // marked gaps (>= 1,15 or <= 0,95).
+    const shown = {
       2: '0,72',
       3: '0,94',
-      4: '0,96',
-      5: '0,97',
-      6: '1,01',
       7: '1,21',
       8: '1,27',
-      9: '1,07',
-      10: '0,95',
       11: '1,00',
       12: '0,88',
     };
 
-    testWidgets('each bar shows its coefficient with 2 decimals', (
+    testWidgets('a shown bar has its coefficient with 2 decimals', (
       tester,
     ) async {
       await _pump(tester);
       await _open(tester, StatsTab.season);
 
-      coefficients.forEach((m, c) {
+      shown.forEach((m, c) {
         expect(_text(tester, 'stats.season.bar.$m.value'), c, reason: 'm=$m');
       });
     });
 
-    testWidgets('November and December are bold, the other months are not', (
+    testWidgets('November and December are bold, the other numbers are not', (
       tester,
     ) async {
       await _pump(tester);
       await _open(tester, StatsTab.season);
 
-      for (var m = 1; m <= 12; m++) {
+      for (final m in shown.keys) {
         final w = _weight(tester, 'stats.season.bar.$m.value');
         if (m == 11 || m == 12) {
           expect(w, FontWeight.w700, reason: 'm=$m');
@@ -272,11 +268,13 @@ void main() {
       }
     });
 
-    testWidgets('the legend says the dotted line is 1,00', (tester) async {
+    testWidgets('the legend says the dotted line is the average month 1,00', (
+      tester,
+    ) async {
       await _pump(tester);
       await _open(tester, StatsTab.season);
 
-      expect(find.textContaining('1,00'), findsWidgets);
+      expect(_text(tester, 'chart.legend'), contains('Mois moyen (×1,00)'));
     });
 
     testWidgets('in English the coefficients use a decimal point', (
@@ -308,16 +306,13 @@ void main() {
       });
     });
 
-    testWidgets('November shows the actual, then the forecast part', (
-      tester,
-    ) async {
+    testWidgets('November shows the actual under its label and the forecast '
+        'part in the legend', (tester) async {
       await _pump(tester);
       await _open(tester, StatsTab.trend);
 
-      final november = _text(tester, 'stats.trend.bar.2026-11.value');
-      expect(november, contains('2 043 €'));
-      expect(november, contains('+278 € prévu'));
-      expect(november.indexOf('2 043'), lessThan(november.indexOf('+278')));
+      expect(_text(tester, 'stats.trend.bar.2026-11.value'), '2 043 €');
+      expect(_text(tester, 'chart.legend'), contains('+278 €'));
     });
 
     testWidgets('in English the totals use the en format', (tester) async {
@@ -325,10 +320,8 @@ void main() {
       await _open(tester, StatsTab.trend, locale: const Locale('en'));
 
       expect(_text(tester, 'stats.trend.bar.2026-06.value'), '€1,020');
-      expect(
-        _text(tester, 'stats.trend.bar.2026-11.value'),
-        allOf(contains('€2,043'), contains('+€278')),
-      );
+      expect(_text(tester, 'stats.trend.bar.2026-11.value'), '€2,043');
+      expect(_text(tester, 'chart.legend'), contains('+€278'));
     });
   });
 }

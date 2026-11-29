@@ -172,3 +172,15 @@ extension PaletteContext on BuildContext {
   /// The current palette (see `BudgetTheme`).
   Palette get palette => Theme.of(this).extension<Palette>()!;
 }
+
+/// Series colours of the charts (donut slices), cycled by rank: dark enough
+/// to tell neighbours apart on a white card.
+List<Color> chartSeriesColors(Palette p) => [
+  p.ink,
+  p.accent,
+  const Color(0xFF7A7A83),
+  const Color(0xFFB9B9C0),
+  p.a1,
+  p.a2,
+  p.a3,
+];

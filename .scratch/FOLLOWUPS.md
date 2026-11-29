@@ -109,3 +109,5 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - U08 : le choix solde total / solde du compte et son libellé sont calculés dans `HomeScreen.build` ; à déplacer en fonction pure ou provider sous `lib/application/dashboard/`. Couleurs `#66666E` / `#EFEFF2` et « •••• € » en dur dans `month_card.dart`.
 
 - U10 : boucle « 3 mois précédents » dupliquée entre `lib/domain/stats/cumulative_series.dart` et `spending_comparison.dart` (extraire un helper) ; `EvolutionTab.build` > 200 lignes (extraire `_DailyBars`, clé `stats.dayBar.<date>` calculée 3 fois) ; `ChartLegend` à grand facteur de police : tester libellé tronqué et valeur.
+
+- U11 : aucun test ne garde la ligne budget ni la hachure de Tendance dans la zone visible (deux régressions trouvées en capture seulement) ; ajouter un test de position (`stats.trend.budgetLine` dans le rectangle de la carte) et une clé sur la part hachurée avec taille non nulle. `ChartLegend` : pas de test de non-troncature à 360 dp pour un libellé long.

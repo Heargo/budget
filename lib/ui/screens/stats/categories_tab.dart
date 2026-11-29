@@ -7,7 +7,7 @@ import '../../../application/stats.dart';
 import '../../../domain/stats/category_breakdown.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
-import '../../widgets/dark_card.dart';
+import '../../widgets/chart_card.dart';
 
 /// The month's spending by category: donut, legend and one row per category.
 class CategoriesTab extends ConsumerStatefulWidget {
@@ -32,6 +32,7 @@ class _CategoriesTabState extends ConsumerState<CategoriesTab> {
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
+    final series = chartSeriesColors(p);
     final filter = ref.watch(accountFilterProvider);
     final items = ref.watch(categoryBreakdownProvider(filter)).value;
     if (items == null) return const SizedBox.shrink();
@@ -39,29 +40,22 @@ class _CategoriesTabState extends ConsumerState<CategoriesTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        DarkCard(
-          padding: const EdgeInsets.all(22),
+        ChartCard(
+          title: l10n.statsCategoriesTitle,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                l10n.statsCategoriesTitle,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
               SizedBox(
                 key: const Key('stats.categories.donut'),
-                height: 180,
+                height: 150,
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
                     PieChart(
                       PieChartData(
                         sectionsSpace: 2,
-                        centerSpaceRadius: 54,
+                        centerSpaceRadius: 46,
                         pieTouchData: PieTouchData(
                           enabled: true,
                           touchCallback: (event, response) {
@@ -75,11 +69,11 @@ class _CategoriesTabState extends ConsumerState<CategoriesTab> {
                           },
                         ),
                         sections: [
-                          for (final c in items)
+                          for (var i = 0; i < items.length; i++)
                             PieChartSectionData(
-                              value: c.spent.cents.toDouble(),
-                              color: p.resolve(c.category.colorRef),
-                              radius: 30,
+                              value: items[i].spent.cents.toDouble(),
+                              color: series[i % series.length],
+                              radius: 28,
                               showTitle: false,
                             ),
                         ],
@@ -92,7 +86,7 @@ class _CategoriesTabState extends ConsumerState<CategoriesTab> {
                             ? null
                             : items[index];
                         return ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 96),
+                          constraints: const BoxConstraints(maxWidth: 84),
                           child: c == null
                               ? Column(
                                   mainAxisSize: MainAxisSize.min,
@@ -102,7 +96,7 @@ class _CategoriesTabState extends ConsumerState<CategoriesTab> {
                                           .formatRounded(locale),
                                       key: const Key('stats.categories.total'),
                                       style: const TextStyle(
-                                        fontSize: 18,
+                                        fontSize: 16,
                                         fontWeight: FontWeight.w700,
                                       ),
                                     ),
@@ -110,7 +104,7 @@ class _CategoriesTabState extends ConsumerState<CategoriesTab> {
                                       l10n.statsCategoriesSpent,
                                       style: TextStyle(
                                         fontSize: 11,
-                                        color: p.card.withValues(alpha: 0.7),
+                                        color: p.textSecondary,
                                       ),
                                     ),
                                   ],
@@ -134,31 +128,60 @@ class _CategoriesTabState extends ConsumerState<CategoriesTab> {
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
-              Wrap(
+              const SizedBox(height: 12),
+              Column(
                 key: const Key('stats.categories.legend'),
-                spacing: 14,
-                runSpacing: 8,
                 children: [
-                  for (final c in items)
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _Dot(color: p.resolve(c.category.colorRef)),
-                        const SizedBox(width: 6),
-                        Text(
-                          c.category.name,
-                          style: const TextStyle(fontSize: 12),
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          '${c.share} %',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
+                  for (var i = 0; i < items.length; i++)
+                    Container(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      decoration: BoxDecoration(
+                        border: i == 0
+                            ? null
+                            : Border(
+                                top: BorderSide(
+                                  color: p.ink.withValues(alpha: 0.08),
+                                ),
+                              ),
+                      ),
+                      child: Row(
+                        children: [
+                          _Dot(color: series[i % series.length], size: 12),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              items[i].category.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(fontSize: 13),
+                            ),
                           ),
-                        ),
-                      ],
+                          SizedBox(
+                            width: 48,
+                            child: Text(
+                              '${items[i].share} %',
+                              textAlign: TextAlign.right,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: p.textSecondary,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(minWidth: 76),
+                            child: Text(
+                              items[i].spent.formatRounded(locale),
+                              maxLines: 1,
+                              textAlign: TextAlign.right,
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                 ],
               ),

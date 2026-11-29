@@ -80,9 +80,11 @@ class HomeScreen extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  PeriodButton(
-                    label: period.label(locale),
-                    onTap: () => _pickPeriod(context, ref, period),
+                  Flexible(
+                    child: PeriodButton(
+                      label: period.label(locale),
+                      onTap: () => _pickPeriod(context, ref, period),
+                    ),
                   ),
                   const Spacer(),
                   RoundIconButton(

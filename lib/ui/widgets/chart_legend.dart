@@ -53,7 +53,7 @@ class ChartLegend extends StatelessWidget {
                 children: [
                   for (final item in items)
                     SizedBox(
-                      width: w,
+                      width: _fits(context, item, w) ? w : box.maxWidth,
                       child: _Entry(item: item),
                     ),
                 ],
@@ -64,6 +64,32 @@ class ChartLegend extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Whether the label and value of [item] fit in a column of [width].
+bool _fits(BuildContext context, ChartLegendItem item, double width) {
+  double measure(String text, FontWeight weight) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: TextStyle(fontSize: 11, fontWeight: weight),
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final result = painter.width;
+    painter.dispose();
+    return result;
+  }
+
+  // Marker (22) + gap (6), then the label and the value.
+  final value = item.value;
+  final used =
+      28 +
+      measure(item.label, FontWeight.w400) +
+      (value == null ? 0 : measure(value, FontWeight.w600) + 6);
+  return used <= width;
 }
 
 class _Entry extends StatelessWidget {

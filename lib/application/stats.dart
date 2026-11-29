@@ -120,7 +120,23 @@ class Season {
     required this.habits,
     required this.deletedHabits,
     required this.forecast,
+    required this.firstYear,
+    required this.lastYear,
   });
+
+  /// Years spanned by the history the coefficients come from.
+  final int firstYear;
+  final int lastYear;
+
+  /// False when every coefficient is 1.00 for lack of data.
+  bool get hasHistory => coefficients.any((c) => (c * 100).round() != 100);
+
+  /// Whether month [m] (1 to 12) carries a number: a forecast month or a
+  /// marked gap (>= 1.15 or <= 0.95).
+  bool showsValue(int m) {
+    final c = (coefficients[m - 1] * 100).round();
+    return m == currentMonth || m == nextMonth || c >= 115 || c <= 95;
+  }
 
   /// Spending coefficient of each calendar month (index 0 = January).
   final List<double> coefficients;
@@ -158,13 +174,16 @@ final seasonProvider = FutureProvider.family<Season, AccountFilter>((
   ref
     ..watch(disabledHabitsProvider)
     ..watch(deletedHabitsProvider);
-  final (forecast, habits, deletedHabits, coefficients) = await (
+  final (forecast, habits, deletedHabits, coefficients, firstYear) = await (
     computeMonthForecast(ref, filter),
     computeAnnualHabits(ref),
     computeDeletedHabits(ref),
     computeSeasonCoefficients(ref),
+    computeFirstHistoryYear(ref),
   ).wait;
   return Season(
+    firstYear: firstYear ?? today.year,
+    lastYear: today.year,
     coefficients: coefficients,
     currentMonth: today.month,
     nextMonth: today.month % 12 + 1,
@@ -182,6 +201,10 @@ class Trend {
   const Trend({required this.months, required this.budget});
 
   final List<MonthTrend> months;
+
+  /// Whether a past month (not the current one) has any spending.
+  bool get hasHistory =>
+      months.take(months.length - 1).any((m) => m.actual.cents > 0);
 
   /// The budget shown for the filter (see `shownBudget`).
   final Money budget;

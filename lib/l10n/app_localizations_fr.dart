@@ -604,7 +604,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statsTabCategories => 'Catégories';
 
   @override
-  String get statsCategoriesTitle => 'Dépenses par catégorie';
+  String get statsCategoriesTitle => 'Répartition des dépenses';
 
   @override
   String get statsCategoriesSpent => 'dépensé';
@@ -621,7 +621,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statsTabSeason => 'Saison';
 
   @override
-  String get statsSeasonTitle => 'Coefficient saisonnier';
+  String statsSeasonTitle(String years) {
+    return 'Saisonnalité · $years';
+  }
 
   @override
   String get statsSeasonHabitsTitle => 'Habitudes annuelles';
@@ -664,6 +666,45 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statsTrendTitle => '6 derniers mois';
 
   @override
+  String get statsSeasonForecastMonths => 'Mois prévus';
+
+  @override
+  String get statsSeasonOtherMonths => 'Autres mois';
+
+  @override
+  String statsSeasonAverageMonth(String value) {
+    return 'Mois moyen (×$value)';
+  }
+
+  @override
+  String get statsSeasonExplain =>
+      'Coefficient = dépenses du mois par rapport à un mois moyen. Chiffres affichés pour les mois prévus et les écarts marqués.';
+
+  @override
+  String get statsSeasonNoHistory =>
+      'Pas encore assez d\'historique pour calculer la saisonnalité.';
+
+  @override
+  String statsTrendRange(String start, String end) {
+    return '$start → $end';
+  }
+
+  @override
+  String get statsTrendActual => 'Réel';
+
+  @override
+  String statsTrendForecastUntil(String month) {
+    return 'Prévu d\'ici fin $month';
+  }
+
+  @override
+  String get statsTrendNoValue => '—';
+
+  @override
+  String get statsTrendNoHistory =>
+      'Pas encore assez d\'historique pour afficher la tendance.';
+
+  @override
   String get statsTrendBudget => 'Budget';
 
   @override
@@ -674,16 +715,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String statsCategoriesTooltip(String category, String amount, String share) {
     return '$category · $amount · $share %';
-  }
-
-  @override
-  String statsSeasonLegend(String value) {
-    return 'Pointillés = $value';
-  }
-
-  @override
-  String statsTrendProjected(String amount) {
-    return '+$amount prévu';
   }
 
   @override
