@@ -1,6 +1,6 @@
 # Conformité : écran Régularisation
 
-Status: ready-for-agent
+Status: claimed
 Type: task
 Blocked by: aucun
 UI: oui
@@ -26,7 +26,12 @@ Spec : `../spec.md`. Maquette : bloc `SYNCHRO / RÉGULARISATION` (`?screen=sync`
 
 ## Baseline
 
+`flutter test` : ~1176 tests verts (après C03).
+
 ## Seams
+
+- **Écran Régularisation en test widget** (`pumpApp`, `DemoData`, source bancaire simulée des tests Z03 / B05 pour les éléments à traiter et l'état de synchro, vue 390 dp) par les textes, les clés existantes (`sync.settings`…) et de nouvelles clés (`sync.back`, `sync.status`, `sync.header`, `sync.item.<kind>`) : attrape titre sur une ligne, bouton retour qui ramène à l'accueil, pastille d'état, en-tête « Open banking · N comptes » avec l'état réel, tuiles alignées à gauche, bouton « Synchroniser maintenant » sur `a2` avec icône, ligne d'accès valide, cartes à traiter (pastille de type, lignes BANQUE / SAISIE, boutons), règles apprises ; rate le rendu exact.
+- **E2E `integration_test/launch_sync_test.dart`** ou le test de régularisation existant (garder vert) : ouvrir Régularisation et voir le titre et l'en-tête.
 
 ## Red
 
