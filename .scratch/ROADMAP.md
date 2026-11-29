@@ -139,7 +139,7 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
-|   | 28v | **U08** Accueil : solde des comptes masqué à la place du reste à dépenser | Le solde est le chiffre utile ; masqué pour montrer l'écran sans montrer son argent. | aucun |
+|   | 28v | **U08** Accueil : carte récap blanche, solde des comptes masqué | Carte noire peu lisible ; le solde est le chiffre utile, masqué pour montrer l'écran sans montrer son argent. | aucun |
 
 ## Phase 9 : open banking (Enable Banking)
 

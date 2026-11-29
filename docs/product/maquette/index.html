@@ -58,41 +58,41 @@ button{font-family:inherit;cursor:pointer}
     </sc-for>
   </div>
 
-  <div style="background: #141416; color: #FFFFFF; border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 16px;">
+  <div style="background: #FFFFFF; color: #141416; border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 16px;">
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
       <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0;">
-        <span style="font-size: 12px; color: #B4B4BC;">{{per.spentLbl}}</span>
+        <span style="font-size: 12px; color: #66666E;">{{per.spentLbl}}</span>
         <span style="font-size: 32px; font-weight: 600; letter-spacing: -1px; white-space: nowrap;">{{m.spentTxt}}</span>
-        <span style="font-size: 12px; color: #B4B4BC;">sur {{m.budgetTxt}} de budget</span>
+        <span style="font-size: 12px; color: #66666E;">sur {{m.budgetTxt}} de budget</span>
       </div>
       <div style="position: relative; width: 88px; height: 88px; flex: none;">
         <svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true" style="transform: rotate(-90deg);">
-          <circle cx="44" cy="44" r="36" fill="none" stroke="#2C2C31" stroke-width="9"></circle>
-          <circle cx="44" cy="44" r="36" fill="none" stroke="{{p.a1}}" stroke-width="9" stroke-linecap="round" style="stroke-dasharray: {{m.ringDash}};"></circle>
+          <circle cx="44" cy="44" r="36" fill="none" stroke="#EFEFF2" stroke-width="9"></circle>
+          <circle cx="44" cy="44" r="36" fill="none" stroke="{{p.accent}}" stroke-width="9" stroke-linecap="round" style="stroke-dasharray: {{m.ringDash}};"></circle>
         </svg>
         <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600;">{{m.pctTxt}}</span>
       </div>
     </div>
-    <div style="height: 1px; background: #2C2C31;"></div>
+    <div style="height: 1px; background: #EFEFF2;"></div>
     <sc-if value="{{per.noFc}}" hint-placeholder-val="{{false}}">
-      <span style="font-size: 11px; color: #B4B4BC; line-height: 1.4;">{{per.noFcTxt}}</span>
+      <span style="font-size: 11px; color: #66666E; line-height: 1.4;">{{per.noFcTxt}}</span>
     </sc-if>
     <sc-if value="{{per.fc}}" hint-placeholder-val="{{true}}">
     <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;">
       <div style="display: flex; flex-direction: column; gap: 2px;">
-        <span style="font-size: 12px; color: #B4B4BC;">Prévision fin de mois</span>
+        <span style="font-size: 12px; color: #66666E;">Prévision fin de mois</span>
         <span style="font-size: 21px; font-weight: 600;">{{m.predTxt}}</span>
-        <span style="font-size: 10px; color: #B4B4BC;">{{m.predNote}}</span>
+        <span style="font-size: 10px; color: #66666E;">{{m.predNote}}</span>
       </div>
       <span style="padding: 7px 12px; border-radius: 14px; font-size: 11px; font-weight: 600; background: {{m.statusBg}}; color: #141416;">{{m.statusTxt}}</span>
     </div>
     </sc-if>
-    <button onClick="{{bal.toggle}}" aria-label="{{bal.aria}}" style="border: none; width: 100%; min-height: 56px; background: #232327; color: #FFFFFF; border-radius: 16px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left;">
+    <button onClick="{{bal.toggle}}" aria-label="{{bal.aria}}" style="border: none; width: 100%; min-height: 56px; background: {{p.soft}}; color: #141416; border-radius: 16px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left;">
       <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
-        <span style="font-size: 11px; color: #B4B4BC;">{{bal.label}}</span>
+        <span style="font-size: 11px; color: #66666E;">{{bal.label}}</span>
         <span style="font-size: 16px; font-weight: 600; letter-spacing: {{bal.ls}};">{{bal.txt}}</span>
       </span>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4B4BC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="{{bal.icon}}"></path></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#66666E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="{{bal.icon}}"></path></svg>
     </button>
   </div>
 
@@ -2107,7 +2107,7 @@ class Component extends DCLogic {
     // ---- month summary
     var pct = M.budget ? M.spent / M.budget : 0;
     var C = 2 * Math.PI * 36;
-    var status = M.budget === 0 ? ['Pas de budget', '#FFFFFF'] : M.pred <= M.budget * 0.95 ? ['Dans le budget', p.a2] : M.pred <= M.budget ? ['Serré', p.a3] : ['Dépassement prévu', p.a1];
+    var status = M.budget === 0 ? ['Pas de budget', '#EFEFF2'] : M.pred <= M.budget * 0.95 ? ['Dans le budget', p.a2] : M.pred <= M.budget ? ['Serré', p.a3] : ['Dépassement prévu', p.a1];
     var m = {
       spentTxt: fmt(M.spent), spentShort: fmt(M.spent, 0), budgetTxt: fmt(M.budget, 0), predTxt: fmt(M.pred, 0),
       pctTxt: Math.round(pct * 100) + ' %', ringDash: (Math.min(pct, 1) * C).toFixed(1) + ' ' + C.toFixed(1),
