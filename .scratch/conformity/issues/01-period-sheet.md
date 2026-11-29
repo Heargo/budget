@@ -1,6 +1,6 @@
 # Conformité : feuille Période affichée
 
-Status: ready-for-agent
+Status: claimed
 Type: task
 Blocked by: aucun
 UI: oui
@@ -29,7 +29,12 @@ Spec : `../spec.md`. Maquette : bloc `FEUILLE : PÉRIODE` (accueil, toucher le b
 
 ## Baseline
 
+`flutter test` : 1144 tests, All tests passed! (après K01)
+
 ## Seams
+
+- **Accueil et feuille Période en test widget** (`pumpApp`, `DemoData`, `Clock` fixe au 2026-11-27) par le bouton de période, les textes (« Période affichée », libellés, « Mois en cours · prévision », « Réel », montants, « Revenir à aujourd'hui », note) et la sémantique des radios : attrape titre, lignes avec montant et radio sélectionné, liste des mois passés, bouton contour, note, libellé non tronqué à 390 dp, fond blanc (couleur lue sur le widget de la feuille) ; rate le rendu exact (vérifié par capture).
+- **E2E `integration_test/period_test.dart`** (existant, complété) : ouvrir la feuille, voir le titre et les montants, choisir Octobre 2026.
 
 ## Red
 
