@@ -1,0 +1,43 @@
+# Spec : économies et comptes d'épargne (W)
+
+Status: ready-for-agent
+Date: 2026-11-29
+
+Maquette : `docs/product/maquette/index.html` : Statistiques › onglet **Épargne** ; Comptes › crayon d'un compte › « Compte d'épargne ».
+
+## But
+
+Retour : « Ajouter dans Statistiques un graphique pour visualiser les économies par mois / années, avec deux options : une option "brute" et une option qui regarde uniquement les comptes d'épargne (ajouter une option pour marquer un compte comme compte d'épargne). »
+
+## Décisions
+
+### Compte d'épargne (W01)
+
+- Nouveau champ `Account.isSavings` (booléen, défaut `false`). Migration Drift (colonne ajoutée, comptes existants à `false`), schéma figé (`just schema-dump`), migration testée.
+- Feuille de compte (`showAccountSheet`, création et modification, U06) : interrupteur « Compte d'épargne », sous-titre « Ce qui entre sur ce compte compte comme mis de côté dans Statistiques › Épargne. »
+- Carte du compte dans Comptes : pastille « Épargne » (fond blanc, 10, 600) à côté du nom.
+- Sauvegarde JSON (ADR 0007) : champ `isSavings` du compte ; absent à la restauration ⇒ `false` (pas de nouvelle version de format).
+- Import de l'ancienne app (L02) et du tableur (E04) : `false`, sauf si le nom du compte contient « livret », « épargne », « LDDS », « LEP » ou « PEL » (sans casse ni accents) ⇒ `true`. L'utilisateur peut corriger.
+- `DemoData` : Livret A est un compte d'épargne.
+
+### Onglet Épargne des Statistiques (W02)
+
+- Cinquième onglet « Épargne », après Tendance.
+- Deux modes (sélecteur segmenté blanc, pastille `ink`) :
+  - **Brute** : économies = revenus − dépenses de la période, opérations des comptes du filtre de Statistiques (`accountFilterProvider`). Les virements entre comptes de l'app sont exclus (ni revenu ni dépense). Peut être négatif.
+  - **Comptes d'épargne** : variation du solde de **tous** les comptes marqués épargne sur la période = versements (virements entrants, revenus) − retraits (virements sortants, dépenses) + intérêts (revenus sur ce compte). Ignore le filtre de comptes (la ligne indique les comptes pris en compte). Aucun compte d'épargne ⇒ carte « Aucun compte d'épargne » avec un texte et un bouton « Ouvrir Comptes ».
+- Unité : « Par mois » (12 derniers mois, mois en cours compris) ou « Par année » (toutes les années de l'historique, année en cours comprise).
+- Graphique en barres sur carte blanche, autour d'une ligne zéro : positif en `positive` `#1F7A55`, négatif en `negative` `#B8322B` ; période en cours hachurée (incomplète). Étiquettes des mois en initiales (D J F M …) ; années en entier. Valeurs : sur toutes les barres en mode année ; en mode mois, seulement sur la barre sélectionnée (pas de chevauchement, règle 3 de U10).
+- Toucher une barre la sélectionne (contour `ink`, les autres à 55 %) ; défaut : la période en cours. Sous le graphique, un encadré de détail (`p.bg`) :
+  - Brute : « Mars 2026 », Revenus, Dépenses, Économies ;
+  - Épargne : Versements, Retraits, Intérêts, Variation ;
+  - période en cours : « · en cours » (mois) ou « · jusqu'à fin nov. » (année).
+- Légende : Mis de côté, Dépensé plus que gagné (brute) ou Retiré (épargne), En cours.
+- Trois tuiles blanches : Total (12 mois / depuis la première année), Moyenne (par mois / par an), Taux d'épargne (brute : économies / revenus) ou Part des revenus (épargne : variation / revenus de tous les comptes).
+- Carte « Comment c'est calculé ? » avec le texte du mode.
+- Historique insuffisant (moins d'un mois complet) : message U10 à la place du graphique.
+- Calcul dans le domaine (Dart pur) : `savingsByPeriod(transactions, accounts, mode, unit, today, accountFilter)` → liste de périodes avec revenus, dépenses, versements, retraits, intérêts, valeur.
+
+### Hors périmètre
+
+- Objectifs d'épargne, projection de l'épargne, placements (valorisation de marché).
