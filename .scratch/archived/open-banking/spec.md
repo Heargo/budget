@@ -18,7 +18,7 @@ Connecter les comptes de l'utilisateur via Enable Banking (offre gratuite, ses p
 
 ## Décision B03 : `redirect_url`
 
-- Retenu par défaut : le schéma custom `dev.budget.app://bank-callback` (constante `bankRedirectUrl` dans `lib/domain/auth_browser.dart`, filtre d'intention dans `AndroidManifest.xml` ; changer les deux ensemble, et la déclarer dans l'application Enable Banking).
-- Réserve : la doc Enable Banking n'était pas accessible lors de la décision. **À vérifier au premier essai réel ; repli : une URL https qui redirige vers le schéma.**
+- Décision finale (B07) : Enable Banking refuse le schéma custom (« unsupported scheme »). La `redirect_url` envoyée à `POST /auth` et déclarée dans l'application Enable Banking est `https://heargo.github.io/budget/bank-callback/` (constante `bankRedirectUrl` dans `lib/domain/auth_browser.dart`) : une page statique (`docs/bank-callback/index.html`, GitHub Pages) qui renvoie le navigateur vers l'app par un lien `intent://`. L'app écoute toujours `dev.budget.app://bank-callback` (constante `bankCallbackLink`, filtre d'intention dans `AndroidManifest.xml`) ; les deux sont distinctes.
+- Première idée (B03, abandonnée) : le schéma custom comme `redirect_url`.
 - Retour du navigateur : `url_launcher` (navigateur externe) + `app_links` (flux de liens). Un retour qui arrive après la mort du processus n'est pas repris (à voir à l'essai réel).
 - Stockage sécurisé : `session_id`, `valid_until` (ISO UTC), banque (nom, pays) pour renouveler, et l'association `uid` → id de compte (JSON). La base ne reçoit rien de nouveau.

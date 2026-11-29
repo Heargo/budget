@@ -69,7 +69,10 @@ void main() {
     // Now + 180 days.
     expect((auth['access'] as Map)['valid_until'], '2027-05-26T10:00:00Z');
     expect(auth['state'], isNotEmpty);
-    expect(auth['redirect_url'], isNotEmpty);
+    expect(
+      auth['redirect_url'],
+      'https://heargo.github.io/budget/bank-callback/',
+    );
     expect(s.browser.opened, [
       Uri.parse('https://bank.example.test/consent?id=abc123'),
     ]);
