@@ -295,6 +295,11 @@
       }
     }
   },
+  "balanceDays30": "30 jours",
+  "balanceLegendBalance": "Solde prévu",
+  "balanceLegendIncome": "Rentrée",
+  "balanceLegendDebit": "Prélèvement",
+  "balanceLegendLow": "Point bas",
   "balanceAxisToday": "auj.",
   "balanceIn30": "Dans 30 jours",
   "balanceLow": "Point bas · {date}",

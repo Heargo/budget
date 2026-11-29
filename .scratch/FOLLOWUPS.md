@@ -111,3 +111,5 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - U10 : boucle « 3 mois précédents » dupliquée entre `lib/domain/stats/cumulative_series.dart` et `spending_comparison.dart` (extraire un helper) ; `EvolutionTab.build` > 200 lignes (extraire `_DailyBars`, clé `stats.dayBar.<date>` calculée 3 fois) ; `ChartLegend` à grand facteur de police : tester libellé tronqué et valeur.
 
 - U11 : aucun test ne garde la ligne budget ni la hachure de Tendance dans la zone visible (deux régressions trouvées en capture seulement) ; ajouter un test de position (`stats.trend.budgetLine` dans le rectangle de la carte) et une clé sur la part hachurée avec taille non nulle. `ChartLegend` : pas de test de non-troncature à 360 dp pour un libellé long.
+
+- U12 : `niceTicks` (onglet Évolution, depuis 0, multiples 1/1,5/3) et `axisTicks` (Solde prévu, étendue bas–haut, 1/2/5 × 10^n) coexistent ; unifier si possible. Le test « legend is read as a list » du solde prévu ne vérifie que 2 des 4 entrées.

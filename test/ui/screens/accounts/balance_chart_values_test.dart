@@ -56,16 +56,6 @@ Future<void> _openCard(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-Text _textAt(WidgetTester tester, Key key) {
-  final finder = find.byKey(key);
-  expect(finder, findsOneWidget);
-  final widget = tester.widget(finder);
-  if (widget is Text) return widget;
-  return tester.widget<Text>(
-    find.descendant(of: finder, matching: find.byType(Text)).first,
-  );
-}
-
 String _joined(WidgetTester tester, Key key) {
   final finder = find.byKey(key);
   final widget = tester.widget(finder);
@@ -108,7 +98,11 @@ void main() {
     await pumpApp(tester);
     await _openCard(tester);
 
-    expect(find.text('4$_thin${'344'}$_nbsp€'), findsOneWidget);
+    // Round graduations (step 1 000 for a 2 250 range), not the raw bounds.
+    expect(find.text('3${_thin}000$_nbsp€'), findsOneWidget);
+    expect(find.text('4${_thin}000$_nbsp€'), findsOneWidget);
+    expect(find.text('4${_thin}344$_nbsp€'), findsNothing);
+    expect(find.text('2${_thin}094$_nbsp€'), findsNothing);
     expect(find.text('auj.'), findsOneWidget);
     expect(find.text('7 déc.'), findsOneWidget);
     expect(find.text('17 déc.'), findsOneWidget);
@@ -116,14 +110,13 @@ void main() {
     expect(find.text('0$_nbsp€'), findsNothing);
   });
 
-  testWidgets('the low point is labelled with its rounded amount, while the '
+  testWidgets('no amount is written on the curve for the low point, the '
       'tiles keep the cents', (tester) async {
     await pumpApp(tester);
     await _openCard(tester);
 
-    final label = _textAt(tester, const Key('balance.lowLabel'));
-    expect(label.data, '2${_thin}094$_nbsp€');
-    expect(label.style?.color, isNot(_negative(tester)));
+    expect(find.byKey(const Key('balance.lowLabel')), findsNothing);
+    expect(find.text('2${_thin}094$_nbsp€'), findsNothing);
     expect(
       _joined(tester, const Key('balance.low')),
       'Point bas · 30 nov.|2${_thin}094,42$_nbsp€',
@@ -158,23 +151,26 @@ void main() {
     expect(tooltip, isNot(contains('Loyer')));
   });
 
-  testWidgets('a balance that goes below 0 shows the 0 graduation and a '
-      'negative low point, in the negative color', (tester) async {
-    await pumpApp(tester, database: await _withBigExpense(tester));
-    await _openCard(tester);
+  testWidgets(
+    'a balance that goes below 0 shows the 0 graduation in the negative '
+    'color and the negative low point in its tile',
+    (tester) async {
+      await pumpApp(tester, database: await _withBigExpense(tester));
+      await _openCard(tester);
 
-    final zero = find.text('0$_nbsp€');
-    expect(zero, findsOneWidget);
-    expect(tester.widget<Text>(zero).style?.color, _negative(tester));
-    expect(find.text('1${_thin}844$_nbsp€'), findsOneWidget);
-    final label = _textAt(tester, const Key('balance.lowLabel'));
-    expect(label.data, '−406$_nbsp€');
-    expect(label.style?.color, _negative(tester));
-    expect(
-      _joined(tester, const Key('balance.low')),
-      'Point bas · 30 nov.|−405,58$_nbsp€',
-    );
-  });
+      final zero = find.text('0$_nbsp€');
+      expect(zero, findsOneWidget);
+      expect(tester.widget<Text>(zero).style?.color, _negative(tester));
+      expect(find.text('1${_thin}000$_nbsp€'), findsOneWidget);
+      expect(find.text('1${_thin}844$_nbsp€'), findsNothing);
+      expect(find.byKey(const Key('balance.lowLabel')), findsNothing);
+      expect(find.text('−406$_nbsp€'), findsNothing);
+      expect(
+        _joined(tester, const Key('balance.low')),
+        'Point bas · 30 nov.|−405,58$_nbsp€',
+      );
+    },
+  );
 
   testWidgets('turning the variable spending off recomputes the axis and the '
       'low point', (tester) async {
@@ -185,19 +181,24 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      _textAt(tester, const Key('balance.lowLabel')).data,
-      '−34${_thin}318$_nbsp€',
+      _joined(tester, const Key('balance.low')),
+      'Point bas · 27 déc.|−34${_thin}318,43$_nbsp€',
     );
-    expect(find.text('−31${_thin}691$_nbsp€'), findsOneWidget);
+    for (final t in ['−34', '−33', '−32']) {
+      expect(find.text('$t${_thin}000$_nbsp€'), findsOneWidget, reason: t);
+    }
+    expect(find.text('−31${_thin}691$_nbsp€'), findsNothing);
 
     await tester.tap(toggle);
     await tester.pumpAndSettle();
 
     expect(
-      _textAt(tester, const Key('balance.lowLabel')).data,
-      '−33${_thin}806$_nbsp€',
+      _joined(tester, const Key('balance.low')),
+      'Point bas · 30 nov.|−33${_thin}805,58$_nbsp€',
     );
-    expect(find.text('−31${_thin}556$_nbsp€'), findsOneWidget);
-    expect(find.text('−31${_thin}691$_nbsp€'), findsNothing);
+    expect(find.text('−34${_thin}000$_nbsp€'), findsNothing);
+    expect(find.text('−33${_thin}000$_nbsp€'), findsOneWidget);
+    expect(find.text('−32${_thin}000$_nbsp€'), findsOneWidget);
+    expect(find.text('−31${_thin}556$_nbsp€'), findsNothing);
   });
 }

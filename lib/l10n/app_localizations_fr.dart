@@ -536,6 +536,21 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get balanceDays30 => '30 jours';
+
+  @override
+  String get balanceLegendBalance => 'Solde prévu';
+
+  @override
+  String get balanceLegendIncome => 'Rentrée';
+
+  @override
+  String get balanceLegendDebit => 'Prélèvement';
+
+  @override
+  String get balanceLegendLow => 'Point bas';
+
+  @override
   String get balanceAxisToday => 'auj.';
 
   @override

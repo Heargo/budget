@@ -1064,6 +1064,36 @@ abstract class AppLocalizations {
   /// **'Solde prévu · {account}'**
   String balanceTitle(String account);
 
+  /// No description provided for @balanceDays30.
+  ///
+  /// In fr, this message translates to:
+  /// **'30 jours'**
+  String get balanceDays30;
+
+  /// No description provided for @balanceLegendBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde prévu'**
+  String get balanceLegendBalance;
+
+  /// No description provided for @balanceLegendIncome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rentrée'**
+  String get balanceLegendIncome;
+
+  /// No description provided for @balanceLegendDebit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prélèvement'**
+  String get balanceLegendDebit;
+
+  /// No description provided for @balanceLegendLow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point bas'**
+  String get balanceLegendLow;
+
   /// No description provided for @balanceAxisToday.
   ///
   /// In fr, this message translates to:

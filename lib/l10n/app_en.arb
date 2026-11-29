@@ -295,6 +295,11 @@
       }
     }
   },
+  "balanceDays30": "30 days",
+  "balanceLegendBalance": "Forecast balance",
+  "balanceLegendIncome": "Income",
+  "balanceLegendDebit": "Direct debit",
+  "balanceLegendLow": "Low point",
   "balanceAxisToday": "today",
   "balanceIn30": "In 30 days",
   "balanceLow": "Low point · {date}",

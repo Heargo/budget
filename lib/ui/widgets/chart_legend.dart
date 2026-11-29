@@ -3,7 +3,15 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/palettes.dart';
 
 /// How a legend entry is drawn: the look of the series it names.
-enum ChartLegendMarker { solid, dotted, dashed, square, hatchedSquare, circle }
+enum ChartLegendMarker {
+  solid,
+  dotted,
+  dashed,
+  square,
+  hatchedSquare,
+  circle,
+  outlinedCircle,
+}
 
 /// One legend entry: a marker, a label and an optional value.
 class ChartLegendItem {
@@ -12,6 +20,7 @@ class ChartLegendItem {
     required this.label,
     this.value,
     this.color,
+    this.fill,
   });
 
   final ChartLegendMarker marker;
@@ -20,6 +29,9 @@ class ChartLegendItem {
 
   /// Marker colour; the palette's ink when null.
   final Color? color;
+
+  /// Fill of an outlined marker; the card colour when null.
+  final Color? fill;
 }
 
 /// The legend under a chart: two columns, a hairline above, each entry read
@@ -109,7 +121,11 @@ class _Entry extends StatelessWidget {
         children: [
           CustomPaint(
             size: const Size(22, 12),
-            painter: _MarkerPainter(item.marker, item.color ?? p.ink),
+            painter: _MarkerPainter(
+              item.marker,
+              item.color ?? p.ink,
+              item.fill ?? p.card,
+            ),
           ),
           const SizedBox(width: 6),
           Expanded(
@@ -138,10 +154,11 @@ class _Entry extends StatelessWidget {
 }
 
 class _MarkerPainter extends CustomPainter {
-  const _MarkerPainter(this.marker, this.color);
+  const _MarkerPainter(this.marker, this.color, this.fill);
 
   final ChartLegendMarker marker;
   final Color color;
+  final Color fill;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -208,10 +225,20 @@ class _MarkerPainter extends CustomPainter {
           4.5,
           paint..style = PaintingStyle.fill,
         );
+      case ChartLegendMarker.outlinedCircle:
+        canvas
+          ..drawCircle(Offset(size.width / 2, y), 4.5, Paint()..color = fill)
+          ..drawCircle(
+            Offset(size.width / 2, y),
+            4.5,
+            paint
+              ..strokeWidth = 1.5
+              ..style = PaintingStyle.stroke,
+          );
     }
   }
 
   @override
   bool shouldRepaint(_MarkerPainter old) =>
-      old.marker != marker || old.color != color;
+      old.marker != marker || old.color != color || old.fill != fill;
 }
