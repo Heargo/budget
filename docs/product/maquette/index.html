@@ -26,7 +26,7 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <div class="meta">
   <h1>Budget · maquette interactive</h1>
-  Navigation par la barre du bas ; palette, sauvegarde et import dans Réglages (icône curseurs) ; <code>?screen=settings&amp;sheet=export|restore|import</code> ouvre une feuille ; <code>?screen=ops</code> (opérations) et <code>?screen=sched</code> (paiements programmés), <code>?screen=budget</code> (budget mensuel). Données fictives, date figée au 27/11/2026.
+  Navigation par la barre du bas ; palette, sauvegarde et import dans Réglages (icône curseurs) ; <code>?screen=settings&amp;sheet=export|restore|import</code> ouvre une feuille ; <code>?screen=ops</code> (opérations) et <code>?screen=sched</code> (paiements programmés), <code>?screen=budget</code> (budget mensuel), <code>?screen=add</code> (saisie, avec libellé et suggestions). Données fictives, date figée au 27/11/2026.
   Source : <code>docs/product/maquette/index.html</code> (généré depuis le canevas de design, logique d'origine conservée).
 </div>
 <div class="frame"><div id="app"></div></div>
@@ -1033,6 +1033,28 @@ button{font-family:inherit;cursor:pointer}
   </div>
   </div>
   </sc-if>
+  <div style="display: flex; flex-direction: column; gap: 6px;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+      <label for="add-label" style="font-size: 12px; font-weight: 600;">Libellé</label>
+      <span style="font-size: 10px; color: #66666E; text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{form.lblHint}}</span>
+    </div>
+    <div style="height: 48px; border-radius: 16px; background: {{p.bg}}; display: flex; align-items: center; gap: 6px; padding: 0 4px 0 14px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#66666E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"></path></svg>
+      <input id="add-label" value="{{form.lbl}}" onChange="{{form.onLbl}}" placeholder="{{form.lblPh}}" maxlength="60" autocomplete="off" style="flex: 1; min-width: 0; border: none; background: transparent; font-family: inherit; font-size: 14px; font-weight: 500; color: #141416; outline: none;">
+      <sc-if value="{{form.hasLbl}}" hint-placeholder-val="{{false}}">
+        <button onClick="{{form.clearLbl}}" aria-label="Effacer le libellé" style="width: 40px; height: 40px; border-radius: 20px; border: none; background: transparent; display: flex; align-items: center; justify-content: center; color: #45454D; flex: none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"></path></svg>
+        </button>
+      </sc-if>
+    </div>
+    <sc-if value="{{form.hasSugs}}" hint-placeholder-val="{{true}}">
+      <div class="hs" role="list" aria-label="Libellés suggérés" style="display: flex; gap: 6px; overflow-x: auto;">
+        <sc-for list="{{form.sugs}}" as="sg" hint-placeholder-count="4">
+          <button role="listitem" onClick="{{sg.pick}}" aria-pressed="{{sg.on}}" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid {{sg.border}}; background: {{sg.bg}}; color: {{sg.fg}}; font-size: 12px; font-weight: 500; white-space: nowrap; flex: none;">{{sg.label}}</button>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
   <div style="background: {{p.bg}}; border-radius: 20px; padding: 0 6px;">
     <sc-for list="{{form.rows}}" as="r" hint-placeholder-count="2">
       <button onClick="{{r.open}}" style="width: 100%; height: 58px; border: none; border-bottom: {{r.border}}; background: transparent; display: flex; align-items: center; gap: 10px; padding: 0 8px; text-align: left; color: #141416;">
@@ -1651,6 +1673,45 @@ var INC = [
   { id: 'autre', name: 'Autre revenu', icon: IC.gift, tone: 'a3' }
 ];
 CATS.push({ id: 'divers', name: 'Divers', icon: 'M20 12l-8 8-9-9V3h8zM7.5 7.5h.01', tone: 'a3', budget: 100, last: 1.0 });
+// Libellés déjà saisis par catégorie (historique fictif sur 2 ans) : [libellé, montant habituel, nb de fois, jours de semaine (0 = dim.), mois (0 = janv.), âge moyen en jours]
+// '' = indifférent. Sert aux suggestions de libellé de l'écran Ajout.
+var LBL_HIST = {
+  courses: [['Boulangerie', 4.5, 60, '', '', 120], ['Carrefour City', 25, 30, '56', '', 90], ['Monoprix', 40, 14, '', '', 150], ['Marché', 18, 22, '0', '', 110], ['Picard', 32, 6, '', '', 200]],
+  logement: [['Loyer', 890, 24, '', '', 330], ['EDF', 65, 12, '', '', 200], ['Assurance habitation', 18, 2, '', '0', 300]],
+  transport: [['Navigo', 86.4, 24, '', '', 330], ['SNCF', 67, 6, '5', '', 180], ['Uber', 14, 15, '56', '', 100], ['Essence', 60, 5, '6', '67', 250]],
+  resto: [['Cantine', 9, 40, '1234', '', 150], ['Pizza Nonna', 18, 18, '5', '', 120], ['Le Petit Bistrot', 45, 6, '', '', 90], ['Sushi Shop', 28, 5, '6', '', 160], ['Repas de Noël équipe', 60, 2, '', '11', 360]],
+  loisirs: [['Cinéma', 21, 12, '06', '', 140], ['Fnac', 35, 4, '', '10', 200], ['Concert', 55, 2, '', '', 240], ['Forfait ski', 180, 2, '', '1', 300]],
+  abos: [['Spotify', 10.99, 24, '', '', 330], ['Netflix', 13.49, 24, '', '', 330], ['Free mobile', 19.99, 24, '', '', 330]],
+  sante: [['Pharmacie', 12, 14, '', '', 150], ['Médecin', 30, 6, '', '', 200], ['Dentiste', 70, 2, '', '', 260], ['Mutuelle', 42, 24, '', '', 330]],
+  divers: [['Cadeau', 35, 6, '', '11', 250], ['Coiffeur', 25, 8, '6', '', 160]],
+  salaire: [['Salaire', 2650, 24, '', '', 330], ['Prime de fin d\'année', 400, 2, '', '11', 360]],
+  remb: [['Remboursement santé', 18, 10, '', '', 150], ['Ameli', 25, 6, '', '', 180]],
+  autre: [['Vinted', 15, 8, '0', '', 140], ['Leboncoin', 40, 3, '', '', 200]]
+};
+// score d'un libellé = Σ récence × proximité du montant × (1 + même jour de semaine) × (1 + même mois) ; voir .scratch/labels/spec.md
+function labelSuggestions(catId, catName, amt, day, typed, txs) {
+  var dt = new Date(2026, 10, 27 + day), wd = dt.getDay(), mon = dt.getMonth();
+  var by = {};
+  (LBL_HIST[catId] || []).forEach(function (h) {
+    var r = Math.pow(0.5, h[5] / 180);
+    var s = amt > 0 ? Math.min(amt, h[1]) / Math.max(amt, h[1]) : 1;
+    var dShare = h[3] === '' ? 1 / 7 : (h[3].indexOf(String(wd)) >= 0 ? 1 / h[3].length : 0);
+    var mShare = h[4] === '' ? 1 / 12 : (h[4].indexOf(String(mon)) >= 0 ? 1 / h[4].length : 0);
+    by[h[0].toLowerCase()] = { label: h[0], score: h[2] * r * s * (1 + dShare) * (1 + mShare) };
+  });
+  txs.forEach(function (t) {
+    if (t.cat !== catId || t.src === 'bank' || !t.label || t.label === catName || t.day > 0) return;
+    var k = t.label.trim().toLowerCase(), a = Math.abs(t.amt), dd = new Date(2026, 10, 27 + t.day);
+    var s = amt > 0 ? Math.min(amt, a) / Math.max(amt, a) : 1;
+    var w = Math.pow(0.5, -t.day / 180) * s * (dd.getDay() === wd ? 2 : 1) * (dd.getMonth() === mon ? 2 : 1);
+    if (by[k]) by[k].score += w; else by[k] = { label: t.label.trim(), score: w };
+  });
+  var fold = function (x) { return x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); };
+  var q = fold(typed || '');
+  var list = Object.keys(by).map(function (k) { return by[k]; });
+  if (q && !list.some(function (x) { return fold(x.label) === q; })) list = list.filter(function (x) { return fold(x.label).indexOf(q) >= 0; });
+  return list.sort(function (a, b) { return b.score - a.score || a.label.localeCompare(b.label, 'fr'); }).slice(0, 4).map(function (x) { return x.label; });
+}
 var SHORT = { resto: 'Restos', abos: 'Abos', remb: 'Rembours.', autre: 'Autre' };
 var FREQS = [
   { id: 'once', label: 'Une seule fois' },
@@ -1837,7 +1898,7 @@ class Component extends DCLogic {
         { from: 'PRLV SEPA *LOYER*', to: 'Logement' },
         { from: 'CB SNCF*', to: 'Transport' }
       ],
-      form: { type: 'exp', amt: '', cat: 'courses', acct: 'cc', to: 'la', freq: 'once', every: 10, unit: 0, endMode: 'never', endCount: 12, endMonths: 12, day: 0 },
+      form: { type: 'exp', amt: '', cat: 'courses', acct: 'cc', to: 'la', freq: 'once', every: 10, unit: 0, endMode: 'never', endCount: 12, endMonths: 12, day: 0, lbl: '' },
       nextId: 100
     };
   }
@@ -1881,13 +1942,13 @@ class Component extends DCLogic {
     var id = st.nextId;
     if (f.type === 'exp') {
       spent[f.acct][f.cat] = (spent[f.acct][f.cat] || 0) + v; bal[f.acct] -= v;
-      tx = { id: id, label: catById(f.cat).name, cat: f.cat, acct: f.acct, amt: -v, day: f.day, src: 'manual' };
+      tx = { id: id, label: (f.lbl || '').trim() || catById(f.cat).name, cat: f.cat, acct: f.acct, amt: -v, day: f.day, src: 'manual' };
     } else if (f.type === 'inc') {
       bal[f.acct] += v;
-      tx = { id: id, label: catById(f.cat).name, cat: f.cat, acct: f.acct, amt: v, day: f.day, src: 'manual' };
+      tx = { id: id, label: (f.lbl || '').trim() || catById(f.cat).name, cat: f.cat, acct: f.acct, amt: v, day: f.day, src: 'manual' };
     } else {
       bal[f.acct] -= v; bal[f.to] += v;
-      tx = { id: id, label: 'Virement → ' + acctById(f.to).short, cat: 'transfer', acct: f.acct, to: f.to, amt: -v, day: f.day, src: 'manual' };
+      tx = { id: id, label: (f.lbl || '').trim() || 'Virement → ' + acctById(f.to).short, cat: 'transfer', acct: f.acct, to: f.to, amt: -v, day: f.day, src: 'manual' };
     }
     var msg = f.freq !== 'once' ? 'Programmé : ' + this.recText(f).toLowerCase() + (f.endMode === 'count' ? ' · ' + f.endCount + ' fois' : f.endMode === 'date' ? ' · avec date de fin' : ' · sans fin') :'Enregistré · sera rapproché à la prochaine synchro';
     var txs = [tx].concat(st.txs).sort(function (a, b) { return b.day - a.day; });
@@ -1895,7 +1956,7 @@ class Component extends DCLogic {
     this.toastMsg(msg);
   }
 
-  blankForm() { var d = (this.state && this.state.defAcct) || 'cc'; return { type: 'exp', amt: '', cat: 'courses', acct: d, to: d === 'la' ? 'cc' : 'la', freq: 'once', every: 10, unit: 0, endMode: 'never', endCount: 12, endMonths: 12, day: 0 }; }
+  blankForm() { var d = (this.state && this.state.defAcct) || 'cc'; return { type: 'exp', amt: '', cat: 'courses', acct: d, to: d === 'la' ? 'cc' : 'la', freq: 'once', every: 10, unit: 0, endMode: 'never', endCount: 12, endMonths: 12, day: 0, lbl: '' }; }
   closeForm() { this.setState({ screen: this.state.back || 'dash', back: null, edit: null, editSched: null, sheet: null, form: this.blankForm() }); }
 
   // effet d'une opération sur les dépenses du mois et les soldes ; k = +1 ajoute, -1 retire
@@ -1909,6 +1970,8 @@ class Component extends DCLogic {
     f.type = t.cat === 'transfer' ? 'tr' : t.amt > 0 ? 'inc' : 'exp';
     f.amt = String(Math.abs(t.amt)).replace('.', ',');
     f.cat = t.cat === 'transfer' ? 'courses' : t.cat; f.acct = t.acct; f.to = t.to || 'la'; f.day = t.day;
+    // libellé égal au nom de la catégorie (ou au libellé par défaut d'un virement) : champ vide, il suit la catégorie
+    f.lbl = t.cat === 'transfer' ? (/^Virement [→←] /.test(t.label) ? '' : t.label) : t.label === catById(t.cat).name ? '' : t.label;
     this.setState({ form: f, edit: { id: t.id, bank: t.src === 'bank' || t.src === 'matched', src: t.src, unlocked: false }, editSched: null, back: this.state.screen || this.props.start || 'dash', screen: 'add' });
   }
   saveEdit(v) {
@@ -1918,7 +1981,7 @@ class Component extends DCLogic {
       self.applyTx(spent, bal, t, -1);
       var n = clone(t);
       n.amt = f.type === 'inc' ? v : -v; n.acct = f.acct; n.day = f.day;
-      if (f.type === 'tr') { n.to = f.to; n.label = 'Virement → ' + acctById(f.to).short; } else n.cat = f.cat;
+      if (f.type === 'tr') { n.to = f.to; n.label = (f.lbl || '').trim() || 'Virement → ' + acctById(f.to).short; } else { n.cat = f.cat; n.label = (f.lbl || '').trim() || catById(f.cat).name; }
       self.applyTx(spent, bal, n, 1);
       return n;
     }).sort(function (a, b) { return b.day - a.day; });
@@ -1950,10 +2013,10 @@ class Component extends DCLogic {
     var st = this.state, f = st.form, id = st.nextId, extra = st.extraSched.slice();
     var freq = f.freq === 'once' ? 'une fois' : this.recText(f).toLowerCase();
     if (f.type === 'tr') {
-      extra.push({ id: 'x' + id, acct: f.acct, to: f.to, d: f.day, label: 'Virement → ' + acctById(f.to).short, amt: -v, kind: 'Virement programmé', freq: freq });
+      extra.push({ id: 'x' + id, acct: f.acct, to: f.to, d: f.day, label: (f.lbl || '').trim() || 'Virement → ' + acctById(f.to).short, amt: -v, kind: 'Virement programmé', freq: freq });
       extra.push({ id: 'x' + id + 'b', acct: f.to, d: f.day, label: 'Virement ← ' + acctById(f.acct).short, amt: v, kind: 'Virement programmé', freq: freq, hidden: true, pair: 'x' + id });
     } else {
-      extra.push({ id: 'x' + id, acct: f.acct, d: f.day, label: catById(f.cat).name, amt: f.type === 'inc' ? v : -v, kind: f.type === 'inc' ? 'Revenu' : 'Prélèvement', freq: freq });
+      extra.push({ id: 'x' + id, acct: f.acct, d: f.day, label: (f.lbl || '').trim() || catById(f.cat).name, amt: f.type === 'inc' ? v : -v, kind: f.type === 'inc' ? 'Revenu' : 'Prélèvement', freq: freq });
     }
     this.setState({ extraSched: extra, nextId: id + 1, screen: st.back || 'dash', back: null, form: this.blankForm() });
     this.toastMsg('Programmé pour le ' + dayLabel(f.day) + ' · compté dans les prévisions, créé le jour venu');
@@ -1973,6 +2036,7 @@ class Component extends DCLogic {
     if (c) f.cat = c.id; else if (f.type === 'inc') f.cat = 'salaire';
     f.freq = /une fois/.test(e.freq) ? 'once' : /trimestr/.test(e.freq) ? 'quarter' : /annuel|année/.test(e.freq) ? 'year' : /semaine|jeudi/.test(e.freq) ? 'week' : 'month';
     f.day = e.d;
+    f.lbl = c || /^Virement [→←] /.test(e.label) ? '' : e.label;
     this.setState({ form: f, editSched: e.id, edit: null, back: this.state.screen || this.props.start || 'dash', screen: 'add' });
   }
   saveSched(v) {
@@ -1980,6 +2044,7 @@ class Component extends DCLogic {
     this.schedAll().forEach(function (e) {
       if (e.id === st.editSched) {
         e.amt = e.amt > 0 ? v : -v; e.d = Math.max(1, f.day);
+        if ((f.lbl || '').trim()) e.label = f.lbl.trim();
         e.freq = f.freq === 'once' ? 'une fois' : /une fois/.test(e.freq) || f.freq !== 'month' ? self.recText(f).toLowerCase() : e.freq;
       }
       if (e.pair === st.editSched) { e.amt = v; e.d = Math.max(1, f.day); }
@@ -2740,7 +2805,19 @@ class Component extends DCLogic {
         };
       })
     };
+    var catName = f.type === 'tr' ? '' : catById(f.cat).name;
+    var lblTxt = f.lbl || '', lblTrim = lblTxt.trim();
+    var sugs = f.type === 'tr' ? [] : labelSuggestions(f.cat, catName, parseFloat((f.amt || '0').replace(',', '.')) || 0, f.day, lblTxt, st.txs).map(function (l) {
+      var on = lblTrim.toLowerCase() === l.toLowerCase();
+      return { label: l, on: on, bg: on ? INK : '#FFFFFF', fg: on ? '#FFFFFF' : INK, border: on ? INK : '#D5D5DB', pick: function () { self.setForm({ lbl: l }); } };
+    });
     var form = {
+      lbl: lblTxt, hasLbl: lblTxt.length > 0, sugs: sugs, hasSugs: sugs.length > 0,
+      lblPh: f.type === 'tr' ? 'Virement → ' + acctById(f.to).short : catName,
+      lblHint: f.type === 'tr' ? 'facultatif · vide : « Virement → ' + acctById(f.to).short + ' »'
+        : sugs.length ? 'suggestions : catégorie, montant, date' : 'facultatif · vide : ' + catName,
+      onLbl: function (e) { self.setForm({ lbl: e.target.value.slice(0, 60) }); },
+      clearLbl: function () { self.setForm({ lbl: '' }); },
       title: st.editSched ? 'Modifier le paiement programmé' : ed ? "Modifier l'opération" : 'Nouvelle opération',
       close: function () { self.closeForm(); },
       canDelete: !!(ed || st.editSched), noDelete: !(ed || st.editSched),
