@@ -11,6 +11,7 @@ Retours bruts :
 
 1. « Améliore la card récap de l'accueil : pas de reste à dépenser ni de soit par jour, plutôt la valeur restant sur le compte, anonymisée (afficher au clic dessus). »
 2. « La card est trop noire, ça rend les choses moins lisibles. » Quatre pistes comparées (carte blanche, carte pastel, deux cartes, sans carte) : la carte blanche est retenue.
+3. « Les toasts (ex. habitude supprimée) sont ancrés en bas, il faudrait qu'ils soient ancrés en haut, dans un design cohérent avec l'app. »
 
 ## Décisions
 
@@ -23,3 +24,11 @@ Retours bruts :
   - L'état affiché/masqué est en mémoire seulement, jamais persisté : masqué à chaque lancement, et de nouveau masqué quand l'app passe en arrière-plan (`AppLifecycleState.paused`). Changer de filtre ou de période ne le change pas.
   - Accessibilité : la tuile est un bouton (`Semantics(button: true)`, cible ≥ 48 dp) annoncé « Afficher le solde » ou « Masquer le solde » ; masqué, le montant n'est pas lu par TalkBack.
   - Maquette : `docs/product/maquette/index.html`, carte récap de l'accueil.
+- **Toasts en haut (U09)** :
+  - Un seul composant de toast pour toute l'app, à la place des `SnackBar` Material (ancrés en bas, gris foncé).
+  - Position : en haut de l'écran, sous l'encart système (`MediaQuery.viewPadding.top`) + 16, marges latérales 16. Au-dessus du contenu et des feuilles, jamais caché par le clavier ni par la barre de navigation.
+  - Style (maquette) : carte blanche, rayon 20, ombre douce, hauteur ≥ 56 ; pastille ronde 28 à gauche ; texte `ink` 13, poids 500, sur 2 lignes au plus ; action éventuelle (« Annuler ») en bouton pilule sur `soft`, cible ≥ 44.
+  - Deux sortes : **succès** (pastille `a2`, coche) pour une action faite (habitude supprimée, sauvegarde enregistrée, catégorie créée) ; **avertissement** (pastille `a3`, « ! ») pour une saisie refusée (« Saisissez un montant », « Donnez un nom à la catégorie », opération verrouillée par la banque).
+  - Entrée : glisse du haut et apparaît en fondu (220 ms) ; sortie en fondu. Durée : 2,6 s, ou 4,5 s avec une action. Un nouveau toast remplace celui affiché. Un glissement vers le haut le ferme.
+  - Accessibilité : annoncé par TalkBack (`Semantics(liveRegion: true)`), l'action est un bouton sémantique ; si les animations sont désactivées (`MediaQuery.disableAnimations`), pas de glissement.
+  - Maquette : `docs/product/maquette/index.html`, bloc `hasToast` (essai : Statistiques › Saison › supprimer une habitude ; Ajout › Enregistrer sans montant).
