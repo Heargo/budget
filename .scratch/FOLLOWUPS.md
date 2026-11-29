@@ -135,3 +135,5 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - B06 : deux transactions identiques sans référence (même compte, jour, montant, libellé) fusionnent à la déduplication (limite de la référence de repli) ; un `transaction_amount` absent ou mal formé (champ requis par la doc) fait encore échouer toute la synchro.
 
 - J01 : le filet `maskSensitive` ne voit pas un IBAN en minuscules, un libellé ou un nom de compte ; il reste une seconde barrière derrière les gabarits (rien de tel n'est journalisé aujourd'hui).
+
+- B08 : le certificat généré par l'app a une validité fixe (2020-01-01 → 2120-01-01), faute d'horloge dans la couche data.

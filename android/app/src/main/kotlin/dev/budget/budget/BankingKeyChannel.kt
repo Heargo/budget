@@ -2,6 +2,7 @@ package dev.budget.budget
 
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyPermanentlyInvalidatedException
+import android.security.keystore.KeyProtection
 import android.security.keystore.KeyProperties
 import android.security.keystore.UserNotAuthenticatedException
 import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG
@@ -12,10 +13,14 @@ import androidx.fragment.app.FragmentActivity
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import java.io.ByteArrayInputStream
+import java.security.KeyFactory
 import java.security.KeyPairGenerator
 import java.security.KeyStore
 import java.security.PrivateKey
 import java.security.Signature
+import java.security.cert.CertificateFactory
+import java.security.spec.PKCS8EncodedKeySpec
 import java.util.Base64
 import java.util.Calendar
 import javax.security.auth.x500.X500Principal
@@ -45,6 +50,14 @@ class BankingKeyChannel(private val activity: FragmentActivity) {
                 "exists" -> result.success(exists())
                 "generate" -> {
                     generate()
+                    result.success(null)
+                }
+                "importKey" -> {
+                    val pkcs8 = call.argument<ByteArray>("pkcs8")
+                        ?: throw IllegalArgumentException("pkcs8")
+                    val certificate = call.argument<String>("certificate")
+                        ?: throw IllegalArgumentException("certificate")
+                    importKey(pkcs8, certificate)
                     result.success(null)
                 }
                 "certificatePem" -> result.success(certificatePem())
@@ -113,6 +126,33 @@ class BankingKeyChannel(private val activity: FragmentActivity) {
         KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_RSA, PROVIDER).run {
             initialize(spec)
             generateKeyPair()
+        }
+    }
+
+    /**
+     * Puts a key made by the app (PKCS#8 DER) in the Keystore with the same
+     * protection as a generated one. After this the key cannot leave the Keystore.
+     */
+    private fun importKey(pkcs8: ByteArray, certificatePem: String) {
+        try {
+            val key = KeyFactory.getInstance(KeyProperties.KEY_ALGORITHM_RSA)
+                .generatePrivate(PKCS8EncodedKeySpec(pkcs8))
+            val certificate = CertificateFactory.getInstance("X.509")
+                .generateCertificate(ByteArrayInputStream(certificatePem.toByteArray()))
+            val protection = KeyProtection.Builder(KeyProperties.PURPOSE_SIGN)
+                .setDigests(KeyProperties.DIGEST_SHA256)
+                .setSignaturePaddings(KeyProperties.SIGNATURE_PADDING_RSA_PKCS1)
+                .setUserAuthenticationRequired(true)
+                .setUserAuthenticationParameters(
+                    AUTH_SECONDS,
+                    KeyProperties.AUTH_BIOMETRIC_STRONG or KeyProperties.AUTH_DEVICE_CREDENTIAL,
+                )
+                .build()
+            // setEntry replaces the alias: a failed import keeps the old key.
+            val ks = keyStore()
+            ks.setEntry(ALIAS, KeyStore.PrivateKeyEntry(key, arrayOf(certificate)), protection)
+        } finally {
+            pkcs8.fill(0)
         }
     }
 

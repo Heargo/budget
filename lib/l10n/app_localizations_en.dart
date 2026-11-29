@@ -1567,13 +1567,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankConfigureTitle => 'Set up bank access';
 
   @override
-  String get bankStepGenerate => '1. Generate the key';
+  String get bankStepGenerate => '1. Generate or import the key';
 
   @override
-  String get bankGenerateButton => 'Generate the key';
+  String get bankGenerateButton => 'Generate and back up';
 
   @override
   String get bankKeyGenerated => 'Key generated';
+
+  @override
+  String get bankImportButton => 'Import a key';
+
+  @override
+  String get bankKeyHelp =>
+      'The key is created in the app, saved in a file encrypted with a passphrase, then placed in the phone\'s Keystore. You can also import a backup or a PEM key.';
+
+  @override
+  String get bankPassphraseLabel => 'Passphrase';
+
+  @override
+  String get bankPassphraseConfirmLabel => 'Confirm the passphrase';
+
+  @override
+  String get bankPassphraseSubmit => 'Confirm';
+
+  @override
+  String get bankPassphraseError =>
+      'At least 12 characters, identical in both fields.';
+
+  @override
+  String get bankPassphraseCreateHelp =>
+      'It encrypts the backup file. Anyone with the file and the passphrase can sign: keep them apart.';
+
+  @override
+  String get bankPassphraseOpenHelp => 'Enter the passphrase of this backup.';
+
+  @override
+  String get bankGenerateError =>
+      'The key could not be created or saved. Nothing was imported.';
+
+  @override
+  String get bankImportError =>
+      'Import failed: wrong passphrase, or the file is not an RSA key.';
 
   @override
   String get bankStepShare => '2. Share the certificate';

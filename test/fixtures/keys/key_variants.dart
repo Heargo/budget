@@ -1,0 +1,40 @@
+// Test-only key encodings (worthless): the fixture key as PKCS#1, an EC key.
+// ignore_for_file: lines_longer_than_80_chars
+
+const testPrivateKeyPkcs1Pem = '''
+-----BEGIN RSA PRIVATE KEY-----
+MIIEowIBAAKCAQEAmq4cfs/IMTyF6K8Vl3vumjFaeUKY3KneuMCQqd5mqiuQsLkq
+qiRkk7rVRGS/NFUpTtdAwf3w918SH9mFL+tJOFrzgAySRwcUFC2PrGssUcq2gHrt
+a+X6SXltOpqAVCRAy5qxqEw/C22DGpPBHyexT4b+p8NE+haZKlQ6qlUEVkQV23h+
++YLFz2CY0WkX6YjjwmfNt1NhYLvb57oiSjbURd/MWbHjeT1k5lMkNYmCquv8jaia
+L9s10fDoDRgSyVckeQHnfI4SYZ1gB0GlgTtGDTanYdWtkbZ5arv2aHdbaowuKp2u
+uCJK+zqoiZHRZ2Uq/yyBljCxcXfvJkUpj+SC6QIDAQABAoIBAAFVlH6uNtaLOcco
+ENJIX2aKcR1aqww8QDpCbv0II2/psEsrTb2UqB7IyHjZOvet7w1JuLqeVishcXvq
+LxvwC6b7dzOY6CofWtenDPY6dnITguouJUjTqF+54cH/qIZmnv3NTSWxLVoL4nWi
+5fzper4U4V17xxHhNVuyyPlvLPpm2IUJ9ERTuIIV+rfQDwO1wMcdokBJOdzB8sBM
+Za9cz26Db33hHFsqpYQu6x/9aV7bocMUZzZ/ci+krSociQkdtMXHg9LmzGkKJ+CQ
+xOxIjGdJIXOA27GwYgeMkey9r2oFwdZPEktQPcZC6SrxiMjc2M3Xdkvqk3IvV3na
+g2PVA4ECgYEAyuS8/oumP4LNwD5nqxxj0jtzl5dvEQdjNuL7zriPVFHhQ6P4hYJ6
+LIYtm1gsLjy9LgfN2cWIQYBX6Tk0xBwqMnlqRm9Zp4MuxdtAPeimOOxUqCLZVY5m
+rvp5rlmllcOkF7kirKQ27H1pbFGHK+wBd62VX+YLONGxkof9AU43+0sCgYEAwyq+
+iHPnnjxaVL5tbYKIeGEIHupkjG6Qagn1lEgST1qLg0jFo0W0a59YkJq03V1tUYV6
+UTcBvS8YBp8xlJH4xPLIaZ4haIbuL+INaO5Ba2RqHcBa5VmdzheI2/4XIsP2Cbvv
+3fqezQ5ppQojhjU3eVi3EarrzDQ/kmqqAl1DxhsCgYBkvhDtny+sJ2m8RAA7oTwb
+XjO2GJYocW+dCDWZ3mAksQdWC6vRtwis5O7uTGibiMMygOOAdymBxJViE2qU2ZtG
+Nq1DTfTJTUTDL2uFkeg/KXGbjro1ViC8T1ht7steQqdOtDl4WY1//YGELDMe5u+P
+mhwqYtI9ozk1ldpVdJ4tYwKBgG0+Y+BlYGTGS5nb7cy6oEEhrzX+5cFlshho8rnJ
+jdY1TJp0BYza257SVvS6ZDr0rNhQ6qLDM4n97mjmew46lxFHBL958CFeRb0vv2nY
+022Vi4CTx01R2G8f5U+e7rxbDEFunVmXi4QkaSYkgrYA28hkzDRrhAmNxXfjlL42
+DlW5AoGBAJbEaWNM5a3G/xTW2Tfr9L+YdnGLmwethos3fltIfLu3viUHAko1zX4g
+9PsAglaXtOJz+gh3QeEEX5cpdQoYBjCHNUvPnEiVsaszBbOJQnhIFtnYiT5V6qlV
+w4AtCqqBMK1Eid2Nn6mvMpi91NIVFgHOtFDkHmXVjhKTcYbJ+LB8
+-----END RSA PRIVATE KEY-----
+''';
+
+const testEcPrivateKeyPem = '''
+-----BEGIN EC PRIVATE KEY-----
+MHcCAQEEIDmNpM68PyS1UjXV4FZ7xIAIPT6DojVyzLioMfCdxWEwoAoGCCqGSM49
+AwEHoUQDQgAEAJqLTrnfCQ6d1x5OeJ1xJtVruYFDYpEoLmtbjm5/7HOu5Egz1baR
+vCklgOZX6bkEt0+HXwY5n79xdWqbwyGodQ==
+-----END EC PRIVATE KEY-----
+''';

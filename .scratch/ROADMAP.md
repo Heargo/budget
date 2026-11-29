@@ -159,4 +159,4 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 | ✓ | 34 | **B06** Conformité à la doc Enable Banking | Consentement plafonné par la banque, statuts, champs optionnels, types de solde, session expirée. | B05 |
 | ✓ | 35 | **B07** URL de retour https et permission Internet | Enable Banking refuse le schéma custom ; l'APK release n'avait pas Internet. | B06 |
 | ✓ | 36 | **J01** Journal de l'application | La synchro réelle ne fait rien de visible : voir ce qui va pas, sans données sensibles. | aucun |
-|   | 37 | **B08** Sauvegarder ou importer la clé privée | Ne pas refaire l'enregistrement Enable Banking à chaque téléphone. | B07 |
+| ✓ | 37 | **B08** Sauvegarder ou importer la clé privée | Ne pas refaire l'enregistrement Enable Banking à chaque téléphone. | B07 |

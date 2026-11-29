@@ -38,6 +38,20 @@ class AndroidBankingKey implements BankingKey {
   Future<void> generate() => _call<void>('generate');
 
   @override
+  Future<void> importKey(List<int> pkcs8, String certificatePem) async {
+    final copy = Uint8List.fromList(pkcs8);
+    try {
+      await _call<void>('importKey', {
+        'pkcs8': copy,
+        'certificate': certificatePem,
+      });
+    } finally {
+      // The key must not linger in memory once it is in the Keystore.
+      copy.fillRange(0, copy.length, 0);
+    }
+  }
+
+  @override
   Future<String> certificatePem() => _required<String>('certificatePem');
 
   @override
