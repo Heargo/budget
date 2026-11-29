@@ -338,7 +338,7 @@ button{font-family:inherit;cursor:pointer}
           <svg width="100%" viewBox="0 0 300 150" aria-hidden="true" style="display: block; overflow: visible;">
             <path d="{{ch.grid}}" stroke="rgba(20,20,22,0.12)" stroke-width="1" fill="none"></path>
             <sc-for list="{{ch.ticks}}" as="k" hint-placeholder-count="3">
-              <text x="2" y="{{k.y}}" font-size="8" fill="#45454D">{{k.txt}}</text>
+              <text x="2" y="{{k.y}}" font-size="10" fill="#45454D" stroke="{{p.a1}}" stroke-width="3" paint-order="stroke">{{k.txt}}</text>
             </sc-for>
             <path d="{{ch.budget}}" stroke="#141416" stroke-width="1" fill="none" style="stroke-dasharray: 2 3;"></path>
             <path d="{{ch.area}}" fill="rgba(255,255,255,0.55)"></path>
@@ -348,17 +348,14 @@ button{font-family:inherit;cursor:pointer}
             <path d="{{ch.proj}}" fill="none" stroke="#141416" stroke-width="2.5" stroke-linecap="round" style="stroke-dasharray: 1 5;"></path>
             <circle cx="{{ch.tx}}" cy="{{ch.ty}}" r="5" fill="#141416" stroke="#FFFFFF" stroke-width="2"></circle>
             <circle cx="{{ch.px}}" cy="{{ch.py}}" r="3.5" fill="#FFFFFF" stroke="#141416" stroke-width="1.5"></circle>
-            <text x="{{ch.tlx}}" y="{{ch.tly}}" font-size="9" font-weight="700" fill="#141416" text-anchor="end">{{ch.todayTxt}}</text>
-            <text x="300" y="{{ch.ply}}" font-size="9" font-weight="700" fill="#141416" text-anchor="end">{{ch.predTxt}}</text>
-            <text x="{{ch.blx}}" y="{{ch.bly}}" font-size="8" fill="#141416" text-anchor="middle">{{ch.budgetTxt}}</text>
           </svg>
           <div style="display: flex; justify-content: space-between; font-size: 10px; color: #45454D;"><span>1 nov.</span><span>8</span><span>15</span><span>22</span><span>30 nov.</span></div>
-          <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; color: #2E2E34;">
-            <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 3px; background: #141416; border-radius: 2px;"></span>Ce mois</span>
-            <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 0; border-top: 3px dotted #141416;"></span>Projection</span>
-            <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 0; border-top: 2px dashed #7A7A83;"></span>Moyenne 3 mois</span>
-            <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 0; border-top: 2px dashed {{p.accent}};"></span>Nov. 2025</span>
-            <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 0; border-top: 1px dashed #141416;"></span>Budget</span>
+          <div role="list" aria-label="Légende" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; font-size: 11px; color: #2E2E34; padding-top: 10px; border-top: 1px solid rgba(20,20,22,0.1);">
+            <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 16px; height: 3px; background: #141416; border-radius: 2px; flex: none;"></span>Ce mois<b style="margin-left: auto; font-weight: 600; color: #141416; white-space: nowrap;">{{ch.todayTxt}}</b></span>
+            <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 16px; height: 0; border-top: 3px dotted #141416; flex: none;"></span>Projection<b style="margin-left: auto; font-weight: 600; color: #141416; white-space: nowrap;">{{m.predTxt}}</b></span>
+            <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 16px; height: 0; border-top: 2px dashed #7A7A83; flex: none;"></span>Moy. 3 mois<b style="margin-left: auto; font-weight: 600; color: #141416; white-space: nowrap;">{{ch.avgTxt}}</b></span>
+            <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 16px; height: 0; border-top: 2px dashed {{p.accent}}; flex: none;"></span>Nov. 2025<b style="margin-left: auto; font-weight: 600; color: #141416; white-space: nowrap;">{{ch.lyTxt}}</b></span>
+            <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 16px; height: 0; border-top: 1px dashed #141416; flex: none;"></span>Budget<b style="margin-left: auto; font-weight: 600; color: #141416; white-space: nowrap;">{{m.budgetTxt}}</b></span>
           </div>
         </div>
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
@@ -379,7 +376,7 @@ button{font-family:inherit;cursor:pointer}
           <div style="display: flex; justify-content: space-between; align-items: flex-end; height: 120px; gap: 8px;">
             <sc-for list="{{dayBars}}" as="b" hint-placeholder-count="7">
               <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;">
-                <span style="font-size: 9px; color: #2E2E34;">{{b.val}}</span>
+                <span style="font-size: 10px; font-weight: 600; color: #2E2E34; height: 13px;">{{b.val}}</span>
                 <div style="width: 10px; height: 80px; border-radius: 5px; background: rgba(255,255,255,0.65); display: flex; align-items: flex-end;">
                   <div style="width: 10px; border-radius: 5px; background: {{b.bg}}; height: {{b.h}};"></div>
                 </div>
@@ -393,22 +390,28 @@ button{font-family:inherit;cursor:pointer}
 
     <sc-if value="{{tab.cats}}" hint-placeholder-val="{{false}}">
       <div style="display: flex; flex-direction: column; gap: 14px;">
-        <div style="background: #FFFFFF; border-radius: 26px; padding: 18px; display: flex; align-items: center; gap: 18px;">
-          <div style="position: relative; width: 132px; height: 132px; flex: none;">
-            <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true" style="transform: rotate(-90deg);">
+        <div style="background: #FFFFFF; border-radius: 26px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 16px;">
+          <span style="align-self: flex-start; font-size: 12px; font-weight: 500;">Répartition des dépenses</span>
+          <div style="position: relative; width: 150px; height: 150px; flex: none;">
+            <svg width="150" height="150" viewBox="0 0 132 132" aria-hidden="true" style="transform: rotate(-90deg);">
               <circle cx="66" cy="66" r="52" fill="none" stroke="#EFEFF2" stroke-width="18"></circle>
               <sc-for list="{{donut}}" as="s" hint-placeholder-count="5">
                 <circle cx="66" cy="66" r="52" fill="none" stroke="{{s.color}}" stroke-width="18" style="stroke-dasharray: {{s.dash}}; stroke-dashoffset: {{s.off}};"></circle>
               </sc-for>
             </svg>
             <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-              <span style="font-size: 15px; font-weight: 600;">{{m.spentShort}}</span>
-              <span style="font-size: 10px; color: #66666E;">dépensé</span>
+              <span style="font-size: 17px; font-weight: 600;">{{m.spentShort}}</span>
+              <span style="font-size: 11px; color: #66666E;">dépensé</span>
             </div>
           </div>
-          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+          <div role="list" aria-label="Légende" style="align-self: stretch; display: flex; flex-direction: column;">
             <sc-for list="{{donut}}" as="s" hint-placeholder-count="5">
-              <span style="display: flex; align-items: center; gap: 8px; font-size: 11px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{s.color}}; flex: none;"></span>{{s.name}} · <b>{{s.pct}}</b> · {{s.amtTxt}}</span>
+              <span role="listitem" style="display: flex; align-items: center; gap: 10px; font-size: 12px; padding: 6px 0; border-top: 1px solid #F3F3F5;">
+                <span style="width: 12px; height: 12px; border-radius: 4px; background: {{s.color}}; flex: none;"></span>
+                <span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{s.name}}</span>
+                <span style="color: #66666E; width: 40px; text-align: right;">{{s.pct}}</span>
+                <b style="font-weight: 600; width: 64px; text-align: right;">{{s.amtTxt}}</b>
+              </span>
             </sc-for>
           </div>
         </div>
@@ -444,13 +447,18 @@ button{font-family:inherit;cursor:pointer}
             <div style="position: absolute; left: 0; right: 0; bottom: {{seasonBaseY}}; border-top: 1px dashed #141416;"></div>
             <sc-for list="{{seasonBars}}" as="b" hint-placeholder-count="12">
               <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;">
-                <span style="font-size: 8px; color: #2E2E34; font-weight: {{b.weight}}; white-space: nowrap;">{{b.val}}</span>
+                <span style="font-size: 10px; height: 13px; color: #141416; font-weight: {{b.weight}}; white-space: nowrap;">{{b.val}}</span>
                 <div style="width: 100%; max-width: 16px; border-radius: 6px; background: {{b.bg}}; height: {{b.h}};"></div>
                 <span style="font-size: 10px; height: 14px; color: #45454D; font-weight: {{b.weight}};">{{b.label}}</span>
               </div>
             </sc-for>
           </div>
-          <span style="font-size: 11px; color: #2E2E34; line-height: 1.45;">Chaque barre compare un mois à un mois moyen de la même année (pointillés = 1,00). Pics : janvier (soldes), février (ski), juillet–août (vacances), décembre (Noël).</span>
+          <div role="list" aria-label="Légende" style="display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 11px; color: #2E2E34; padding-top: 10px; border-top: 1px solid rgba(20,20,22,0.1);">
+            <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 10px; height: 12px; border-radius: 3px; background: #141416; flex: none;"></span>Mois prévus</span>
+            <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 10px; height: 12px; border-radius: 3px; background: rgba(20,20,22,0.28); flex: none;"></span>Autres mois</span>
+            <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 16px; height: 0; border-top: 1px dashed #141416; flex: none;"></span>Mois moyen (×1,00)</span>
+          </div>
+          <span style="font-size: 11px; color: #2E2E34; line-height: 1.45;">×1,34 = 34 % de plus qu'un mois moyen. Chiffres affichés pour les mois prévus et les écarts marqués. Pics : janvier (soldes), février (ski), juillet–août (vacances), décembre (Noël).</span>
         </div>
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
           <div style="background: #FFFFFF; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 4px;">
@@ -506,24 +514,25 @@ button{font-family:inherit;cursor:pointer}
         <div style="background: {{p.a3}}; border-radius: 26px; padding: 18px; display: flex; flex-direction: column; gap: 14px;">
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <span style="font-size: 12px; font-weight: 500;">6 derniers mois</span>
-            <span style="font-size: 11px; color: #45454D;">Budget {{m.budgetTxt}}</span>
+            <span style="font-size: 11px; color: #45454D;">juin → nov. 2026</span>
           </div>
           <div style="position: relative; height: 190px; display: flex; align-items: flex-end; justify-content: space-between; gap: 6px;">
             <div style="position: absolute; left: 0; right: 0; bottom: {{trendBudgetY}}; border-top: 1px dashed #141416;"></div>
-            <span style="position: absolute; left: 0; bottom: {{trendBudgetY}}; font-size: 8px; color: #141416; transform: translateY(-2px);">Budget {{m.budgetTxt}}</span>
             <sc-for list="{{trend}}" as="b" hint-placeholder-count="6">
               <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative;">
-                <span style="font-size: 9px; font-weight: 600; color: #141416; white-space: nowrap;">{{b.val}}</span>
-                <span style="font-size: 8px; color: #45454D; white-space: nowrap; margin-top: -5px;">{{b.sub}}</span>
                 <div style="width: 100%; max-width: 30px; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden;">
                   <div style="height: {{b.hPred}}; background: repeating-linear-gradient(45deg, #141416 0 2px, rgba(255,255,255,0.7) 2px 6px);"></div>
                   <div style="height: {{b.h}}; background: {{b.bg}};"></div>
                 </div>
-                <span style="font-size: 10px; color: #45454D;">{{b.label}}</span>
+                <span style="font-size: 10px; color: #45454D; line-height: 1.2; text-align: center;">{{b.label}}<br><b style="font-size: 11px; font-weight: 600; color: #141416; white-space: nowrap;">{{b.val}}</b></span>
               </div>
             </sc-for>
           </div>
-          <span style="font-size: 11px; color: #2E2E34;">Partie hachurée : prévision des 3 derniers jours de novembre.</span>
+          <div role="list" aria-label="Légende" style="display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 11px; color: #2E2E34; padding-top: 10px; border-top: 1px solid rgba(20,20,22,0.1);">
+            <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 10px; height: 12px; border-radius: 3px; background: #141416; flex: none;"></span>Réel</span>
+            <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 10px; height: 12px; border-radius: 3px; background: repeating-linear-gradient(45deg, #141416 0 2px, rgba(255,255,255,0.7) 2px 6px); flex: none;"></span>Prévu d'ici fin nov. · {{trendPredTxt}}</span>
+            <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 16px; height: 0; border-top: 1px dashed #141416; flex: none;"></span>Budget {{m.budgetTxt}}</span>
+          </div>
         </div>
         <div style="background: #141416; color: #FFFFFF; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 6px;">
           <span style="font-size: 12px; color: #B4B4BC;">Comment est calculée la prévision ?</span>
@@ -593,13 +602,18 @@ button{font-family:inherit;cursor:pointer}
         <circle cx="{{d.x}}" cy="{{d.y}}" r="4" fill="{{d.fill}}" stroke="#141416" stroke-width="1.5"></circle>
       </sc-for>
       <sc-for list="{{fc.ticks}}" as="k" hint-placeholder-count="2">
-        <text x="2" y="{{k.y}}" font-size="8" fill="{{k.color}}">{{k.txt}}</text>
+        <text x="2" y="{{k.y}}" font-size="10" fill="{{k.color}}" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">{{k.txt}}</text>
       </sc-for>
       <circle cx="{{fc.lowX}}" cy="{{fc.lowY}}" r="5" fill="{{fc.lowFill}}" stroke="#141416" stroke-width="2"></circle>
-      <text x="{{fc.lowX}}" y="{{fc.lowLY}}" font-size="9" font-weight="700" fill="{{fc.lowColor}}" text-anchor="{{fc.lowAnchor}}">{{fc.lowLabel}}</text>
       <path d="{{fc.cursor}}" stroke="#141416" stroke-width="1" fill="none" style="stroke-dasharray: 2 2;"></path>
     </svg>
     <div style="display: flex; justify-content: space-between; font-size: 10px; color: #66666E;"><span>auj.</span><span>7 déc.</span><span>17 déc.</span><span>27 déc.</span></div>
+    <div role="list" aria-label="Légende" style="display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 11px; color: #2E2E34;">
+      <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 16px; height: 3px; background: #141416; border-radius: 2px; flex: none;"></span>Solde prévu</span>
+      <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 10px; height: 10px; border-radius: 5px; background: {{p.a2}}; border: 1.5px solid #141416; flex: none;"></span>Rentrée</span>
+      <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 10px; height: 10px; border-radius: 5px; background: #FFFFFF; border: 1.5px solid #141416; flex: none;"></span>Prélèvement</span>
+      <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 12px; height: 12px; border-radius: 6px; background: #141416; border: 2px solid #141416; flex: none;"></span>Point bas</span>
+    </div>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
       <div style="background: {{p.bg}}; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;">
         <span style="font-size: 11px; color: #66666E;">Dans 30 jours</span>
@@ -2238,7 +2252,7 @@ class Component extends DCLogic {
     for (var tv = cStep; tv < maxV; tv += cStep) { gridD += 'M0 ' + Y(tv).toFixed(1) + 'H' + W; cTicks.push({ y: (Y(tv) - 3).toFixed(1), txt: fmt(tv, 0) }); }
     var ch = {
       ticks: cTicks,
-      todayTxt: fmt(M.spent, 0), tlx: (X(27) - 4).toFixed(1), tly: (Y(M.spent) - 9).toFixed(1),
+      todayTxt: fmt(M.spent, 0), avgTxt: M.avg ? fmt(M.avg, 0) : '—', lyTxt: M.ly ? fmt(M.ly, 0) : '—', tlx: (X(27) - 4).toFixed(1), tly: (Y(M.spent) - 9).toFixed(1),
       predTxt: fmt(M.pred, 0) + ' prévu', px: X(30).toFixed(1), py: Y(M.pred).toFixed(1), ply: (Y(M.pred) - 8).toFixed(1),
       budgetTxt: M.budget ? 'Budget ' + fmt(M.budget, 0) : '', blx: '150', bly: (Y(M.budget) - 4).toFixed(1),
       actual: pathOf(actPts),
@@ -2267,7 +2281,8 @@ class Component extends DCLogic {
         bg: isNow ? INK : 'rgba(20,20,22,0.35)'
       };
     });
-    var trendBudgetY = (M.budget / tmax * 140 + 26).toFixed(0) + 'px';
+    var trendBudgetY = (M.budget / tmax * 140 + 34).toFixed(0) + 'px';
+    var trendPredTxt = '+' + fmt(M.pred - M.spent, 0);
 
     var tabs = [['evo', 'Évolution'], ['cats', 'Catégories'], ['season', 'Saison'], ['trend', 'Tendance']].map(function (t) {
       var on = st.statsTab === t[0];
@@ -2560,9 +2575,9 @@ class Component extends DCLogic {
     var ML = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
     var seasonBars = SEAS.map(function (c, i) {
       var hot = i === 10 || i === 11;
-      return { label: ML[i], val: c.toFixed(2).replace('.', ','), h: ((c - 0.8) / 0.6 * 96 + 8).toFixed(0) + 'px', bg: hot ? INK : 'rgba(20,20,22,0.28)', weight: hot ? 700 : 400 };
+      return { label: ML[i], val: hot || c >= 1.15 || c <= 0.95 ? c.toFixed(2).replace('.', ',') : '', h: ((c - 0.8) / 0.6 * 96 + 8).toFixed(0) + 'px', bg: hot ? INK : 'rgba(20,20,22,0.28)', weight: hot ? 700 : 400 };
     });
-    var seasonBaseY = ((1 - 0.8) / 0.6 * 96 + 8 + 20).toFixed(0) + 'px';
+    var seasonBaseY = ((1 - 0.8) / 0.6 * 96 + 8 + 18).toFixed(0) + 'px';
     var decEvents = ANNUAL.filter(function (e) { return st.season[e.id] && !st.habDel[e.id] && (e.id === 'noel' || e.id === 'anniv') && (st.acct === 'all' || st.acct === e.acct); }).reduce(function (s, e) { return s + e.est; }, 0);
     var decBase = st.acct === 'all' ? 2390 : st.acct === 'cc' ? 1930 : st.acct === 'joint' ? 460 : 0;
     var decPredTxt = fmt(decBase * SEAS[11] / 1.06 * 0.88 + decEvents, 0);
@@ -2801,7 +2816,7 @@ class Component extends DCLogic {
       upAssur: !st.paused.cc0 && FUTURE.cc.some(function (e) { return e.id === 'cc0'; }), noUpAssur: !(!st.paused.cc0 && FUTURE.cc.some(function (e) { return e.id === 'cc0'; })),
       show: { dash: screen === 'dash', stats: screen === 'stats', accts: screen === 'accts', sync: screen === 'sync', settings: screen === 'settings', add: screen === 'add', ops: screen === 'ops', sched: screen === 'sched', budget: screen === 'budget' },
       tab: { evo: st.statsTab === 'evo', cats: st.statsTab === 'cats', season: st.statsTab === 'season', trend: st.statsTab === 'trend' },
-      seasonBars: seasonBars, seasonBaseY: seasonBaseY, annual: annual, decPredTxt: decPredTxt, decLyTxt: decLyTxt,
+      trendPredTxt: trendPredTxt, seasonBars: seasonBars, seasonBaseY: seasonBaseY, annual: annual, decPredTxt: decPredTxt, decLyTxt: decLyTxt,
       cs: cs, catGroups: catGroups, newCat: function () { self.openCat(f.type === 'inc' ? 'inc' : 'exp'); },
       showNav: screen !== 'add',
       m: m, bal: bal, chips: chips, acctLabel: acctLabel, catCards: catCards, catRows: catRows, donut: donut,

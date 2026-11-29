@@ -12,6 +12,7 @@ Retours bruts :
 1. « Améliore la card récap de l'accueil : pas de reste à dépenser ni de soit par jour, plutôt la valeur restant sur le compte, anonymisée (afficher au clic dessus). »
 2. « La card est trop noire, ça rend les choses moins lisibles. » Quatre pistes comparées (carte blanche, carte pastel, deux cartes, sans carte) : la carte blanche est retenue.
 3. « Les toasts (ex. habitude supprimée) sont ancrés en bas, il faudrait qu'ils soient ancrés en haut, dans un design cohérent avec l'app. »
+4. « Fais une passe sur les graphiques des statistiques en priorité (mais regarde le reste aussi) : il y a des données pas très lisibles et pas de légende. »
 
 ## Décisions
 
@@ -32,3 +33,17 @@ Retours bruts :
   - Entrée : glisse du haut et apparaît en fondu (220 ms) ; sortie en fondu. Durée : 2,6 s, ou 4,5 s avec une action. Un nouveau toast remplace celui affiché. Un glissement vers le haut le ferme.
   - Accessibilité : annoncé par TalkBack (`Semantics(liveRegion: true)`), l'action est un bouton sémantique ; si les animations sont désactivées (`MediaQuery.disableAnimations`), pas de glissement.
   - Maquette : `docs/product/maquette/index.html`, bloc `hasToast` (essai : Statistiques › Saison › supprimer une habitude ; Ajout › Enregistrer sans montant).
+- **Lisibilité des graphiques (U10, U11, U12)** : constat sur captures de l'app (DemoData) et de la maquette, le 2026-11-29.
+  - Constat app : graphiques sur cartes noires (`DarkCard`) alors que la maquette les met sur cartes claires ; aucune légende (Évolution, Tendance, Saison, Solde prévu) ; étiquettes posées sur les courbes qui se chevauchent (« 2 450 € » sur l'axe, « 2 043 € » sur la projection, « Budget » sur la ligne) ; chiffres de 8 à 9 px (12 coefficients serrés sur Saison, « 2 043 € / +54 € / prévu » empilés sur Tendance) ; Évolution sans moyenne 3 mois ni même mois N−1 ; barres à « 0 € » et coefficients tous à 1,00 sans message quand l'historique manque ; ligne pointillée de Saison invisible.
+  - Constat maquette (corrigé) : étiquettes de courbes en collision, légende des catégories coupée sur deux lignes, chiffres de 8 px.
+  - Règles pour tous les graphiques :
+    1. **Cartes claires** : fond pastel de la palette (`a1` Évolution, `a2` Dépenses par jour et Saison, `a3` Tendance) ou blanc (Catégories, Solde prévu), texte `ink`. Plus de graphique sur carte noire.
+    2. **Une légende sous chaque graphique à plusieurs séries ou repères**, séparée par un filet : pastille ou trait au style exact de la série, libellé, et la valeur quand elle a un sens (Évolution : « Ce mois 2 043 € », « Projection 2 376 € », « Moy. 3 mois », « Nov. 2025 », « Budget »). Un composant partagé (`ChartLegend`), `Semantics` en liste.
+    3. **Pas d'étiquette posée sur une courbe** : les valeurs vont dans la légende ou sous les barres. Seuls restent sur le tracé les graduations de l'axe, avec un liseré de la couleur du fond.
+    4. **Taille minimale 10** pour tout chiffre ou libellé de graphique, 11 pour les valeurs de légende ; chiffres tabulaires.
+    5. **Barres** : valeur sous le libellé de la barre (Tendance), ou au-dessus seulement si elle tient sans chevauchement (Dépenses par jour) ; Saison n'affiche que les mois prévus et les écarts marqués (≥ 1,15 ou ≤ 0,95).
+    6. **Catégories** : donut en haut (150), légende en lignes alignées dessous (pastille, nom, %, montant à droite), jamais coupée.
+    7. **Historique insuffisant** : un message (« Pas encore assez d'historique : il faut N mois de dépenses ») à la place de barres à 0 € ou de coefficients tous à 1,00 ; une série absente (moyenne, N−1) disparaît aussi de la légende.
+    8. **Solde prévu** : légende Solde prévu / Rentrée / Prélèvement / Point bas ; plus d'étiquette « Point bas » sur la courbe (la tuile la donne).
+  - Maquette : `docs/product/maquette/index.html`, onglets Statistiques et carte Solde prévu de Comptes.
+  - Hors périmètre, à décider : les autres cartes noires (total de Comptes, Synchro, Budget) ne sont pas des graphiques et restent noires.
