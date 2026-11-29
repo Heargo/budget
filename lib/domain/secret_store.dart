@@ -1,6 +1,17 @@
 /// Names of the stored secrets.
 abstract final class SecretKeys {
   static const applicationId = 'enable_banking.application_id';
+  static const sessionId = 'enable_banking.session_id';
+
+  /// End of the consent, ISO 8601 UTC.
+  static const sessionValidUntil = 'enable_banking.session_valid_until';
+
+  /// The bank of the session, to renew the consent on the same one.
+  static const bankName = 'enable_banking.bank_name';
+  static const bankCountry = 'enable_banking.bank_country';
+
+  /// JSON object: bank account `uid` → app account id.
+  static const linkedAccounts = 'enable_banking.linked_accounts';
 }
 
 /// Encrypted key-value storage for secrets.

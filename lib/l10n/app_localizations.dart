@@ -2797,6 +2797,96 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Régénérer'**
   String get bankRegenerateConfirm;
+
+  /// No description provided for @settingsBankAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une banque'**
+  String get settingsBankAdd;
+
+  /// No description provided for @settingsBankRenew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renouveler l\'accès'**
+  String get settingsBankRenew;
+
+  /// No description provided for @settingsBankActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès actif · renouveler avant le {date}'**
+  String settingsBankActive(String date);
+
+  /// No description provided for @bankAddTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une banque'**
+  String get bankAddTitle;
+
+  /// No description provided for @bankSearchLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une banque'**
+  String get bankSearchLabel;
+
+  /// No description provided for @bankConnectError.
+  ///
+  /// In fr, this message translates to:
+  /// **'La connexion à la banque a échoué. Réessayez.'**
+  String get bankConnectError;
+
+  /// No description provided for @bankConnectErrorState.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le retour de la banque ne correspond pas à la demande : connexion refusée.'**
+  String get bankConnectErrorState;
+
+  /// No description provided for @bankLinkTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Associer les comptes'**
+  String get bankLinkTitle;
+
+  /// No description provided for @bankLinkHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez le compte de l\'app qui correspond à chaque compte bancaire.'**
+  String get bankLinkHelp;
+
+  /// No description provided for @bankLinkUnlinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non associé'**
+  String get bankLinkUnlinked;
+
+  /// No description provided for @bankLinkNewAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau compte'**
+  String get bankLinkNewAccount;
+
+  /// No description provided for @bankLinkSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get bankLinkSave;
+
+  /// No description provided for @bankNewAccountName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du compte'**
+  String get bankNewAccountName;
+
+  /// No description provided for @bankNewAccountSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer le compte'**
+  String get bankNewAccountSave;
+
+  /// No description provided for @homeBankExpiry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès bancaire : renouvelez-le avant le {date}'**
+  String homeBankExpiry(String date);
 }
 
 class _AppLocalizationsDelegate

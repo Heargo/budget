@@ -154,3 +154,19 @@ final class BankUnavailable extends BudgetError {
   @override
   String toString() => 'BankUnavailable()';
 }
+
+/// The key or the application id is missing: bank access is not set up.
+final class BankNotConfigured extends BudgetError {
+  const BankNotConfigured();
+
+  @override
+  String toString() => 'BankNotConfigured()';
+}
+
+/// The consent came back with another `state` than the one sent.
+final class BankStateMismatch extends BudgetError {
+  const BankStateMismatch();
+
+  @override
+  String toString() => 'BankStateMismatch()';
+}

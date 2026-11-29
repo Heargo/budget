@@ -15,3 +15,10 @@ Connecter les comptes de l'utilisateur via Enable Banking (offre gratuite, ses p
 - `redirect_url` : doit être déclarée dans l'application Enable Banking. Vérifier si un schéma custom (`dev.budget.app://bank-callback`) est accepté ; sinon une URL https (App Link Android vérifié, ou page statique qui redirige vers le schéma custom). C'est la première tâche de B03.
 - Mapping : `entry_reference` (ou `transaction_id`) → `BankTransaction.reference` ; `credit_debit_indicator` DBIT → montant négatif ; date = `transaction_date` (date réelle) si présente, sinon `value_date`, sinon `booking_date` (écarts de 1 à 3 jours selon les banques, voir `../archived/feedback/spec.md`) ; libellé = `remittance_information` jointes, sinon `creditor.name` / `debtor.name`.
 - La clé privée est générée et reste dans l'Android Keystore, liée à l'empreinte ou au code du téléphone (ADR 0004). L'id d'application, les jetons de session et `uid` de comptes sont dans le stockage sécurisé ; la base ne garde que l'association compte app ↔ `uid` chiffré par le stockage.
+
+## Décision B03 : `redirect_url`
+
+- Retenu par défaut : le schéma custom `dev.budget.app://bank-callback` (constante `bankRedirectUrl` dans `lib/domain/auth_browser.dart`, filtre d'intention dans `AndroidManifest.xml` ; changer les deux ensemble, et la déclarer dans l'application Enable Banking).
+- Réserve : la doc Enable Banking n'était pas accessible lors de la décision. **À vérifier au premier essai réel ; repli : une URL https qui redirige vers le schéma.**
+- Retour du navigateur : `url_launcher` (navigateur externe) + `app_links` (flux de liens). Un retour qui arrive après la mort du processus n'est pas repris (à voir à l'essai réel).
+- Stockage sécurisé : `session_id`, `valid_until` (ISO UTC), banque (nom, pays) pour renouveler, et l'association `uid` → id de compte (JSON). La base ne reçoit rien de nouveau.

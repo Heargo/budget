@@ -807,5 +807,22 @@
   "bankSaveButton": "Enregistrer",
   "bankRegenerateTitle": "Régénérer la clé ?",
   "bankRegenerateBody": "L'ancien enregistrement Enable Banking deviendra inutilisable : il faudra partager le nouveau certificat et saisir un nouvel id d'application.",
-  "bankRegenerateConfirm": "Régénérer"
+  "bankRegenerateConfirm": "Régénérer",
+  "settingsBankAdd": "Ajouter une banque",
+  "settingsBankRenew": "Renouveler l'accès",
+  "settingsBankActive": "Accès actif · renouveler avant le {date}",
+  "@settingsBankActive": {"placeholders": {"date": {"type": "String"}}},
+  "bankAddTitle": "Ajouter une banque",
+  "bankSearchLabel": "Rechercher une banque",
+  "bankConnectError": "La connexion à la banque a échoué. Réessayez.",
+  "bankConnectErrorState": "Le retour de la banque ne correspond pas à la demande : connexion refusée.",
+  "bankLinkTitle": "Associer les comptes",
+  "bankLinkHelp": "Choisissez le compte de l'app qui correspond à chaque compte bancaire.",
+  "bankLinkUnlinked": "Non associé",
+  "bankLinkNewAccount": "Nouveau compte",
+  "bankLinkSave": "Enregistrer",
+  "bankNewAccountName": "Nom du compte",
+  "bankNewAccountSave": "Créer le compte",
+  "homeBankExpiry": "Accès bancaire : renouvelez-le avant le {date}",
+  "@homeBankExpiry": {"placeholders": {"date": {"type": "String"}}}
 }

@@ -807,5 +807,22 @@
   "bankSaveButton": "Save",
   "bankRegenerateTitle": "Regenerate the key?",
   "bankRegenerateBody": "The previous Enable Banking registration will stop working: you will need to share the new certificate and enter a new application id.",
-  "bankRegenerateConfirm": "Regenerate"
+  "bankRegenerateConfirm": "Regenerate",
+  "settingsBankAdd": "Add a bank",
+  "settingsBankRenew": "Renew access",
+  "settingsBankActive": "Access active · renew before {date}",
+  "@settingsBankActive": {"placeholders": {"date": {"type": "String"}}},
+  "bankAddTitle": "Add a bank",
+  "bankSearchLabel": "Search for a bank",
+  "bankConnectError": "Connecting to the bank failed. Try again.",
+  "bankConnectErrorState": "The bank's reply does not match the request: connection refused.",
+  "bankLinkTitle": "Link accounts",
+  "bankLinkHelp": "Pick the app account that matches each bank account.",
+  "bankLinkUnlinked": "Not linked",
+  "bankLinkNewAccount": "New account",
+  "bankLinkSave": "Save",
+  "bankNewAccountName": "Account name",
+  "bankNewAccountSave": "Create account",
+  "homeBankExpiry": "Bank access: renew it before {date}",
+  "@homeBankExpiry": {"placeholders": {"date": {"type": "String"}}}
 }

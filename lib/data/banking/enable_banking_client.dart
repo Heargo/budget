@@ -12,7 +12,11 @@ import 'banking_mapping.dart';
 
 typedef Aspsp = ({String name, String country});
 typedef BankAccountRef = ({String uid});
-typedef BankSession = ({String sessionId, List<BankAccountRef> accounts});
+typedef BankSession = ({
+  String sessionId,
+  List<BankAccountRef> accounts,
+  DateTime validUntil,
+});
 typedef BankBalance = ({String type, Money amount});
 
 /// Enable Banking REST client; every call is signed with a fresh JWT.
@@ -128,6 +132,9 @@ class EnableBankingClient {
         for (final a in json['accounts'] as List<dynamic>)
           (uid: (a as Map<String, dynamic>)['uid'] as String),
       ],
+      validUntil: DateTime.parse(
+        (json['access'] as Map<String, dynamic>)['valid_until'] as String,
+      ).toUtc(),
     ),
   );
 

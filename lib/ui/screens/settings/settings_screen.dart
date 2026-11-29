@@ -1,22 +1,27 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../application/bank_access.dart';
+import '../../../application/bank_connection.dart';
 import '../../../application/default_account.dart';
 import '../../../application/entry.dart';
 import '../../../application/palette.dart';
 import '../../../application/providers.dart';
 import '../../../application/settings.dart';
+import '../../../domain/budget_error.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/category.dart';
 import '../../../domain/settings_repository.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/account_picker_sheet.dart';
+import '../../widgets/app_toast.dart';
 import '../../widgets/category_icons.dart';
 import '../../widgets/icon_circle.dart';
 import '../../widgets/new_category_sheet.dart';
 import '../../widgets/segmented_toggle.dart';
+import 'add_bank_screen.dart';
 import 'bank_access_sheet.dart';
 import 'export_backup_sheet.dart';
 import 'import_spreadsheet_sheet.dart';
@@ -572,6 +577,22 @@ class _HomeFilterRow extends ConsumerWidget {
 class _BankAccessCard extends ConsumerWidget {
   const _BankAccessCard();
 
+  Future<void> _renew(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    try {
+      await ref.read(bankConnectionProvider).renew();
+      ref.invalidate(bankValidUntilProvider);
+    } on BudgetError {
+      if (context.mounted) {
+        showAppToast(
+          context,
+          l10n.bankConnectError,
+          kind: AppToastKind.warning,
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final p = context.palette;
@@ -579,6 +600,7 @@ class _BankAccessCard extends ConsumerWidget {
     final status =
         ref.watch(bankAccessStatusProvider).value ??
         BankAccessStatus.notConfigured;
+    final validUntil = ref.watch(bankValidUntilProvider).value;
     final label = switch (status) {
       BankAccessStatus.notConfigured => l10n.settingsNotConfigured,
       BankAccessStatus.configured => l10n.settingsBankConfigured,
@@ -609,6 +631,34 @@ class _BankAccessCard extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 8),
+          if (status != BankAccessStatus.keyInvalidated &&
+              (ref.watch(bankAppIdSetProvider).value ?? false)) ...[
+            if (validUntil == null)
+              TextButton(
+                key: const Key('settings.bank.add'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const AddBankScreen(),
+                  ),
+                ),
+                child: Text(l10n.settingsBankAdd),
+              )
+            else ...[
+              Text(
+                l10n.settingsBankActive(
+                  DateFormat.yMMMMd(
+                    Localizations.localeOf(context).languageCode,
+                  ).format(validUntil.toLocal()),
+                ),
+                style: TextStyle(fontSize: 13, color: p.textSecondary),
+              ),
+              TextButton(
+                key: const Key('settings.bank.renew'),
+                onPressed: () => _renew(context, ref),
+                child: Text(l10n.settingsBankRenew),
+              ),
+            ],
+          ],
           if (status == BankAccessStatus.notConfigured)
             TextButton(
               key: const Key('settings.bank.configure'),

@@ -23,3 +23,4 @@ Spec: `../spec.md`, ADR 0005
 ## Comments
 
 - (B02, 2026-11-29) Reporté de B02 : remplacer le `FakeBankSource` par défaut de `bankSourceProvider` (`lib/application/providers.dart`) par la source Enable Banking quand l'accès est configuré, et lever une erreur hors tests/démo si aucune source réelle n'est configurée. La doc officielle de l'API n'a pas pu être revérifiée (réseau bloqué dans le conteneur de dev) : les formes JSON de `test/fixtures/enable_banking/` restent à confronter à la vraie API.
+- (B03, 2026-11-29) La carte Accès bancaire affiche « Accès actif » même après `valid_until` dépassé (seule l'alerte d'accueil le couvre) : l'état « accès expiré » de ce ticket doit aussi s'appuyer sur l'horloge, pas seulement sur un 401. `renew` ne rouvre pas l'association des comptes (`uid` supposés stables) : à vérifier au premier essai réel.
