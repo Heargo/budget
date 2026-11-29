@@ -5,6 +5,7 @@ import 'package:pointycastle/asn1.dart';
 import 'package:pointycastle/export.dart';
 
 import '../../domain/banking_key.dart';
+import '../banking/key_backup.dart';
 
 /// In-memory [BankingKey] for tests and E2E, signing with a fixture RSA key.
 class FakeBankingKey implements BankingKey {
@@ -15,8 +16,12 @@ class FakeBankingKey implements BankingKey {
   }) : _certificate = certificatePem;
 
   final String privateKeyPem;
-  final String _certificate;
+  String _certificate;
+  RSAPrivateKey? _imported;
   bool authAccepted;
+
+  /// Makes [importKey] fail, leaving the previous key untouched.
+  bool failImport = false;
 
   bool _exists = false;
   bool _invalidated = false;
@@ -45,6 +50,15 @@ class FakeBankingKey implements BankingKey {
   }
 
   @override
+  Future<void> importKey(List<int> pkcs8, String certificatePem) async {
+    if (failImport) throw StateError('import failed');
+    _imported = rsaPrivateKeyFromPkcs8(Uint8List.fromList(pkcs8));
+    _certificate = certificatePem;
+    _exists = true;
+    _invalidated = false;
+  }
+
+  @override
   Future<String> certificatePem() async {
     _check();
     return _certificate;
@@ -55,7 +69,10 @@ class FakeBankingKey implements BankingKey {
     _check();
     if (!authAccepted) throw const AuthDenied();
     final signer = RSASigner(SHA256Digest(), '0609608648016503040201')
-      ..init(true, PrivateKeyParameter<RSAPrivateKey>(_privateKey()));
+      ..init(
+        true,
+        PrivateKeyParameter<RSAPrivateKey>(_imported ?? _privateKey()),
+      );
     return signer.generateSignature(Uint8List.fromList(bytes)).bytes;
   }
 

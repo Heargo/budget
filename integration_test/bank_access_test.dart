@@ -8,7 +8,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../test/helpers/bank_access_setup.dart';
 import '../test/helpers/fake_certificate_sharer.dart';
+import '../test/helpers/fake_file_gateway.dart';
 import '../test/helpers/fake_secret_store.dart';
+import '../test/helpers/key_backup_setup.dart';
 import '../test/helpers/pump_app.dart';
 
 void main() {
@@ -31,6 +33,8 @@ void main() {
             store: FakeSecretStore(),
             sharer: FakeCertificateSharer(),
           ),
+          fileGatewayProvider.overrideWithValue(FakeFileGateway()),
+          ...keyBackupOverrides(),
         ],
         child: const BudgetApp(locale: Locale('fr')),
       ),
@@ -42,11 +46,26 @@ void main() {
     for (final key in [
       'settings.bank.configure',
       'bank.generate',
+      'bank.passphrase.submit',
       'bank.share',
     ]) {
+      if (key == 'bank.passphrase.submit') {
+        await tester.enterText(
+          find.byKey(const Key('bank.passphrase')),
+          testPassphrase,
+        );
+        await tester.enterText(
+          find.byKey(const Key('bank.passphrase.confirm')),
+          testPassphrase,
+        );
+        await tester.pumpAndSettle();
+      }
       await tester.ensureVisible(find.byKey(Key(key)));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(Key(key)));
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
       await tester.pumpAndSettle();
     }
     await tester.enterText(

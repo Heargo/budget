@@ -1,3 +1,4 @@
+import 'package:budget/application/providers.dart';
 import 'package:budget/domain/secret_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,7 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../fixtures/keys/test_keys.dart';
 import '../../../helpers/bank_access_setup.dart';
 import '../../../helpers/fake_certificate_sharer.dart';
+import '../../../helpers/fake_file_gateway.dart';
 import '../../../helpers/fake_secret_store.dart';
+import '../../../helpers/key_backup_setup.dart';
 import '../../../helpers/pump_app.dart';
 
 Future<void> _openSettings(WidgetTester tester) async {
@@ -24,6 +27,20 @@ Future<void> _tap(WidgetTester tester, Key key) async {
 Future<void> _generateAndShare(WidgetTester tester) async {
   await _tap(tester, const Key('settings.bank.configure'));
   await _tap(tester, const Key('bank.generate'));
+  await tester.enterText(
+    find.byKey(const Key('bank.passphrase')),
+    testPassphrase,
+  );
+  await tester.enterText(
+    find.byKey(const Key('bank.passphrase.confirm')),
+    testPassphrase,
+  );
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const Key('bank.passphrase.submit')));
+  await tester.runAsync(
+    () => Future<void>.delayed(const Duration(milliseconds: 300)),
+  );
+  await tester.pumpAndSettle();
   await _tap(tester, const Key('bank.share'));
 }
 
@@ -42,7 +59,11 @@ void main() {
     final sharer = FakeCertificateSharer();
     await pumpApp(
       tester,
-      overrides: bankAccessOverrides(key: key, store: store, sharer: sharer),
+      overrides: [
+        ...bankAccessOverrides(key: key, store: store, sharer: sharer),
+        fileGatewayProvider.overrideWithValue(FakeFileGateway()),
+        ...keyBackupOverrides(),
+      ],
     );
     await _openSettings(tester);
     expect(find.text('Non configuré'), findsOneWidget);
@@ -62,11 +83,15 @@ void main() {
     final store = FakeSecretStore();
     await pumpApp(
       tester,
-      overrides: bankAccessOverrides(
-        key: testBankingKey(),
-        store: store,
-        sharer: FakeCertificateSharer(),
-      ),
+      overrides: [
+        ...bankAccessOverrides(
+          key: testBankingKey(),
+          store: store,
+          sharer: FakeCertificateSharer(),
+        ),
+        fileGatewayProvider.overrideWithValue(FakeFileGateway()),
+        ...keyBackupOverrides(),
+      ],
     );
     await _openSettings(tester);
     await _generateAndShare(tester);

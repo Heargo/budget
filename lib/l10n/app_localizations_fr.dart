@@ -1560,13 +1560,49 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankConfigureTitle => 'Configurer l\'accès bancaire';
 
   @override
-  String get bankStepGenerate => '1. Générer la clé';
+  String get bankStepGenerate => '1. Générer ou importer la clé';
 
   @override
-  String get bankGenerateButton => 'Générer la clé';
+  String get bankGenerateButton => 'Générer et sauvegarder';
 
   @override
   String get bankKeyGenerated => 'Clé générée';
+
+  @override
+  String get bankImportButton => 'Importer une clé';
+
+  @override
+  String get bankKeyHelp =>
+      'La clé est créée dans l\'app, sauvegardée dans un fichier chiffré par une phrase de passe, puis placée dans le Keystore du téléphone. Vous pouvez aussi importer une sauvegarde ou une clé PEM.';
+
+  @override
+  String get bankPassphraseLabel => 'Phrase de passe';
+
+  @override
+  String get bankPassphraseConfirmLabel => 'Confirmer la phrase de passe';
+
+  @override
+  String get bankPassphraseSubmit => 'Valider';
+
+  @override
+  String get bankPassphraseError =>
+      '12 caractères minimum, identiques dans les deux champs.';
+
+  @override
+  String get bankPassphraseCreateHelp =>
+      'Elle chiffre le fichier de sauvegarde. Quiconque a le fichier et la phrase de passe peut signer : gardez-les séparés.';
+
+  @override
+  String get bankPassphraseOpenHelp =>
+      'Saisissez la phrase de passe de cette sauvegarde.';
+
+  @override
+  String get bankGenerateError =>
+      'La clé n\'a pas pu être créée ou enregistrée. Rien n\'a été importé.';
+
+  @override
+  String get bankImportError =>
+      'Import impossible : phrase de passe fausse ou fichier qui n\'est pas une clé RSA.';
 
   @override
   String get bankStepShare => '2. Partager le certificat';

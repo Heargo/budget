@@ -15,7 +15,10 @@ class SavedFile {
 
 /// In-memory [FileGateway]: records saves, answers with configured results.
 class FakeFileGateway implements FileGateway {
-  FakeFileGateway({this.saveResult = true, this.pickResult});
+  FakeFileGateway({this.saveResult = true, this.pickResult, this.saveError});
+
+  /// Thrown by [saveFile] when set (a platform failure).
+  Object? saveError;
 
   /// What [saveFile] answers: false simulates a cancelled picker.
   bool saveResult;
@@ -34,6 +37,8 @@ class FakeFileGateway implements FileGateway {
     required List<int> bytes,
     required String mimeType,
   }) async {
+    final error = saveError;
+    if (error != null) throw error;
     saved.add(
       SavedFile(suggestedName: suggestedName, mimeType: mimeType, bytes: bytes),
     );

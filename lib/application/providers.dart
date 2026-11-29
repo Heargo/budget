@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
 import '../data/banking/enable_banking_source.dart';
+import '../data/banking/key_backup.dart';
 import '../data/banking/system_auth_browser.dart';
 import '../data/db/database.dart';
 import '../data/files/system_file_gateway.dart';
@@ -93,6 +94,22 @@ final fileGatewayProvider = Provider<FileGateway>(
 final bankingKeyProvider = Provider<BankingKey>(
   (ref) => const AndroidBankingKey(),
 );
+
+/// PBKDF2 iterations of a key backup; tests lower it.
+final keyBackupIterationsProvider = Provider<int>(
+  (ref) => defaultKeyBackupIterations,
+);
+
+/// Fewest PBKDF2 iterations accepted when opening a backup; tests lower it.
+final keyBackupMinIterationsProvider = Provider<int>(
+  (ref) => defaultMinKeyBackupIterations,
+);
+
+/// Makes the key and certificate to back up and import; tests return a fixture.
+final keyMaterialGeneratorProvider =
+    Provider<Future<BankingKeyMaterial> Function()>(
+      (ref) => generateBankingKeyMaterial,
+    );
 
 /// Encrypted storage for the application id; overridden in tests.
 /// Keystore-backed on Android only: libsecret crashes the app without a

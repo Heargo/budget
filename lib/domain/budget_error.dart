@@ -131,6 +131,22 @@ final class KeyInvalidated extends BudgetError {
   String toString() => 'KeyInvalidated()';
 }
 
+/// The backup passphrase is wrong (or the backup was altered).
+final class WrongPassphrase extends BudgetError {
+  const WrongPassphrase();
+
+  @override
+  String toString() => 'WrongPassphrase()';
+}
+
+/// The file is not a banking key backup nor an unencrypted RSA private key.
+final class InvalidKeyFile extends BudgetError {
+  const InvalidKeyFile();
+
+  @override
+  String toString() => 'InvalidKeyFile()';
+}
+
 /// The bank session or the JWT was refused (HTTP 401): consent must be renewed.
 final class BankAuthExpired extends BudgetError {
   const BankAuthExpired();
@@ -175,6 +191,8 @@ final class BankStateMismatch extends BudgetError {
 String budgetErrorName(BudgetError error) => switch (error) {
   AuthDenied() => 'AuthDenied',
   KeyInvalidated() => 'KeyInvalidated',
+  WrongPassphrase() => 'WrongPassphrase',
+  InvalidKeyFile() => 'InvalidKeyFile',
   BankAuthExpired() => 'BankAuthExpired',
   BankRateLimited() => 'BankRateLimited',
   BankUnavailable() => 'BankUnavailable',

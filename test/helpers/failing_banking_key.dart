@@ -16,6 +16,9 @@ class PlatformFailingKey implements BankingKey {
   Future<void> generate() async {}
 
   @override
+  Future<void> importKey(List<int> pkcs8, String certificatePem) async {}
+
+  @override
   Future<String> certificatePem() async => '';
 
   @override

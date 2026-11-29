@@ -2717,13 +2717,13 @@ abstract class AppLocalizations {
   /// No description provided for @bankStepGenerate.
   ///
   /// In fr, this message translates to:
-  /// **'1. Générer la clé'**
+  /// **'1. Générer ou importer la clé'**
   String get bankStepGenerate;
 
   /// No description provided for @bankGenerateButton.
   ///
   /// In fr, this message translates to:
-  /// **'Générer la clé'**
+  /// **'Générer et sauvegarder'**
   String get bankGenerateButton;
 
   /// No description provided for @bankKeyGenerated.
@@ -2731,6 +2731,66 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Clé générée'**
   String get bankKeyGenerated;
+
+  /// No description provided for @bankImportButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer une clé'**
+  String get bankImportButton;
+
+  /// No description provided for @bankKeyHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'La clé est créée dans l\'app, sauvegardée dans un fichier chiffré par une phrase de passe, puis placée dans le Keystore du téléphone. Vous pouvez aussi importer une sauvegarde ou une clé PEM.'**
+  String get bankKeyHelp;
+
+  /// No description provided for @bankPassphraseLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Phrase de passe'**
+  String get bankPassphraseLabel;
+
+  /// No description provided for @bankPassphraseConfirmLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer la phrase de passe'**
+  String get bankPassphraseConfirmLabel;
+
+  /// No description provided for @bankPassphraseSubmit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get bankPassphraseSubmit;
+
+  /// No description provided for @bankPassphraseError.
+  ///
+  /// In fr, this message translates to:
+  /// **'12 caractères minimum, identiques dans les deux champs.'**
+  String get bankPassphraseError;
+
+  /// No description provided for @bankPassphraseCreateHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle chiffre le fichier de sauvegarde. Quiconque a le fichier et la phrase de passe peut signer : gardez-les séparés.'**
+  String get bankPassphraseCreateHelp;
+
+  /// No description provided for @bankPassphraseOpenHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez la phrase de passe de cette sauvegarde.'**
+  String get bankPassphraseOpenHelp;
+
+  /// No description provided for @bankGenerateError.
+  ///
+  /// In fr, this message translates to:
+  /// **'La clé n\'a pas pu être créée ou enregistrée. Rien n\'a été importé.'**
+  String get bankGenerateError;
+
+  /// No description provided for @bankImportError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Import impossible : phrase de passe fausse ou fichier qui n\'est pas une clé RSA.'**
+  String get bankImportError;
 
   /// No description provided for @bankStepShare.
   ///
