@@ -4,6 +4,7 @@ import '../../domain/bank_source.dart';
 import '../../domain/money.dart';
 import '../../domain/reconciliation/reconciliation.dart';
 import '../../domain/secret_store.dart';
+import 'banking_mapping.dart';
 import 'enable_banking_client.dart';
 
 /// [BankSource] on Enable Banking: the bank accounts linked to app accounts
@@ -70,11 +71,6 @@ class EnableBankingSource implements BankSource {
     final uids = await _uids(accountId);
     if (uids.isEmpty) return null;
     final balances = await client.getBalances(uids.first);
-    for (final type in const ['CLBD', 'ITAV']) {
-      for (final b in balances) {
-        if (b.type == type) return b.amount;
-      }
-    }
-    return null;
+    return preferredBankBalance(balances);
   }
 }

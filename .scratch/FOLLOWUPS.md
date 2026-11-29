@@ -131,3 +131,5 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - B04 : `EnableBankingSource.fetchTransactions` construit le client même pour un compte non lié.
 
 - B05 : aucun test ne restaure une ancienne sauvegarde contenant `dailySync` (elle passe, mais la clé orpheline reste en base) ; `launch_sync.dart` absorbe toute `Exception` sans trace : un log sobre, sans jeton, aiderait ; une matérialisation qui échoue saute la synchro en silence.
+
+- B06 : deux transactions identiques sans référence (même compte, jour, montant, libellé) fusionnent à la déduplication (limite de la référence de repli) ; un `transaction_amount` absent ou mal formé (champ requis par la doc) fait encore échouer toute la synchro.

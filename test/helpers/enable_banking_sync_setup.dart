@@ -27,12 +27,23 @@ const _emptyPage = '{"transactions": [], "continuation_key": null}';
 /// for `acc-uid-1`, an empty account `acc-uid-2`. [unauthorized] holds the
 /// paths answered with a 401.
 class SyncBankServer {
-  SyncBankServer({this.balancesJson}) {
+  SyncBankServer({this.balancesJson, this.transactionsJson}) {
     client = MockClient((request) async {
       sent.add(request);
       final path = request.url.path;
       if (unauthorized.contains(path)) return http.Response('{}', 401);
+      final failure = failures[path];
+      if (failure != null) {
+        return http.Response(
+          failure.body,
+          failure.status,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      }
       final json = switch ((request.method, path)) {
+        ('GET', '/accounts/acc-uid-1/transactions')
+            when transactionsJson != null =>
+          transactionsJson,
         ('GET', '/accounts/acc-uid-1/transactions') =>
           switch (request.url.queryParameters['continuation_key']) {
             null => enableBankingFixture('transactions_page1'),
@@ -58,6 +69,12 @@ class SyncBankServer {
 
   /// Replaces the balances answered for `acc-uid-1`.
   final String? balancesJson;
+
+  /// Replaces the (single) page of transactions answered for `acc-uid-1`.
+  final String? transactionsJson;
+
+  /// Paths answered with a given status and body instead of the fixtures.
+  final Map<String, ({int status, String body})> failures = {};
   final Set<String> unauthorized = {};
   final List<http.Request> sent = [];
   late final MockClient client;

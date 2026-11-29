@@ -1,0 +1,9 @@
+{
+  "balances": [
+    {
+      "name": "Solde disponible",
+      "balance_amount": {"currency": "EUR", "amount": "2500.50"},
+      "balance_type": "CLAV"
+    }
+  ]
+}

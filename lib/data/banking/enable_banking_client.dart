@@ -10,7 +10,11 @@ import '../../domain/reconciliation/reconciliation.dart';
 import 'banking_jwt.dart';
 import 'banking_mapping.dart';
 
-typedef Aspsp = ({String name, String country});
+typedef Aspsp = ({
+  String name,
+  String country,
+  Duration maximumConsentValidity,
+});
 typedef BankAccountRef = ({String uid});
 typedef BankSession = ({
   String sessionId,
@@ -29,6 +33,7 @@ class EnableBankingClient {
   });
 
   static const _maxPages = 100;
+  static const _maxConsent = Duration(days: 180);
   static const _host = 'api.enablebanking.com';
 
   final web.Client http;
@@ -44,6 +49,9 @@ class EnableBankingClient {
           (
             name: (a as Map<String, dynamic>)['name'] as String,
             country: a['country'] as String,
+            maximumConsentValidity: Duration(
+              seconds: (a['maximum_consent_validity'] as num).toInt(),
+            ),
           ),
       ],
     );
@@ -54,13 +62,16 @@ class EnableBankingClient {
     required String aspspCountry,
     required String state,
     required String redirectUrl,
-    required DateTime validUntil,
+    required Duration maximumConsentValidity,
   }) async {
+    final validity = maximumConsentValidity < _maxConsent
+        ? maximumConsentValidity
+        : _maxConsent;
     final json = await _send(
       'POST',
       '/auth',
       body: {
-        'access': {'valid_until': _utcIso(validUntil)},
+        'access': {'valid_until': _utcIso(clock.now().add(validity))},
         'aspsp': {'name': aspspName, 'country': aspspCountry},
         'state': state,
         'redirect_url': redirectUrl,
@@ -111,9 +122,9 @@ class EnableBankingClient {
       );
       _guard(() {
         for (final t in json['transactions'] as List<dynamic>? ?? const []) {
-          result.add(
-            mapBankTransaction(t as Map<String, dynamic>, accountId: uid),
-          );
+          if ((t as Map<String, dynamic>)['status'] != 'BOOK') continue;
+          final mapped = mapBankTransaction(t, accountId: uid);
+          if (mapped != null) result.add(mapped);
         }
         continuation = json['continuation_key'] as String?;
       });
@@ -165,12 +176,34 @@ class EnableBankingClient {
       throw const BankUnavailable();
     }
     final status = response.statusCode;
-    if (status == 401) throw const BankAuthExpired();
-    if (status == 429) throw const BankRateLimited();
+    if (status == 401 || _expiredSession(response)) {
+      throw const BankAuthExpired();
+    }
+    if (status == 429 || _errorCode(response) == 'ASPSP_RATE_LIMIT_EXCEEDED') {
+      throw const BankRateLimited();
+    }
     if (status < 200 || status >= 300) throw const BankUnavailable();
     return _guard(
       () => jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>,
     );
+  }
+}
+
+/// Whether an error body says the session is gone, whatever the HTTP status.
+bool _expiredSession(web.Response response) {
+  final error = _errorCode(response);
+  return error == 'EXPIRED_SESSION' || error == 'SESSION_DOES_NOT_EXIST';
+}
+
+/// The `error` field of an ErrorResponse; null on success or another body.
+String? _errorCode(web.Response response) {
+  if (response.statusCode >= 200 && response.statusCode < 300) return null;
+  try {
+    final body = jsonDecode(utf8.decode(response.bodyBytes));
+    final error = body is Map<String, dynamic> ? body['error'] : null;
+    return error is String ? error : null;
+  } on FormatException {
+    return null;
   }
 }
 

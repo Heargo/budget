@@ -1,0 +1,29 @@
+{
+  "transactions": [
+    {
+      "entry_reference": "ref-pending",
+      "transaction_amount": {"currency": "EUR", "amount": "9.90"},
+      "credit_debit_indicator": "DBIT",
+      "status": "PDNG",
+      "booking_date": "2026-11-26",
+      "remittance_information": ["CB EN ATTENTE"]
+    },
+    {
+      "entry_reference": "ref-booked",
+      "transaction_amount": {"currency": "EUR", "amount": "12.34"},
+      "credit_debit_indicator": "DBIT",
+      "status": "BOOK",
+      "booking_date": "2026-11-26",
+      "remittance_information": ["CB BOULANGERIE"]
+    },
+    {
+      "entry_reference": "ref-cancelled",
+      "transaction_amount": {"currency": "EUR", "amount": "30.00"},
+      "credit_debit_indicator": "DBIT",
+      "status": "CNCL",
+      "booking_date": "2026-11-25",
+      "remittance_information": ["CB ANNULEE"]
+    }
+  ],
+  "continuation_key": null
+}

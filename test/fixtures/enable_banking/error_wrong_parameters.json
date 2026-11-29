@@ -1,0 +1,5 @@
+{
+  "code": 400,
+  "error": "WRONG_REQUEST_PARAMETERS",
+  "message": "Wrong request parameters"
+}

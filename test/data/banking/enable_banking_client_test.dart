@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:budget/data/banking/enable_banking_client.dart';
 import 'package:budget/domain/budget_error.dart';
 import 'package:budget/domain/clock.dart';
+import 'package:budget/domain/reconciliation/reconciliation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -63,6 +64,10 @@ void main() {
       _expectBearer(r);
       expect(banks.map((b) => b.name), ['Banque Exemple', 'Credit Fictif']);
       expect(banks.every((b) => b.country == 'FR'), isTrue);
+      expect(banks.map((b) => b.maximumConsentValidity), [
+        const Duration(days: 180),
+        const Duration(days: 90),
+      ]);
     },
   );
 
@@ -74,7 +79,7 @@ void main() {
       aspspCountry: 'FR',
       state: 'state-1',
       redirectUrl: 'dev.budget.app://bank-callback',
-      validUntil: DateTime.utc(2027, 5, 20, 10),
+      maximumConsentValidity: const Duration(days: 180),
     );
 
     final r = s.sent.single;
@@ -85,7 +90,7 @@ void main() {
     expect(body['aspsp'], {'name': 'Banque Exemple', 'country': 'FR'});
     expect(body['state'], 'state-1');
     expect(body['redirect_url'], 'dev.budget.app://bank-callback');
-    expect((body['access'] as Map)['valid_until'], '2027-05-20T10:00:00Z');
+    expect((body['access'] as Map)['valid_until'], '2027-05-26T10:00:00Z');
     expect(auth.url, 'https://bank.example.test/consent?id=abc123');
   });
 
@@ -209,5 +214,107 @@ void main() {
       clock: _clock,
     );
     await expectLater(client.listAspsps('FR'), throwsA(isA<BankUnavailable>()));
+  });
+
+  group('consent duration', () {
+    Future<String> validUntilSent(Duration max) async {
+      final s = _setup((_) => _json(enableBankingFixture('auth')));
+      await s.client.startAuth(
+        aspspName: 'Credit Fictif',
+        aspspCountry: 'FR',
+        state: 'state-1',
+        redirectUrl: 'dev.budget.app://bank-callback',
+        maximumConsentValidity: max,
+      );
+      final body = jsonDecode(s.sent.single.body) as Map<String, dynamic>;
+      return (body['access'] as Map)['valid_until'] as String;
+    }
+
+    test('a bank capped at 90 days gets now + 90 days', () async {
+      expect(
+        await validUntilSent(const Duration(days: 90)),
+        '2027-02-25T10:00:00Z',
+      );
+    });
+
+    test('a bank above 180 days is capped at 180 days', () async {
+      expect(
+        await validUntilSent(const Duration(days: 365)),
+        '2027-05-26T10:00:00Z',
+      );
+    });
+  });
+
+  group('getTransactions', () {
+    Future<List<BankTransaction>> fetch(String fixture) {
+      final s = _setup((_) => _json(enableBankingFixture(fixture)));
+      return s.client.getTransactions(
+        'acc-uid-1',
+        from: DateTime(2026, 11),
+        to: DateTime(2026, 11, 27),
+      );
+    }
+
+    test('only booked transactions are imported', () async {
+      final txs = await fetch('transactions_mixed_status');
+      expect(txs.map((t) => t.reference), ['ref-booked']);
+    });
+
+    test('a transaction without any date is skipped, not fatal', () async {
+      final txs = await fetch('transactions_no_date');
+      expect(txs.map((t) => t.reference), ['ref-dated']);
+    });
+
+    test('a transaction without reference gets a stable one', () async {
+      final first = await fetch('transactions_no_reference');
+      final second = await fetch('transactions_no_reference');
+      expect(first, hasLength(1));
+      expect(first.single.reference, isNotEmpty);
+      expect(first.single.reference, second.single.reference);
+      expect(first.single.amount.cents, -850);
+    });
+  });
+
+  group('error responses', () {
+    test('400 EXPIRED_SESSION is BankAuthExpired', () async {
+      final s = _setup(
+        (_) => _json(enableBankingFixture('error_expired_session'), 400),
+      );
+      await expectLater(
+        s.client.getBalances('acc-uid-1'),
+        throwsA(isA<BankAuthExpired>()),
+      );
+    });
+
+    test('404 SESSION_DOES_NOT_EXIST is BankAuthExpired', () async {
+      final s = _setup(
+        (_) => _json(enableBankingFixture('error_session_does_not_exist'), 404),
+      );
+      await expectLater(
+        s.client.getSession('sess-7'),
+        throwsA(isA<BankAuthExpired>()),
+      );
+    });
+
+    test('ASPSP_RATE_LIMIT_EXCEEDED is BankRateLimited, whatever the '
+        'status', () async {
+      final s = _setup(
+        (_) => _json(enableBankingFixture('error_aspsp_rate_limit'), 503),
+      );
+      await expectLater(
+        s.client.getBalances('acc-uid-1'),
+        throwsA(isA<BankRateLimited>()),
+      );
+    });
+
+    test('another 400 error stays BankUnavailable', () async {
+      final s = _setup(
+        (_) => _json(enableBankingFixture('error_wrong_parameters'), 400),
+      );
+      await expectLater(
+        s.client.getBalances('acc-uid-1'),
+        throwsA(isA<BankUnavailable>()),
+      );
+    });
   });
 }
