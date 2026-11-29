@@ -256,13 +256,13 @@ button{font-family:inherit;cursor:pointer}
       <button onClick="{{c.pick}}" style="flex: none; height: 36px; padding: 0 14px; border-radius: 18px; border: none; font-size: 12px; font-weight: 500; background: {{c.bg}}; color: {{c.fg}};">{{c.label}}</button>
     </sc-for>
   </div>
-  <div style="background: #141416; color: #FFFFFF; border-radius: 24px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+  <div style="background: #FFFFFF; color: #141416; border-radius: 24px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
     <div style="display: flex; flex-direction: column; gap: 2px;">
-      <span style="font-size: 12px; color: #B4B4BC;">Sorties programmées · 30 jours</span>
+      <span style="font-size: 12px; color: #66666E;">Sorties programmées · 30 jours</span>
       <span style="font-size: 22px; font-weight: 600;">{{sl.outTxt}}</span>
     </div>
     <div style="display: flex; flex-direction: column; gap: 2px; align-items: flex-end;">
-      <span style="font-size: 12px; color: #B4B4BC;">Entrées</span>
+      <span style="font-size: 12px; color: #66666E;">Entrées</span>
       <span style="font-size: 15px; font-weight: 600;">{{sl.inTxt}}</span>
     </div>
   </div>
@@ -353,9 +353,15 @@ button{font-family:inherit;cursor:pointer}
           <div role="list" aria-label="Légende" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; font-size: 11px; color: #2E2E34; padding-top: 10px; border-top: 1px solid rgba(20,20,22,0.1);">
             <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 16px; height: 3px; background: #141416; border-radius: 2px; flex: none;"></span>Ce mois<b style="margin-left: auto; font-weight: 600; color: #141416; white-space: nowrap;">{{ch.todayTxt}}</b></span>
             <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 16px; height: 0; border-top: 3px dotted #141416; flex: none;"></span>Projection<b style="margin-left: auto; font-weight: 600; color: #141416; white-space: nowrap;">{{m.predTxt}}</b></span>
+            <sc-if value="{{ch.hasAvg}}" hint-placeholder-val="{{true}}">
             <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 16px; height: 0; border-top: 2px dashed #7A7A83; flex: none;"></span>Moy. 3 mois<b style="margin-left: auto; font-weight: 600; color: #141416; white-space: nowrap;">{{ch.avgTxt}}</b></span>
+            </sc-if>
+            <sc-if value="{{ch.hasLy}}" hint-placeholder-val="{{true}}">
             <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 16px; height: 0; border-top: 2px dashed {{p.accent}}; flex: none;"></span>Nov. 2025<b style="margin-left: auto; font-weight: 600; color: #141416; white-space: nowrap;">{{ch.lyTxt}}</b></span>
+            </sc-if>
+            <sc-if value="{{ch.hasBudget}}" hint-placeholder-val="{{true}}">
             <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 16px; height: 0; border-top: 1px dashed #141416; flex: none;"></span>Budget<b style="margin-left: auto; font-weight: 600; color: #141416; white-space: nowrap;">{{m.budgetTxt}}</b></span>
+            </sc-if>
           </div>
         </div>
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
@@ -517,7 +523,9 @@ button{font-family:inherit;cursor:pointer}
             <span style="font-size: 11px; color: #45454D;">juin → nov. 2026</span>
           </div>
           <div style="position: relative; height: 190px; display: flex; align-items: flex-end; justify-content: space-between; gap: 6px;">
+            <sc-if value="{{trendHasBudget}}" hint-placeholder-val="{{true}}">
             <div style="position: absolute; left: 0; right: 0; bottom: {{trendBudgetY}}; border-top: 1px dashed #141416;"></div>
+            </sc-if>
             <sc-for list="{{trend}}" as="b" hint-placeholder-count="6">
               <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative;">
                 <div style="width: 100%; max-width: 30px; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden;">
@@ -531,11 +539,13 @@ button{font-family:inherit;cursor:pointer}
           <div role="list" aria-label="Légende" style="display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 11px; color: #2E2E34; padding-top: 10px; border-top: 1px solid rgba(20,20,22,0.1);">
             <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 10px; height: 12px; border-radius: 3px; background: #141416; flex: none;"></span>Réel</span>
             <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 10px; height: 12px; border-radius: 3px; background: repeating-linear-gradient(45deg, #141416 0 2px, rgba(255,255,255,0.7) 2px 6px); flex: none;"></span>Prévu d'ici fin nov. · {{trendPredTxt}}</span>
+            <sc-if value="{{trendHasBudget}}" hint-placeholder-val="{{true}}">
             <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 16px; height: 0; border-top: 1px dashed #141416; flex: none;"></span>Budget {{m.budgetTxt}}</span>
+            </sc-if>
           </div>
         </div>
-        <div style="background: #141416; color: #FFFFFF; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 6px;">
-          <span style="font-size: 12px; color: #B4B4BC;">Comment est calculée la prévision ?</span>
+        <div style="background: #FFFFFF; color: #141416; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 12px; color: #66666E;">Comment est calculée la prévision ?</span>
           <span style="font-size: 13px; line-height: 1.5;">Dépenses déjà passées + moyenne journalière des dépenses variables (3 derniers mois) × jours restants × coefficient saisonnier du mois (mêmes mois des années précédentes) + habitudes annuelles détectées + prélèvements et virements programmés.</span>
         </div>
       </div>
@@ -558,14 +568,14 @@ button{font-family:inherit;cursor:pointer}
   </div>
   <h1 style="margin: 0; font-size: 31px; line-height: 1.12; font-weight: 700; letter-spacing: -0.6px;">Mes comptes</h1>
 
-  <div style="background: #141416; color: #FFFFFF; border-radius: 28px; padding: 20px 22px; display: flex; justify-content: space-between; align-items: center;">
+  <div style="background: #FFFFFF; color: #141416; border-radius: 28px; padding: 20px 22px; display: flex; justify-content: space-between; align-items: center;">
     <div style="display: flex; flex-direction: column; gap: 4px;">
-      <span style="font-size: 12px; color: #B4B4BC;">Total sur 3 comptes</span>
+      <span style="font-size: 12px; color: #66666E;">Total sur 3 comptes</span>
       <span style="font-size: 28px; font-weight: 600; letter-spacing: -0.8px;">{{totalTxt}}</span>
     </div>
     <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
       <span style="padding: 7px 12px; border-radius: 14px; font-size: 11px; font-weight: 600; background: {{p.a2}}; color: #141416;">Synchro OK</span>
-      <button onClick="{{go.budget}}" style="height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #45454D; background: transparent; color: #FFFFFF; font-size: 11px; font-weight: 600;">Budget {{bd.acctTxt}}/mois</button>
+      <button onClick="{{go.budget}}" style="height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #D5D5DB; background: transparent; color: #141416; font-size: 11px; font-weight: 600;">Budget {{bd.acctTxt}}/mois</button>
     </div>
   </div>
 
@@ -666,35 +676,35 @@ button{font-family:inherit;cursor:pointer}
   </div>
   <h1 style="margin: 0; font-size: 31px; line-height: 1.12; font-weight: 700; letter-spacing: -0.6px;">Régularisation</h1>
 
-  <div style="background: #141416; color: #FFFFFF; border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+  <div style="background: #FFFFFF; color: #141416; border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
     <div style="display: flex; align-items: center; gap: 12px;">
       <span style="width: 44px; height: 44px; border-radius: 22px; background: {{p.a2}}; display: flex; align-items: center; justify-content: center; flex: none;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.bank}}"></path></svg>
       </span>
       <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
         <span style="font-size: 14px; font-weight: 600;">Open banking · 3 comptes</span>
-        <span style="font-size: 11px; color: #B4B4BC;">Dernière synchro {{lastSync}}</span>
+        <span style="font-size: 11px; color: #66666E;">Dernière synchro {{lastSync}}</span>
       </div>
     </div>
     <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
-      <div style="background: #232327; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px;">
+      <div style="background: {{p.bg}}; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px;">
         <span style="font-size: 18px; font-weight: 600;">{{syncStats.auto}}</span>
-        <span style="font-size: 10px; color: #B4B4BC;">Rapprochées auto</span>
+        <span style="font-size: 10px; color: #66666E;">Rapprochées auto</span>
       </div>
-      <div style="background: #232327; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px;">
+      <div style="background: {{p.bg}}; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px;">
         <span style="font-size: 18px; font-weight: 600;">{{syncStats.pending}}</span>
-        <span style="font-size: 10px; color: #B4B4BC;">À vérifier</span>
+        <span style="font-size: 10px; color: #66666E;">À vérifier</span>
       </div>
-      <div style="background: #232327; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px;">
+      <div style="background: {{p.bg}}; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 2px;">
         <span style="font-size: 18px; font-weight: 600;">{{syncStats.rules}}</span>
-        <span style="font-size: 10px; color: #B4B4BC;">Règles</span>
+        <span style="font-size: 10px; color: #66666E;">Règles</span>
       </div>
     </div>
     <button onClick="{{syncNow}}" style="height: 48px; border-radius: 24px; border: none; background: {{p.a2}}; color: #141416; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.sync}}"></path></svg>
       {{syncBtn}}
     </button>
-    <span style="font-size: 10px; color: #B4B4BC; text-align: center;">Auto chaque jour à 06:00 et au lancement si &gt; 24 h · accès valide jusqu'au 26 mai 2027</span>
+    <span style="font-size: 10px; color: #66666E; text-align: center;">Auto chaque jour à 06:00 et au lancement si &gt; 24 h · accès valide jusqu'au 26 mai 2027</span>
   </div>
 
   <div style="display: flex; flex-direction: column; gap: 10px;">
@@ -867,20 +877,20 @@ button{font-family:inherit;cursor:pointer}
   </div>
 
   <h2 style="margin: 4px 0 0; font-size: 15px; font-weight: 600;">Connexion bancaire</h2>
-  <div style="background: #141416; color: #FFFFFF; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 12px; margin-top: -6px;">
+  <div style="background: #FFFFFF; color: #141416; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 12px; margin-top: -6px;">
     <div style="display: flex; align-items: center; gap: 12px;">
       <span style="width: 40px; height: 40px; border-radius: 20px; background: {{p.a1}}; display: flex; align-items: center; justify-content: center; flex: none;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>
       </span>
       <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
         <span style="font-size: 13px; font-weight: 600;">Enable Banking · accès actif</span>
-        <span style="font-size: 11px; color: #B4B4BC;">Renouveler avant le 26 mai 2027</span>
+        <span style="font-size: 11px; color: #66666E;">Renouveler avant le 26 mai 2027</span>
       </div>
     </div>
-    <span style="font-size: 11px; color: #B4B4BC; line-height: 1.5;">Clé privée et identifiant d'application chiffrés par une clé Android Keystore non exportable, déverrouillée par biométrie.</span>
+    <span style="font-size: 11px; color: #66666E; line-height: 1.5;">Clé privée et identifiant d'application chiffrés par une clé Android Keystore non exportable, déverrouillée par biométrie.</span>
     <div style="display: flex; gap: 8px;">
       <button onClick="{{renew}}" style="flex: 1; height: 44px; border-radius: 22px; border: none; background: {{p.a1}}; color: #141416; font-size: 12px; font-weight: 600;">Renouveler l'accès</button>
-      <button onClick="{{addBank}}" style="flex: 1; height: 44px; border-radius: 22px; border: 1px solid #45454D; background: transparent; color: #FFFFFF; font-size: 12px; font-weight: 600;">Ajouter une banque</button>
+      <button onClick="{{addBank}}" style="flex: 1; height: 44px; border-radius: 22px; border: 1px solid #D5D5DB; background: transparent; color: #141416; font-size: 12px; font-weight: 600;">Ajouter une banque</button>
     </div>
   </div>
 </div>
@@ -895,19 +905,19 @@ button{font-family:inherit;cursor:pointer}
     </button>
   </div>
   <h1 style="margin: 0; font-size: 31px; line-height: 1.12; font-weight: 700; letter-spacing: -0.6px;">Budget<br>mensuel</h1>
-  <div style="background: #141416; color: #FFFFFF; border-radius: 28px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px;">
+  <div style="background: #FFFFFF; color: #141416; border-radius: 28px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px;">
     <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
       <div style="display: flex; flex-direction: column; gap: 4px;">
-        <span style="font-size: 12px; color: #B4B4BC;">Budget des comptes</span>
+        <span style="font-size: 12px; color: #66666E;">Budget des comptes</span>
         <span style="font-size: 28px; font-weight: 600; letter-spacing: -0.8px;">{{bd.acctTxt}}</span>
       </div>
       <span style="padding: 7px 12px; border-radius: 14px; font-size: 11px; font-weight: 600; background: {{bd.statusBg}}; color: {{bd.statusFg}};">{{bd.statusTxt}}</span>
     </div>
     <div style="display: flex; flex-direction: column; gap: 6px;">
-      <div style="position: relative; height: 12px; border-radius: 6px; background: #2C2C31; overflow: hidden;">
+      <div style="position: relative; height: 12px; border-radius: 6px; background: #EFEFF2; overflow: hidden;">
         <div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{bd.fillW}}; border-radius: 6px; background: {{bd.fillBg}};"></div>
       </div>
-      <div style="display: flex; justify-content: space-between; font-size: 11px; color: #B4B4BC;">
+      <div style="display: flex; justify-content: space-between; font-size: 11px; color: #66666E;">
         <span>Catégories {{bd.catTxt}}</span>
         <span>{{bd.restTxt}}</span>
       </div>
@@ -2083,7 +2093,7 @@ class Component extends DCLogic {
     var avg = (prev[2] + prev[3] + prev[4]) / 3;
     var catSum = CATS.reduce(function (s2, c) { return s2 + (c.budget || 0); }, 0);
     var ab = st.acctBudget, abAll = ab.cc + ab.joint + ab.la;
-    var budget = acct === 'all' ? (abAll || catSum) : (ab[acct] || catSum);
+    var budget = acct === 'all' ? (abAll || catSum) : (ab[acct] != null ? ab[acct] : catSum);
     return { byCat: byCat, spent: spent, pred: pred, budget: budget, avg: avg, sched: sched, prev: prev, daily: daily, bf: bf, ly: LASTYEAR[acct] };
   }
 
@@ -2252,6 +2262,7 @@ class Component extends DCLogic {
     for (var tv = cStep; tv < maxV; tv += cStep) { gridD += 'M0 ' + Y(tv).toFixed(1) + 'H' + W; cTicks.push({ y: (Y(tv) - 3).toFixed(1), txt: fmt(tv, 0) }); }
     var ch = {
       ticks: cTicks,
+      hasAvg: !!M.avg, hasLy: !!M.ly, hasBudget: !!M.budget,
       todayTxt: fmt(M.spent, 0), avgTxt: M.avg ? fmt(M.avg, 0) : '—', lyTxt: M.ly ? fmt(M.ly, 0) : '—', tlx: (X(27) - 4).toFixed(1), tly: (Y(M.spent) - 9).toFixed(1),
       predTxt: fmt(M.pred, 0) + ' prévu', px: X(30).toFixed(1), py: Y(M.pred).toFixed(1), ply: (Y(M.pred) - 8).toFixed(1),
       budgetTxt: M.budget ? 'Budget ' + fmt(M.budget, 0) : '', blx: '150', bly: (Y(M.budget) - 4).toFixed(1),
@@ -2816,7 +2827,7 @@ class Component extends DCLogic {
       upAssur: !st.paused.cc0 && FUTURE.cc.some(function (e) { return e.id === 'cc0'; }), noUpAssur: !(!st.paused.cc0 && FUTURE.cc.some(function (e) { return e.id === 'cc0'; })),
       show: { dash: screen === 'dash', stats: screen === 'stats', accts: screen === 'accts', sync: screen === 'sync', settings: screen === 'settings', add: screen === 'add', ops: screen === 'ops', sched: screen === 'sched', budget: screen === 'budget' },
       tab: { evo: st.statsTab === 'evo', cats: st.statsTab === 'cats', season: st.statsTab === 'season', trend: st.statsTab === 'trend' },
-      trendPredTxt: trendPredTxt, seasonBars: seasonBars, seasonBaseY: seasonBaseY, annual: annual, decPredTxt: decPredTxt, decLyTxt: decLyTxt,
+      trendPredTxt: trendPredTxt, trendHasBudget: !!M.budget, seasonBars: seasonBars, seasonBaseY: seasonBaseY, annual: annual, decPredTxt: decPredTxt, decLyTxt: decLyTxt,
       cs: cs, catGroups: catGroups, newCat: function () { self.openCat(f.type === 'inc' ? 'inc' : 'exp'); },
       showNav: screen !== 'add',
       m: m, bal: bal, chips: chips, acctLabel: acctLabel, catCards: catCards, catRows: catRows, donut: donut,

@@ -10,7 +10,7 @@ Une app Android personnelle pour suivre son budget :
 - plusieurs comptes (courant, joint, livret…) ;
 - tableau de bord principal : **les dépenses du mois** ;
 - plusieurs tableaux de bord et graphiques, notamment la **prévision des dépenses du mois** et la **prévision de l'argent sur un compte**, qui tiennent compte des mois précédents, des **mêmes mois des années précédentes** (vacances, anniversaires, soldes…), des factures et paiements réguliers et des virements programmés entre comptes ;
-- une UI propre et ergonomique dans l'esprit de la référence (cartes noires et pastel, gros chiffres, pastilles arrondies), avec une **palette de couleurs facile à changer** ;
+- une UI propre et ergonomique dans l'esprit de la référence (cartes blanches et pastel, gros chiffres, pastilles arrondies), avec une **palette de couleurs facile à changer** ;
 - connexion à la banque via l'**API Enable Banking** (offre gratuite) ; secrets de l'API stockés de la façon la plus sûre possible (clé générée dans le Keystore, jamais exportée : ADR 0004) ;
 - **import de l'historique** depuis l'export tableur `.xlsx` d'une autre app de budget (dépenses, revenus, transferts), et **sauvegarde / restauration** de toutes les données dans un fichier JSON lisible (ADR 0007) ;
 - une **synchro** chaque soir, ou au moins une fois par jour au lancement, qui ajoute les oublis et rectifie les erreurs de saisie manuelle, avec un **écran de régularisation** pour lier et corriger, et qui apprend pour faciliter les synchros suivantes.
