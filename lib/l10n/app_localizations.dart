@@ -2537,8 +2537,14 @@ abstract class AppLocalizations {
   /// No description provided for @settingsBudget.
   ///
   /// In fr, this message translates to:
-  /// **'Répartition du budget'**
+  /// **'Budget mensuel'**
   String get settingsBudget;
+
+  /// No description provided for @settingsBudgetSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'{total} / mois · {status}'**
+  String settingsBudgetSummary(String total, String status);
 
   /// No description provided for @accountsBudgetButton.
   ///

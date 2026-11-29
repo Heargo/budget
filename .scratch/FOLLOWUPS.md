@@ -137,3 +137,5 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - J01 : le filet `maskSensitive` ne voit pas un IBAN en minuscules, un libellé ou un nom de compte ; il reste une seconde barrière derrière les gabarits (rien de tel n'est journalisé aujourd'hui).
 
 - B08 : le certificat généré par l'app a une validité fixe (2020-01-01 → 2120-01-01), faute d'horloge dans la couche data.
+- [ ] **C02** `settings_screen.dart` : import de `application/categories.dart` sans `show` ; `_BudgetRow` utilise `onOpenBudget!` au lieu de la valeur locale testée ; pilules à 32 dp (maquette) sous la cible de 48 dp.
+- [ ] **C02** `test/application/account_budget_test.dart` (« a backup without monthlyBudgetCents… ») a échoué une fois dans une suite complète, non reproduit : test peut-être instable.

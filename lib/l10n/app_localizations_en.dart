@@ -1463,7 +1463,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetOpenTooltip => 'Open the budget allocation';
 
   @override
-  String get settingsBudget => 'Budget allocation';
+  String get settingsBudget => 'Monthly budget';
+
+  @override
+  String settingsBudgetSummary(String total, String status) {
+    return '$total / month · $status';
+  }
 
   @override
   String get accountsBudgetButton => 'Budget';

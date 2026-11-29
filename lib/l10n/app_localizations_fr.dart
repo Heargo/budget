@@ -1456,7 +1456,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get budgetOpenTooltip => 'Ouvrir la répartition du budget';
 
   @override
-  String get settingsBudget => 'Répartition du budget';
+  String get settingsBudget => 'Budget mensuel';
+
+  @override
+  String settingsBudgetSummary(String total, String status) {
+    return '$total / mois · $status';
+  }
 
   @override
   String get accountsBudgetButton => 'Budget';
