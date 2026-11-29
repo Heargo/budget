@@ -113,3 +113,7 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - U11 : aucun test ne garde la ligne budget ni la hachure de Tendance dans la zone visible (deux régressions trouvées en capture seulement) ; ajouter un test de position (`stats.trend.budgetLine` dans le rectangle de la carte) et une clé sur la part hachurée avec taille non nulle. `ChartLegend` : pas de test de non-troncature à 360 dp pour un libellé long.
 
 - U12 : `niceTicks` (onglet Évolution, depuis 0, multiples 1/1,5/3) et `axisTicks` (Solde prévu, étendue bas–haut, 1/2/5 × 10^n) coexistent ; unifier si possible. Le test « legend is read as a list » du solde prévu ne vérifie que 2 des 4 entrées.
+
+- U13 : en-tête de Synchro, la tuile « Rapprochées auto » passe sur deux lignes à 360–400 dp et devient plus haute que ses voisines (chiffre décalé) ; aligner les trois tuiles (même hauteur, chiffre en haut) ou raccourcir le libellé.
+
+- U13 : motif « Container blanc rayon 28 + DefaultTextStyle ink » dupliqué dans `accounts_screen.dart` et `budget_screen.dart` ; utiliser `PastelCard(color: p.card)`.

@@ -39,6 +39,12 @@ class Palette extends ThemeExtension<Palette> {
   Color get ink => const Color(0xFF141416);
   Color get card => const Color(0xFFFFFFFF);
   Color get textSecondary => const Color(0xFF66666E);
+
+  /// Hairlines, gauge tracks and neutral chips on a white card.
+  Color get line => const Color(0xFFEFEFF2);
+
+  /// Outline of secondary buttons.
+  Color get outline => const Color(0xFFD5D5DB);
   Color get positive => const Color(0xFF1F7A55);
 
   /// Error and warning text.

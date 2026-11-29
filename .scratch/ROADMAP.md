@@ -143,7 +143,7 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 | ✓ | 28w | **U10** Graphiques lisibles : légende partagée, cartes claires, Évolution | Priorité : chiffres illisibles et aucune légende. | aucun |
 | ✓ | 28x | **U11** Graphiques lisibles : Catégories, Saison, Tendance | | U10 |
 | ✓ | 28y | **U12** Graphique Solde prévu lisible | | U10 |
-|   | 28y2 | **U13** Plus de carte noire : Comptes, Synchro, Budget | Même lisibilité partout ; `DarkCard` disparaît. | U10, U11, U12 |
+| ✓ | 28y2 | **U13** Plus de carte noire : Comptes, Synchro, Budget | Même lisibilité partout ; `DarkCard` disparaît. | U10, U11, U12 |
 |   | 28z | **U09** Toasts ancrés en haut, au style de l'app | En bas, ils se perdent près de la barre de navigation et du clavier ; style Material qui détonne. | aucun |
 
 ## Phase 9 : open banking (Enable Banking)

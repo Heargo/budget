@@ -7,11 +7,11 @@ import 'package:budget/domain/model/color_ref.dart';
 import 'package:budget/domain/model/transaction.dart';
 import 'package:budget/domain/model/transaction_source.dart';
 import 'package:budget/domain/money.dart';
-import 'package:budget/ui/widgets/dark_card.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../helpers/black_card.dart';
 import '../../../helpers/pump_app.dart';
 
 // November (clock 2026-11-27): Logement 890,00 €, Courses 526,90 €, plus a
@@ -75,7 +75,7 @@ void main() {
     await _pump(tester);
 
     expect(find.text('Répartition des dépenses'), findsOneWidget);
-    expect(find.byType(DarkCard), findsNothing);
+    expect(blackCards(), findsNothing);
   });
 
   testWidgets('the donut is 150 high and the legend sits below it', (

@@ -1,7 +1,7 @@
-import 'package:budget/ui/widgets/dark_card.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../helpers/black_card.dart';
 import '../../../helpers/pump_app.dart';
 
 // DemoData has no history (clock on 2026-11-27): spent 2 042,57 €, budget
@@ -35,7 +35,7 @@ void main() {
     await _openEvolution(tester);
 
     expect(find.text('Cumul des dépenses'), findsOneWidget);
-    expect(find.byType(DarkCard), findsNothing);
+    expect(blackCards(), findsNothing);
   });
 
   testWidgets('without history the legend only has this month, the '

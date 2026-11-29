@@ -5,11 +5,11 @@ import 'package:budget/data/repositories/drift_transaction_repository.dart';
 import 'package:budget/domain/model/transaction.dart';
 import 'package:budget/domain/model/transaction_source.dart';
 import 'package:budget/domain/money.dart';
-import 'package:budget/ui/widgets/dark_card.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../helpers/black_card.dart';
 import '../../../helpers/pump_app.dart';
 
 // Demo history, clock on 2026-11-27: June 1 020 €, July 1 220 €, August
@@ -89,7 +89,7 @@ void main() {
   ) async {
     await _pump(tester, database: _history);
 
-    expect(find.byType(DarkCard), findsNothing);
+    expect(blackCards(), findsNothing);
     expect(find.text('6 derniers mois'), findsOneWidget);
     expect(find.text('juin → nov. 2026'), findsOneWidget);
   });

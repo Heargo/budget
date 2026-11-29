@@ -1,7 +1,7 @@
-import 'package:budget/ui/widgets/dark_card.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../helpers/black_card.dart';
 import '../../../helpers/pump_app.dart';
 
 // Demo data (no history), clock on 2026-11-27, current account: low
@@ -27,10 +27,7 @@ void main() {
 
     final title = find.text('Solde prévu · Compte courant');
     expect(title, findsOneWidget);
-    expect(
-      find.ancestor(of: title, matching: find.byType(DarkCard)),
-      findsNothing,
-    );
+    expect(find.ancestor(of: title, matching: blackCards()), findsNothing);
   });
 
   testWidgets('the card says "30 jours" next to its title', (tester) async {
