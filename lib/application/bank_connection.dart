@@ -1,0 +1,125 @@
+import 'dart:convert';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
+
+import '../data/banking/enable_banking_client.dart';
+import '../domain/auth_browser.dart';
+import '../domain/bank_access_expiry.dart';
+import '../domain/budget_error.dart';
+import '../domain/secret_store.dart';
+import 'providers.dart';
+
+const _uuid = Uuid();
+
+/// Country whose banks are listed.
+const bankCountry = 'FR';
+
+/// How long the consent is asked for (the API caps it at 180 days).
+const bankConsentDays = 180;
+
+/// Connecting a bank: consent in the browser, session, account links.
+final bankConnectionProvider = Provider<BankConnection>(
+  (ref) => BankConnection(ref),
+);
+
+/// End of the consent, null when no bank is connected.
+final bankValidUntilProvider = FutureProvider.autoDispose<DateTime?>(
+  (ref) => ref.watch(bankConnectionProvider).validUntil(),
+);
+
+/// Whether an application id is saved: a bank can be connected.
+final bankAppIdSetProvider = FutureProvider.autoDispose<bool>((ref) async {
+  final id = await ref
+      .watch(secretStoreProvider)
+      .read(SecretKeys.applicationId);
+  return id != null && id.isNotEmpty;
+});
+
+/// Whether the home screen should warn that the consent ends soon.
+final bankExpiryAlertProvider = FutureProvider.autoDispose<bool>((ref) async {
+  final validUntil = await ref.watch(bankValidUntilProvider.future);
+  if (validUntil == null) return false;
+  return bankAccessExpiresSoon(validUntil, ref.watch(clockProvider).now());
+});
+
+class BankConnection {
+  BankConnection(this._ref);
+
+  final Ref _ref;
+
+  SecretStore get _store => _ref.read(secretStoreProvider);
+
+  Future<EnableBankingClient> _client() async {
+    final id = await _store.read(SecretKeys.applicationId);
+    if (id == null || id.isEmpty) throw const BankNotConfigured();
+    return EnableBankingClient(
+      http: _ref.read(bankHttpClientProvider),
+      key: _ref.read(bankingKeyProvider),
+      applicationId: id,
+      clock: _ref.read(clockProvider),
+    );
+  }
+
+  Future<List<Aspsp>> listBanks() async =>
+      (await _client()).listAspsps(bankCountry);
+
+  /// Consent in the browser, then the session. Nothing is stored unless the
+  /// `state` coming back is the one sent.
+  Future<BankSession> connect(Aspsp bank) async {
+    final client = await _client();
+    final state = _uuid.v4();
+    final validUntil = _ref
+        .read(clockProvider)
+        .now()
+        .toUtc()
+        .add(const Duration(days: bankConsentDays));
+    final auth = await client.startAuth(
+      aspspName: bank.name,
+      aspspCountry: bank.country,
+      state: state,
+      redirectUrl: bankRedirectUrl,
+      validUntil: validUntil,
+    );
+    final back = await _ref
+        .read(authBrowserProvider)
+        .authorize(Uri.parse(auth.url));
+    if (back.queryParameters['state'] != state) {
+      throw const BankStateMismatch();
+    }
+    final code = back.queryParameters['code'];
+    if (code == null || code.isEmpty) throw const AuthDenied();
+    final session = await client.createSession(code);
+    await _store.write(SecretKeys.sessionId, session.sessionId);
+    await _store.write(
+      SecretKeys.sessionValidUntil,
+      session.validUntil.toUtc().toIso8601String(),
+    );
+    await _store.write(SecretKeys.bankName, bank.name);
+    await _store.write(SecretKeys.bankCountry, bank.country);
+    return session;
+  }
+
+  /// Consent again on the bank of the current session; null when none.
+  Future<BankSession?> renew() async {
+    final name = await _store.read(SecretKeys.bankName);
+    final country = await _store.read(SecretKeys.bankCountry);
+    if (name == null || country == null) return null;
+    return connect((name: name, country: country));
+  }
+
+  /// Replaces the links (bank account `uid` → app account id).
+  Future<void> linkAccounts(Map<String, String> links) =>
+      _store.write(SecretKeys.linkedAccounts, jsonEncode(links));
+
+  Future<Map<String, String>> linkedAccounts() async {
+    final raw = await _store.read(SecretKeys.linkedAccounts);
+    if (raw == null || raw.isEmpty) return const {};
+    return (jsonDecode(raw) as Map<String, dynamic>).cast<String, String>();
+  }
+
+  Future<DateTime?> validUntil() async {
+    final raw = await _store.read(SecretKeys.sessionValidUntil);
+    return raw == null ? null : DateTime.tryParse(raw)?.toUtc();
+  }
+}

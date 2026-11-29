@@ -1609,4 +1609,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankRegenerateConfirm => 'Regenerate';
+
+  @override
+  String get settingsBankAdd => 'Add a bank';
+
+  @override
+  String get settingsBankRenew => 'Renew access';
+
+  @override
+  String settingsBankActive(String date) {
+    return 'Access active · renew before $date';
+  }
+
+  @override
+  String get bankAddTitle => 'Add a bank';
+
+  @override
+  String get bankSearchLabel => 'Search for a bank';
+
+  @override
+  String get bankConnectError => 'Connecting to the bank failed. Try again.';
+
+  @override
+  String get bankConnectErrorState =>
+      'The bank\'s reply does not match the request: connection refused.';
+
+  @override
+  String get bankLinkTitle => 'Link accounts';
+
+  @override
+  String get bankLinkHelp =>
+      'Pick the app account that matches each bank account.';
+
+  @override
+  String get bankLinkUnlinked => 'Not linked';
+
+  @override
+  String get bankLinkNewAccount => 'New account';
+
+  @override
+  String get bankLinkSave => 'Save';
+
+  @override
+  String get bankNewAccountName => 'Account name';
+
+  @override
+  String get bankNewAccountSave => 'Create account';
+
+  @override
+  String homeBankExpiry(String date) {
+    return 'Bank access: renew it before $date';
+  }
 }

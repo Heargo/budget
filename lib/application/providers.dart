@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
 
 import '../data/banking/fake_bank_source.dart';
+import '../data/banking/system_auth_browser.dart';
 import '../data/db/database.dart';
 import '../data/files/system_file_gateway.dart';
 import '../data/repositories/drift_account_repository.dart';
@@ -15,6 +17,7 @@ import '../data/secure/secure_secret_store.dart';
 import '../data/secure/share_certificate_sharer.dart';
 import '../domain/account_repository.dart';
 import '../domain/annual_habit_repository.dart';
+import '../domain/auth_browser.dart';
 import '../domain/bank_source.dart';
 import '../domain/bank_sync_repository.dart';
 import '../domain/banking_key.dart';
@@ -85,3 +88,14 @@ final secretStoreProvider = Provider<SecretStore>(
 final certificateSharerProvider = Provider<CertificateSharer>(
   (ref) => const ShareCertificateSharer(),
 );
+
+/// HTTP client for the Enable Banking API; overridden in tests.
+final bankHttpClientProvider = Provider<http.Client>((ref) {
+  final client = http.Client();
+  ref.onDispose(client.close);
+  return client;
+});
+
+/// The system browser and the return link of the bank consent; overridden in
+/// tests.
+final authBrowserProvider = Provider<AuthBrowser>((ref) => SystemAuthBrowser());
