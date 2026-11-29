@@ -319,7 +319,7 @@ button{font-family:inherit;cursor:pointer}
       </sc-for>
     </div>
     <div class="hs" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px;">
-      <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+      <sc-for list="{{statChips}}" as="c" hint-placeholder-count="4">
         <button onClick="{{c.pick}}" style="flex: none; height: 36px; padding: 0 14px; border-radius: 18px; border: none; font-size: 12px; font-weight: 500; background: {{c.bg}}; color: {{c.fg}};">{{c.label}}</button>
       </sc-for>
     </div>
@@ -569,11 +569,6 @@ button{font-family:inherit;cursor:pointer}
 
     <sc-if value="{{tab.save}}" hint-placeholder-val="{{false}}">
       <div style="display: flex; flex-direction: column; gap: 14px;">
-        <div style="display: flex; background: #FFFFFF; border-radius: 24px; padding: 4px; gap: 4px;">
-          <sc-for list="{{sv.modes}}" as="m" hint-placeholder-count="2">
-            <button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="flex: 1; height: 40px; border-radius: 20px; border: none; font-size: 12px; font-weight: 500; background: {{m.bg}}; color: {{m.fg}};">{{m.label}}</button>
-          </sc-for>
-        </div>
         <sc-if value="{{sv.empty}}" hint-placeholder-val="{{false}}">
           <div style="background: #FFFFFF; border-radius: 26px; padding: 18px; display: flex; flex-direction: column; gap: 10px;">
             <span style="font-size: 14px; font-weight: 600;">Aucun compte d'épargne</span>
@@ -1847,7 +1842,6 @@ var SAV = {
   yInc: [31200, 32100, 32650, 29369], yExp: [28080, 28160, 29240, 25455],
   yDep: [3000, 3600, 3600, 3100], yWd: [0, 0, 400, 600], yInt: [118, 131, 142, 0]
 };
-var SAV_SHARE = { all: 1, cc: 0.82, joint: 0.18, la: 0 };
 var SHORT = { resto: 'Restos', abos: 'Abos', remb: 'Rembours.', autre: 'Autre' };
 var FREQS = [
   { id: 'once', label: 'Une seule fois' },
@@ -2535,7 +2529,7 @@ class Component extends DCLogic {
     // ---- épargne
     var savAccts = ACCTS.filter(function (a) { return st.savings[a.id]; });
     var savIsMonth = st.savUnit === 'month', savBrut = st.savMode === 'brut';
-    var share = SAV_SHARE[st.acct] != null ? SAV_SHARE[st.acct] : 1;
+    var share = 1;
     var sIn = savIsMonth ? SAV.inc : SAV.yInc, sEx = savIsMonth ? SAV.exp : SAV.yExp;
     var sDep = savIsMonth ? SAV.dep : SAV.yDep, sWd = savIsMonth ? SAV.wd : SAV.yWd, sInt = savIsMonth ? SAV.int : SAV.yInt;
     var sLabels = savIsMonth ? SAV_MONTHS : SAV.years;
@@ -2566,11 +2560,11 @@ class Component extends DCLogic {
     var pName = savIsMonth ? SAV_MONTHS_LONG[selI] : SAV.years[selI];
     var sv = {
       brut: savBrut, epargne: !savBrut, empty: !savBrut && !hasSavAcct, has: savBrut || hasSavAcct,
-      modes: [['brut', 'Brute'], ['epargne', "Comptes d'épargne"]].map(function (m) { var on = st.savMode === m[0]; return { label: m[1], on: on, bg: on ? INK : 'transparent', fg: on ? '#FFFFFF' : INK, pick: function () { self.setState({ savMode: m[0], savSel: null }); } }; }),
+      chips: [['brut', 'Tous les comptes'], ['epargne', "Comptes d'épargne"]].map(function (m) { var on = st.savMode === m[0]; return { label: m[1], on: on, bg: on ? INK : '#FFFFFF', fg: on ? '#FFFFFF' : INK, pick: function () { self.setState({ savMode: m[0], savSel: null }); } }; }),
       units: [['month', 'Par mois'], ['year', 'Par année']].map(function (m) { var on = st.savUnit === m[0]; return { label: m[1], on: on, bg: on ? INK : '#FFFFFF', fg: on ? '#FFFFFF' : INK, border: on ? INK : '#D5D5DB', pick: function () { self.setState({ savUnit: m[0], savSel: null }); } }; }),
       title: savBrut ? 'Économies : revenus − dépenses' : "Versé sur l'épargne",
       range: savIsMonth ? 'déc. 2025 → nov. 2026' : '2023 → 2026',
-      sub: savBrut ? (st.acct === 'all' ? 'Tous les comptes · virements entre vos comptes exclus' : acctById(st.acct).name + ' · virements entre vos comptes exclus') : 'Solde de ' + savAccts.map(function (a) { return a.name; }).join(', ') + ' : versements − retraits + intérêts',
+      sub: savBrut ? 'Tous les comptes · virements entre vos comptes exclus' : 'Solde de ' + savAccts.map(function (a) { return a.name; }).join(', ') + ' : versements − retraits + intérêts',
       bars: savBars, zeroTop: zeroY.toFixed(0) + 'px', hasNeg: sNegMax > 0,
       totLbl: savIsMonth ? 'Total 12 mois' : 'Total depuis 2023', totTxt: (sTot >= 0 ? '+' : '−') + fmt(Math.abs(sTot), 0),
       avgLbl: savIsMonth ? 'Moyenne par mois' : 'Moyenne par an', avgTxt: (sTot >= 0 ? '+' : '−') + fmt(Math.abs(sTot) / sVals.length, 0),
@@ -2579,7 +2573,7 @@ class Component extends DCLogic {
       detRows: savBrut
         ? [['Revenus', '+' + fmt(sIn[selI] * share, 0)], ['Dépenses', '−' + fmt(sEx[selI] * share, 0)], ['Économies', savBars[selI].v]].map(function (r) { return { k: r[0], v: r[1] }; })
         : [['Versements', '+' + fmt(sDep[selI], 0)], ['Retraits', sWd[selI] ? '−' + fmt(sWd[selI], 0) : '0 €'], ['Intérêts', sInt[selI] ? '+' + fmt(sInt[selI], 0) : '0 €'], ['Variation', savBars[selI].v]].map(function (r) { return { k: r[0], v: r[1] }; }),
-      note: savBrut ? "Brute : tout ce qui reste à la fin de la période, quel que soit le compte. Une économie négative est un mois où vous avez dépensé plus que vos revenus."
+      note: savBrut ? "Tous les comptes : tout ce qui reste à la fin de la période, quel que soit le compte. Une économie négative est un mois où vous avez dépensé plus que vos revenus."
         : "Comptes d'épargne : ce qui a vraiment été mis de côté. Marquez un compte comme compte d'épargne depuis Comptes › Modifier.",
       goAccts: function () { self.go('accts'); }
     };
@@ -3139,7 +3133,7 @@ class Component extends DCLogic {
       trendPredTxt: trendPredTxt, trendHasBudget: !!M.budget, seasonBars: seasonBars, seasonBaseY: seasonBaseY, annual: annual, decPredTxt: decPredTxt, decLyTxt: decLyTxt,
       cs: cs, catGroups: catGroups, newCat: function () { self.openCat(f.type === 'inc' ? 'inc' : 'exp'); },
       showNav: screen !== 'add',
-      m: m, bal: bal, chips: chips, acctLabel: acctLabel, catCards: catCards, catRows: catRows, donut: donut,
+      m: m, bal: bal, chips: chips, statChips: st.statsTab === 'save' ? sv.chips : chips, acctLabel: acctLabel, catCards: catCards, catRows: catRows, donut: donut,
       ch: ch, dayBars: dayBars, trend: trend, trendBudgetY: trendBudgetY, tabs: tabs,
       recent: recent, lastSync: st.lastSync,
       totalTxt: fmt(total), acctCards: acctCards, sv: sv, ae: ae, fc: fc, tg: tg,

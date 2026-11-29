@@ -23,20 +23,20 @@ Retour : « Ajouter dans Statistiques un graphique pour visualiser les économie
 ### Onglet Épargne des Statistiques (W02)
 
 - Cinquième onglet « Épargne », après Tendance.
-- Deux modes (sélecteur segmenté blanc, pastille `ink`) :
-  - **Brute** : économies = revenus − dépenses de la période, opérations des comptes du filtre de Statistiques (`accountFilterProvider`). Les virements entre comptes de l'app sont exclus (ni revenu ni dépense). Peut être négatif.
-  - **Comptes d'épargne** : variation du solde de **tous** les comptes marqués épargne sur la période = versements (virements entrants, revenus) − retraits (virements sortants, dépenses) + intérêts (revenus sur ce compte). Ignore le filtre de comptes (la ligne indique les comptes pris en compte). Aucun compte d'épargne ⇒ carte « Aucun compte d'épargne » avec un texte et un bouton « Ouvrir Comptes ».
+- Sur cet onglet, la ligne de pastilles de comptes (filtre des autres onglets) est remplacée par **deux pastilles** : « Tous les comptes » et « Comptes d'épargne ». Pas d'autre sélecteur. Le filtre de comptes des autres onglets n'est pas modifié.
+  - **Tous les comptes** (économies brutes) : revenus − dépenses de la période, sur tous les comptes actifs. Les virements entre comptes de l'app sont exclus (ni revenu ni dépense). Peut être négatif.
+  - **Comptes d'épargne** : variation du solde de tous les comptes marqués épargne sur la période = versements (virements entrants, revenus) − retraits (virements sortants, dépenses) + intérêts (revenus sur ce compte). Aucun compte d'épargne ⇒ carte « Aucun compte d'épargne » avec un texte et un bouton « Ouvrir Comptes ».
 - Unité : « Par mois » (12 derniers mois, mois en cours compris) ou « Par année » (toutes les années de l'historique, année en cours comprise).
 - Graphique en barres sur carte blanche, autour d'une ligne zéro : positif en `positive` `#1F7A55`, négatif en `negative` `#B8322B` ; période en cours hachurée (incomplète). Étiquettes des mois en initiales (D J F M …) ; années en entier. Valeurs : sur toutes les barres en mode année ; en mode mois, seulement sur la barre sélectionnée (pas de chevauchement, règle 3 de U10).
 - Toucher une barre la sélectionne (contour `ink`, les autres à 55 %) ; défaut : la période en cours. Sous le graphique, un encadré de détail (`p.bg`) :
-  - Brute : « Mars 2026 », Revenus, Dépenses, Économies ;
+  - Tous les comptes : « Mars 2026 », Revenus, Dépenses, Économies ;
   - Épargne : Versements, Retraits, Intérêts, Variation ;
   - période en cours : « · en cours » (mois) ou « · jusqu'à fin nov. » (année).
-- Légende : Mis de côté, Dépensé plus que gagné (brute) ou Retiré (épargne), En cours.
-- Trois tuiles blanches : Total (12 mois / depuis la première année), Moyenne (par mois / par an), Taux d'épargne (brute : économies / revenus) ou Part des revenus (épargne : variation / revenus de tous les comptes).
+- Légende : Mis de côté, Dépensé plus que gagné (tous les comptes) ou Retiré (épargne), En cours.
+- Trois tuiles blanches : Total (12 mois / depuis la première année), Moyenne (par mois / par an), Taux d'épargne (tous les comptes : économies / revenus) ou Part des revenus (épargne : variation / revenus de tous les comptes).
 - Carte « Comment c'est calculé ? » avec le texte du mode.
 - Historique insuffisant (moins d'un mois complet) : message U10 à la place du graphique.
-- Calcul dans le domaine (Dart pur) : `savingsByPeriod(transactions, accounts, mode, unit, today, accountFilter)` → liste de périodes avec revenus, dépenses, versements, retraits, intérêts, valeur.
+- Calcul dans le domaine (Dart pur) : `savingsByPeriod(transactions, accounts, mode, unit, today)` → liste de périodes avec revenus, dépenses, versements, retraits, intérêts, valeur.
 
 ### Hors périmètre
 
