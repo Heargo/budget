@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart'
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
-import '../data/banking/fake_bank_source.dart';
+import '../data/banking/enable_banking_source.dart';
 import '../data/banking/system_auth_browser.dart';
 import '../data/db/database.dart';
 import '../data/files/system_file_gateway.dart';
@@ -32,6 +32,7 @@ import '../domain/scheduled_payment_repository.dart';
 import '../domain/secret_store.dart';
 import '../domain/settings_repository.dart';
 import '../domain/transaction_repository.dart';
+import 'bank_connection.dart';
 
 /// Overridden in `main` (on-disk database) and in tests (in-memory).
 final databaseProvider = Provider<AppDatabase>(
@@ -68,9 +69,14 @@ final bankSyncRepositoryProvider = Provider<BankSyncRepository>(
   (ref) => DriftBankSyncRepository(ref.watch(databaseProvider)),
 );
 
-/// The bank behind the sync. Until the Enable Banking client exists, an empty
-/// in-memory source; overridden in tests.
-final bankSourceProvider = Provider<BankSource>((ref) => FakeBankSource());
+/// The bank behind the sync: Enable Banking. `main` swaps in the simulated
+/// source in demo mode; tests override it.
+final bankSourceProvider = Provider<BankSource>(
+  (ref) => EnableBankingSource.lazy(
+    clientFactory: () => ref.read(bankConnectionProvider).client(),
+    store: ref.watch(secretStoreProvider),
+  ),
+);
 
 /// The system file picker; overridden in tests.
 final fileGatewayProvider = Provider<FileGateway>(

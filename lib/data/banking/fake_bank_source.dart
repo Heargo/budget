@@ -15,6 +15,9 @@ class FakeBankSource implements BankSource {
   void add(BankTransaction transaction) => _transactions.add(transaction);
 
   @override
+  Future<List<String>> linkedAccountIds() async => const [];
+
+  @override
   Future<List<BankTransaction>> fetchTransactions(
     String accountId,
     DateTime from,
@@ -33,7 +36,7 @@ class FakeBankSource implements BankSource {
   }
 
   @override
-  Future<Money> fetchBalance(String accountId) async => const Money(0);
+  Future<Money?> fetchBalance(String accountId) async => null;
 
   static DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 }

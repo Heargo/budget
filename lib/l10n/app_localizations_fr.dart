@@ -1663,4 +1663,26 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reorderHandleTooltip => 'Déplacer';
+
+  @override
+  String get syncKindGap => 'Écart de solde';
+
+  @override
+  String get syncExplainGap =>
+      'Le solde de la banque diffère de celui de l\'app. Vérifie tes saisies : rien n\'est corrigé automatiquement.';
+
+  @override
+  String get syncGapApp => 'APP';
+
+  @override
+  String get syncActionAcknowledge => 'Compris';
+
+  @override
+  String get syncDoneAcknowledge => 'Écart de solde noté';
+
+  @override
+  String get syncFailed => 'Synchronisation impossible';
+
+  @override
+  String get settingsBankExpired => 'Accès expiré';
 }

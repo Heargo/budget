@@ -827,5 +827,12 @@
   "@homeBankExpiry": {"placeholders": {"date": {"type": "String"}}},
   "reorderButton": "Reorder",
   "reorderDone": "Done",
-  "reorderHandleTooltip": "Move"
+  "reorderHandleTooltip": "Move",
+  "syncKindGap": "Balance gap",
+  "syncExplainGap": "The bank balance differs from the app balance. Check your entries: nothing is corrected automatically.",
+  "syncGapApp": "APP",
+  "syncActionAcknowledge": "Got it",
+  "syncDoneAcknowledge": "Balance gap noted",
+  "syncFailed": "Sync failed",
+  "settingsBankExpired": "Access expired"
 }

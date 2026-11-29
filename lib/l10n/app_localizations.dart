@@ -2905,6 +2905,48 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Déplacer'**
   String get reorderHandleTooltip;
+
+  /// No description provided for @syncKindGap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écart de solde'**
+  String get syncKindGap;
+
+  /// No description provided for @syncExplainGap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le solde de la banque diffère de celui de l\'app. Vérifie tes saisies : rien n\'est corrigé automatiquement.'**
+  String get syncExplainGap;
+
+  /// No description provided for @syncGapApp.
+  ///
+  /// In fr, this message translates to:
+  /// **'APP'**
+  String get syncGapApp;
+
+  /// No description provided for @syncActionAcknowledge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compris'**
+  String get syncActionAcknowledge;
+
+  /// No description provided for @syncDoneAcknowledge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écart de solde noté'**
+  String get syncDoneAcknowledge;
+
+  /// No description provided for @syncFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Synchronisation impossible'**
+  String get syncFailed;
+
+  /// No description provided for @settingsBankExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès expiré'**
+  String get settingsBankExpired;
 }
 
 class _AppLocalizationsDelegate

@@ -1669,4 +1669,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reorderHandleTooltip => 'Move';
+
+  @override
+  String get syncKindGap => 'Balance gap';
+
+  @override
+  String get syncExplainGap =>
+      'The bank balance differs from the app balance. Check your entries: nothing is corrected automatically.';
+
+  @override
+  String get syncGapApp => 'APP';
+
+  @override
+  String get syncActionAcknowledge => 'Got it';
+
+  @override
+  String get syncDoneAcknowledge => 'Balance gap noted';
+
+  @override
+  String get syncFailed => 'Sync failed';
+
+  @override
+  String get settingsBankExpired => 'Access expired';
 }

@@ -1,9 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../domain/budget_error.dart';
 import '../domain/model/transaction.dart';
 import '../domain/model/transaction_source.dart';
+import '../domain/money.dart';
 import '../domain/reconciliation/reconciliation.dart';
+import 'bank_connection.dart';
 import 'providers.dart';
 
 const _uuid = Uuid();
@@ -33,6 +36,7 @@ enum ReconciliationDecision {
   separate,
   paidInCash,
   deleteEntry,
+  acknowledge,
 }
 
 /// Items waiting for a decision.
@@ -91,34 +95,73 @@ final runSyncProvider = Provider<Future<SyncResult> Function()>(
         ? today.subtract(const Duration(days: _firstSyncDays))
         : _day(last).subtract(const Duration(days: _overlapDays));
 
-    final accounts = await ref.read(accountRepositoryProvider).watchAll().first;
+    final accountRepository = ref.read(accountRepositoryProvider);
+    final known = {
+      for (final a in await accountRepository.watchAll().first) a.id,
+    };
     final source = ref.read(bankSourceProvider);
-    var imported = 0;
-    for (final account in accounts) {
-      final fetched = await source.fetchTransactions(account.id, from, now);
-      imported += await sync.importNew(fetched);
+    final linked = await source.linkedAccountIds();
+    final ids = [
+      ...linked,
+      for (final id in known)
+        if (!linked.contains(id)) id,
+    ];
+
+    // Everything is fetched before anything is written: a failure midway
+    // (refused authentication, 401) leaves the database untouched.
+    final fetched = <BankTransaction>[];
+    final bankBalances = <String, Money>{};
+    try {
+      for (final id in ids) {
+        final bookings = await source.fetchTransactions(id, from, now);
+        final balance = await source.fetchBalance(id);
+        // A link to an account that no longer exists is not kept.
+        if (!known.contains(id)) continue;
+        fetched.addAll(bookings);
+        if (balance != null) bankBalances[id] = balance;
+      }
+    } on BankAuthExpired {
+      ref.read(bankAuthRejectedProvider.notifier).reject();
+      rethrow;
     }
 
-    final paidInCash = await sync.paidInCashEntryIds();
-    final manual = (await entries.watchAll().first)
-        .where(
-          (t) =>
-              (t.source == TransactionSource.manual ||
-                  t.source == TransactionSource.imported) &&
-              !paidInCash.contains(t.id),
-        )
-        .toList();
-    final result = reconcile(
-      bank: await sync.pending(),
-      manual: manual,
-      rules: await sync.rules(),
-      today: today,
-    );
-    for (final match in result.autoMatches) {
-      await _match(ref, match.manual, match.bank);
-    }
-    await sync.replaceOpenItems(result.items);
-    await sync.setLastSync(now);
+    var imported = 0;
+    await entries.inTransaction(() async {
+      imported = await sync.importNew(fetched);
+      final paidInCash = await sync.paidInCashEntryIds();
+      final manual = (await entries.watchAll().first)
+          .where(
+            (t) =>
+                (t.source == TransactionSource.manual ||
+                    t.source == TransactionSource.imported) &&
+                !paidInCash.contains(t.id),
+          )
+          .toList();
+      final result = reconcile(
+        bank: await sync.pending(),
+        manual: manual,
+        rules: await sync.rules(),
+        today: today,
+      );
+      for (final match in result.autoMatches) {
+        await _match(ref, match.manual, match.bank);
+      }
+      final gaps = <ReconciliationItem>[];
+      for (final entry in bankBalances.entries) {
+        final app = await accountRepository.watchBalance(entry.key).first;
+        if (app != entry.value) {
+          gaps.add(
+            BalanceGapItem(
+              accountId: entry.key,
+              bankBalance: entry.value,
+              appBalance: app,
+            ),
+          );
+        }
+      }
+      await sync.replaceOpenItems([...result.items, ...gaps]);
+      await sync.setLastSync(now);
+    });
     ref.invalidate(openItemsProvider);
     ref.read(lastSyncProvider.notifier).markSynced(now);
     return SyncResult(imported: imported);
@@ -234,6 +277,8 @@ final resolveItemProvider =
               await sync.settle(outgoing);
               await sync.settle(incoming);
             case (MissingEntryItem(), ReconciliationDecision.paidInCash):
+              break;
+            case (BalanceGapItem(), ReconciliationDecision.acknowledge):
               break;
             case (
               MissingEntryItem(:final manual),
