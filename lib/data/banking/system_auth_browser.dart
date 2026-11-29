@@ -13,7 +13,7 @@ class SystemAuthBrowser implements AuthBrowser {
     Uri? redirect,
     this.timeout = const Duration(minutes: 15),
     AppLinks? links,
-  }) : redirect = redirect ?? Uri.parse(bankRedirectUrl),
+  }) : redirect = redirect ?? Uri.parse(bankCallbackLink),
        _links = links ?? AppLinks();
 
   final Uri redirect;

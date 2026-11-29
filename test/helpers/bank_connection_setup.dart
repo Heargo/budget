@@ -56,7 +56,7 @@ class FakeBankServer {
 }
 
 /// Stands for the system browser: records the consent url, then comes back on
-/// the redirect url with [code] and the `state` the app sent (or
+/// the app's custom-scheme link with [code] and the `state` the app sent (or
 /// [stateOverride] to simulate a forged callback).
 class FakeAuthBrowser implements AuthBrowser {
   FakeAuthBrowser(this.server, {this.code = 'code-123', this.stateOverride});
@@ -69,13 +69,13 @@ class FakeAuthBrowser implements AuthBrowser {
   @override
   Future<Uri> authorize(Uri url) async {
     opened.add(url);
-    return Uri.parse(server.sentRedirect ?? 'dev.budget.app://bank-callback')
-        .replace(
-          queryParameters: {
-            'code': code,
-            'state': stateOverride ?? server.sentState ?? '',
-          },
-        );
+    // The app listens on the custom scheme, whatever redirect_url was sent.
+    return Uri.parse('dev.budget.app://bank-callback').replace(
+      queryParameters: {
+        'code': code,
+        'state': stateOverride ?? server.sentState ?? '',
+      },
+    );
   }
 }
 
