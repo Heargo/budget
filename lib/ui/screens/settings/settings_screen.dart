@@ -123,11 +123,6 @@ class SettingsScreen extends ConsumerWidget {
                     child: Column(
                       children: [
                         _SwitchRow(
-                          switchKey: const Key('settings.dailySync'),
-                          label: l10n.settingsDailySync,
-                          provider: dailySyncProvider,
-                        ),
-                        _SwitchRow(
                           switchKey: const Key('settings.syncOnLaunch'),
                           label: l10n.settingsSyncOnLaunch,
                           provider: syncOnLaunchProvider,

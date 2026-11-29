@@ -710,12 +710,6 @@ abstract class AppLocalizations {
   /// **'Synchronisation'**
   String get settingsSyncTitle;
 
-  /// No description provided for @settingsDailySync.
-  ///
-  /// In fr, this message translates to:
-  /// **'Synchro quotidienne'**
-  String get settingsDailySync;
-
   /// No description provided for @settingsSyncOnLaunch.
   ///
   /// In fr, this message translates to:

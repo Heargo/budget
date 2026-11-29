@@ -76,24 +76,41 @@ void main() {
   ) async {
     await pumpApp(tester);
     await _openSettings(tester);
-    expect(find.text('Synchro quotidienne'), findsOneWidget);
     expect(find.text('Synchro au lancement'), findsOneWidget);
     expect(find.text('Verrouillage biométrique'), findsOneWidget);
     final container = _container(tester);
-    final dailyBefore = await container.read(dailySyncProvider.future);
     final launchBefore = await container.read(syncOnLaunchProvider.future);
     final lockBefore = await container.read(biometricLockProvider.future);
 
-    await tester.tap(find.byKey(const Key('settings.dailySync')));
-    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('settings.syncOnLaunch')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('settings.biometricLock')));
     await tester.pumpAndSettle();
 
-    expect(await container.read(dailySyncProvider.future), !dailyBefore);
     expect(await container.read(syncOnLaunchProvider.future), !launchBefore);
     expect(await container.read(biometricLockProvider.future), !lockBefore);
+  });
+
+  testWidgets('there is no "Synchro quotidienne" switch any more', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await _openSettings(tester);
+
+    expect(find.text('Synchro quotidienne'), findsNothing);
+    expect(find.byKey(const Key('settings.dailySync')), findsNothing);
+  });
+
+  testWidgets('"Synchro au lancement" is on by default', (tester) async {
+    await pumpApp(tester);
+    await _openSettings(tester);
+
+    expect(
+      tester
+          .widget<Switch>(find.byKey(const Key('settings.syncOnLaunch')))
+          .value,
+      isTrue,
+    );
   });
 
   testWidgets('the bank access card says it is not configured', (tester) async {

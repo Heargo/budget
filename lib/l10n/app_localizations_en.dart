@@ -344,9 +344,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSyncTitle => 'Sync';
 
   @override
-  String get settingsDailySync => 'Daily sync';
-
-  @override
   String get settingsSyncOnLaunch => 'Sync on launch';
 
   @override
