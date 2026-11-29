@@ -43,6 +43,31 @@ final bankExpiryAlertProvider = FutureProvider.autoDispose<bool>((ref) async {
   return bankAccessExpiresSoon(validUntil, ref.watch(clockProvider).now());
 });
 
+/// Whether the bank answered 401 during a sync since the last consent.
+final bankAuthRejectedProvider =
+    NotifierProvider<BankAuthRejectedNotifier, bool>(
+      BankAuthRejectedNotifier.new,
+    );
+
+class BankAuthRejectedNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void reject() => state = true;
+
+  void clear() => state = false;
+}
+
+/// Whether the access must be renewed: a 401 during a sync, or `valid_until`
+/// passed according to the clock.
+final bankAccessExpiredProvider = FutureProvider.autoDispose<bool>((ref) async {
+  final rejected = ref.watch(bankAuthRejectedProvider);
+  final validUntil = await ref.watch(bankValidUntilProvider.future);
+  if (rejected) return true;
+  if (validUntil == null) return false;
+  return !ref.watch(clockProvider).now().toUtc().isBefore(validUntil);
+});
+
 class BankConnection {
   BankConnection(this._ref);
 
@@ -50,7 +75,8 @@ class BankConnection {
 
   SecretStore get _store => _ref.read(secretStoreProvider);
 
-  Future<EnableBankingClient> _client() async {
+  /// The client of the saved application id; [BankNotConfigured] without one.
+  Future<EnableBankingClient> client() async {
     final id = await _store.read(SecretKeys.applicationId);
     if (id == null || id.isEmpty) throw const BankNotConfigured();
     return EnableBankingClient(
@@ -62,12 +88,12 @@ class BankConnection {
   }
 
   Future<List<Aspsp>> listBanks() async =>
-      (await _client()).listAspsps(bankCountry);
+      (await client()).listAspsps(bankCountry);
 
   /// Consent in the browser, then the session. Nothing is stored unless the
   /// `state` coming back is the one sent.
   Future<BankSession> connect(Aspsp bank) async {
-    final client = await _client();
+    final client = await this.client();
     final state = _uuid.v4();
     final validUntil = _ref
         .read(clockProvider)
@@ -90,6 +116,7 @@ class BankConnection {
     final code = back.queryParameters['code'];
     if (code == null || code.isEmpty) throw const AuthDenied();
     final session = await client.createSession(code);
+    _ref.read(bankAuthRejectedProvider.notifier).clear();
     await _store.write(SecretKeys.sessionId, session.sessionId);
     await _store.write(
       SecretKeys.sessionValidUntil,

@@ -668,6 +668,7 @@ class _BankAccessCard extends ConsumerWidget {
     try {
       await ref.read(bankConnectionProvider).renew();
       ref.invalidate(bankValidUntilProvider);
+      ref.invalidate(bankAccessExpiredProvider);
     } on BudgetError {
       if (context.mounted) {
         showAppToast(
@@ -687,6 +688,7 @@ class _BankAccessCard extends ConsumerWidget {
         ref.watch(bankAccessStatusProvider).value ??
         BankAccessStatus.notConfigured;
     final validUntil = ref.watch(bankValidUntilProvider).value;
+    final expired = ref.watch(bankAccessExpiredProvider).value ?? false;
     final label = switch (status) {
       BankAccessStatus.notConfigured => l10n.settingsNotConfigured,
       BankAccessStatus.configured => l10n.settingsBankConfigured,
@@ -731,11 +733,13 @@ class _BankAccessCard extends ConsumerWidget {
               )
             else ...[
               Text(
-                l10n.settingsBankActive(
-                  DateFormat.yMMMMd(
-                    Localizations.localeOf(context).languageCode,
-                  ).format(validUntil.toLocal()),
-                ),
+                expired
+                    ? l10n.settingsBankExpired
+                    : l10n.settingsBankActive(
+                        DateFormat.yMMMMd(
+                          Localizations.localeOf(context).languageCode,
+                        ).format(validUntil.toLocal()),
+                      ),
                 style: TextStyle(fontSize: 13, color: p.textSecondary),
               ),
               TextButton(

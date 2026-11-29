@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../application/entry.dart';
 import '../../../application/providers.dart';
 import '../../../application/sync.dart';
+import '../../../domain/budget_error.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/category.dart';
 import '../../../domain/model/transaction_source.dart';
@@ -13,6 +14,7 @@ import '../../../domain/reconciliation/reconciliation.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../shell.dart';
 import '../../theme/palettes.dart';
+import '../../widgets/app_toast.dart';
 import '../../widgets/pastel_card.dart';
 
 /// Reconciliation: sync status, items awaiting a decision, learned rules.
@@ -30,6 +32,14 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
     setState(() => _running = true);
     try {
       await ref.read(runSyncProvider)();
+    } on BudgetError {
+      if (mounted) {
+        showAppToast(
+          context,
+          AppLocalizations.of(context).syncFailed,
+          kind: AppToastKind.warning,
+        );
+      }
     } finally {
       if (mounted) setState(() => _running = false);
     }
@@ -274,6 +284,7 @@ String _doneText(AppLocalizations l10n, String locale, ResolvedItem r) {
     ReconciliationDecision.separate => l10n.syncDoneSeparate,
     ReconciliationDecision.paidInCash => l10n.syncDoneCash,
     ReconciliationDecision.deleteEntry => l10n.syncDoneDelete,
+    ReconciliationDecision.acknowledge => l10n.syncDoneAcknowledge,
   };
 }
 
@@ -313,9 +324,10 @@ class _ItemCard extends StatelessWidget {
         p.a3,
         l10n.syncExplainMissing,
       ),
+      BalanceGapItem() => (l10n.syncKindGap, p.a3, l10n.syncExplainGap),
     };
 
-    final (date, accountId) = switch (item) {
+    final (DateTime? date, String accountId) = switch (item) {
       NewTransactionItem(:final bank) ||
       AmountMismatchItem(:final bank) ||
       LabelToLinkItem(:final bank) => (bank.bookingDate, bank.accountId),
@@ -324,6 +336,7 @@ class _ItemCard extends StatelessWidget {
         outgoing.accountId,
       ),
       MissingEntryItem(:final manual) => (manual.date, manual.accountId),
+      BalanceGapItem(:final accountId) => (null, accountId),
     };
     final accountName = accounts[accountId]?.shortName ?? '';
 
@@ -416,6 +429,18 @@ class _ItemCard extends StatelessWidget {
           action(l10n.syncActionDelete, ReconciliationDecision.deleteEntry),
         ],
       ),
+      BalanceGapItem(:final bankBalance, :final appBalance) => (
+        [
+          line(l10n.syncBank, '', bankBalance),
+          line(l10n.syncGapApp, '', appBalance),
+        ],
+        [
+          action(
+            l10n.syncActionAcknowledge,
+            ReconciliationDecision.acknowledge,
+          ),
+        ],
+      ),
     };
 
     return PastelCard(
@@ -446,7 +471,9 @@ class _ItemCard extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  '${DateFormat.MMMd(locale).format(date)} · $accountName',
+                  date == null
+                      ? accountName
+                      : '${DateFormat.MMMd(locale).format(date)} · $accountName',
                   style: TextStyle(fontSize: 12, color: p.textSecondary),
                 ),
               ),

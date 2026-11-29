@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'application/providers.dart';
+import 'data/banking/fake_bank_source.dart';
 import 'data/db/database.dart';
 import 'data/demo/demo_data.dart';
 import 'ui/app.dart';
@@ -15,7 +16,10 @@ Future<void> main() async {
   if (_demo && await DemoData.isEmpty(db)) await DemoData.seed(db);
   runApp(
     ProviderScope(
-      overrides: [databaseProvider.overrideWithValue(db)],
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        if (_demo) bankSourceProvider.overrideWithValue(FakeBankSource()),
+      ],
       child: const BudgetApp(),
     ),
   );

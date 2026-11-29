@@ -122,6 +122,19 @@ class MissingEntryItem extends ReconciliationItem {
   final Transaction manual;
 }
 
+/// The bank balance of an account differs from the app balance.
+class BalanceGapItem extends ReconciliationItem {
+  const BalanceGapItem({
+    required this.accountId,
+    required this.bankBalance,
+    required this.appBalance,
+  });
+
+  final String accountId;
+  final Money bankBalance;
+  final Money appBalance;
+}
+
 class ReconciliationResult {
   const ReconciliationResult({required this.autoMatches, required this.items});
 

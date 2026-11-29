@@ -17,6 +17,7 @@ String _key(ReconciliationItem item) => switch (item) {
   LabelToLinkItem() => 'link:${_bankId(item.bank)}',
   InternalTransferItem() => 'transfer:${_bankId(item.outgoing)}',
   MissingEntryItem() => 'missing:${item.manual.id}',
+  BalanceGapItem() => 'gap:${item.accountId}',
 };
 
 class DriftBankSyncRepository implements BankSyncRepository {
@@ -157,6 +158,17 @@ class DriftBankSyncRepository implements BankSyncRepository {
         manualId: Value(item.manual.id),
         status: open,
       ),
+      // No dedicated columns: the account in `bankId`, the two balances in
+      // cents (`bank,app`) in `candidateIds`.
+      BalanceGapItem() => ReconciliationItemsCompanion(
+        key: key,
+        kind: const Value('gap'),
+        bankId: Value(item.accountId),
+        candidateIds: Value(
+          '${item.bankBalance.cents},${item.appBalance.cents}',
+        ),
+        status: open,
+      ),
     };
   }
 
@@ -231,6 +243,16 @@ class DriftBankSyncRepository implements BankSyncRepository {
       case 'missing':
         if (manual == null) return null;
         return MissingEntryItem(manual: manual);
+      case 'gap':
+        final cents = (row.candidateIds ?? '').split(',').map(int.tryParse);
+        if (row.bankId == null || cents.length != 2 || cents.contains(null)) {
+          return null;
+        }
+        return BalanceGapItem(
+          accountId: row.bankId!,
+          bankBalance: Money(cents.first!),
+          appBalance: Money(cents.last!),
+        );
     }
     return null;
   }

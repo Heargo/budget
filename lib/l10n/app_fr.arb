@@ -827,5 +827,12 @@
   "@homeBankExpiry": {"placeholders": {"date": {"type": "String"}}},
   "reorderButton": "Réorganiser",
   "reorderDone": "Terminé",
-  "reorderHandleTooltip": "Déplacer"
+  "reorderHandleTooltip": "Déplacer",
+  "syncKindGap": "Écart de solde",
+  "syncExplainGap": "Le solde de la banque diffère de celui de l'app. Vérifie tes saisies : rien n'est corrigé automatiquement.",
+  "syncGapApp": "APP",
+  "syncActionAcknowledge": "Compris",
+  "syncDoneAcknowledge": "Écart de solde noté",
+  "syncFailed": "Synchronisation impossible",
+  "settingsBankExpired": "Accès expiré"
 }

@@ -124,3 +124,8 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - G11 : Réglages › Catégories affiche maintenant les noms dans une rangée défilante en mode normal ; seul « Réorganiser » en avait besoin.
 - G11 : `CategoryRepository.reorder` numérote 0..n par type (les `sortOrder` se chevauchent entre types) : correct car tout filtre par type, à documenter.
 - Fix libsecret : `MemorySecretStore` sans test et doublon de `test/helpers/fake_secret_store.dart`.
+
+- B04 : `runSync` (`lib/application/sync.dart`) appelle `fetchBalance` avant de vérifier que le compte lié existe (requête inutile pour un lien orphelin) ; commenter l'ordre « comptes liés d'abord ».
+- B04 : `BalanceGapItem` encodé dans `bankId`/`candidateIds` (`drift_bank_sync_repository.dart`) sans test de relecture ni d'aller-retour de sauvegarde ; passer à de vraies colonnes s'il y a un 3e usage.
+- B04 : décision « Compris » sur un écart de solde (ajout du green, hors ticket) : l'écart revient à chaque synchro tant qu'il persiste ; à valider côté produit.
+- B04 : `EnableBankingSource.fetchTransactions` construit le client même pour un compte non lié.
