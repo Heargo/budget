@@ -2,7 +2,7 @@
 
 Status: proposed (2026-11-27)
 
-Tickets répartis en 17 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai), `legacy-backup/` (L, sauvegarde de l'ancienne app), `habits/` (H, habitudes sans double comptage), `icons/` (I, icônes de catégorie), `management/` (G, gérer opérations, paiements programmés et habitudes). `S02` = `.scratch/entry/issues/02-*.md`.
+Tickets répartis en 18 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai), `legacy-backup/` (L, sauvegarde de l'ancienne app), `habits/` (H, habitudes sans double comptage), `icons/` (I, icônes de catégorie), `management/` (G, gérer opérations, paiements programmés et habitudes), `diagnostics/` (J, journal de l'application). `S02` = `.scratch/entry/issues/02-*.md`.
 
 L'ordre suit les lignes `Blocked by:`, et à l'intérieur :
 
@@ -158,3 +158,5 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 | ✓ | 33 | **B05** Synchro au lancement | | B04 |
 | ✓ | 34 | **B06** Conformité à la doc Enable Banking | Consentement plafonné par la banque, statuts, champs optionnels, types de solde, session expirée. | B05 |
 | ✓ | 35 | **B07** URL de retour https et permission Internet | Enable Banking refuse le schéma custom ; l'APK release n'avait pas Internet. | B06 |
+|   | 36 | **J01** Journal de l'application | La synchro réelle ne fait rien de visible : voir ce qui va pas, sans données sensibles. | aucun |
+|   | 37 | **B08** Sauvegarder ou importer la clé privée | Ne pas refaire l'enregistrement Enable Banking à chaque téléphone. | B07 |
