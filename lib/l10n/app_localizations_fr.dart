@@ -1771,4 +1771,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get logExported => 'Journal exporté';
+
+  @override
+  String get labelTitle => 'Libellé';
+
+  @override
+  String labelHintEmpty(String name) {
+    return 'facultatif · vide : $name';
+  }
+
+  @override
+  String get labelHintSuggestions => 'suggestions : catégorie, montant, date';
+
+  @override
+  String get labelClearTooltip => 'Effacer le libellé';
+
+  @override
+  String get labelSuggestionsSemantics => 'Libellés suggérés';
+
+  @override
+  String get labelFieldSemantics => 'Libellé';
 }

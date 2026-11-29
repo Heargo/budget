@@ -859,5 +859,18 @@
   "logLevelInfo": "Info",
   "logLevelWarning": "Avertissement",
   "logLevelError": "Erreur",
-  "logExported": "Journal exporté"
+  "logExported": "Journal exporté",
+  "labelTitle": "Libellé",
+  "labelHintEmpty": "facultatif · vide : {name}",
+  "@labelHintEmpty": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "labelHintSuggestions": "suggestions : catégorie, montant, date",
+  "labelClearTooltip": "Effacer le libellé",
+  "labelSuggestionsSemantics": "Libellés suggérés",
+  "labelFieldSemantics": "Libellé"
 }

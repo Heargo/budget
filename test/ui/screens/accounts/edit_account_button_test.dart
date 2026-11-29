@@ -73,6 +73,8 @@ void main() {
 
     await tester.tap(find.byTooltip('Ajouter une opération'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Compte'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Compte'));
     await tester.pumpAndSettle();
     expect(

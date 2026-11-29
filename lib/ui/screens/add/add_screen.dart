@@ -5,9 +5,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../../application/categories.dart' show useCaseRefProvider;
 import '../../../application/default_account.dart';
 import '../../../application/entry.dart';
+import '../../../application/labels.dart';
 import '../../../application/providers.dart';
 import '../../../application/scheduled.dart';
 import '../../../domain/budget_error.dart';
+import '../../../domain/labels/label_suggestions.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/category.dart';
 import '../../../domain/model/scheduled_payment.dart';
@@ -74,6 +76,8 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       widget.editing?.amount ?? widget.editingScheduled?.amount;
   final _amountController = TextEditingController();
   final _amountFocus = FocusNode();
+  final _labelController = TextEditingController();
+  bool _labelReady = false;
 
   /// Editing and not yet touched: the field shows the formatted amount
   /// (`−4,20 €`); focusing it swaps in the plain number to retype.
@@ -102,6 +106,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   void initState() {
     super.initState();
     _amountFocus.addListener(_onAmountFocus);
+    ref.listenManual(categoriesProvider, (_, _) => _prefillLabel());
     final transferId = widget.editing?.transferId;
     if (transferId != null) _loadOtherMovement(transferId);
   }
@@ -109,6 +114,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _prefillLabel();
     final edited = _editedAmount;
     if (edited != null && !_shown) {
       _shown = true;
@@ -125,7 +131,35 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   void dispose() {
     _amountFocus.dispose();
     _amountController.dispose();
+    _labelController.dispose();
     super.dispose();
+  }
+
+  /// Editing: the field shows the label unless it is just the category name
+  /// (or `Virement` for a transfer), in which case it follows the category.
+  void _prefillLabel() {
+    if (_labelReady) return;
+    final label = widget.editing?.label ?? widget.editingScheduled?.label;
+    if (label == null) {
+      _labelReady = true;
+      return;
+    }
+    final String? defaultName;
+    if (_type == _EntryType.transfer) {
+      defaultName = AppLocalizations.of(context).transferLabel;
+    } else {
+      final categories = ref.read(categoriesProvider).value;
+      if (categories == null) return;
+      defaultName = categories
+          .where((c) => c.id == _categoryId)
+          .map((c) => c.name)
+          .firstOrNull;
+    }
+    _labelReady = true;
+    if (defaultName == null ||
+        label.toLowerCase() != defaultName.toLowerCase()) {
+      _labelController.text = label;
+    }
   }
 
   String get _sign => switch (_type) {
@@ -324,6 +358,13 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     required String? categoryId,
     required String? categoryName,
   }) async {
+    final isTransfer = _type == _EntryType.transfer;
+    final label = resolveLabel(
+      _labelController.text,
+      fallback: isTransfer
+          ? l10n.transferLabel
+          : categoryName ?? l10n.segmentExpense,
+    );
     final scheduledEdit = widget.editingScheduled;
     if (scheduledEdit != null) {
       await updateScheduledPayment(
@@ -333,7 +374,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
           accountId: scheduledEdit.accountId,
           amount: Money(_type == _EntryType.income ? cents : -cents),
           categoryId: _type == _EntryType.transfer ? null : categoryId,
-          label: scheduledEdit.label,
+          label: label,
           kind: scheduledEdit.kind,
           recurrence: _repeat ?? scheduledEdit.recurrence,
           toAccountId: scheduledEdit.toAccountId,
@@ -360,7 +401,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
           date: _fixedByBank ? editing.date : _date,
           amount: _fixedByBank ? editing.amount : Money(signed),
           categoryId: editing.transferId != null ? null : categoryId,
-          label: editing.label,
+          label: label,
           source: editing.source,
           transferId: editing.transferId,
           scheduledPaymentId: editing.scheduledPaymentId,
@@ -375,7 +416,6 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     final repeat = _repeat;
     final scheduled = ref.read(scheduledPaymentRepositoryProvider);
     if (_isFuture) {
-      final isTransfer = _type == _EntryType.transfer;
       await scheduleEntry(
         repository: scheduled,
         date: _date,
@@ -383,9 +423,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         accountId: account.id,
         toAccountId: isTransfer ? toAccount?.id : null,
         amount: Money(_type == _EntryType.income ? cents : -cents),
-        label: isTransfer
-            ? l10n.transferLabel
-            : categoryName ?? l10n.segmentExpense,
+        label: label,
         categoryId: isTransfer ? null : categoryId,
       );
       return;
@@ -397,7 +435,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         fromAccountId: account.id,
         toAccountId: toAccount!.id,
         amount: Money(cents),
-        label: l10n.transferLabel,
+        label: label,
         date: _date,
       );
     } else {
@@ -406,22 +444,19 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         clock: clock,
         accountId: account.id,
         amount: Money(_type == _EntryType.expense ? -cents : cents),
-        label: categoryName ?? l10n.segmentExpense,
+        label: label,
         categoryId: categoryId,
         date: _date,
       );
     }
     if (repeat != null) {
-      final isTransfer = _type == _EntryType.transfer;
       await scheduleRepeat(
         repository: scheduled,
         recurrence: repeat,
         accountId: account.id,
         toAccountId: isTransfer ? toAccount?.id : null,
         amount: Money(_type == _EntryType.income ? cents : -cents),
-        label: isTransfer
-            ? l10n.transferLabel
-            : categoryName ?? l10n.segmentExpense,
+        label: label,
         categoryId: isTransfer ? null : categoryId,
       );
     }
@@ -481,6 +516,10 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       type: _type,
       amountController: _amountController,
       amountFocus: _amountFocus,
+      labelController: _labelController,
+      centsOf: () => _cents,
+      editingId: editing?.id,
+      categoryChosen: _categoryId != null,
       plainAmount: !_pristine,
       sign: _sign,
       categories: categories,
@@ -629,6 +668,10 @@ class _TopContent extends StatelessWidget {
     required this.type,
     required this.amountController,
     required this.amountFocus,
+    required this.labelController,
+    required this.centsOf,
+    required this.editingId,
+    required this.categoryChosen,
     required this.plainAmount,
     required this.sign,
     required this.categories,
@@ -660,6 +703,13 @@ class _TopContent extends StatelessWidget {
   final _EntryType type;
   final TextEditingController amountController;
   final FocusNode amountFocus;
+  final TextEditingController labelController;
+  final int? Function() centsOf;
+  final String? editingId;
+
+  /// The category was picked (or belongs to the edited entry); before that
+  /// the first one is a mere default, not echoed as a placeholder.
+  final bool categoryChosen;
   final bool plainAmount;
   final String sign;
   final List<Category> categories;
@@ -689,6 +739,16 @@ class _TopContent extends StatelessWidget {
       fontSize: 34,
       fontWeight: FontWeight.w700,
       color: p.ink,
+    );
+    final labelSection = _LabelSection(
+      controller: labelController,
+      amountController: amountController,
+      centsOf: centsOf,
+      category: type == _EntryType.transfer ? null : selectedCategory,
+      categoryChosen: categoryChosen,
+      transfer: type == _EntryType.transfer,
+      date: today,
+      editingId: editingId,
     );
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
@@ -807,6 +867,7 @@ class _TopContent extends StatelessWidget {
             ),
             const SizedBox(height: 12),
           ],
+          labelSection,
           _OptionsBlock(
             children: [
               if (type == _EntryType.transfer) ...[
@@ -1080,6 +1141,209 @@ class _OptionRow extends StatelessWidget {
             ],
             Icon(Icons.chevron_right_rounded, color: p.textSecondary, size: 20),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Title, free field and suggestion chips of the label.
+class _LabelSection extends ConsumerWidget {
+  const _LabelSection({
+    required this.controller,
+    required this.amountController,
+    required this.centsOf,
+    required this.category,
+    required this.transfer,
+    required this.date,
+    required this.editingId,
+    required this.categoryChosen,
+  });
+
+  final TextEditingController controller;
+  final TextEditingController amountController;
+  final int? Function() centsOf;
+  final Category? category;
+  final bool transfer;
+  final DateTime date;
+  final String? editingId;
+  final bool categoryChosen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return ListenableBuilder(
+      listenable: Listenable.merge([controller, amountController]),
+      builder: (context, _) {
+        final p = context.palette;
+        final l10n = AppLocalizations.of(context);
+        final text = controller.text;
+        final cents = centsOf();
+        final c = category;
+        final suggestions = transfer || c == null
+            ? const <String>[]
+            : ref.watch(
+                labelSuggestionsProvider((
+                  categoryId: c.id,
+                  categoryName: c.name,
+                  cents: cents == null || cents <= 0 ? null : cents,
+                  date: date,
+                  text: text,
+                  editingId: editingId,
+                )),
+              );
+        final defaultName = transfer ? l10n.transferLabel : c?.name ?? '';
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    l10n.labelTitle,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: p.ink,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      suggestions.isNotEmpty
+                          ? l10n.labelHintSuggestions
+                          : l10n.labelHintEmpty(defaultName),
+                      textAlign: TextAlign.end,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 12, color: p.textSecondary),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Semantics(
+                label: l10n.labelFieldSemantics,
+                child: TextField(
+                  key: const Key('add.label'),
+                  controller: controller,
+                  maxLength: maxLabelLength,
+                  maxLines: 1,
+                  textInputAction: TextInputAction.done,
+                  textCapitalization: TextCapitalization.sentences,
+                  style: TextStyle(fontSize: 14, color: p.ink),
+                  decoration: InputDecoration(
+                    hintText: transfer || categoryChosen ? defaultName : null,
+                    counterText: '',
+                    isDense: true,
+                    constraints: const BoxConstraints(minHeight: 48),
+                    filled: true,
+                    fillColor: p.bg,
+                    prefixIcon: Icon(
+                      Icons.edit_outlined,
+                      size: 18,
+                      color: p.textSecondary,
+                    ),
+                    suffixIcon: text.isEmpty
+                        ? null
+                        : IconButton(
+                            tooltip: l10n.labelClearTooltip,
+                            icon: Icon(
+                              Icons.close_rounded,
+                              size: 18,
+                              color: p.textSecondary,
+                            ),
+                            onPressed: controller.clear,
+                          ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(20),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                ),
+              ),
+              if (suggestions.isNotEmpty)
+                Semantics(
+                  container: true,
+                  label: l10n.labelSuggestionsSemantics,
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        for (final s in suggestions)
+                          _LabelChip(
+                            label: s,
+                            selected:
+                                s.toLowerCase() ==
+                                text
+                                    .trim()
+                                    .replaceAll(RegExp(r'\s+'), ' ')
+                                    .toLowerCase(),
+                            onTap: () => controller.value = TextEditingValue(
+                              text: s,
+                              selection: TextSelection.collapsed(
+                                offset: s.length,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _LabelChip extends StatelessWidget {
+  const _LabelChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Semantics(
+      key: Key('add.labelSuggestion.$label'),
+      button: true,
+      selected: selected,
+      label: label,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Center(
+            child: Container(
+              height: 36,
+              margin: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: selected ? p.ink : p.card,
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: selected ? p.ink : p.outline),
+              ),
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: selected ? p.card : p.ink,
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );

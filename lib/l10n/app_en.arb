@@ -859,5 +859,18 @@
   "logLevelInfo": "Info",
   "logLevelWarning": "Warning",
   "logLevelError": "Error",
-  "logExported": "Log exported"
+  "logExported": "Log exported",
+  "labelTitle": "Label",
+  "labelHintEmpty": "optional · empty: {name}",
+  "@labelHintEmpty": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "labelHintSuggestions": "suggestions: category, amount, date",
+  "labelClearTooltip": "Clear label",
+  "labelSuggestionsSemantics": "Suggested labels",
+  "labelFieldSemantics": "Label"
 }

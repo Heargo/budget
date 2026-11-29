@@ -1776,4 +1776,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logExported => 'Log exported';
+
+  @override
+  String get labelTitle => 'Label';
+
+  @override
+  String labelHintEmpty(String name) {
+    return 'optional · empty: $name';
+  }
+
+  @override
+  String get labelHintSuggestions => 'suggestions: category, amount, date';
+
+  @override
+  String get labelClearTooltip => 'Clear label';
+
+  @override
+  String get labelSuggestionsSemantics => 'Suggested labels';
+
+  @override
+  String get labelFieldSemantics => 'Label';
 }

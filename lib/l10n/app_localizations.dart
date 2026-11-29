@@ -3091,6 +3091,42 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Journal exporté'**
   String get logExported;
+
+  /// No description provided for @labelTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libellé'**
+  String get labelTitle;
+
+  /// No description provided for @labelHintEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'facultatif · vide : {name}'**
+  String labelHintEmpty(String name);
+
+  /// No description provided for @labelHintSuggestions.
+  ///
+  /// In fr, this message translates to:
+  /// **'suggestions : catégorie, montant, date'**
+  String get labelHintSuggestions;
+
+  /// No description provided for @labelClearTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer le libellé'**
+  String get labelClearTooltip;
+
+  /// No description provided for @labelSuggestionsSemantics.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libellés suggérés'**
+  String get labelSuggestionsSemantics;
+
+  /// No description provided for @labelFieldSemantics.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libellé'**
+  String get labelFieldSemantics;
 }
 
 class _AppLocalizationsDelegate

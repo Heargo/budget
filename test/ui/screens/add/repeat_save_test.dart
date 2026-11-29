@@ -59,6 +59,8 @@ void main() {
     await _openRepeat(tester);
     await tester.tap(find.text('Virement'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Répétition'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Répétition'));
     await tester.pumpAndSettle();
     await _pickInSheet(tester, 'Chaque mois');
@@ -79,6 +81,8 @@ void main() {
     final db = await pumpApp(tester);
     final before = await _ids(tester, db);
     await _openRepeat(tester);
+    await tester.ensureVisible(find.text('Répétition'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Répétition'));
     await tester.pumpAndSettle();
     await _pickInSheet(tester, 'Tous les X jours…');
@@ -122,6 +126,8 @@ void main() {
     final db = await pumpApp(tester);
     final before = await _ids(tester, db);
     await _openRepeat(tester);
+    await tester.ensureVisible(find.text('Répétition'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Répétition'));
     await tester.pumpAndSettle();
     await _pickInSheet(tester, 'Chaque mois');
@@ -155,6 +161,8 @@ void main() {
     await tester.pumpAndSettle();
     final before = await _ids(tester, db);
     await _openRepeat(tester);
+    await tester.ensureVisible(find.text('Répétition'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Répétition'));
     await tester.pumpAndSettle();
     await _pickInSheet(tester, 'Chaque mois');

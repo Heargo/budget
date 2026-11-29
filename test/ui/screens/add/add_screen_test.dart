@@ -47,6 +47,8 @@ void main() {
     await _tapText(tester, 'Dépense');
     await _typeAmount(tester, '23,40');
     await _tapText(tester, 'Courses');
+    await tester.ensureVisible(find.text('Compte'));
+    await tester.pumpAndSettle();
     await _tapText(tester, 'Compte');
     await tester.tap(_inSheet('Compte courant'));
     await tester.pumpAndSettle();

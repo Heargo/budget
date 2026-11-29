@@ -44,6 +44,8 @@ Future<void> _enterAmount(WidgetTester tester, String amount) async {
 }
 
 Future<void> _tapText(WidgetTester tester, String text) async {
+  await tester.ensureVisible(find.text(text));
+  await tester.pumpAndSettle();
   await tester.tap(find.text(text));
   await tester.pumpAndSettle();
 }
