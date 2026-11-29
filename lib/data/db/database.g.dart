@@ -100,6 +100,17 @@ class $AccountsTable extends Accounts
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _monthlyBudgetMeta = const VerificationMeta(
+    'monthlyBudget',
+  );
+  @override
+  late final GeneratedColumn<int> monthlyBudget = GeneratedColumn<int>(
+    'monthly_budget',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -111,6 +122,7 @@ class $AccountsTable extends Accounts
     colorArgb,
     openingBalance,
     bankAccountUid,
+    monthlyBudget,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -193,6 +205,15 @@ class $AccountsTable extends Accounts
         ),
       );
     }
+    if (data.containsKey('monthly_budget')) {
+      context.handle(
+        _monthlyBudgetMeta,
+        monthlyBudget.isAcceptableOrUnknown(
+          data['monthly_budget']!,
+          _monthlyBudgetMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -238,6 +259,10 @@ class $AccountsTable extends Accounts
         DriftSqlType.string,
         data['${effectivePrefix}bank_account_uid'],
       ),
+      monthlyBudget: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}monthly_budget'],
+      ),
     );
   }
 
@@ -257,6 +282,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
   final int? colorArgb;
   final int openingBalance;
   final String? bankAccountUid;
+  final int? monthlyBudget;
   const AccountRow({
     required this.id,
     required this.name,
@@ -267,6 +293,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     this.colorArgb,
     required this.openingBalance,
     this.bankAccountUid,
+    this.monthlyBudget,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -285,6 +312,9 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     map['opening_balance'] = Variable<int>(openingBalance);
     if (!nullToAbsent || bankAccountUid != null) {
       map['bank_account_uid'] = Variable<String>(bankAccountUid);
+    }
+    if (!nullToAbsent || monthlyBudget != null) {
+      map['monthly_budget'] = Variable<int>(monthlyBudget);
     }
     return map;
   }
@@ -306,6 +336,9 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
       bankAccountUid: bankAccountUid == null && nullToAbsent
           ? const Value.absent()
           : Value(bankAccountUid),
+      monthlyBudget: monthlyBudget == null && nullToAbsent
+          ? const Value.absent()
+          : Value(monthlyBudget),
     );
   }
 
@@ -324,6 +357,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
       colorArgb: serializer.fromJson<int?>(json['colorArgb']),
       openingBalance: serializer.fromJson<int>(json['openingBalance']),
       bankAccountUid: serializer.fromJson<String?>(json['bankAccountUid']),
+      monthlyBudget: serializer.fromJson<int?>(json['monthlyBudget']),
     );
   }
   @override
@@ -339,6 +373,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
       'colorArgb': serializer.toJson<int?>(colorArgb),
       'openingBalance': serializer.toJson<int>(openingBalance),
       'bankAccountUid': serializer.toJson<String?>(bankAccountUid),
+      'monthlyBudget': serializer.toJson<int?>(monthlyBudget),
     };
   }
 
@@ -352,6 +387,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     Value<int?> colorArgb = const Value.absent(),
     int? openingBalance,
     Value<String?> bankAccountUid = const Value.absent(),
+    Value<int?> monthlyBudget = const Value.absent(),
   }) => AccountRow(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -364,6 +400,9 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     bankAccountUid: bankAccountUid.present
         ? bankAccountUid.value
         : this.bankAccountUid,
+    monthlyBudget: monthlyBudget.present
+        ? monthlyBudget.value
+        : this.monthlyBudget,
   );
   AccountRow copyWithCompanion(AccountsCompanion data) {
     return AccountRow(
@@ -382,6 +421,9 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
       bankAccountUid: data.bankAccountUid.present
           ? data.bankAccountUid.value
           : this.bankAccountUid,
+      monthlyBudget: data.monthlyBudget.present
+          ? data.monthlyBudget.value
+          : this.monthlyBudget,
     );
   }
 
@@ -396,7 +438,8 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
           ..write('colorIndex: $colorIndex, ')
           ..write('colorArgb: $colorArgb, ')
           ..write('openingBalance: $openingBalance, ')
-          ..write('bankAccountUid: $bankAccountUid')
+          ..write('bankAccountUid: $bankAccountUid, ')
+          ..write('monthlyBudget: $monthlyBudget')
           ..write(')'))
         .toString();
   }
@@ -412,6 +455,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     colorArgb,
     openingBalance,
     bankAccountUid,
+    monthlyBudget,
   );
   @override
   bool operator ==(Object other) =>
@@ -425,7 +469,8 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
           other.colorIndex == this.colorIndex &&
           other.colorArgb == this.colorArgb &&
           other.openingBalance == this.openingBalance &&
-          other.bankAccountUid == this.bankAccountUid);
+          other.bankAccountUid == this.bankAccountUid &&
+          other.monthlyBudget == this.monthlyBudget);
 }
 
 class AccountsCompanion extends UpdateCompanion<AccountRow> {
@@ -438,6 +483,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
   final Value<int?> colorArgb;
   final Value<int> openingBalance;
   final Value<String?> bankAccountUid;
+  final Value<int?> monthlyBudget;
   final Value<int> rowid;
   const AccountsCompanion({
     this.id = const Value.absent(),
@@ -449,6 +495,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     this.colorArgb = const Value.absent(),
     this.openingBalance = const Value.absent(),
     this.bankAccountUid = const Value.absent(),
+    this.monthlyBudget = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   AccountsCompanion.insert({
@@ -461,6 +508,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     this.colorArgb = const Value.absent(),
     required int openingBalance,
     this.bankAccountUid = const Value.absent(),
+    this.monthlyBudget = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name),
@@ -478,6 +526,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     Expression<int>? colorArgb,
     Expression<int>? openingBalance,
     Expression<String>? bankAccountUid,
+    Expression<int>? monthlyBudget,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -490,6 +539,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
       if (colorArgb != null) 'color_argb': colorArgb,
       if (openingBalance != null) 'opening_balance': openingBalance,
       if (bankAccountUid != null) 'bank_account_uid': bankAccountUid,
+      if (monthlyBudget != null) 'monthly_budget': monthlyBudget,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -504,6 +554,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     Value<int?>? colorArgb,
     Value<int>? openingBalance,
     Value<String?>? bankAccountUid,
+    Value<int?>? monthlyBudget,
     Value<int>? rowid,
   }) {
     return AccountsCompanion(
@@ -516,6 +567,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
       colorArgb: colorArgb ?? this.colorArgb,
       openingBalance: openingBalance ?? this.openingBalance,
       bankAccountUid: bankAccountUid ?? this.bankAccountUid,
+      monthlyBudget: monthlyBudget ?? this.monthlyBudget,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -550,6 +602,9 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     if (bankAccountUid.present) {
       map['bank_account_uid'] = Variable<String>(bankAccountUid.value);
     }
+    if (monthlyBudget.present) {
+      map['monthly_budget'] = Variable<int>(monthlyBudget.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -568,6 +623,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
           ..write('colorArgb: $colorArgb, ')
           ..write('openingBalance: $openingBalance, ')
           ..write('bankAccountUid: $bankAccountUid, ')
+          ..write('monthlyBudget: $monthlyBudget, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3567,6 +3623,19 @@ class $ScheduledPaymentsTable extends ScheduledPayments
         type: DriftSqlType.dateTime,
         requiredDuringInsert: false,
       );
+  static const VerificationMeta _activeMeta = const VerificationMeta('active');
+  @override
+  late final GeneratedColumn<bool> active = GeneratedColumn<bool>(
+    'active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("active" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
   static const VerificationMeta _anchorDateMeta = const VerificationMeta(
     'anchorDate',
   );
@@ -3594,6 +3663,7 @@ class $ScheduledPaymentsTable extends ScheduledPayments
     endCount,
     toAccountId,
     materializedThrough,
+    active,
     anchorDate,
   ];
   @override
@@ -3716,6 +3786,12 @@ class $ScheduledPaymentsTable extends ScheduledPayments
         ),
       );
     }
+    if (data.containsKey('active')) {
+      context.handle(
+        _activeMeta,
+        active.isAcceptableOrUnknown(data['active']!, _activeMeta),
+      );
+    }
     if (data.containsKey('anchor_date')) {
       context.handle(
         _anchorDateMeta,
@@ -3787,6 +3863,10 @@ class $ScheduledPaymentsTable extends ScheduledPayments
         DriftSqlType.dateTime,
         data['${effectivePrefix}materialized_through'],
       ),
+      active: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}active'],
+      )!,
       anchorDate: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}anchor_date'],
@@ -3819,6 +3899,9 @@ class ScheduledPaymentRow extends DataClass
   /// Last occurrence already turned into a transaction.
   final DateTime? materializedThrough;
 
+  /// False while the payment is paused.
+  final bool active;
+
   /// Recurrence anchor when [startDate] holds the first due date instead.
   final DateTime? anchorDate;
   const ScheduledPaymentRow({
@@ -3836,6 +3919,7 @@ class ScheduledPaymentRow extends DataClass
     this.endCount,
     this.toAccountId,
     this.materializedThrough,
+    required this.active,
     this.anchorDate,
   });
   @override
@@ -3865,6 +3949,7 @@ class ScheduledPaymentRow extends DataClass
     if (!nullToAbsent || materializedThrough != null) {
       map['materialized_through'] = Variable<DateTime>(materializedThrough);
     }
+    map['active'] = Variable<bool>(active);
     if (!nullToAbsent || anchorDate != null) {
       map['anchor_date'] = Variable<DateTime>(anchorDate);
     }
@@ -3897,6 +3982,7 @@ class ScheduledPaymentRow extends DataClass
       materializedThrough: materializedThrough == null && nullToAbsent
           ? const Value.absent()
           : Value(materializedThrough),
+      active: Value(active),
       anchorDate: anchorDate == null && nullToAbsent
           ? const Value.absent()
           : Value(anchorDate),
@@ -3925,6 +4011,7 @@ class ScheduledPaymentRow extends DataClass
       materializedThrough: serializer.fromJson<DateTime?>(
         json['materializedThrough'],
       ),
+      active: serializer.fromJson<bool>(json['active']),
       anchorDate: serializer.fromJson<DateTime?>(json['anchorDate']),
     );
   }
@@ -3946,6 +4033,7 @@ class ScheduledPaymentRow extends DataClass
       'endCount': serializer.toJson<int?>(endCount),
       'toAccountId': serializer.toJson<String?>(toAccountId),
       'materializedThrough': serializer.toJson<DateTime?>(materializedThrough),
+      'active': serializer.toJson<bool>(active),
       'anchorDate': serializer.toJson<DateTime?>(anchorDate),
     };
   }
@@ -3965,6 +4053,7 @@ class ScheduledPaymentRow extends DataClass
     Value<int?> endCount = const Value.absent(),
     Value<String?> toAccountId = const Value.absent(),
     Value<DateTime?> materializedThrough = const Value.absent(),
+    bool? active,
     Value<DateTime?> anchorDate = const Value.absent(),
   }) => ScheduledPaymentRow(
     id: id ?? this.id,
@@ -3983,6 +4072,7 @@ class ScheduledPaymentRow extends DataClass
     materializedThrough: materializedThrough.present
         ? materializedThrough.value
         : this.materializedThrough,
+    active: active ?? this.active,
     anchorDate: anchorDate.present ? anchorDate.value : this.anchorDate,
   );
   ScheduledPaymentRow copyWithCompanion(ScheduledPaymentsCompanion data) {
@@ -4009,6 +4099,7 @@ class ScheduledPaymentRow extends DataClass
       materializedThrough: data.materializedThrough.present
           ? data.materializedThrough.value
           : this.materializedThrough,
+      active: data.active.present ? data.active.value : this.active,
       anchorDate: data.anchorDate.present
           ? data.anchorDate.value
           : this.anchorDate,
@@ -4032,6 +4123,7 @@ class ScheduledPaymentRow extends DataClass
           ..write('endCount: $endCount, ')
           ..write('toAccountId: $toAccountId, ')
           ..write('materializedThrough: $materializedThrough, ')
+          ..write('active: $active, ')
           ..write('anchorDate: $anchorDate')
           ..write(')'))
         .toString();
@@ -4053,6 +4145,7 @@ class ScheduledPaymentRow extends DataClass
     endCount,
     toAccountId,
     materializedThrough,
+    active,
     anchorDate,
   );
   @override
@@ -4073,6 +4166,7 @@ class ScheduledPaymentRow extends DataClass
           other.endCount == this.endCount &&
           other.toAccountId == this.toAccountId &&
           other.materializedThrough == this.materializedThrough &&
+          other.active == this.active &&
           other.anchorDate == this.anchorDate);
 }
 
@@ -4091,6 +4185,7 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
   final Value<int?> endCount;
   final Value<String?> toAccountId;
   final Value<DateTime?> materializedThrough;
+  final Value<bool> active;
   final Value<DateTime?> anchorDate;
   final Value<int> rowid;
   const ScheduledPaymentsCompanion({
@@ -4108,6 +4203,7 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
     this.endCount = const Value.absent(),
     this.toAccountId = const Value.absent(),
     this.materializedThrough = const Value.absent(),
+    this.active = const Value.absent(),
     this.anchorDate = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -4126,6 +4222,7 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
     this.endCount = const Value.absent(),
     this.toAccountId = const Value.absent(),
     this.materializedThrough = const Value.absent(),
+    this.active = const Value.absent(),
     this.anchorDate = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -4152,6 +4249,7 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
     Expression<int>? endCount,
     Expression<String>? toAccountId,
     Expression<DateTime>? materializedThrough,
+    Expression<bool>? active,
     Expression<DateTime>? anchorDate,
     Expression<int>? rowid,
   }) {
@@ -4171,6 +4269,7 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
       if (toAccountId != null) 'to_account_id': toAccountId,
       if (materializedThrough != null)
         'materialized_through': materializedThrough,
+      if (active != null) 'active': active,
       if (anchorDate != null) 'anchor_date': anchorDate,
       if (rowid != null) 'rowid': rowid,
     });
@@ -4191,6 +4290,7 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
     Value<int?>? endCount,
     Value<String?>? toAccountId,
     Value<DateTime?>? materializedThrough,
+    Value<bool>? active,
     Value<DateTime?>? anchorDate,
     Value<int>? rowid,
   }) {
@@ -4209,6 +4309,7 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
       endCount: endCount ?? this.endCount,
       toAccountId: toAccountId ?? this.toAccountId,
       materializedThrough: materializedThrough ?? this.materializedThrough,
+      active: active ?? this.active,
       anchorDate: anchorDate ?? this.anchorDate,
       rowid: rowid ?? this.rowid,
     );
@@ -4261,6 +4362,9 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
         materializedThrough.value,
       );
     }
+    if (active.present) {
+      map['active'] = Variable<bool>(active.value);
+    }
     if (anchorDate.present) {
       map['anchor_date'] = Variable<DateTime>(anchorDate.value);
     }
@@ -4287,6 +4391,7 @@ class ScheduledPaymentsCompanion extends UpdateCompanion<ScheduledPaymentRow> {
           ..write('endCount: $endCount, ')
           ..write('toAccountId: $toAccountId, ')
           ..write('materializedThrough: $materializedThrough, ')
+          ..write('active: $active, ')
           ..write('anchorDate: $anchorDate, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -4309,22 +4414,17 @@ class $AnnualHabitsTable extends AnnualHabits
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _enabledMeta = const VerificationMeta(
-    'enabled',
-  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
   @override
-  late final GeneratedColumn<bool> enabled = GeneratedColumn<bool>(
-    'enabled',
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
     aliasedName,
     false,
-    type: DriftSqlType.bool,
+    type: DriftSqlType.string,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("enabled" IN (0, 1))',
-    ),
   );
   @override
-  List<GeneratedColumn> get $columns => [key, enabled];
+  List<GeneratedColumn> get $columns => [key, state];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -4345,13 +4445,13 @@ class $AnnualHabitsTable extends AnnualHabits
     } else if (isInserting) {
       context.missing(_keyMeta);
     }
-    if (data.containsKey('enabled')) {
+    if (data.containsKey('state')) {
       context.handle(
-        _enabledMeta,
-        enabled.isAcceptableOrUnknown(data['enabled']!, _enabledMeta),
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
       );
     } else if (isInserting) {
-      context.missing(_enabledMeta);
+      context.missing(_stateMeta);
     }
     return context;
   }
@@ -4366,9 +4466,9 @@ class $AnnualHabitsTable extends AnnualHabits
         DriftSqlType.string,
         data['${effectivePrefix}key'],
       )!,
-      enabled: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}enabled'],
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
       )!,
     );
   }
@@ -4381,18 +4481,20 @@ class $AnnualHabitsTable extends AnnualHabits
 
 class AnnualHabitRow extends DataClass implements Insertable<AnnualHabitRow> {
   final String key;
-  final bool enabled;
-  const AnnualHabitRow({required this.key, required this.enabled});
+
+  /// `enabled`, `disabled` or `deleted`.
+  final String state;
+  const AnnualHabitRow({required this.key, required this.state});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['key'] = Variable<String>(key);
-    map['enabled'] = Variable<bool>(enabled);
+    map['state'] = Variable<String>(state);
     return map;
   }
 
   AnnualHabitsCompanion toCompanion(bool nullToAbsent) {
-    return AnnualHabitsCompanion(key: Value(key), enabled: Value(enabled));
+    return AnnualHabitsCompanion(key: Value(key), state: Value(state));
   }
 
   factory AnnualHabitRow.fromJson(
@@ -4402,7 +4504,7 @@ class AnnualHabitRow extends DataClass implements Insertable<AnnualHabitRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return AnnualHabitRow(
       key: serializer.fromJson<String>(json['key']),
-      enabled: serializer.fromJson<bool>(json['enabled']),
+      state: serializer.fromJson<String>(json['state']),
     );
   }
   @override
@@ -4410,16 +4512,16 @@ class AnnualHabitRow extends DataClass implements Insertable<AnnualHabitRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'key': serializer.toJson<String>(key),
-      'enabled': serializer.toJson<bool>(enabled),
+      'state': serializer.toJson<String>(state),
     };
   }
 
-  AnnualHabitRow copyWith({String? key, bool? enabled}) =>
-      AnnualHabitRow(key: key ?? this.key, enabled: enabled ?? this.enabled);
+  AnnualHabitRow copyWith({String? key, String? state}) =>
+      AnnualHabitRow(key: key ?? this.key, state: state ?? this.state);
   AnnualHabitRow copyWithCompanion(AnnualHabitsCompanion data) {
     return AnnualHabitRow(
       key: data.key.present ? data.key.value : this.key,
-      enabled: data.enabled.present ? data.enabled.value : this.enabled,
+      state: data.state.present ? data.state.value : this.state,
     );
   }
 
@@ -4427,56 +4529,56 @@ class AnnualHabitRow extends DataClass implements Insertable<AnnualHabitRow> {
   String toString() {
     return (StringBuffer('AnnualHabitRow(')
           ..write('key: $key, ')
-          ..write('enabled: $enabled')
+          ..write('state: $state')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(key, enabled);
+  int get hashCode => Object.hash(key, state);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is AnnualHabitRow &&
           other.key == this.key &&
-          other.enabled == this.enabled);
+          other.state == this.state);
 }
 
 class AnnualHabitsCompanion extends UpdateCompanion<AnnualHabitRow> {
   final Value<String> key;
-  final Value<bool> enabled;
+  final Value<String> state;
   final Value<int> rowid;
   const AnnualHabitsCompanion({
     this.key = const Value.absent(),
-    this.enabled = const Value.absent(),
+    this.state = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   AnnualHabitsCompanion.insert({
     required String key,
-    required bool enabled,
+    required String state,
     this.rowid = const Value.absent(),
   }) : key = Value(key),
-       enabled = Value(enabled);
+       state = Value(state);
   static Insertable<AnnualHabitRow> custom({
     Expression<String>? key,
-    Expression<bool>? enabled,
+    Expression<String>? state,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (key != null) 'key': key,
-      if (enabled != null) 'enabled': enabled,
+      if (state != null) 'state': state,
       if (rowid != null) 'rowid': rowid,
     });
   }
 
   AnnualHabitsCompanion copyWith({
     Value<String>? key,
-    Value<bool>? enabled,
+    Value<String>? state,
     Value<int>? rowid,
   }) {
     return AnnualHabitsCompanion(
       key: key ?? this.key,
-      enabled: enabled ?? this.enabled,
+      state: state ?? this.state,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -4487,8 +4589,8 @@ class AnnualHabitsCompanion extends UpdateCompanion<AnnualHabitRow> {
     if (key.present) {
       map['key'] = Variable<String>(key.value);
     }
-    if (enabled.present) {
-      map['enabled'] = Variable<bool>(enabled.value);
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
     }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
@@ -4500,7 +4602,7 @@ class AnnualHabitsCompanion extends UpdateCompanion<AnnualHabitRow> {
   String toString() {
     return (StringBuffer('AnnualHabitsCompanion(')
           ..write('key: $key, ')
-          ..write('enabled: $enabled, ')
+          ..write('state: $state, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -4552,6 +4654,7 @@ typedef $$AccountsTableCreateCompanionBuilder = AccountsCompanion Function({
   Value<int?> colorArgb,
   required int openingBalance,
   Value<String?> bankAccountUid,
+  Value<int?> monthlyBudget,
   Value<int> rowid,
 });
 typedef $$AccountsTableUpdateCompanionBuilder = AccountsCompanion Function({
@@ -4564,6 +4667,7 @@ typedef $$AccountsTableUpdateCompanionBuilder = AccountsCompanion Function({
   Value<int?> colorArgb,
   Value<int> openingBalance,
   Value<String?> bankAccountUid,
+  Value<int?> monthlyBudget,
   Value<int> rowid,
 });
 
@@ -4682,6 +4786,11 @@ class $$AccountsTableFilterComposer
 
   ColumnFilters<String> get bankAccountUid => $composableBuilder(
     column: $table.bankAccountUid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get monthlyBudget => $composableBuilder(
+    column: $table.monthlyBudget,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4814,6 +4923,11 @@ class $$AccountsTableOrderingComposer
     column: $table.bankAccountUid,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get monthlyBudget => $composableBuilder(
+    column: $table.monthlyBudget,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$AccountsTableAnnotationComposer
@@ -4855,6 +4969,11 @@ class $$AccountsTableAnnotationComposer
 
   GeneratedColumn<String> get bankAccountUid => $composableBuilder(
     column: $table.bankAccountUid,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get monthlyBudget => $composableBuilder(
+    column: $table.monthlyBudget,
     builder: (column) => column,
   );
 
@@ -4976,6 +5095,7 @@ class $$AccountsTableTableManager
                 Value<int?> colorArgb = const Value.absent(),
                 Value<int> openingBalance = const Value.absent(),
                 Value<String?> bankAccountUid = const Value.absent(),
+                Value<int?> monthlyBudget = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AccountsCompanion(
                 id: id,
@@ -4987,6 +5107,7 @@ class $$AccountsTableTableManager
                 colorArgb: colorArgb,
                 openingBalance: openingBalance,
                 bankAccountUid: bankAccountUid,
+                monthlyBudget: monthlyBudget,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -5000,6 +5121,7 @@ class $$AccountsTableTableManager
                 Value<int?> colorArgb = const Value.absent(),
                 required int openingBalance,
                 Value<String?> bankAccountUid = const Value.absent(),
+                Value<int?> monthlyBudget = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AccountsCompanion.insert(
                 id: id,
@@ -5011,6 +5133,7 @@ class $$AccountsTableTableManager
                 colorArgb: colorArgb,
                 openingBalance: openingBalance,
                 bankAccountUid: bankAccountUid,
+                monthlyBudget: monthlyBudget,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -6931,6 +7054,7 @@ typedef $$ScheduledPaymentsTableCreateCompanionBuilder =
       Value<int?> endCount,
       Value<String?> toAccountId,
       Value<DateTime?> materializedThrough,
+      Value<bool> active,
       Value<DateTime?> anchorDate,
       Value<int> rowid,
     });
@@ -6950,6 +7074,7 @@ typedef $$ScheduledPaymentsTableUpdateCompanionBuilder =
       Value<int?> endCount,
       Value<String?> toAccountId,
       Value<DateTime?> materializedThrough,
+      Value<bool> active,
       Value<DateTime?> anchorDate,
       Value<int> rowid,
     });
@@ -7059,6 +7184,11 @@ class $$ScheduledPaymentsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<bool> get active => $composableBuilder(
+    column: $table.active,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<DateTime> get anchorDate => $composableBuilder(
     column: $table.anchorDate,
     builder: (column) => ColumnFilters(column),
@@ -7162,6 +7292,11 @@ class $$ScheduledPaymentsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get active => $composableBuilder(
+    column: $table.active,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get anchorDate => $composableBuilder(
     column: $table.anchorDate,
     builder: (column) => ColumnOrderings(column),
@@ -7247,6 +7382,9 @@ class $$ScheduledPaymentsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<bool> get active =>
+      $composableBuilder(column: $table.active, builder: (column) => column);
+
   GeneratedColumn<DateTime> get anchorDate => $composableBuilder(
     column: $table.anchorDate,
     builder: (column) => column,
@@ -7323,6 +7461,7 @@ class $$ScheduledPaymentsTableTableManager
                 Value<int?> endCount = const Value.absent(),
                 Value<String?> toAccountId = const Value.absent(),
                 Value<DateTime?> materializedThrough = const Value.absent(),
+                Value<bool> active = const Value.absent(),
                 Value<DateTime?> anchorDate = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ScheduledPaymentsCompanion(
@@ -7340,6 +7479,7 @@ class $$ScheduledPaymentsTableTableManager
                 endCount: endCount,
                 toAccountId: toAccountId,
                 materializedThrough: materializedThrough,
+                active: active,
                 anchorDate: anchorDate,
                 rowid: rowid,
               ),
@@ -7359,6 +7499,7 @@ class $$ScheduledPaymentsTableTableManager
                 Value<int?> endCount = const Value.absent(),
                 Value<String?> toAccountId = const Value.absent(),
                 Value<DateTime?> materializedThrough = const Value.absent(),
+                Value<bool> active = const Value.absent(),
                 Value<DateTime?> anchorDate = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ScheduledPaymentsCompanion.insert(
@@ -7376,6 +7517,7 @@ class $$ScheduledPaymentsTableTableManager
                 endCount: endCount,
                 toAccountId: toAccountId,
                 materializedThrough: materializedThrough,
+                active: active,
                 anchorDate: anchorDate,
                 rowid: rowid,
               ),
@@ -7449,13 +7591,13 @@ typedef $$ScheduledPaymentsTableProcessedTableManager =
 typedef $$AnnualHabitsTableCreateCompanionBuilder =
     AnnualHabitsCompanion Function({
       required String key,
-      required bool enabled,
+      required String state,
       Value<int> rowid,
     });
 typedef $$AnnualHabitsTableUpdateCompanionBuilder =
     AnnualHabitsCompanion Function({
       Value<String> key,
-      Value<bool> enabled,
+      Value<String> state,
       Value<int> rowid,
     });
 
@@ -7473,8 +7615,8 @@ class $$AnnualHabitsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<bool> get enabled => $composableBuilder(
-    column: $table.enabled,
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -7493,8 +7635,8 @@ class $$AnnualHabitsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<bool> get enabled => $composableBuilder(
-    column: $table.enabled,
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
     builder: (column) => ColumnOrderings(column),
   );
 }
@@ -7511,8 +7653,8 @@ class $$AnnualHabitsTableAnnotationComposer
   GeneratedColumn<String> get key =>
       $composableBuilder(column: $table.key, builder: (column) => column);
 
-  GeneratedColumn<bool> get enabled =>
-      $composableBuilder(column: $table.enabled, builder: (column) => column);
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
 }
 
 class $$AnnualHabitsTableTableManager
@@ -7546,17 +7688,17 @@ class $$AnnualHabitsTableTableManager
               $$AnnualHabitsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback: ({
             Value<String> key = const Value.absent(),
-            Value<bool> enabled = const Value.absent(),
+            Value<String> state = const Value.absent(),
             Value<int> rowid = const Value.absent(),
-          }) => AnnualHabitsCompanion(key: key, enabled: enabled, rowid: rowid),
+          }) => AnnualHabitsCompanion(key: key, state: state, rowid: rowid),
           createCompanionCallback:
               ({
                 required String key,
-                required bool enabled,
+                required String state,
                 Value<int> rowid = const Value.absent(),
               }) => AnnualHabitsCompanion.insert(
                 key: key,
-                enabled: enabled,
+                state: state,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

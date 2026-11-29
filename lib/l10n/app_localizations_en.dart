@@ -31,6 +31,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navSync => 'Sync';
 
   @override
+  String navTabSemantics(String name) {
+    return '$name, tab';
+  }
+
+  @override
   String get statsTitle => 'Statistics';
 
   @override
@@ -548,6 +553,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get balanceAxisToday => 'today';
+
+  @override
   String get balanceIn30 => 'In 30 days';
 
   @override
@@ -600,6 +608,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsCategoriesTitle => 'Spending by category';
+
+  @override
+  String get statsCategoriesSpent => 'spent';
 
   @override
   String get statsNoBudget => 'No budget';
@@ -657,6 +668,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsTrendBudget => 'Budget';
+
+  @override
+  String statsEvolutionTooltip(String day, String amount) {
+    return '$day · $amount';
+  }
+
+  @override
+  String statsEvolutionSpentLabel(String amount) {
+    return 'Spent: $amount';
+  }
+
+  @override
+  String statsEvolutionForecastLabel(String amount) {
+    return 'Forecast: $amount';
+  }
+
+  @override
+  String statsEvolutionBudgetLabel(String amount) {
+    return 'Budget: $amount';
+  }
+
+  @override
+  String statsCategoriesTooltip(String category, String amount, String share) {
+    return '$category · $amount · $share%';
+  }
+
+  @override
+  String statsSeasonLegend(String value) {
+    return 'Dotted line = $value';
+  }
+
+  @override
+  String statsTrendProjected(String amount) {
+    return '+$amount forecast';
+  }
 
   @override
   String get statsTrendForecastTitle => 'How is the forecast calculated?';
@@ -1237,4 +1283,225 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get categoryIcon_autre => 'Other';
+
+  @override
+  String get operationsTitle => 'Operations';
+
+  @override
+  String get operationsEmpty => 'No operations';
+
+  @override
+  String get operationsSearchHint => 'Search operations';
+
+  @override
+  String get operationsTypeAll => 'All';
+
+  @override
+  String get operationsTypeExpenses => 'Expenses';
+
+  @override
+  String get operationsTypeIncome => 'Income';
+
+  @override
+  String get operationsTypeTransfers => 'Transfers';
+
+  @override
+  String get operationsTotalLabel => 'Expenses shown';
+
+  @override
+  String get deleteBankWarning =>
+      'This operation is on your bank statement. The sync will not recreate it and the account balance will be off.';
+
+  @override
+  String get bankValidatedBanner => 'Validated by the bank';
+
+  @override
+  String get editAnywayButton => 'Edit anyway';
+
+  @override
+  String get editAnywayTitle => 'Edit a validated operation?';
+
+  @override
+  String get editAnywayBody =>
+      'This operation is on your bank statement. If you change the amount or the date, the account balance will no longer match the bank.';
+
+  @override
+  String get operationsSeeAll => 'View all';
+
+  @override
+  String get scheduledSeeAll => 'See all';
+
+  @override
+  String get scheduledGroupActive => 'Active';
+
+  @override
+  String get scheduledGroupPaused => 'Paused';
+
+  @override
+  String get scheduledGroupEnded => 'Ended';
+
+  @override
+  String get scheduledAllAccounts => 'All';
+
+  @override
+  String get editScheduledTitle => 'Edit scheduled payment';
+
+  @override
+  String get scheduledSwitchTooltip => 'Pause';
+
+  @override
+  String get scheduledListTitle => 'Scheduled payments';
+
+  @override
+  String get scheduledFreqOnce => 'once';
+
+  @override
+  String get scheduleButton => 'Schedule';
+
+  @override
+  String get dateTomorrow => 'Tomorrow';
+
+  @override
+  String scheduledSaved(String date) {
+    return 'Scheduled for $date';
+  }
+
+  @override
+  String operationsUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count upcoming operations',
+      one: '1 upcoming operation',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitDelete => 'Delete habit';
+
+  @override
+  String get habitDeleteTitle => 'Delete this habit?';
+
+  @override
+  String get habitDeleted => 'Habit deleted';
+
+  @override
+  String habitDeletedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deleted habits',
+      one: '$count deleted habit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitRestore => 'Restore';
+
+  @override
+  String get habitDeletedSheetTitle => 'Deleted habits';
+
+  @override
+  String get habitUndo => 'Undo';
+
+  @override
+  String get settingsAccountsTitle => 'Accounts and budget';
+
+  @override
+  String get settingsDefaultAccount => 'Default account';
+
+  @override
+  String get settingsHomeFilter => 'Open home on';
+
+  @override
+  String get settingsHomeFilterAll => 'All accounts';
+
+  @override
+  String get settingsHomeFilterDefault => 'Default account';
+
+  @override
+  String get budgetTitle => 'Budget';
+
+  @override
+  String get budgetOpenTooltip => 'Open the budget allocation';
+
+  @override
+  String get settingsBudget => 'Budget allocation';
+
+  @override
+  String get accountsBudgetButton => 'Budget';
+
+  @override
+  String get budgetAccountsTotalLabel => 'Account budgets';
+
+  @override
+  String get budgetCategoriesTotalLabel => 'Category budgets';
+
+  @override
+  String budgetUnallocated(String amount) {
+    return '$amount unallocated';
+  }
+
+  @override
+  String get budgetBalanced => 'Allocated';
+
+  @override
+  String budgetOver(String amount) {
+    return 'Over by $amount';
+  }
+
+  @override
+  String get budgetAccountsSection => 'Accounts';
+
+  @override
+  String get budgetCategoriesSection => 'Expense categories';
+
+  @override
+  String budgetWithoutBudget(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count categories without a budget',
+      one: '$count category without a budget',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get daySpendingTitle => 'Daily spending';
+
+  @override
+  String get weekSpendingTitle => 'Weekly spending';
+
+  @override
+  String get yearSpendingTitle => 'Yearly spending';
+
+  @override
+  String get spentInDay => 'Spent this day';
+
+  @override
+  String get spentInWeek => 'Spent over the week';
+
+  @override
+  String get spentInYear => 'Spent over the year';
+
+  @override
+  String get monthlyAverageTile => 'Monthly average';
+
+  @override
+  String get periodUnitDay => 'Day';
+
+  @override
+  String get periodUnitWeek => 'Week';
+
+  @override
+  String get periodUnitMonth => 'Month';
+
+  @override
+  String get periodUnitYear => 'Year';
+
+  @override
+  String get periodBackToToday => 'Back to today';
 }

@@ -9,11 +9,13 @@ class SectionHeader extends StatelessWidget {
     required this.title,
     this.actionLabel,
     this.onAction,
+    this.actionKey,
   });
 
   final String title;
   final String? actionLabel;
   final VoidCallback? onAction;
+  final Key? actionKey;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +34,7 @@ class SectionHeader extends StatelessWidget {
         ),
         if (actionLabel != null)
           TextButton(
+            key: actionKey,
             onPressed: onAction,
             child: Text(actionLabel!, style: TextStyle(color: p.textSecondary)),
           ),

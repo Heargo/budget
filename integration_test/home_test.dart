@@ -69,7 +69,7 @@ void main() {
 
     await tester.tap(find.byKey(const Key('home.month')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('home.monthPicker.2026-10')));
+    await tester.tap(find.byKey(const Key('period.item.2026-10-01')));
     await tester.pumpAndSettle();
 
     expect(find.text('Octobre 2026'), findsOneWidget);

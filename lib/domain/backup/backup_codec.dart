@@ -91,6 +91,7 @@ abstract final class BackupCodec {
         ('color', _Type.color),
         ('openingBalanceCents', _Type.integer),
         ('bankAccountUid', _Type.stringOrNull),
+        ('monthlyBudgetCents', _Type.integerOrNull),
       ]),
       categories: _list(root, 'categories', [
         ('id', _Type.string),
@@ -123,10 +124,12 @@ abstract final class BackupCodec {
         ('recurrence', _Type.recurrence),
         ('toAccountId', _Type.stringOrNull),
         ('materializedThrough', _Type.dayOrNull),
+        ('active', _Type.booleanOrNull),
       ]),
       annualHabits: _list(root, 'annualHabits', [
         ('key', _Type.string),
-        ('enabled', _Type.boolean),
+        ('state', _Type.stringOrNull),
+        ('enabled', _Type.booleanOrNull),
       ]),
       settings: _strings(root, 'settings'),
       learnedRules: _list(root, 'learnedRules', [
@@ -272,6 +275,7 @@ enum _Type {
   integer,
   integerOrNull,
   boolean,
+  booleanOrNull,
   day,
   dayOrNull,
   stringsOrNull,
@@ -290,6 +294,8 @@ enum _Type {
         return v == null || v is int;
       case boolean:
         return v is bool;
+      case booleanOrNull:
+        return v == null || v is bool;
       case day:
         return v is String && _isDay(v);
       case dayOrNull:

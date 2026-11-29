@@ -5,6 +5,8 @@ import '../domain/budget_error.dart';
 import '../domain/model/account.dart';
 import '../domain/model/color_ref.dart';
 import '../domain/money.dart';
+import 'categories.dart';
+import 'default_account.dart';
 import 'entry.dart';
 import 'providers.dart';
 
@@ -25,6 +27,7 @@ Future<Account> addAccount(
   required String number,
   required ColorRef colorRef,
   required Money currentBalance,
+  String? monthlyBudget,
 }) async {
   final account = Account(
     id: _uuid.v4(),
@@ -34,9 +37,37 @@ Future<Account> addAccount(
     kind: kind,
     colorRef: colorRef,
     openingBalance: currentBalance,
+    monthlyBudget: monthlyBudget == null ? null : _budgetOf(monthlyBudget),
   );
   await ref.read(accountRepositoryProvider).add(account);
   return account;
+}
+
+Money? _budgetOf(String input) {
+  final cents = parseBudgetCents(input);
+  return cents == null ? null : Money(cents);
+}
+
+/// Sets the monthly budget of an account; null removes it.
+Future<void> setAccountMonthlyBudget(Ref ref, String id, Money? budget) async {
+  final repository = ref.read(accountRepositoryProvider);
+  await repository.inTransaction(() async {
+    final a = await repository.getById(id);
+    if (a == null) throw AccountNotFound(id);
+    await repository.update(
+      Account(
+        id: a.id,
+        name: a.name,
+        shortName: a.shortName,
+        number: a.number,
+        kind: a.kind,
+        colorRef: a.colorRef,
+        openingBalance: a.openingBalance,
+        bankAccountUid: a.bankAccountUid,
+        monthlyBudget: budget,
+      ),
+    );
+  });
 }
 
 /// Edits an account. The opening balance moves by the gap between the
@@ -50,6 +81,7 @@ Future<void> updateAccount(
   String? number,
   ColorRef? colorRef,
   required Money currentBalance,
+  String? monthlyBudget,
 }) async {
   final repository = ref.read(accountRepositoryProvider);
   await repository.inTransaction(() async {
@@ -66,6 +98,9 @@ Future<void> updateAccount(
         colorRef: colorRef ?? existing.colorRef,
         openingBalance: existing.openingBalance + (currentBalance - present),
         bankAccountUid: existing.bankAccountUid,
+        monthlyBudget: monthlyBudget == null
+            ? existing.monthlyBudget
+            : _budgetOf(monthlyBudget),
       ),
     );
   });
@@ -85,7 +120,7 @@ final accountsTotalProvider = Provider.autoDispose<Money?>((ref) {
 });
 
 /// The account whose sections are shown on the Comptes screen (and used by
-/// scheduled payments); the current account until another is tapped.
+/// scheduled payments); the default account until another is tapped.
 final selectedAccountProvider =
     NotifierProvider<SelectedAccountNotifier, String?>(
       SelectedAccountNotifier.new,
@@ -99,10 +134,7 @@ class SelectedAccountNotifier extends Notifier<String?> {
     final accounts = ref.watch(accountsProvider).value ?? const <Account>[];
     final chosen = _chosen;
     if (chosen != null && accounts.any((a) => a.id == chosen)) return chosen;
-    for (final a in accounts) {
-      if (a.kind == AccountKind.current) return a.id;
-    }
-    return accounts.isEmpty ? null : accounts.first.id;
+    return ref.watch(defaultAccountIdProvider);
   }
 
   void select(String id) {

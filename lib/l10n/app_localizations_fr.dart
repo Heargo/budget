@@ -31,6 +31,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navSync => 'Synchro';
 
   @override
+  String navTabSemantics(String name) {
+    return '$name, onglet';
+  }
+
+  @override
   String get statsTitle => 'Statistiques';
 
   @override
@@ -537,6 +542,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get balanceAxisToday => 'auj.';
+
+  @override
   String get balanceIn30 => 'Dans 30 jours';
 
   @override
@@ -589,6 +597,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get statsCategoriesTitle => 'Dépenses par catégorie';
+
+  @override
+  String get statsCategoriesSpent => 'dépensé';
 
   @override
   String get statsNoBudget => 'Pas de budget';
@@ -646,6 +657,41 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get statsTrendBudget => 'Budget';
+
+  @override
+  String statsEvolutionTooltip(String day, String amount) {
+    return '$day · $amount';
+  }
+
+  @override
+  String statsEvolutionSpentLabel(String amount) {
+    return 'Dépensé : $amount';
+  }
+
+  @override
+  String statsEvolutionForecastLabel(String amount) {
+    return 'Prévu : $amount';
+  }
+
+  @override
+  String statsEvolutionBudgetLabel(String amount) {
+    return 'Budget : $amount';
+  }
+
+  @override
+  String statsCategoriesTooltip(String category, String amount, String share) {
+    return '$category · $amount · $share %';
+  }
+
+  @override
+  String statsSeasonLegend(String value) {
+    return 'Pointillés = $value';
+  }
+
+  @override
+  String statsTrendProjected(String amount) {
+    return '+$amount prévu';
+  }
 
   @override
   String get statsTrendForecastTitle => 'Comment est calculée la prévision ?';
@@ -1229,4 +1275,225 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get categoryIcon_autre => 'Autre';
+
+  @override
+  String get operationsTitle => 'Opérations';
+
+  @override
+  String get operationsEmpty => 'Aucune opération';
+
+  @override
+  String get operationsSearchHint => 'Rechercher une opération';
+
+  @override
+  String get operationsTypeAll => 'Tout';
+
+  @override
+  String get operationsTypeExpenses => 'Dépenses';
+
+  @override
+  String get operationsTypeIncome => 'Revenus';
+
+  @override
+  String get operationsTypeTransfers => 'Virements';
+
+  @override
+  String get operationsTotalLabel => 'Dépenses affichées';
+
+  @override
+  String get deleteBankWarning =>
+      'Cette opération figure sur votre relevé bancaire. Elle ne sera pas recréée par la synchro et le solde du compte sera décalé.';
+
+  @override
+  String get bankValidatedBanner => 'Validée par la banque';
+
+  @override
+  String get editAnywayButton => 'Modifier quand même';
+
+  @override
+  String get editAnywayTitle => 'Modifier une opération validée ?';
+
+  @override
+  String get editAnywayBody =>
+      'Cette opération figure sur votre relevé bancaire. Si vous changez le montant ou la date, le solde du compte sera décalé par rapport à la banque.';
+
+  @override
+  String get operationsSeeAll => 'Voir tout';
+
+  @override
+  String get scheduledSeeAll => 'Tout voir';
+
+  @override
+  String get scheduledGroupActive => 'Actifs';
+
+  @override
+  String get scheduledGroupPaused => 'En pause';
+
+  @override
+  String get scheduledGroupEnded => 'Terminés';
+
+  @override
+  String get scheduledAllAccounts => 'Tous';
+
+  @override
+  String get editScheduledTitle => 'Modifier le paiement programmé';
+
+  @override
+  String get scheduledSwitchTooltip => 'Mettre en pause';
+
+  @override
+  String get scheduledListTitle => 'Paiements programmés';
+
+  @override
+  String get scheduledFreqOnce => 'une fois';
+
+  @override
+  String get scheduleButton => 'Programmer';
+
+  @override
+  String get dateTomorrow => 'Demain';
+
+  @override
+  String scheduledSaved(String date) {
+    return 'Programmé pour le $date';
+  }
+
+  @override
+  String operationsUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opérations à venir',
+      one: '1 opération à venir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitDelete => 'Supprimer l\'habitude';
+
+  @override
+  String get habitDeleteTitle => 'Supprimer cette habitude ?';
+
+  @override
+  String get habitDeleted => 'Habitude supprimée';
+
+  @override
+  String habitDeletedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count habitudes supprimées',
+      one: '$count habitude supprimée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get habitRestore => 'Restaurer';
+
+  @override
+  String get habitDeletedSheetTitle => 'Habitudes supprimées';
+
+  @override
+  String get habitUndo => 'Annuler';
+
+  @override
+  String get settingsAccountsTitle => 'Comptes et budget';
+
+  @override
+  String get settingsDefaultAccount => 'Compte par défaut';
+
+  @override
+  String get settingsHomeFilter => 'Accueil ouvert sur';
+
+  @override
+  String get settingsHomeFilterAll => 'Tous les comptes';
+
+  @override
+  String get settingsHomeFilterDefault => 'Compte par défaut';
+
+  @override
+  String get budgetTitle => 'Budget';
+
+  @override
+  String get budgetOpenTooltip => 'Ouvrir la répartition du budget';
+
+  @override
+  String get settingsBudget => 'Répartition du budget';
+
+  @override
+  String get accountsBudgetButton => 'Budget';
+
+  @override
+  String get budgetAccountsTotalLabel => 'Budgets des comptes';
+
+  @override
+  String get budgetCategoriesTotalLabel => 'Budgets des catégories';
+
+  @override
+  String budgetUnallocated(String amount) {
+    return '$amount non répartis';
+  }
+
+  @override
+  String get budgetBalanced => 'Réparti';
+
+  @override
+  String budgetOver(String amount) {
+    return 'Dépassement de $amount';
+  }
+
+  @override
+  String get budgetAccountsSection => 'Comptes';
+
+  @override
+  String get budgetCategoriesSection => 'Catégories de dépense';
+
+  @override
+  String budgetWithoutBudget(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count catégories sans budget',
+      one: '$count catégorie sans budget',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get daySpendingTitle => 'Dépenses du jour';
+
+  @override
+  String get weekSpendingTitle => 'Dépenses de la semaine';
+
+  @override
+  String get yearSpendingTitle => 'Dépenses de l\'année';
+
+  @override
+  String get spentInDay => 'Dépensé ce jour';
+
+  @override
+  String get spentInWeek => 'Dépensé sur la semaine';
+
+  @override
+  String get spentInYear => 'Dépensé sur l\'année';
+
+  @override
+  String get monthlyAverageTile => 'Moyenne par mois';
+
+  @override
+  String get periodUnitDay => 'Jour';
+
+  @override
+  String get periodUnitWeek => 'Semaine';
+
+  @override
+  String get periodUnitMonth => 'Mois';
+
+  @override
+  String get periodUnitYear => 'Année';
+
+  @override
+  String get periodBackToToday => 'Revenir à aujourd\'hui';
 }

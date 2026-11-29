@@ -10,6 +10,7 @@ import '../../shell.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/dark_card.dart';
 import '../../widgets/dashed_border_painter.dart';
+import '../../widgets/round_icon_button.dart';
 import '../add/add_screen.dart';
 import 'account_sheet.dart';
 import 'balance_forecast_card.dart';
@@ -17,7 +18,13 @@ import 'scheduled_section.dart';
 
 /// The Comptes tab: total, one card per account, add button.
 class AccountsScreen extends ConsumerWidget {
-  const AccountsScreen({super.key});
+  const AccountsScreen({super.key, this.onOpenScheduled, this.onOpenBudget});
+
+  /// Opens the scheduled payments list (navigation is the shell's job).
+  final VoidCallback? onOpenScheduled;
+
+  /// Opens the budget allocation screen (navigation is the shell's job).
+  final VoidCallback? onOpenBudget;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -38,9 +45,11 @@ class AccountsScreen extends ConsumerWidget {
           children: [
             Row(
               children: [
-                _RoundBack(
+                RoundIconButton(
+                  icon: Icons.arrow_back_rounded,
+                  color: p.card,
                   tooltip: l10n.backTooltip,
-                  onPressed: () =>
+                  onTap: () =>
                       ref.read(mainTabProvider.notifier).select(MainTab.home),
                 ),
                 const Spacer(),
@@ -66,40 +75,65 @@ class AccountsScreen extends ConsumerWidget {
             const SizedBox(height: 16),
             DarkCard(
               padding: const EdgeInsets.all(22),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Stack(
                 children: [
-                  Text(
-                    l10n.accountsTotal(accounts.length),
-                    style: const TextStyle(fontSize: 13),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    total?.format(locale) ?? '',
-                    style: const TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w700,
+                  Padding(
+                    padding: EdgeInsets.only(
+                      right: onOpenBudget == null ? 0 : 104,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.accountsTotal(accounts.length),
+                          style: const TextStyle(fontSize: 13),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          total?.format(locale) ?? '',
+                          style: const TextStyle(
+                            fontSize: 28,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: p.a2,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            l10n.syncOkPill,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: p.ink,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: p.a2,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      l10n.syncOkPill,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: p.ink,
+                  if (onOpenBudget != null)
+                    Positioned(
+                      top: 0,
+                      right: 0,
+                      child: TextButton.icon(
+                        key: const Key('accounts.budget'),
+                        onPressed: onOpenBudget,
+                        style: TextButton.styleFrom(
+                          foregroundColor: p.card,
+                          minimumSize: const Size(48, 48),
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                        ),
+                        icon: const Icon(Icons.pie_chart_rounded, size: 18),
+                        label: Text(l10n.accountsBudgetButton),
                       ),
                     ),
-                  ),
                 ],
               ),
             ),
@@ -117,38 +151,12 @@ class AccountsScreen extends ConsumerWidget {
               const SizedBox(height: 24),
               BalanceForecastCard(account: selectedAccount),
               const SizedBox(height: 24),
-              ScheduledSection(account: selectedAccount),
+              ScheduledSection(
+                account: selectedAccount,
+                onSeeAll: onOpenScheduled,
+              ),
             ],
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _RoundBack extends StatelessWidget {
-  const _RoundBack({required this.tooltip, required this.onPressed});
-
-  final String tooltip;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    return Tooltip(
-      message: tooltip,
-      child: Semantics(
-        button: true,
-        label: tooltip,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onPressed,
-          child: Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(color: p.card, shape: BoxShape.circle),
-            child: Icon(Icons.arrow_back_rounded, color: p.ink),
-          ),
         ),
       ),
     );

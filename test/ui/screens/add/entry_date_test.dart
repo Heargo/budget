@@ -131,18 +131,14 @@ void main() {
     expect(find.text(spentAll), findsOneWidget);
   });
 
-  testWidgets('a future day is not selectable', (tester) async {
+  testWidgets('a future day is selectable for a new entry: the pill says '
+      'Demain', (tester) async {
     await pumpApp(tester);
     await _openAdd(tester);
 
-    await tester.tap(_pill);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('28'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('OK'));
-    await tester.pumpAndSettle();
+    await _pickDay(tester, '28');
 
-    expect(_pillText("Aujourd'hui"), findsOneWidget);
+    expect(_pillText('Demain'), findsOneWidget);
   });
 
   testWidgets('a transfer is dated with the chosen day on both movements', (

@@ -1,7 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../domain/budget/budget_allocation.dart';
 import '../domain/forecast/account_filter.dart';
-import '../domain/model/category.dart';
+import '../domain/forecast/annual_habits.dart';
 import '../domain/model/transaction.dart';
 import '../domain/money.dart';
 import '../domain/stats/category_breakdown.dart';
@@ -21,6 +22,7 @@ class Evolution {
     required this.today,
     required this.spent,
     required this.forecast,
+    required this.budget,
     required this.series,
     required this.vsAverage,
     required this.vsLastYear,
@@ -30,6 +32,9 @@ class Evolution {
   final DateTime today;
   final Money spent;
   final Money forecast;
+
+  /// The budget shown for the filter (see `shownBudget`).
+  final Money budget;
   final CumulativeSeries series;
   final int? vsAverage;
   final int? vsLastYear;
@@ -43,12 +48,16 @@ final evolutionProvider = FutureProvider.family<Evolution, AccountFilter>((
   final now = ref.watch(clockProvider).now();
   final today = DateTime(now.year, now.month, now.day);
   final transactionsNow = ref.watch(transactionsProvider);
-  final (forecast, all) = await (
+  final categoriesNow = ref.watch(categoriesProvider);
+  final accountsNow = ref.watch(accountsProvider);
+  final (forecast, all, categories, accounts) = await (
     ref.watch(monthForecastProvider(filter).future),
     valueOrFirst(
       transactionsNow,
       ref.read(transactionRepositoryProvider).watchAll,
     ),
+    valueOrFirst(categoriesNow, ref.read(categoryRepositoryProvider).watchAll),
+    valueOrFirst(accountsNow, ref.read(accountRepositoryProvider).watchAll),
   ).wait;
   final transactions = <Transaction>[
     for (final t in all)
@@ -58,6 +67,7 @@ final evolutionProvider = FutureProvider.family<Evolution, AccountFilter>((
     today: today,
     spent: forecast.spent,
     forecast: forecast.total,
+    budget: shownBudget(filter, accounts, categories),
     series: cumulativeSeries(
       transactions,
       DateTime(today.year, today.month),
@@ -108,6 +118,7 @@ class Season {
     required this.currentMonth,
     required this.nextMonth,
     required this.habits,
+    required this.deletedHabits,
     required this.forecast,
   });
 
@@ -116,6 +127,9 @@ class Season {
   final int currentMonth;
   final int nextMonth;
   final List<AnnualHabitState> habits;
+
+  /// Habits the user deleted, offered for restoring.
+  final List<AnnualHabit> deletedHabits;
 
   /// Forecast of the current month.
   final Money forecast;
@@ -141,10 +155,13 @@ final seasonProvider = FutureProvider.family<Season, AccountFilter>((
 ) async {
   final today = ref.watch(clockProvider).now();
   // Rebuilds when a habit is switched.
-  ref.watch(disabledHabitsProvider);
-  final (forecast, habits, coefficients) = await (
+  ref
+    ..watch(disabledHabitsProvider)
+    ..watch(deletedHabitsProvider);
+  final (forecast, habits, deletedHabits, coefficients) = await (
     computeMonthForecast(ref, filter),
     computeAnnualHabits(ref),
+    computeDeletedHabits(ref),
     computeSeasonCoefficients(ref),
   ).wait;
   return Season(
@@ -155,6 +172,7 @@ final seasonProvider = FutureProvider.family<Season, AccountFilter>((
     habits: [
       ...habits,
     ]..sort((a, b) => b.habit.estimate.cents.compareTo(a.habit.estimate.cents)),
+    deletedHabits: deletedHabits,
     forecast: forecast.total,
   );
 });
@@ -165,7 +183,7 @@ class Trend {
 
   final List<MonthTrend> months;
 
-  /// Sum of the monthly budgets of the expense categories.
+  /// The budget shown for the filter (see `shownBudget`).
   final Money budget;
 }
 
@@ -177,13 +195,15 @@ final trendProvider = FutureProvider.family<Trend, AccountFilter>((
   final today = DateTime(now.year, now.month, now.day);
   final transactionsNow = ref.watch(transactionsProvider);
   final categoriesNow = ref.watch(categoriesProvider);
-  final (forecast, all, categories) = await (
+  final accountsNow = ref.watch(accountsProvider);
+  final (forecast, all, categories, accounts) = await (
     ref.watch(monthForecastProvider(filter).future),
     valueOrFirst(
       transactionsNow,
       ref.read(transactionRepositoryProvider).watchAll,
     ),
     valueOrFirst(categoriesNow, ref.read(categoryRepositoryProvider).watchAll),
+    valueOrFirst(accountsNow, ref.read(accountRepositoryProvider).watchAll),
   ).wait;
   return Trend(
     months: monthlyTrend(
@@ -194,10 +214,6 @@ final trendProvider = FutureProvider.family<Trend, AccountFilter>((
       today,
       forecast: forecast.total,
     ),
-    budget: Money(
-      categories
-          .where((c) => c.type == CategoryType.expense && !c.archived)
-          .fold(0, (sum, c) => sum + (c.monthlyBudget?.cents ?? 0)),
-    ),
+    budget: shownBudget(filter, accounts, categories),
   );
 });

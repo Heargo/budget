@@ -4,12 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../../application/dashboard/month_summary.dart';
 import '../../../domain/model/category.dart';
 import '../../../domain/model/transaction.dart';
-import '../../../domain/model/transaction_source.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/category_icons.dart';
 import '../../widgets/icon_circle.dart';
 import '../../widgets/pastel_card.dart';
+import '../../widgets/source_badge.dart';
 import '../add/add_screen.dart';
 
 /// Pastel cards, two per row, for the most spent categories.
@@ -189,7 +189,6 @@ class RecentOperations extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
     final dateFormat = DateFormat.MMMd(locale);
     final byId = {for (final c in categories) c.id: c};
@@ -202,15 +201,6 @@ class RecentOperations extends StatelessWidget {
               builder: (context) {
                 final t = items[i];
                 final category = byId[t.categoryId];
-                final (badge, badgeColor) = switch (t.source) {
-                  TransactionSource.manual => (
-                    l10n.sourceManual,
-                    const Color(0xFFEDEDF0),
-                  ),
-                  TransactionSource.bank => (l10n.sourceBank, p.a2),
-                  TransactionSource.matched => (l10n.sourceMatched, p.a1),
-                  TransactionSource.imported => (l10n.sourceImported, p.a3),
-                };
                 return GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => Navigator.of(context).push(
@@ -263,20 +253,7 @@ class RecentOperations extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 2),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: badgeColor,
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: Text(
-                              badge,
-                              style: TextStyle(fontSize: 11, color: p.ink),
-                            ),
-                          ),
+                          SourceBadge(source: t.source),
                         ],
                       ),
                     ],

@@ -140,6 +140,12 @@ abstract class AppLocalizations {
   /// **'Synchro'**
   String get navSync;
 
+  /// No description provided for @navTabSemantics.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name}, onglet'**
+  String navTabSemantics(String name);
+
   /// No description provided for @statsTitle.
   ///
   /// In fr, this message translates to:
@@ -1070,6 +1076,12 @@ abstract class AppLocalizations {
   /// **'Solde prévu · {account}'**
   String balanceTitle(String account);
 
+  /// No description provided for @balanceAxisToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'auj.'**
+  String get balanceAxisToday;
+
   /// No description provided for @balanceIn30.
   ///
   /// In fr, this message translates to:
@@ -1154,6 +1166,12 @@ abstract class AppLocalizations {
   /// **'Dépenses par catégorie'**
   String get statsCategoriesTitle;
 
+  /// No description provided for @statsCategoriesSpent.
+  ///
+  /// In fr, this message translates to:
+  /// **'dépensé'**
+  String get statsCategoriesSpent;
+
   /// No description provided for @statsNoBudget.
   ///
   /// In fr, this message translates to:
@@ -1231,6 +1249,48 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Budget'**
   String get statsTrendBudget;
+
+  /// No description provided for @statsEvolutionTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'{day} · {amount}'**
+  String statsEvolutionTooltip(String day, String amount);
+
+  /// No description provided for @statsEvolutionSpentLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépensé : {amount}'**
+  String statsEvolutionSpentLabel(String amount);
+
+  /// No description provided for @statsEvolutionForecastLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prévu : {amount}'**
+  String statsEvolutionForecastLabel(String amount);
+
+  /// No description provided for @statsEvolutionBudgetLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget : {amount}'**
+  String statsEvolutionBudgetLabel(String amount);
+
+  /// No description provided for @statsCategoriesTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'{category} · {amount} · {share} %'**
+  String statsCategoriesTooltip(String category, String amount, String share);
+
+  /// No description provided for @statsSeasonLegend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pointillés = {value}'**
+  String statsSeasonLegend(String value);
+
+  /// No description provided for @statsTrendProjected.
+  ///
+  /// In fr, this message translates to:
+  /// **'+{amount} prévu'**
+  String statsTrendProjected(String amount);
 
   /// No description provided for @statsTrendForecastTitle.
   ///
@@ -2161,6 +2221,384 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Autre'**
   String get categoryIcon_autre;
+
+  /// No description provided for @operationsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Opérations'**
+  String get operationsTitle;
+
+  /// No description provided for @operationsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune opération'**
+  String get operationsEmpty;
+
+  /// No description provided for @operationsSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une opération'**
+  String get operationsSearchHint;
+
+  /// No description provided for @operationsTypeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get operationsTypeAll;
+
+  /// No description provided for @operationsTypeExpenses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses'**
+  String get operationsTypeExpenses;
+
+  /// No description provided for @operationsTypeIncome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenus'**
+  String get operationsTypeIncome;
+
+  /// No description provided for @operationsTypeTransfers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Virements'**
+  String get operationsTypeTransfers;
+
+  /// No description provided for @operationsTotalLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses affichées'**
+  String get operationsTotalLabel;
+
+  /// No description provided for @deleteBankWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette opération figure sur votre relevé bancaire. Elle ne sera pas recréée par la synchro et le solde du compte sera décalé.'**
+  String get deleteBankWarning;
+
+  /// No description provided for @bankValidatedBanner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validée par la banque'**
+  String get bankValidatedBanner;
+
+  /// No description provided for @editAnywayButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier quand même'**
+  String get editAnywayButton;
+
+  /// No description provided for @editAnywayTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier une opération validée ?'**
+  String get editAnywayTitle;
+
+  /// No description provided for @editAnywayBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette opération figure sur votre relevé bancaire. Si vous changez le montant ou la date, le solde du compte sera décalé par rapport à la banque.'**
+  String get editAnywayBody;
+
+  /// No description provided for @operationsSeeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir tout'**
+  String get operationsSeeAll;
+
+  /// No description provided for @scheduledSeeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout voir'**
+  String get scheduledSeeAll;
+
+  /// No description provided for @scheduledGroupActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actifs'**
+  String get scheduledGroupActive;
+
+  /// No description provided for @scheduledGroupPaused.
+  ///
+  /// In fr, this message translates to:
+  /// **'En pause'**
+  String get scheduledGroupPaused;
+
+  /// No description provided for @scheduledGroupEnded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminés'**
+  String get scheduledGroupEnded;
+
+  /// No description provided for @scheduledAllAccounts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous'**
+  String get scheduledAllAccounts;
+
+  /// No description provided for @editScheduledTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le paiement programmé'**
+  String get editScheduledTitle;
+
+  /// No description provided for @scheduledSwitchTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre en pause'**
+  String get scheduledSwitchTooltip;
+
+  /// No description provided for @scheduledListTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiements programmés'**
+  String get scheduledListTitle;
+
+  /// No description provided for @scheduledFreqOnce.
+  ///
+  /// In fr, this message translates to:
+  /// **'une fois'**
+  String get scheduledFreqOnce;
+
+  /// No description provided for @scheduleButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programmer'**
+  String get scheduleButton;
+
+  /// No description provided for @dateTomorrow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demain'**
+  String get dateTomorrow;
+
+  /// No description provided for @scheduledSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programmé pour le {date}'**
+  String scheduledSaved(String date);
+
+  /// No description provided for @operationsUpcoming.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 opération à venir} other{{count} opérations à venir}}'**
+  String operationsUpcoming(int count);
+
+  /// No description provided for @habitDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer l\'habitude'**
+  String get habitDelete;
+
+  /// No description provided for @habitDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette habitude ?'**
+  String get habitDeleteTitle;
+
+  /// No description provided for @habitDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Habitude supprimée'**
+  String get habitDeleted;
+
+  /// No description provided for @habitDeletedCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} habitude supprimée} other{{count} habitudes supprimées}}'**
+  String habitDeletedCount(int count);
+
+  /// No description provided for @habitRestore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restaurer'**
+  String get habitRestore;
+
+  /// No description provided for @habitDeletedSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Habitudes supprimées'**
+  String get habitDeletedSheetTitle;
+
+  /// No description provided for @habitUndo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get habitUndo;
+
+  /// No description provided for @settingsAccountsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes et budget'**
+  String get settingsAccountsTitle;
+
+  /// No description provided for @settingsDefaultAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte par défaut'**
+  String get settingsDefaultAccount;
+
+  /// No description provided for @settingsHomeFilter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accueil ouvert sur'**
+  String get settingsHomeFilter;
+
+  /// No description provided for @settingsHomeFilterAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les comptes'**
+  String get settingsHomeFilterAll;
+
+  /// No description provided for @settingsHomeFilterDefault.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte par défaut'**
+  String get settingsHomeFilterDefault;
+
+  /// No description provided for @budgetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget'**
+  String get budgetTitle;
+
+  /// No description provided for @budgetOpenTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir la répartition du budget'**
+  String get budgetOpenTooltip;
+
+  /// No description provided for @settingsBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répartition du budget'**
+  String get settingsBudget;
+
+  /// No description provided for @accountsBudgetButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget'**
+  String get accountsBudgetButton;
+
+  /// No description provided for @budgetAccountsTotalLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budgets des comptes'**
+  String get budgetAccountsTotalLabel;
+
+  /// No description provided for @budgetCategoriesTotalLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budgets des catégories'**
+  String get budgetCategoriesTotalLabel;
+
+  /// No description provided for @budgetUnallocated.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} non répartis'**
+  String budgetUnallocated(String amount);
+
+  /// No description provided for @budgetBalanced.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réparti'**
+  String get budgetBalanced;
+
+  /// No description provided for @budgetOver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépassement de {amount}'**
+  String budgetOver(String amount);
+
+  /// No description provided for @budgetAccountsSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes'**
+  String get budgetAccountsSection;
+
+  /// No description provided for @budgetCategoriesSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégories de dépense'**
+  String get budgetCategoriesSection;
+
+  /// No description provided for @budgetWithoutBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} catégorie sans budget} other{{count} catégories sans budget}}'**
+  String budgetWithoutBudget(int count);
+
+  /// No description provided for @daySpendingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses du jour'**
+  String get daySpendingTitle;
+
+  /// No description provided for @weekSpendingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses de la semaine'**
+  String get weekSpendingTitle;
+
+  /// No description provided for @yearSpendingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses de l\'année'**
+  String get yearSpendingTitle;
+
+  /// No description provided for @spentInDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépensé ce jour'**
+  String get spentInDay;
+
+  /// No description provided for @spentInWeek.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépensé sur la semaine'**
+  String get spentInWeek;
+
+  /// No description provided for @spentInYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépensé sur l\'année'**
+  String get spentInYear;
+
+  /// No description provided for @monthlyAverageTile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyenne par mois'**
+  String get monthlyAverageTile;
+
+  /// No description provided for @periodUnitDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour'**
+  String get periodUnitDay;
+
+  /// No description provided for @periodUnitWeek.
+  ///
+  /// In fr, this message translates to:
+  /// **'Semaine'**
+  String get periodUnitWeek;
+
+  /// No description provided for @periodUnitMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois'**
+  String get periodUnitMonth;
+
+  /// No description provided for @periodUnitYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Année'**
+  String get periodUnitYear;
+
+  /// No description provided for @periodBackToToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenir à aujourd\'hui'**
+  String get periodBackToToday;
 }
 
 class _AppLocalizationsDelegate

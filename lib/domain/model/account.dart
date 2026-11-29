@@ -13,6 +13,7 @@ class Account {
     required this.colorRef,
     required this.openingBalance,
     this.bankAccountUid,
+    this.monthlyBudget,
   });
 
   final String id;
@@ -25,4 +26,7 @@ class Account {
   final ColorRef colorRef;
   final Money openingBalance;
   final String? bankAccountUid;
+
+  /// Monthly budget of the account; null when none is set.
+  final Money? monthlyBudget;
 }

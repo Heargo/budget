@@ -87,6 +87,7 @@ Future<BackupData> exportBackup(Ref ref) async {
         'color': _color(r.colorIndex, r.colorArgb),
         'openingBalanceCents': r.openingBalance,
         'bankAccountUid': r.bankAccountUid,
+        if (r.monthlyBudget != null) 'monthlyBudgetCents': r.monthlyBudget,
       },
     ),
     categories: sortedBy<CategoryRow, Map<String, Object?>>(
@@ -138,12 +139,13 @@ Future<BackupData> exportBackup(Ref ref) async {
         'materializedThrough': r.materializedThrough == null
             ? null
             : _day(r.materializedThrough!),
+        'active': r.active,
       },
     ),
     annualHabits: sortedBy<AnnualHabitRow, Map<String, Object?>>(
       habits,
       (r) => r.key,
-      (r) => {'key': r.key, 'enabled': r.enabled},
+      (r) => {'key': r.key, 'state': r.state},
     ),
     settings: _sorted({for (final r in settings) r.key: r.value}),
     learnedRules: sortedBy<LearnedRuleRow, Map<String, Object?>>(
@@ -285,6 +287,7 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
               colorArgb: _argb(a['color']),
               openingBalance: a['openingBalanceCents']! as int,
               bankAccountUid: Value(a['bankAccountUid'] as String?),
+              monthlyBudget: Value(a['monthlyBudgetCents'] as int?),
             ),
           );
     }
@@ -373,6 +376,7 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
               endUntil: Value(_optDay(end['date'])),
               endCount: Value(end['count'] as int?),
               toAccountId: Value(p['toAccountId'] as String?),
+              active: Value(p['active'] as bool? ?? true),
             ),
           );
     }
@@ -382,7 +386,7 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
           .insert(
             AnnualHabitsCompanion.insert(
               key: h['key']! as String,
-              enabled: h['enabled']! as bool,
+              state: _habitState(h),
             ),
           );
     }
@@ -461,3 +465,8 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
     ..invalidate(selectedAccountProvider)
     ..invalidate(accountFilterProvider);
 }
+
+/// State of a backed-up habit: `state`, or the boolean `enabled` of old files.
+String _habitState(Map<String, Object?> h) =>
+    (h['state'] as String?) ??
+    ((h['enabled']! as bool) ? 'enabled' : 'disabled');

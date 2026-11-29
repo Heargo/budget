@@ -87,3 +87,7 @@ List<int> _shares(List<int> amounts, int total) {
   }
   return shares;
 }
+
+/// Total spending of [items], the centre of the donut.
+Money categoriesTotal(List<CategorySpending> items) =>
+    Money(items.fold<int>(0, (sum, c) => sum + c.spent.cents));

@@ -104,13 +104,16 @@ Future<void> addTransfer({
 /// Replaces the transaction having [transaction]'s id. Amount and date of a
 /// `bank` or `matched` entry are fixed by the bank ([FixedByBank]). On a
 /// transfer, the other movement follows (opposite amount, same date, label).
+/// [overrideBank] lets the user change them anyway.
 Future<void> updateTransaction({
   required TransactionRepository repository,
   required Transaction transaction,
+  bool overrideBank = false,
 }) => repository.inTransaction(() async {
   final existing = await repository.getById(transaction.id);
   if (existing == null) throw TransactionNotFound(transaction.id);
-  if (existing.source != TransactionSource.manual &&
+  if (!overrideBank &&
+      existing.source != TransactionSource.manual &&
       existing.source != TransactionSource.imported &&
       (existing.amount != transaction.amount ||
           existing.date != transaction.date)) {
@@ -187,3 +190,38 @@ Future<void> scheduleRepeat({
     ),
   );
 }
+
+/// Programs an entry dated in the future as a scheduled payment: one
+/// occurrence on [date] without [recurrence], else the repetition, which
+/// starts at [date]. Nothing is materialized until the day comes.
+Future<void> scheduleEntry({
+  required ScheduledPaymentRepository repository,
+  required DateTime date,
+  Recurrence? recurrence,
+  required String accountId,
+  required Money amount,
+  required String label,
+  String? categoryId,
+  String? toAccountId,
+}) => repository.upsert(
+  ScheduledPayment(
+    id: _uuid.v4(),
+    accountId: accountId,
+    amount: amount,
+    categoryId: categoryId,
+    label: label,
+    kind: toAccountId != null
+        ? ScheduledPaymentKind.transfer
+        : amount.cents < 0
+        ? ScheduledPaymentKind.bill
+        : ScheduledPaymentKind.income,
+    recurrence:
+        recurrence ??
+        Recurrence(
+          start: date,
+          interval: const Interval(1, IntervalUnit.month),
+          end: const RecurrenceEnd.count(1),
+        ),
+    toAccountId: toAccountId,
+  ),
+);

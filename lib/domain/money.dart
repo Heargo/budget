@@ -35,6 +35,14 @@ class Money {
     return fr ? '$sign$number €' : '$sign€$number';
   }
 
+  /// Formats rounded to the euro, half up on the absolute value, no cents:
+  /// `1 240 €` / `€1,240`.
+  String formatRounded(String locale) {
+    final euros = (cents.abs() + 50) ~/ 100;
+    return Money(cents < 0 ? -euros * 100 : euros * 100)
+        .format(locale, dropZeroCents: true);
+  }
+
   @override
   bool operator ==(Object other) => other is Money && other.cents == cents;
 

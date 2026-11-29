@@ -199,6 +199,7 @@ List<AnnualHabitOccurrence> upcomingHabitOccurrences({
       AnnualHabitOccurrence(
         date: DateTime(today.year, w.month, day),
         amount: h.estimate,
+        label: h.label,
       ),
     );
   }

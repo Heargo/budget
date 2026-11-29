@@ -5,21 +5,25 @@ import 'package:material_ui/material_ui.dart' hide Interval;
 import '../../../application/entry.dart';
 import '../../../application/forecast.dart';
 import '../../../application/providers.dart';
-import '../../../domain/forecast/annual_habits.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/scheduled_payment.dart';
-import '../../../domain/recurrence/recurrence.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/dashed_border_painter.dart';
+import '../../widgets/habit_actions.dart';
+import '../../widgets/operation_dialogs.dart';
+import '../../widgets/scheduled_labels.dart';
 import '../add/add_screen.dart';
 
 /// "Programmés · account": the selected account's scheduled payments, by
 /// next due date, and the button that adds one.
 class ScheduledSection extends ConsumerWidget {
-  const ScheduledSection({super.key, required this.account});
+  const ScheduledSection({super.key, required this.account, this.onSeeAll});
 
   final Account account;
+
+  /// Opens the full list (navigation is the shell's job).
+  final VoidCallback? onSeeAll;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -30,24 +34,38 @@ class ScheduledSection extends ConsumerWidget {
         const <ScheduledPayment>[];
     final entries = [
       for (final (i, s) in all.indexed)
-        if (s.accountId == account.id) (i, s),
+        if (s.accountId == account.id && s.active) (i, s),
     ]..sort((a, b) => _compare(a, b));
     final habits = [
       for (final h
           in ref.watch(annualHabitsProvider).value ??
               const <AnnualHabitState>[])
-        if (h.habit.accountId == account.id) h.habit,
+        if (h.habit.accountId == account.id) h,
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.scheduledTitle(account.name),
-          style: TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w700,
-            color: p.ink,
-          ),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.scheduledTitle(account.name),
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                  color: p.ink,
+                ),
+              ),
+            ),
+            TextButton(
+              key: const Key('scheduled.all'),
+              onPressed: onSeeAll,
+              child: Text(
+                l10n.scheduledSeeAll,
+                style: TextStyle(fontSize: 13, color: p.textSecondary),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 12),
         if (entries.isNotEmpty || habits.isNotEmpty)
@@ -79,7 +97,7 @@ class ScheduledSection extends ConsumerWidget {
                       endIndent: 16,
                       color: p.bg,
                     ),
-                  _HabitRow(habit: h),
+                  _HabitRow(state: h),
                 ],
               ],
             ),
@@ -111,13 +129,14 @@ class ScheduledSection extends ConsumerWidget {
 }
 
 /// An annual habit in the scheduled list, keyed `habit.<AnnualHabit.key>`.
-class _HabitRow extends StatelessWidget {
-  const _HabitRow({required this.habit});
+class _HabitRow extends ConsumerWidget {
+  const _HabitRow({required this.state});
 
-  final AnnualHabit habit;
+  final AnnualHabitState state;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final habit = state.habit;
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
@@ -131,57 +150,75 @@ class _HabitRow extends StatelessWidget {
             years.last,
           );
     final start = DateTime(2001, habit.window.month, habit.window.startDay);
-    return Container(
+    return Dismissible(
       key: Key('habit.${habit.key}'),
-      color: p.card,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: Row(
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(color: p.a3, shape: BoxShape.circle),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  '${start.day}',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    height: 1,
-                    color: p.ink,
+      direction: DismissDirection.endToStart,
+      confirmDismiss: (_) => deleteHabitWithUndo(
+        context,
+        ref,
+        habitKey: habit.key,
+        wasEnabled: state.enabled,
+      ),
+      background: Container(
+        color: p.negative,
+        alignment: Alignment.centerRight,
+        padding: const EdgeInsets.only(right: 20),
+        child: Icon(Icons.delete_outline_rounded, color: p.card),
+      ),
+      child: Container(
+        color: p.card,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(color: p.a3, shape: BoxShape.circle),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    '${start.day}',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      height: 1,
+                      color: p.ink,
+                    ),
                   ),
-                ),
-                Text(
-                  DateFormat.MMM(locale).format(start),
-                  style: TextStyle(fontSize: 9, height: 1.1, color: p.ink),
-                ),
-              ],
+                  Text(
+                    DateFormat.MMM(locale).format(start),
+                    style: TextStyle(fontSize: 9, height: 1.1, color: p.ink),
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(habit.label, style: TextStyle(fontSize: 14, color: p.ink)),
-                Text(
-                  l10n.habitSeen(seen),
-                  style: TextStyle(fontSize: 11, color: p.textSecondary),
-                ),
-              ],
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    habit.label,
+                    style: TextStyle(fontSize: 14, color: p.ink),
+                  ),
+                  Text(
+                    l10n.habitSeen(seen),
+                    style: TextStyle(fontSize: 11, color: p.textSecondary),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Text(
-            (-habit.estimate).format(locale, signed: true),
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: p.ink,
+            Text(
+              (-habit.estimate).format(locale, signed: true),
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: p.ink,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -192,34 +229,7 @@ class _ScheduledRow extends ConsumerWidget {
 
   final ScheduledPayment payment;
 
-  String _kind(AppLocalizations l10n) => switch (payment.kind) {
-    ScheduledPaymentKind.bill => l10n.scheduledKindBill,
-    ScheduledPaymentKind.income => l10n.scheduledKindIncome,
-    ScheduledPaymentKind.transfer => l10n.scheduledKindTransfer,
-    ScheduledPaymentKind.subscription => l10n.scheduledKindSubscription,
-  };
-
-  Future<bool> _confirm(BuildContext context) async {
-    final l10n = AppLocalizations.of(context);
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.scheduledDeleteTitle),
-        content: Text(l10n.scheduledDeleteMessage),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.cancelButton),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l10n.deleteButton),
-          ),
-        ],
-      ),
-    );
-    return ok ?? false;
-  }
+  String _kind(AppLocalizations l10n) => scheduledKindLabel(l10n, payment.kind);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -232,12 +242,12 @@ class _ScheduledRow extends ConsumerWidget {
       ScheduledPaymentKind.subscription => p.a3,
       ScheduledPaymentKind.bill => p.a1,
     };
-    final frequency = _frequency(l10n, payment.recurrence.interval);
+    final frequency = scheduledFrequencyLabel(l10n, payment.recurrence);
     final income = payment.amount.cents > 0;
     return Dismissible(
       key: Key('scheduled.${payment.id}'),
       direction: DismissDirection.endToStart,
-      confirmDismiss: (_) => _confirm(context),
+      confirmDismiss: (_) => confirmDeleteScheduled(context),
       onDismissed: (_) =>
           ref.read(scheduledPaymentRepositoryProvider).delete(payment.id),
       background: Container(
@@ -303,31 +313,6 @@ class _ScheduledRow extends ConsumerWidget {
       ),
     );
   }
-}
-
-String _frequency(AppLocalizations l10n, Interval i) {
-  switch ((i.unit, i.n)) {
-    case (IntervalUnit.day, 1):
-      return l10n.scheduledFreqDaily;
-    case (IntervalUnit.week, 1):
-      return l10n.scheduledFreqWeekly;
-    case (IntervalUnit.week, 2):
-      return l10n.scheduledFreqBiweekly;
-    case (IntervalUnit.month, 1):
-      return l10n.scheduledFreqMonthly;
-    case (IntervalUnit.month, 3):
-      return l10n.scheduledFreqQuarterly;
-    case (IntervalUnit.month, 6):
-      return l10n.scheduledFreqSemiannual;
-    case (IntervalUnit.month, 12):
-      return l10n.scheduledFreqYearly;
-  }
-  final unit = switch (i.unit) {
-    IntervalUnit.day => l10n.unitDays,
-    IntervalUnit.week => l10n.unitWeeks,
-    IntervalUnit.month => l10n.unitMonths,
-  };
-  return l10n.scheduledFreqEveryN(i.n, unit);
 }
 
 class _AddScheduledButton extends StatelessWidget {
