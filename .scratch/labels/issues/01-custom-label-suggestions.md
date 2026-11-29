@@ -1,6 +1,6 @@
 # Libellé personnalisé et suggestions de libellés
 
-Status: ready-for-agent
+Status: claimed
 Type: task
 Blocked by: aucun
 UI: oui
