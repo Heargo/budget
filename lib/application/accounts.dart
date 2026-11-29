@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../data/repositories/drift_settings_repository.dart'
+    show defaultAccountIdKey;
 import '../domain/budget_error.dart';
 import '../domain/model/account.dart';
 import '../domain/model/color_ref.dart';
@@ -141,4 +143,18 @@ class SelectedAccountNotifier extends Notifier<String?> {
     _chosen = id;
     state = id;
   }
+}
+
+/// Stores [ids] as the display order of the accounts. With no default
+/// account chosen, the one used so far (the first) is kept as default so that
+/// moving accounts around does not change what the entry screen opens on.
+Future<void> reorderAccounts(Ref ref, List<String> ids) async {
+  final repository = ref.read(accountRepositoryProvider);
+  final settings = ref.read(settingsRepositoryProvider);
+  final accounts = ref.read(accountsProvider).value ?? const <Account>[];
+  final stored = await settings.get(defaultAccountIdKey);
+  if (accounts.isNotEmpty && !accounts.any((a) => a.id == stored)) {
+    await settings.setDefaultAccountId(accounts.first.id);
+  }
+  await repository.reorder(ids);
 }

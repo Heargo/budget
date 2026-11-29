@@ -824,5 +824,8 @@
   "bankNewAccountName": "Account name",
   "bankNewAccountSave": "Create account",
   "homeBankExpiry": "Bank access: renew it before {date}",
-  "@homeBankExpiry": {"placeholders": {"date": {"type": "String"}}}
+  "@homeBankExpiry": {"placeholders": {"date": {"type": "String"}}},
+  "reorderButton": "Reorder",
+  "reorderDone": "Done",
+  "reorderHandleTooltip": "Move"
 }

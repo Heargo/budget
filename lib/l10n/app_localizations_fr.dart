@@ -1654,4 +1654,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String homeBankExpiry(String date) {
     return 'Accès bancaire : renouvelez-le avant le $date';
   }
+
+  @override
+  String get reorderButton => 'Réorganiser';
+
+  @override
+  String get reorderDone => 'Terminé';
+
+  @override
+  String get reorderHandleTooltip => 'Déplacer';
 }

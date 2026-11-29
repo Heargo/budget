@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../application/accounts.dart';
+import '../../../application/categories.dart' show useCaseRefProvider;
 import '../../../application/entry.dart';
 import '../../../application/navigation.dart';
 import '../../../domain/model/account.dart';
@@ -9,6 +10,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../shell.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/dashed_border_painter.dart';
+import '../../widgets/reorder_rows.dart';
 import '../../widgets/round_icon_button.dart';
 import '../add/add_screen.dart';
 import 'account_sheet.dart';
@@ -16,7 +18,7 @@ import 'balance_forecast_card.dart';
 import 'scheduled_section.dart';
 
 /// The Comptes tab: total, one card per account, add button.
-class AccountsScreen extends ConsumerWidget {
+class AccountsScreen extends ConsumerStatefulWidget {
   const AccountsScreen({super.key, this.onOpenScheduled, this.onOpenBudget});
 
   /// Opens the scheduled payments list (navigation is the shell's job).
@@ -26,13 +28,23 @@ class AccountsScreen extends ConsumerWidget {
   final VoidCallback? onOpenBudget;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AccountsScreen> createState() => _AccountsScreenState();
+}
+
+class _AccountsScreenState extends ConsumerState<AccountsScreen> {
+  /// The order being edited; null outside the reorder mode.
+  List<Account>? _draft;
+
+  @override
+  Widget build(BuildContext context) {
+    final onOpenBudget = widget.onOpenBudget;
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
     final accounts = ref.watch(accountsProvider).value ?? const <Account>[];
     final total = ref.watch(accountsTotalProvider);
     final selected = ref.watch(selectedAccountProvider);
+    final draft = _draft;
     final selectedAccount = accounts.where((a) => a.id == selected).firstOrNull;
     return SafeArea(
       bottom: false,
@@ -63,13 +75,27 @@ class AccountsScreen extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 18),
-            Text(
-              l10n.accountsTitle,
-              style: TextStyle(
-                fontSize: 31,
-                fontWeight: FontWeight.w700,
-                color: p.ink,
-              ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.accountsTitle,
+                    style: TextStyle(
+                      fontSize: 31,
+                      fontWeight: FontWeight.w700,
+                      color: p.ink,
+                    ),
+                  ),
+                ),
+                TextButton(
+                  key: const Key('accounts.reorder'),
+                  onPressed: () => _toggleReorder(accounts),
+                  child: Text(
+                    draft == null ? l10n.reorderButton : l10n.reorderDone,
+                    style: TextStyle(color: p.ink),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 16),
             Container(
@@ -148,10 +174,25 @@ class AccountsScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 14),
-            for (final account in accounts) ...[
-              _AccountCard(account: account, selected: account.id == selected),
-              const SizedBox(height: 10),
-            ],
+            if (draft != null)
+              ReorderRows<Account>(
+                items: draft,
+                idOf: (a) => a.id,
+                rowBuilder: (context, a) => _AccountCard(
+                  account: a,
+                  selected: a.id == selected,
+                  editable: false,
+                ),
+                onReorder: (next) => setState(() => _draft = next),
+              )
+            else
+              for (final account in accounts) ...[
+                _AccountCard(
+                  account: account,
+                  selected: account.id == selected,
+                ),
+                const SizedBox(height: 10),
+              ],
             const SizedBox(height: 4),
             _AddAccountButton(
               label: l10n.addAccountButton,
@@ -163,13 +204,26 @@ class AccountsScreen extends ConsumerWidget {
               const SizedBox(height: 24),
               ScheduledSection(
                 account: selectedAccount,
-                onSeeAll: onOpenScheduled,
+                onSeeAll: widget.onOpenScheduled,
               ),
             ],
           ],
         ),
       ),
     );
+  }
+
+  /// Enters the reorder mode, or saves the draft and leaves it.
+  Future<void> _toggleReorder(List<Account> accounts) async {
+    final draft = _draft;
+    if (draft == null) {
+      setState(() => _draft = accounts);
+      return;
+    }
+    await reorderAccounts(ref.read(useCaseRefProvider), [
+      for (final a in draft) a.id,
+    ]);
+    if (mounted) setState(() => _draft = null);
   }
 }
 
@@ -215,10 +269,17 @@ class _TransferPill extends StatelessWidget {
 }
 
 class _AccountCard extends ConsumerWidget {
-  const _AccountCard({required this.account, required this.selected});
+  const _AccountCard({
+    required this.account,
+    required this.selected,
+    this.editable = true,
+  });
 
   final Account account;
   final bool selected;
+
+  /// False while reordering: no tap, long press or edit button.
+  final bool editable;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -227,10 +288,12 @@ class _AccountCard extends ConsumerWidget {
     final balance = ref.watch(accountBalanceProvider(account.id)).value;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () =>
-          ref.read(selectedAccountProvider.notifier).select(account.id),
-      onLongPress: () =>
-          showAccountSheet(context, account: account, balance: balance),
+      onTap: editable
+          ? () => ref.read(selectedAccountProvider.notifier).select(account.id)
+          : null,
+      onLongPress: editable
+          ? () => showAccountSheet(context, account: account, balance: balance)
+          : null,
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 13, 8, 13),
         decoration: BoxDecoration(
@@ -281,27 +344,28 @@ class _AccountCard extends ConsumerWidget {
                 color: p.ink,
               ),
             ),
-            Tooltip(
-              message: AppLocalizations.of(context).editAccountTooltip,
-              child: Semantics(
-                button: true,
-                label: AppLocalizations.of(context).editAccountTooltip,
-                child: GestureDetector(
-                  key: Key('account.edit.${account.id}'),
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => showAccountSheet(
-                    context,
-                    account: account,
-                    balance: balance,
-                  ),
-                  child: SizedBox(
-                    width: 48,
-                    height: 48,
-                    child: Icon(Icons.edit_rounded, size: 18, color: p.ink),
+            if (editable)
+              Tooltip(
+                message: AppLocalizations.of(context).editAccountTooltip,
+                child: Semantics(
+                  button: true,
+                  label: AppLocalizations.of(context).editAccountTooltip,
+                  child: GestureDetector(
+                    key: Key('account.edit.${account.id}'),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => showAccountSheet(
+                      context,
+                      account: account,
+                      balance: balance,
+                    ),
+                    child: SizedBox(
+                      width: 48,
+                      height: 48,
+                      child: Icon(Icons.edit_rounded, size: 18, color: p.ink),
+                    ),
                   ),
                 ),
               ),
-            ),
           ],
         ),
       ),

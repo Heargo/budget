@@ -111,6 +111,18 @@ class $AccountsTable extends Accounts
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -123,6 +135,7 @@ class $AccountsTable extends Accounts
     openingBalance,
     bankAccountUid,
     monthlyBudget,
+    sortOrder,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -214,6 +227,12 @@ class $AccountsTable extends Accounts
         ),
       );
     }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    }
     return context;
   }
 
@@ -263,6 +282,10 @@ class $AccountsTable extends Accounts
         DriftSqlType.int,
         data['${effectivePrefix}monthly_budget'],
       ),
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
     );
   }
 
@@ -283,6 +306,9 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
   final int openingBalance;
   final String? bankAccountUid;
   final int? monthlyBudget;
+
+  /// Position chosen by the user (ascending).
+  final int sortOrder;
   const AccountRow({
     required this.id,
     required this.name,
@@ -294,6 +320,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     required this.openingBalance,
     this.bankAccountUid,
     this.monthlyBudget,
+    required this.sortOrder,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -316,6 +343,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     if (!nullToAbsent || monthlyBudget != null) {
       map['monthly_budget'] = Variable<int>(monthlyBudget);
     }
+    map['sort_order'] = Variable<int>(sortOrder);
     return map;
   }
 
@@ -339,6 +367,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
       monthlyBudget: monthlyBudget == null && nullToAbsent
           ? const Value.absent()
           : Value(monthlyBudget),
+      sortOrder: Value(sortOrder),
     );
   }
 
@@ -358,6 +387,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
       openingBalance: serializer.fromJson<int>(json['openingBalance']),
       bankAccountUid: serializer.fromJson<String?>(json['bankAccountUid']),
       monthlyBudget: serializer.fromJson<int?>(json['monthlyBudget']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
     );
   }
   @override
@@ -374,6 +404,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
       'openingBalance': serializer.toJson<int>(openingBalance),
       'bankAccountUid': serializer.toJson<String?>(bankAccountUid),
       'monthlyBudget': serializer.toJson<int?>(monthlyBudget),
+      'sortOrder': serializer.toJson<int>(sortOrder),
     };
   }
 
@@ -388,6 +419,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     int? openingBalance,
     Value<String?> bankAccountUid = const Value.absent(),
     Value<int?> monthlyBudget = const Value.absent(),
+    int? sortOrder,
   }) => AccountRow(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -403,6 +435,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     monthlyBudget: monthlyBudget.present
         ? monthlyBudget.value
         : this.monthlyBudget,
+    sortOrder: sortOrder ?? this.sortOrder,
   );
   AccountRow copyWithCompanion(AccountsCompanion data) {
     return AccountRow(
@@ -424,6 +457,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
       monthlyBudget: data.monthlyBudget.present
           ? data.monthlyBudget.value
           : this.monthlyBudget,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
     );
   }
 
@@ -439,7 +473,8 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
           ..write('colorArgb: $colorArgb, ')
           ..write('openingBalance: $openingBalance, ')
           ..write('bankAccountUid: $bankAccountUid, ')
-          ..write('monthlyBudget: $monthlyBudget')
+          ..write('monthlyBudget: $monthlyBudget, ')
+          ..write('sortOrder: $sortOrder')
           ..write(')'))
         .toString();
   }
@@ -456,6 +491,7 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
     openingBalance,
     bankAccountUid,
     monthlyBudget,
+    sortOrder,
   );
   @override
   bool operator ==(Object other) =>
@@ -470,7 +506,8 @@ class AccountRow extends DataClass implements Insertable<AccountRow> {
           other.colorArgb == this.colorArgb &&
           other.openingBalance == this.openingBalance &&
           other.bankAccountUid == this.bankAccountUid &&
-          other.monthlyBudget == this.monthlyBudget);
+          other.monthlyBudget == this.monthlyBudget &&
+          other.sortOrder == this.sortOrder);
 }
 
 class AccountsCompanion extends UpdateCompanion<AccountRow> {
@@ -484,6 +521,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
   final Value<int> openingBalance;
   final Value<String?> bankAccountUid;
   final Value<int?> monthlyBudget;
+  final Value<int> sortOrder;
   final Value<int> rowid;
   const AccountsCompanion({
     this.id = const Value.absent(),
@@ -496,6 +534,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     this.openingBalance = const Value.absent(),
     this.bankAccountUid = const Value.absent(),
     this.monthlyBudget = const Value.absent(),
+    this.sortOrder = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   AccountsCompanion.insert({
@@ -509,6 +548,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     required int openingBalance,
     this.bankAccountUid = const Value.absent(),
     this.monthlyBudget = const Value.absent(),
+    this.sortOrder = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name),
@@ -527,6 +567,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     Expression<int>? openingBalance,
     Expression<String>? bankAccountUid,
     Expression<int>? monthlyBudget,
+    Expression<int>? sortOrder,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -540,6 +581,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
       if (openingBalance != null) 'opening_balance': openingBalance,
       if (bankAccountUid != null) 'bank_account_uid': bankAccountUid,
       if (monthlyBudget != null) 'monthly_budget': monthlyBudget,
+      if (sortOrder != null) 'sort_order': sortOrder,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -555,6 +597,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     Value<int>? openingBalance,
     Value<String?>? bankAccountUid,
     Value<int?>? monthlyBudget,
+    Value<int>? sortOrder,
     Value<int>? rowid,
   }) {
     return AccountsCompanion(
@@ -568,6 +611,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
       openingBalance: openingBalance ?? this.openingBalance,
       bankAccountUid: bankAccountUid ?? this.bankAccountUid,
       monthlyBudget: monthlyBudget ?? this.monthlyBudget,
+      sortOrder: sortOrder ?? this.sortOrder,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -605,6 +649,9 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
     if (monthlyBudget.present) {
       map['monthly_budget'] = Variable<int>(monthlyBudget.value);
     }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -624,6 +671,7 @@ class AccountsCompanion extends UpdateCompanion<AccountRow> {
           ..write('openingBalance: $openingBalance, ')
           ..write('bankAccountUid: $bankAccountUid, ')
           ..write('monthlyBudget: $monthlyBudget, ')
+          ..write('sortOrder: $sortOrder, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2203,6 +2251,18 @@ class $CategoriesTable extends Categories
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2213,6 +2273,7 @@ class $CategoriesTable extends Categories
     colorArgb,
     monthlyBudget,
     archived,
+    sortOrder,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2282,6 +2343,12 @@ class $CategoriesTable extends Categories
         archived.isAcceptableOrUnknown(data['archived']!, _archivedMeta),
       );
     }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    }
     return context;
   }
 
@@ -2323,6 +2390,10 @@ class $CategoriesTable extends Categories
         DriftSqlType.bool,
         data['${effectivePrefix}archived'],
       )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
     );
   }
 
@@ -2341,6 +2412,9 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
   final int? colorArgb;
   final int? monthlyBudget;
   final bool archived;
+
+  /// Position chosen by the user within its type (ascending).
+  final int sortOrder;
   const CategoryRow({
     required this.id,
     required this.type,
@@ -2350,6 +2424,7 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
     this.colorArgb,
     this.monthlyBudget,
     required this.archived,
+    required this.sortOrder,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2368,6 +2443,7 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
       map['monthly_budget'] = Variable<int>(monthlyBudget);
     }
     map['archived'] = Variable<bool>(archived);
+    map['sort_order'] = Variable<int>(sortOrder);
     return map;
   }
 
@@ -2387,6 +2463,7 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
           ? const Value.absent()
           : Value(monthlyBudget),
       archived: Value(archived),
+      sortOrder: Value(sortOrder),
     );
   }
 
@@ -2404,6 +2481,7 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
       colorArgb: serializer.fromJson<int?>(json['colorArgb']),
       monthlyBudget: serializer.fromJson<int?>(json['monthlyBudget']),
       archived: serializer.fromJson<bool>(json['archived']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
     );
   }
   @override
@@ -2418,6 +2496,7 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
       'colorArgb': serializer.toJson<int?>(colorArgb),
       'monthlyBudget': serializer.toJson<int?>(monthlyBudget),
       'archived': serializer.toJson<bool>(archived),
+      'sortOrder': serializer.toJson<int>(sortOrder),
     };
   }
 
@@ -2430,6 +2509,7 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
     Value<int?> colorArgb = const Value.absent(),
     Value<int?> monthlyBudget = const Value.absent(),
     bool? archived,
+    int? sortOrder,
   }) => CategoryRow(
     id: id ?? this.id,
     type: type ?? this.type,
@@ -2441,6 +2521,7 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
         ? monthlyBudget.value
         : this.monthlyBudget,
     archived: archived ?? this.archived,
+    sortOrder: sortOrder ?? this.sortOrder,
   );
   CategoryRow copyWithCompanion(CategoriesCompanion data) {
     return CategoryRow(
@@ -2456,6 +2537,7 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
           ? data.monthlyBudget.value
           : this.monthlyBudget,
       archived: data.archived.present ? data.archived.value : this.archived,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
     );
   }
 
@@ -2469,7 +2551,8 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
           ..write('colorIndex: $colorIndex, ')
           ..write('colorArgb: $colorArgb, ')
           ..write('monthlyBudget: $monthlyBudget, ')
-          ..write('archived: $archived')
+          ..write('archived: $archived, ')
+          ..write('sortOrder: $sortOrder')
           ..write(')'))
         .toString();
   }
@@ -2484,6 +2567,7 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
     colorArgb,
     monthlyBudget,
     archived,
+    sortOrder,
   );
   @override
   bool operator ==(Object other) =>
@@ -2496,7 +2580,8 @@ class CategoryRow extends DataClass implements Insertable<CategoryRow> {
           other.colorIndex == this.colorIndex &&
           other.colorArgb == this.colorArgb &&
           other.monthlyBudget == this.monthlyBudget &&
-          other.archived == this.archived);
+          other.archived == this.archived &&
+          other.sortOrder == this.sortOrder);
 }
 
 class CategoriesCompanion extends UpdateCompanion<CategoryRow> {
@@ -2508,6 +2593,7 @@ class CategoriesCompanion extends UpdateCompanion<CategoryRow> {
   final Value<int?> colorArgb;
   final Value<int?> monthlyBudget;
   final Value<bool> archived;
+  final Value<int> sortOrder;
   final Value<int> rowid;
   const CategoriesCompanion({
     this.id = const Value.absent(),
@@ -2518,6 +2604,7 @@ class CategoriesCompanion extends UpdateCompanion<CategoryRow> {
     this.colorArgb = const Value.absent(),
     this.monthlyBudget = const Value.absent(),
     this.archived = const Value.absent(),
+    this.sortOrder = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   CategoriesCompanion.insert({
@@ -2529,6 +2616,7 @@ class CategoriesCompanion extends UpdateCompanion<CategoryRow> {
     this.colorArgb = const Value.absent(),
     this.monthlyBudget = const Value.absent(),
     this.archived = const Value.absent(),
+    this.sortOrder = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        type = Value(type),
@@ -2543,6 +2631,7 @@ class CategoriesCompanion extends UpdateCompanion<CategoryRow> {
     Expression<int>? colorArgb,
     Expression<int>? monthlyBudget,
     Expression<bool>? archived,
+    Expression<int>? sortOrder,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2554,6 +2643,7 @@ class CategoriesCompanion extends UpdateCompanion<CategoryRow> {
       if (colorArgb != null) 'color_argb': colorArgb,
       if (monthlyBudget != null) 'monthly_budget': monthlyBudget,
       if (archived != null) 'archived': archived,
+      if (sortOrder != null) 'sort_order': sortOrder,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2567,6 +2657,7 @@ class CategoriesCompanion extends UpdateCompanion<CategoryRow> {
     Value<int?>? colorArgb,
     Value<int?>? monthlyBudget,
     Value<bool>? archived,
+    Value<int>? sortOrder,
     Value<int>? rowid,
   }) {
     return CategoriesCompanion(
@@ -2578,6 +2669,7 @@ class CategoriesCompanion extends UpdateCompanion<CategoryRow> {
       colorArgb: colorArgb ?? this.colorArgb,
       monthlyBudget: monthlyBudget ?? this.monthlyBudget,
       archived: archived ?? this.archived,
+      sortOrder: sortOrder ?? this.sortOrder,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2609,6 +2701,9 @@ class CategoriesCompanion extends UpdateCompanion<CategoryRow> {
     if (archived.present) {
       map['archived'] = Variable<bool>(archived.value);
     }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2626,6 +2721,7 @@ class CategoriesCompanion extends UpdateCompanion<CategoryRow> {
           ..write('colorArgb: $colorArgb, ')
           ..write('monthlyBudget: $monthlyBudget, ')
           ..write('archived: $archived, ')
+          ..write('sortOrder: $sortOrder, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -4655,6 +4751,7 @@ typedef $$AccountsTableCreateCompanionBuilder = AccountsCompanion Function({
   required int openingBalance,
   Value<String?> bankAccountUid,
   Value<int?> monthlyBudget,
+  Value<int> sortOrder,
   Value<int> rowid,
 });
 typedef $$AccountsTableUpdateCompanionBuilder = AccountsCompanion Function({
@@ -4668,6 +4765,7 @@ typedef $$AccountsTableUpdateCompanionBuilder = AccountsCompanion Function({
   Value<int> openingBalance,
   Value<String?> bankAccountUid,
   Value<int?> monthlyBudget,
+  Value<int> sortOrder,
   Value<int> rowid,
 });
 
@@ -4791,6 +4889,11 @@ class $$AccountsTableFilterComposer
 
   ColumnFilters<int> get monthlyBudget => $composableBuilder(
     column: $table.monthlyBudget,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4928,6 +5031,11 @@ class $$AccountsTableOrderingComposer
     column: $table.monthlyBudget,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$AccountsTableAnnotationComposer
@@ -4976,6 +5084,9 @@ class $$AccountsTableAnnotationComposer
     column: $table.monthlyBudget,
     builder: (column) => column,
   );
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
 
   Expression<T> bankTransactionsRefs<T extends Object>(
     Expression<T> Function($$BankTransactionsTableAnnotationComposer a) f,
@@ -5096,6 +5207,7 @@ class $$AccountsTableTableManager
                 Value<int> openingBalance = const Value.absent(),
                 Value<String?> bankAccountUid = const Value.absent(),
                 Value<int?> monthlyBudget = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AccountsCompanion(
                 id: id,
@@ -5108,6 +5220,7 @@ class $$AccountsTableTableManager
                 openingBalance: openingBalance,
                 bankAccountUid: bankAccountUid,
                 monthlyBudget: monthlyBudget,
+                sortOrder: sortOrder,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -5122,6 +5235,7 @@ class $$AccountsTableTableManager
                 required int openingBalance,
                 Value<String?> bankAccountUid = const Value.absent(),
                 Value<int?> monthlyBudget = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AccountsCompanion.insert(
                 id: id,
@@ -5134,6 +5248,7 @@ class $$AccountsTableTableManager
                 openingBalance: openingBalance,
                 bankAccountUid: bankAccountUid,
                 monthlyBudget: monthlyBudget,
+                sortOrder: sortOrder,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -6224,6 +6339,7 @@ typedef $$CategoriesTableCreateCompanionBuilder = CategoriesCompanion Function({
   Value<int?> colorArgb,
   Value<int?> monthlyBudget,
   Value<bool> archived,
+  Value<int> sortOrder,
   Value<int> rowid,
 });
 typedef $$CategoriesTableUpdateCompanionBuilder = CategoriesCompanion Function({
@@ -6235,6 +6351,7 @@ typedef $$CategoriesTableUpdateCompanionBuilder = CategoriesCompanion Function({
   Value<int?> colorArgb,
   Value<int?> monthlyBudget,
   Value<bool> archived,
+  Value<int> sortOrder,
   Value<int> rowid,
 });
 
@@ -6284,6 +6401,11 @@ class $$CategoriesTableFilterComposer
 
   ColumnFilters<bool> get archived => $composableBuilder(
     column: $table.archived,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -6336,6 +6458,11 @@ class $$CategoriesTableOrderingComposer
     column: $table.archived,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$CategoriesTableAnnotationComposer
@@ -6374,6 +6501,9 @@ class $$CategoriesTableAnnotationComposer
 
   GeneratedColumn<bool> get archived =>
       $composableBuilder(column: $table.archived, builder: (column) => column);
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
 }
 
 class $$CategoriesTableTableManager
@@ -6415,6 +6545,7 @@ class $$CategoriesTableTableManager
                 Value<int?> colorArgb = const Value.absent(),
                 Value<int?> monthlyBudget = const Value.absent(),
                 Value<bool> archived = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CategoriesCompanion(
                 id: id,
@@ -6425,6 +6556,7 @@ class $$CategoriesTableTableManager
                 colorArgb: colorArgb,
                 monthlyBudget: monthlyBudget,
                 archived: archived,
+                sortOrder: sortOrder,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -6437,6 +6569,7 @@ class $$CategoriesTableTableManager
                 Value<int?> colorArgb = const Value.absent(),
                 Value<int?> monthlyBudget = const Value.absent(),
                 Value<bool> archived = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CategoriesCompanion.insert(
                 id: id,
@@ -6447,6 +6580,7 @@ class $$CategoriesTableTableManager
                 colorArgb: colorArgb,
                 monthlyBudget: monthlyBudget,
                 archived: archived,
+                sortOrder: sortOrder,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

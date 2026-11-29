@@ -116,5 +116,9 @@ Future<void> archiveCategory(Ref ref, String id) async {
       );
 }
 
+/// Stores [ids] as the display order of one type of categories.
+Future<void> reorderCategories(Ref ref, List<String> ids) =>
+    ref.read(categoryRepositoryProvider).reorder(ids);
+
 /// Gives the UI a `Ref` to hand to use cases such as [createCategory].
 final useCaseRefProvider = Provider<Ref>((ref) => ref);
