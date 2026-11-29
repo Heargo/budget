@@ -78,7 +78,7 @@ void main() {
 
     expect(find.byKey(const Key('budget.summary')), findsOneWidget);
     expect(_inSummary(_accountsTotal), findsOneWidget);
-    expect(_inSummary(_categoriesTotal), findsOneWidget);
+    expect(_inSummary('Catégories $_categoriesTotal'), findsOneWidget);
     expect(
       find.descendant(
         of: find.byKey(const Key('budget.status')),
@@ -154,7 +154,8 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(_inSummary(_accountsTotal), findsNWidgets(2));
+    expect(_inSummary(_accountsTotal), findsOneWidget);
+    expect(_inSummary('Catégories $_accountsTotal'), findsOneWidget);
   });
 
   testWidgets('Courses 650 -> 870 EUR is saved with a warning "Dépassement de '

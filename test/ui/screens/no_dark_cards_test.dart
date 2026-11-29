@@ -72,8 +72,7 @@ void main() {
 
     expect(find.byKey(const Key('budget.summary')), findsOneWidget);
     expect(blackCards(), findsNothing);
-    _expectReadable(tester, find.text('Budgets des comptes'));
-    _expectReadable(tester, find.text('Budgets des catégories'));
+    _expectReadable(tester, find.text('Budget des comptes'));
   });
 
   test('DarkCard no longer exists in lib/', () {

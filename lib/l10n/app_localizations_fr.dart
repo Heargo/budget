@@ -1450,7 +1450,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsHomeFilterDefault => 'Compte par défaut';
 
   @override
-  String get budgetTitle => 'Budget';
+  String get budgetTitle => 'Budget mensuel';
 
   @override
   String get budgetOpenTooltip => 'Ouvrir la répartition du budget';
@@ -1467,10 +1467,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get accountsBudgetButton => 'Budget';
 
   @override
-  String get budgetAccountsTotalLabel => 'Budgets des comptes';
-
-  @override
-  String get budgetCategoriesTotalLabel => 'Budgets des catégories';
+  String get budgetAccountsTotalLabel => 'Budget des comptes';
 
   @override
   String budgetUnallocated(String amount) {
@@ -1483,6 +1480,53 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String budgetOver(String amount) {
     return 'Dépassement de $amount';
+  }
+
+  @override
+  String budgetCategoriesLine(String amount) {
+    return 'Catégories $amount';
+  }
+
+  @override
+  String budgetRestLine(String amount) {
+    return 'Non réparti $amount';
+  }
+
+  @override
+  String budgetBeyondLine(String amount) {
+    return 'Au-delà $amount';
+  }
+
+  @override
+  String budgetSpentThisMonth(String amount) {
+    return 'dépensé ce mois $amount';
+  }
+
+  @override
+  String get budgetNoBudget => 'Sans budget';
+
+  @override
+  String budgetNoBudgetSpent(String amount) {
+    return 'Sans budget · dépensé $amount';
+  }
+
+  @override
+  String budgetShareSpent(int share, String spent) {
+    return '$share % du total · dépensé $spent';
+  }
+
+  @override
+  String get budgetNote =>
+      'Les catégories sont communes à tous les comptes : leur total se compare à la somme des budgets des comptes. Un dépassement est signalé, pas bloqué.';
+
+  @override
+  String budgetDecTooltip(String amount) {
+    return 'Moins $amount';
+  }
+
+  @override
+  String budgetIncTooltip(String amount) {
+    return 'Plus $amount';
   }
 
   @override

@@ -2525,7 +2525,7 @@ abstract class AppLocalizations {
   /// No description provided for @budgetTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Budget'**
+  /// **'Budget mensuel'**
   String get budgetTitle;
 
   /// No description provided for @budgetOpenTooltip.
@@ -2555,14 +2555,8 @@ abstract class AppLocalizations {
   /// No description provided for @budgetAccountsTotalLabel.
   ///
   /// In fr, this message translates to:
-  /// **'Budgets des comptes'**
+  /// **'Budget des comptes'**
   String get budgetAccountsTotalLabel;
-
-  /// No description provided for @budgetCategoriesTotalLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Budgets des catégories'**
-  String get budgetCategoriesTotalLabel;
 
   /// No description provided for @budgetUnallocated.
   ///
@@ -2581,6 +2575,66 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Dépassement de {amount}'**
   String budgetOver(String amount);
+
+  /// No description provided for @budgetCategoriesLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégories {amount}'**
+  String budgetCategoriesLine(String amount);
+
+  /// No description provided for @budgetRestLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non réparti {amount}'**
+  String budgetRestLine(String amount);
+
+  /// No description provided for @budgetBeyondLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au-delà {amount}'**
+  String budgetBeyondLine(String amount);
+
+  /// No description provided for @budgetSpentThisMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'dépensé ce mois {amount}'**
+  String budgetSpentThisMonth(String amount);
+
+  /// No description provided for @budgetNoBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans budget'**
+  String get budgetNoBudget;
+
+  /// No description provided for @budgetNoBudgetSpent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans budget · dépensé {amount}'**
+  String budgetNoBudgetSpent(String amount);
+
+  /// No description provided for @budgetShareSpent.
+  ///
+  /// In fr, this message translates to:
+  /// **'{share} % du total · dépensé {spent}'**
+  String budgetShareSpent(int share, String spent);
+
+  /// No description provided for @budgetNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les catégories sont communes à tous les comptes : leur total se compare à la somme des budgets des comptes. Un dépassement est signalé, pas bloqué.'**
+  String get budgetNote;
+
+  /// No description provided for @budgetDecTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moins {amount}'**
+  String budgetDecTooltip(String amount);
+
+  /// No description provided for @budgetIncTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus {amount}'**
+  String budgetIncTooltip(String amount);
 
   /// No description provided for @budgetAccountsSection.
   ///

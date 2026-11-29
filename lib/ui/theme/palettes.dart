@@ -57,6 +57,9 @@ class Palette extends ThemeExtension<Palette> {
   /// Error and warning text.
   Color get negative => const Color(0xFFB8322B);
 
+  /// Budget overrun: gauge fill and status chip, with white text.
+  Color get danger => const Color(0xFFB42318);
+
   @override
   Palette copyWith({
     Color? bg,

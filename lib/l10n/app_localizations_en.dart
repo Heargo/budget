@@ -1457,7 +1457,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsHomeFilterDefault => 'Default account';
 
   @override
-  String get budgetTitle => 'Budget';
+  String get budgetTitle => 'Monthly budget';
 
   @override
   String get budgetOpenTooltip => 'Open the budget allocation';
@@ -1474,10 +1474,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountsBudgetButton => 'Budget';
 
   @override
-  String get budgetAccountsTotalLabel => 'Account budgets';
-
-  @override
-  String get budgetCategoriesTotalLabel => 'Category budgets';
+  String get budgetAccountsTotalLabel => 'Account budget';
 
   @override
   String budgetUnallocated(String amount) {
@@ -1490,6 +1487,53 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String budgetOver(String amount) {
     return 'Over by $amount';
+  }
+
+  @override
+  String budgetCategoriesLine(String amount) {
+    return 'Categories $amount';
+  }
+
+  @override
+  String budgetRestLine(String amount) {
+    return 'Unallocated $amount';
+  }
+
+  @override
+  String budgetBeyondLine(String amount) {
+    return 'Beyond $amount';
+  }
+
+  @override
+  String budgetSpentThisMonth(String amount) {
+    return 'spent this month $amount';
+  }
+
+  @override
+  String get budgetNoBudget => 'No budget';
+
+  @override
+  String budgetNoBudgetSpent(String amount) {
+    return 'No budget · spent $amount';
+  }
+
+  @override
+  String budgetShareSpent(int share, String spent) {
+    return '$share% of total · spent $spent';
+  }
+
+  @override
+  String get budgetNote =>
+      'Categories are shared by all accounts: their total is compared with the sum of the account budgets. An overrun is flagged, not blocked.';
+
+  @override
+  String budgetDecTooltip(String amount) {
+    return 'Minus $amount';
+  }
+
+  @override
+  String budgetIncTooltip(String amount) {
+    return 'Plus $amount';
   }
 
   @override
