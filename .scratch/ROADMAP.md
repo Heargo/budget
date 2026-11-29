@@ -156,3 +156,4 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 | ✓ | 31 | **B03** Connexion d'une banque | | B02 |
 | ✓ | 32 | **B04** Synchro avec Enable Banking | **Jalon F : synchro réelle.** | B03, Z02, U07 |
 | ✓ | 33 | **B05** Synchro au lancement | | B04 |
+| ✓ | 34 | **B06** Conformité à la doc Enable Banking | Consentement plafonné par la banque, statuts, champs optionnels, types de solde, session expirée. | B05 |

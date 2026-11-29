@@ -10,6 +10,9 @@ abstract final class SecretKeys {
   static const bankName = 'enable_banking.bank_name';
   static const bankCountry = 'enable_banking.bank_country';
 
+  /// The bank's maximum consent validity, in seconds, for the renewal.
+  static const bankMaxConsentSeconds = 'enable_banking.bank_max_consent';
+
   /// JSON object: bank account `uid` → app account id.
   static const linkedAccounts = 'enable_banking.linked_accounts';
 }

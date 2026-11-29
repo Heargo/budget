@@ -1,0 +1,5 @@
+{
+  "code": 400,
+  "error": "EXPIRED_SESSION",
+  "message": "Session has expired"
+}

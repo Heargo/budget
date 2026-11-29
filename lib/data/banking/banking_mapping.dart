@@ -1,4 +1,7 @@
-import '../../domain/budget_error.dart';
+import 'dart:convert';
+
+import 'package:pointycastle/export.dart';
+
 import '../../domain/money.dart';
 import '../../domain/reconciliation/reconciliation.dart';
 
@@ -23,7 +26,7 @@ DateTime _date(String iso) {
 String? _str(Object? v) => v is String && v.isNotEmpty ? v : null;
 
 /// Maps an Enable Banking transaction to a [BankTransaction] of [accountId].
-BankTransaction mapBankTransaction(
+BankTransaction? mapBankTransaction(
   Map<String, dynamic> json, {
   required String accountId,
 }) {
@@ -42,12 +45,45 @@ BankTransaction mapBankTransaction(
       _str(json['booking_date']);
   final reference =
       _str(json['entry_reference']) ?? _str(json['transaction_id']);
-  if (date == null || reference == null) throw const BankUnavailable();
+  if (date == null) return null;
+  final amount = debit ? -raw.abs() : raw.abs();
+  final rawLabel = _str(remittance) ?? _str(party) ?? '';
   return BankTransaction(
-    reference: reference,
+    reference:
+        reference ??
+        _fallbackReference(accountId, date.substring(0, 10), amount, rawLabel),
     accountId: accountId,
     bookingDate: _date(date),
-    amount: debit ? -raw.abs() : raw.abs(),
-    rawLabel: _str(remittance) ?? _str(party) ?? '',
+    amount: amount,
+    rawLabel: rawLabel,
   );
+}
+
+/// Stable reference for a transaction the bank gave none: a SHA-256 of its
+/// account, date, amount and label, prefixed so it never meets a real one.
+String _fallbackReference(
+  String accountId,
+  String date,
+  Money amount,
+  String label,
+) {
+  final input = utf8.encode(
+    [accountId, date, amount.cents, label].map(jsonEncode).join('|'),
+  );
+  final digest = SHA256Digest().process(input);
+  final hex = digest.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+  return 'budget-fallback:$hex';
+}
+
+const _balancePreference = ['CLBD', 'ITBD', 'CLAV', 'ITAV', 'XPCD'];
+
+/// The balance to compare with the app's: the first type present in the
+/// order CLBD, ITBD, CLAV, ITAV, XPCD; null when none is there.
+Money? preferredBankBalance(Iterable<({String type, Money amount})> balances) {
+  for (final type in _balancePreference) {
+    for (final b in balances) {
+      if (b.type == type) return b.amount;
+    }
+  }
+  return null;
 }

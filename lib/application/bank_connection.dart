@@ -15,9 +15,6 @@ const _uuid = Uuid();
 /// Country whose banks are listed.
 const bankCountry = 'FR';
 
-/// How long the consent is asked for (the API caps it at 180 days).
-const bankConsentDays = 180;
-
 /// Connecting a bank: consent in the browser, session, account links.
 final bankConnectionProvider = Provider<BankConnection>(
   (ref) => BankConnection(ref),
@@ -95,17 +92,12 @@ class BankConnection {
   Future<BankSession> connect(Aspsp bank) async {
     final client = await this.client();
     final state = _uuid.v4();
-    final validUntil = _ref
-        .read(clockProvider)
-        .now()
-        .toUtc()
-        .add(const Duration(days: bankConsentDays));
     final auth = await client.startAuth(
       aspspName: bank.name,
       aspspCountry: bank.country,
       state: state,
       redirectUrl: bankRedirectUrl,
-      validUntil: validUntil,
+      maximumConsentValidity: bank.maximumConsentValidity,
     );
     final back = await _ref
         .read(authBrowserProvider)
@@ -124,6 +116,10 @@ class BankConnection {
     );
     await _store.write(SecretKeys.bankName, bank.name);
     await _store.write(SecretKeys.bankCountry, bank.country);
+    await _store.write(
+      SecretKeys.bankMaxConsentSeconds,
+      bank.maximumConsentValidity.inSeconds.toString(),
+    );
     return session;
   }
 
@@ -132,7 +128,27 @@ class BankConnection {
     final name = await _store.read(SecretKeys.bankName);
     final country = await _store.read(SecretKeys.bankCountry);
     if (name == null || country == null) return null;
-    return connect((name: name, country: country));
+    final seconds = int.tryParse(
+      await _store.read(SecretKeys.bankMaxConsentSeconds) ?? '',
+    );
+    if (seconds != null) {
+      return connect((
+        name: name,
+        country: country,
+        maximumConsentValidity: Duration(seconds: seconds),
+      ));
+    }
+    // Connection older than the remembered value: ask the bank list again.
+    final banks = await (await client()).listAspsps(country);
+    final bank = banks.where((b) => b.name == name).firstOrNull;
+    return connect(
+      bank ??
+          (
+            name: name,
+            country: country,
+            maximumConsentValidity: const Duration(days: 180),
+          ),
+    );
   }
 
   /// Replaces the links (bank account `uid` → app account id).
