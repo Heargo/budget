@@ -88,6 +88,7 @@ void main() {
     expect(find.text('Prévision fin de mois'), findsNothing);
     expect(find.text('Reste à dépenser'), findsNothing);
     expect(find.text('Soit par jour'), findsNothing);
+    expect(find.byKey(const Key('home.balance')), findsOneWidget);
   });
 
   testWidgets('choosing the current month again brings the forecast back', (
@@ -103,7 +104,7 @@ void main() {
     expect(find.text('Dépensé en novembre'), findsOneWidget);
     expect(find.text(_spentNovember), findsOneWidget);
     expect(find.text('Prévision fin de mois'), findsOneWidget);
-    expect(find.text('Reste à dépenser'), findsOneWidget);
+    expect(find.byKey(const Key('home.balance')), findsOneWidget);
     expect(find.text('Dépenses 2026-10 #3'), findsNothing);
   });
 

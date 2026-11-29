@@ -2,7 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../application/accounts.dart';
 import '../../../application/dashboard/account_filter.dart';
+import '../../../application/dashboard/balance_visibility.dart';
 import '../../../application/dashboard/month_summary.dart';
 import '../../../application/dashboard/shown_period.dart';
 import '../../../application/entry.dart';
@@ -54,6 +56,15 @@ class HomeScreen extends ConsumerWidget {
       PeriodUnit.month => l10n.monthSpendingTitle,
       PeriodUnit.year => l10n.yearSpendingTitle,
     };
+    final filterId = filter.accountId;
+    final balance = filterId == null
+        ? ref.watch(accountsTotalProvider)
+        : ref.watch(accountBalanceProvider(filterId)).value;
+    final balanceLabel = filterId == null
+        ? l10n.balanceTile
+        : l10n.balanceTileAccount(
+            accounts.where((a) => a.id == filterId).firstOrNull?.name ?? '',
+          );
     final accountNames = {for (final a in accounts) a.id: a.shortName};
 
     return ColoredBox(
@@ -138,6 +149,11 @@ class HomeScreen extends ConsumerWidget {
                   summary: summary,
                   unit: period.unit,
                   monthName: monthName,
+                  balanceLabel: balanceLabel,
+                  balance: balance,
+                  balanceShown: ref.watch(balanceShownProvider),
+                  onToggleBalance: () =>
+                      ref.read(balanceShownProvider.notifier).toggle(),
                 ),
                 const SizedBox(height: 26),
                 SectionHeader(

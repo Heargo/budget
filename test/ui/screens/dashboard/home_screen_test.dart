@@ -41,7 +41,7 @@ bool _before(WidgetTester tester, Finder a, Finder b) {
 }
 
 void main() {
-  testWidgets('all accounts: the black card shows the month at a glance', (
+  testWidgets('all accounts: the white card shows the month at a glance', (
     tester,
   ) async {
     await _pumpHome(tester);
@@ -54,10 +54,10 @@ void main() {
     expect(find.text('Prévision fin de mois'), findsOneWidget);
     expect(find.text('2 096,77 €'), findsOneWidget);
     expect(find.text('Dans le budget'), findsOneWidget);
-    expect(find.text('Reste à dépenser'), findsOneWidget);
-    expect(find.text('407,43 €'), findsOneWidget);
-    expect(find.text('Soit par jour'), findsOneWidget);
-    expect(find.text('101,85 €'), findsOneWidget);
+    expect(find.text('Reste à dépenser'), findsNothing);
+    expect(find.text('Soit par jour'), findsNothing);
+    expect(find.text('Moyenne par mois'), findsNothing);
+    expect(find.byKey(const Key('home.balance')), findsOneWidget);
   });
 
   testWidgets('the filter pills list the accounts by short name', (

@@ -394,12 +394,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusOverrun => 'Overrun expected';
 
   @override
-  String get remainingTile => 'Left to spend';
-
-  @override
-  String get perDayTile => 'Per day';
-
-  @override
   String get byCategoryTitle => 'By category';
 
   @override
@@ -1479,6 +1473,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yearSpendingTitle => 'Yearly spending';
 
   @override
+  String get balanceTile => 'Account balance';
+
+  @override
+  String balanceTileAccount(String name) {
+    return 'Balance · $name';
+  }
+
+  @override
+  String get showBalance => 'Show balance';
+
+  @override
+  String get hideBalance => 'Hide balance';
+
+  @override
   String get spentInDay => 'Spent this day';
 
   @override
@@ -1486,9 +1494,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get spentInYear => 'Spent over the year';
-
-  @override
-  String get monthlyAverageTile => 'Monthly average';
 
   @override
   String get periodUnitDay => 'Day';

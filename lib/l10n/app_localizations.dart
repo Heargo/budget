@@ -794,18 +794,6 @@ abstract class AppLocalizations {
   /// **'Dépassement prévu'**
   String get statusOverrun;
 
-  /// No description provided for @remainingTile.
-  ///
-  /// In fr, this message translates to:
-  /// **'Reste à dépenser'**
-  String get remainingTile;
-
-  /// No description provided for @perDayTile.
-  ///
-  /// In fr, this message translates to:
-  /// **'Soit par jour'**
-  String get perDayTile;
-
   /// No description provided for @byCategoryTitle.
   ///
   /// In fr, this message translates to:
@@ -2546,6 +2534,30 @@ abstract class AppLocalizations {
   /// **'Dépenses de l\'année'**
   String get yearSpendingTitle;
 
+  /// No description provided for @balanceTile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde des comptes'**
+  String get balanceTile;
+
+  /// No description provided for @balanceTileAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde · {name}'**
+  String balanceTileAccount(String name);
+
+  /// No description provided for @showBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher le solde'**
+  String get showBalance;
+
+  /// No description provided for @hideBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer le solde'**
+  String get hideBalance;
+
   /// No description provided for @spentInDay.
   ///
   /// In fr, this message translates to:
@@ -2563,12 +2575,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Dépensé sur l\'année'**
   String get spentInYear;
-
-  /// No description provided for @monthlyAverageTile.
-  ///
-  /// In fr, this message translates to:
-  /// **'Moyenne par mois'**
-  String get monthlyAverageTile;
 
   /// No description provided for @periodUnitDay.
   ///

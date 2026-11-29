@@ -382,12 +382,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statusOverrun => 'Dépassement prévu';
 
   @override
-  String get remainingTile => 'Reste à dépenser';
-
-  @override
-  String get perDayTile => 'Soit par jour';
-
-  @override
   String get byCategoryTitle => 'Par catégorie';
 
   @override
@@ -1471,6 +1465,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get yearSpendingTitle => 'Dépenses de l\'année';
 
   @override
+  String get balanceTile => 'Solde des comptes';
+
+  @override
+  String balanceTileAccount(String name) {
+    return 'Solde · $name';
+  }
+
+  @override
+  String get showBalance => 'Afficher le solde';
+
+  @override
+  String get hideBalance => 'Masquer le solde';
+
+  @override
   String get spentInDay => 'Dépensé ce jour';
 
   @override
@@ -1478,9 +1486,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get spentInYear => 'Dépensé sur l\'année';
-
-  @override
-  String get monthlyAverageTile => 'Moyenne par mois';
 
   @override
   String get periodUnitDay => 'Jour';

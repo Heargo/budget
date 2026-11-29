@@ -10,10 +10,8 @@ import '../../../helpers/pump_app.dart';
 
 // Literal amounts: U+202F groups thousands, U+00A0 precedes the euro sign.
 const _spentWeek = '27,60 €';
-const _remainingWeek = '2 142,40 €';
 const _spentDay = '4,20 €';
 const _spentYear = '12 802,57 €';
-const _averageYear = '1 163,87 €';
 
 Future<void> _settle(WidgetTester tester) async {
   await tester.runAsync(
@@ -110,31 +108,32 @@ void main() {
     expect(_item('2026-11-28'), findsNothing);
   });
 
-  testWidgets('choosing the week: its title, spent, remaining, no forecast', (
-    tester,
-  ) async {
-    await _pumpHome(tester);
-    await _pick(tester, 'week', '2026-11-23');
+  testWidgets(
+    'choosing the week: its title, spent, balance tile, no forecast',
+    (tester) async {
+      await _pumpHome(tester);
+      await _pick(tester, 'week', '2026-11-23');
 
-    // The sheet is closed, the button shows the week.
-    expect(find.byKey(const Key('period.today')), findsNothing);
-    expect(
-      find.descendant(
-        of: find.byKey(const Key('home.month')),
-        matching: find.text('23–29 nov.'),
-      ),
-      findsOneWidget,
-    );
-    expect(find.text('Dépenses de la semaine'), findsOneWidget);
-    expect(find.text(_spentWeek), findsWidgets);
-    expect(find.text('Reste à dépenser'), findsOneWidget);
-    expect(find.text(_remainingWeek), findsWidgets);
-    expect(find.text('Prévision fin de mois'), findsNothing);
-    expect(find.text('Moyenne par mois'), findsNothing);
-    expect(find.text('Boulangerie'), findsOneWidget);
-    expect(find.text('Carrefour City'), findsOneWidget);
-    expect(find.text('Pharmacie'), findsNothing);
-  });
+      // The sheet is closed, the button shows the week.
+      expect(find.byKey(const Key('period.today')), findsNothing);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('home.month')),
+          matching: find.text('23–29 nov.'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Dépenses de la semaine'), findsOneWidget);
+      expect(find.text(_spentWeek), findsWidgets);
+      expect(find.text('Reste à dépenser'), findsNothing);
+      expect(find.byKey(const Key('home.balance')), findsOneWidget);
+      expect(find.text('Prévision fin de mois'), findsNothing);
+      expect(find.text('Moyenne par mois'), findsNothing);
+      expect(find.text('Boulangerie'), findsOneWidget);
+      expect(find.text('Carrefour City'), findsOneWidget);
+      expect(find.text('Pharmacie'), findsNothing);
+    },
+  );
 
   testWidgets('choosing today: the day title and the operations of the day', (
     tester,
@@ -149,7 +148,7 @@ void main() {
     expect(find.text('Prévision fin de mois'), findsNothing);
   });
 
-  testWidgets('choosing 2026: spent, budget tiles and the monthly average', (
+  testWidgets('choosing 2026: spent and the balance tile, no average', (
     tester,
   ) async {
     await _pumpHome(tester);
@@ -157,8 +156,8 @@ void main() {
 
     expect(find.text("Dépenses de l'année"), findsOneWidget);
     expect(find.text(_spentYear), findsWidgets);
-    expect(find.text('Moyenne par mois'), findsOneWidget);
-    expect(find.text(_averageYear), findsOneWidget);
+    expect(find.text('Moyenne par mois'), findsNothing);
+    expect(find.byKey(const Key('home.balance')), findsOneWidget);
     expect(find.text('Prévision fin de mois'), findsNothing);
   });
 
