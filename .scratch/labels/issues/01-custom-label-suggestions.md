@@ -37,7 +37,13 @@ Maquette : `docs/product/maquette/index.html?screen=add` (champ « Libellé » e
 
 ## Baseline
 
+`just test-summary` : 1089 tests, All tests passed!
+
 ## Seams
+
+- **`suggestLabels` de `lib/domain/labels/`** (Dart pur, historique synthétique, date de saisie en paramètre) : attrape candidats, exclusions, regroupement, poids (récence, montant, jour, mois), tri, filtre par texte, limite 4 ; rate le branchement à l'écran.
+- **Écran Ajout en test widget** (`pumpApp`, `DemoData`, base Drift en mémoire) par `Key('add.label')`, `Key('add.labelSuggestion.<libellé>')` et les textes, puis lecture des opérations / paiements programmés enregistrés dans le dépôt : attrape champ, placeholder, normalisation, longueur max, puces et remplissage, virement (deux jambes), saisie future / répétition, modification (préremplissage, libellé qui suit la catégorie, opération bancaire verrouillée), focus sur le montant ; rate l'app complète.
+- **E2E `integration_test/`** : nouvelle dépense, toucher une suggestion, enregistrer, le libellé s'affiche à l'accueil.
 
 ## Red
 
