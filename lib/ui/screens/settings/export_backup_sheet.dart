@@ -5,20 +5,22 @@ import '../../../application/backup.dart';
 import '../../../application/categories.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
+import '../../widgets/app_toast.dart';
 import '../../widgets/bottom_sheet_scaffold.dart';
 
 const _previewLines = 12;
 
 /// "Exporter une sauvegarde": file name, counts, preview, save button.
 Future<void> showExportBackupSheet(BuildContext context) {
-  final messenger = ScaffoldMessenger.of(context);
   final message = AppLocalizations.of(context).backupSaved;
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     builder: (_) => _ExportBackupSheet(
-      onSaved: () => messenger.showSnackBar(SnackBar(content: Text(message))),
+      onSaved: () {
+        if (context.mounted) showAppToast(context, message);
+      },
     ),
   );
 }

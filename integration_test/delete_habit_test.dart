@@ -14,59 +14,63 @@ import '../test/helpers/pump_app.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('Statistiques → Saison: delete Black Friday, then restore it', (
-    tester,
-  ) async {
-    final db = AppDatabase(NativeDatabase.memory());
-    await seedDemoWithHistory(db);
-    addTearDown(db.close);
-    // Unmount before the database closes, or a failure hangs on open Drift streams.
-    addTearDown(() => tester.pumpWidget(const SizedBox()));
-    tester.view.physicalSize = const Size(800, 4000);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          databaseProvider.overrideWithValue(db),
-          clockProvider.overrideWithValue(FixedClock(testNow)),
-        ],
-        child: const BudgetApp(locale: Locale('fr')),
-      ),
-    );
-    await tester.pumpAndSettle();
+  testWidgets(
+    'Statistiques → Saison: delete Black Friday, undo from the top toast',
+    (tester) async {
+      final db = AppDatabase(NativeDatabase.memory());
+      await seedDemoWithHistory(db);
+      addTearDown(db.close);
+      // Unmount before the database closes, or a failure hangs on open Drift streams.
+      addTearDown(() => tester.pumpWidget(const SizedBox()));
+      tester.view.physicalSize = const Size(800, 4000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            databaseProvider.overrideWithValue(db),
+            clockProvider.overrideWithValue(FixedClock(testNow)),
+          ],
+          child: const BudgetApp(locale: Locale('fr')),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('Statistiques'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Saison'));
-    await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Statistiques'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Saison'));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Black Friday'), findsOneWidget);
-    final trash = find.byKey(const Key('habit.cat:cat-misc@11.delete'));
-    await tester.ensureVisible(trash);
-    await tester.tap(trash);
-    await tester.pumpAndSettle();
-    expect(find.text('Supprimer cette habitude ?'), findsOneWidget);
-    await tester.tap(find.text('Supprimer'));
-    await tester.pumpAndSettle();
+      expect(find.text('Black Friday'), findsOneWidget);
+      final trash = find.byKey(const Key('habit.cat:cat-misc@11.delete'));
+      await tester.ensureVisible(trash);
+      await tester.tap(trash);
+      await tester.pumpAndSettle();
+      expect(find.text('Supprimer cette habitude ?'), findsOneWidget);
+      await tester.tap(find.text('Supprimer'));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Black Friday'), findsNothing);
-    expect(find.text('Habitude supprimée'), findsOneWidget);
-    final deletedRow = find.byKey(const Key('stats.season.deletedHabits'));
-    await tester.ensureVisible(deletedRow);
-    expect(find.text('1 habitude supprimée'), findsOneWidget);
+      expect(find.text('Black Friday'), findsNothing);
+      final toast = find.byKey(const Key('toast'));
+      expect(
+        find.descendant(of: toast, matching: find.text('Habitude supprimée')),
+        findsOneWidget,
+      );
+      expect(tester.getTopLeft(toast).dy, lessThan(100));
+      final deletedRow = find.byKey(const Key('stats.season.deletedHabits'));
+      await tester.ensureVisible(deletedRow);
+      expect(find.text('1 habitude supprimée'), findsOneWidget);
 
-    await tester.tap(deletedRow);
-    await tester.pumpAndSettle();
-    expect(find.text('Black Friday'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('habit.cat:cat-misc@11.restore')));
-    await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('toast.action')));
+      await tester.pumpAndSettle();
 
-    final sw = find.byKey(
-      const Key('stats.season.habit.cat:cat-misc@11.switch'),
-    );
-    await tester.ensureVisible(sw);
-    expect(tester.widget<Switch>(sw).value, isTrue);
-    expect(find.byKey(const Key('stats.season.deletedHabits')), findsNothing);
-  });
+      expect(toast, findsNothing);
+      final sw = find.byKey(
+        const Key('stats.season.habit.cat:cat-misc@11.switch'),
+      );
+      await tester.ensureVisible(sw);
+      expect(tester.widget<Switch>(sw).value, isTrue);
+      expect(find.byKey(const Key('stats.season.deletedHabits')), findsNothing);
+    },
+  );
 }

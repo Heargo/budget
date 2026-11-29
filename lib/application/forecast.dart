@@ -106,6 +106,12 @@ Future<List<double>> computeSeasonCoefficients(Ref ref) async {
   return _variableCoefficients(await transactionsFuture, classes);
 }
 
+/// Year of the oldest transaction, or null without history.
+Future<int?> computeFirstHistoryYear(Ref ref) async {
+  final years = [for (final t in await _history(ref)) t.date.year]..sort();
+  return years.firstOrNull;
+}
+
 /// Yearly habits detected in the history, each with its on/off switch.
 final annualHabitsProvider = FutureProvider<List<AnnualHabitState>>(
   computeAnnualHabits,

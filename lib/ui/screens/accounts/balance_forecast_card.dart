@@ -7,10 +7,11 @@ import '../../../application/forecast.dart';
 import '../../../domain/forecast/balance_forecast.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/money.dart';
+import '../../../domain/stats/axis_ticks.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/chart_labels.dart';
-import '../../widgets/dark_card.dart';
+import '../../widgets/chart_legend.dart';
 
 /// "Solde prévu · account": the 30-day balance curve, its two tiles and the
 /// switch for the estimated variable spending.
@@ -28,60 +29,106 @@ class BalanceForecastCard extends ConsumerWidget {
     final result = ref.watch(balanceForecastProvider(account.id)).value;
     final date = DateFormat.MMMd(locale);
     final forecast = result?.forecast;
-    return DarkCard(
-      padding: const EdgeInsets.all(22),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.balanceTitle(account.name),
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
-          ),
-          if (forecast != null) ...[
-            const SizedBox(height: 16),
-            SizedBox(height: 168, child: _Curve(forecast: forecast)),
-            const SizedBox(height: 14),
-            Row(
-              children: [
-                Expanded(
-                  child: _Tile(
-                    key: const Key('balance.in30'),
-                    color: p.a2,
-                    label: l10n.balanceIn30,
-                    value: forecast.points.last.balance.format(locale),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: _Tile(
-                    key: const Key('balance.low'),
-                    color: p.a3,
-                    label: l10n.balanceLow(date.format(_low(forecast).date)),
-                    value: _low(forecast).balance.format(locale),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: p.card,
+        borderRadius: BorderRadius.circular(26),
+      ),
+      child: DefaultTextStyle.merge(
+        style: TextStyle(color: p.ink),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
             Row(
               children: [
                 Expanded(
                   child: Text(
-                    l10n.balanceIncludeVariable(
-                      result!.dailyVariable.format(locale),
+                    l10n.balanceTitle(account.name),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
                     ),
-                    style: const TextStyle(fontSize: 12),
                   ),
                 ),
-                Switch(
-                  key: const Key('balance.includeVariable'),
-                  value: include,
-                  onChanged: ref.read(includeVariableProvider.notifier).set,
+                Text(
+                  l10n.balanceDays30,
+                  style: TextStyle(fontSize: 11, color: p.textSecondary),
                 ),
               ],
             ),
+            if (forecast != null) ...[
+              const SizedBox(height: 16),
+              SizedBox(height: 168, child: _Curve(forecast: forecast)),
+              const SizedBox(height: 10),
+              ChartLegend(
+                items: [
+                  ChartLegendItem(
+                    marker: ChartLegendMarker.solid,
+                    label: l10n.balanceLegendBalance,
+                    color: p.ink,
+                  ),
+                  ChartLegendItem(
+                    marker: ChartLegendMarker.outlinedCircle,
+                    label: l10n.balanceLegendIncome,
+                    color: p.ink,
+                    fill: p.a2,
+                  ),
+                  ChartLegendItem(
+                    marker: ChartLegendMarker.outlinedCircle,
+                    label: l10n.balanceLegendDebit,
+                    color: p.ink,
+                  ),
+                  ChartLegendItem(
+                    marker: ChartLegendMarker.circle,
+                    label: l10n.balanceLegendLow,
+                    color: p.ink,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Expanded(
+                    child: _Tile(
+                      key: const Key('balance.in30'),
+                      color: p.bg,
+                      label: l10n.balanceIn30,
+                      value: forecast.points.last.balance.format(locale),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _Tile(
+                      key: const Key('balance.low'),
+                      color: p.bg,
+                      label: l10n.balanceLow(date.format(_low(forecast).date)),
+                      value: _low(forecast).balance.format(locale),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.balanceIncludeVariable(
+                        result!.dailyVariable.format(locale),
+                      ),
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ),
+                  Switch(
+                    key: const Key('balance.includeVariable'),
+                    value: include,
+                    onChanged: ref.read(includeVariableProvider.notifier).set,
+                  ),
+                ],
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -180,9 +227,23 @@ class _CurveState extends State<_Curve> {
     final pad = range > 0 ? range * 0.12 : 1.0;
     final minY = low.cents / 100 - pad;
     final maxY = high.cents / 100 + pad;
-    final lowColor = low.cents < 0 ? p.negative : p.a2;
-    final axisStyle = TextStyle(fontSize: _axisFontSize, color: p.a1);
-    const lowStyle = TextStyle(fontSize: 11, fontWeight: FontWeight.w700);
+    final incomeDays = {
+      for (final e in forecast.events)
+        if (e.amount.cents > 0) e.date.difference(start).inDays,
+    };
+    final axisStyle = TextStyle(
+      fontSize: _axisFontSize,
+      color: p.textSecondary,
+      shadows: [
+        for (final d in const [
+          Offset(-1, 0),
+          Offset(1, 0),
+          Offset(0, -1),
+          Offset(0, 1),
+        ])
+          Shadow(color: p.card, offset: d),
+      ],
+    );
 
     return LayoutBuilder(
       builder: (context, box) {
@@ -208,10 +269,8 @@ class _CurveState extends State<_Curve> {
         }
 
         final axis = <(Money, Color)>[
-          (low, low.cents < 0 ? p.negative : p.a1),
-          if (high.cents != low.cents)
-            (high, high.cents < 0 ? p.negative : p.a1),
-          if (low.cents < 0 && high.cents > 0) (const Money(0), p.negative),
+          for (final m in axisTicks(low, high))
+            (m, m.cents == 0 && low.cents < 0 ? p.negative : p.textSecondary),
         ];
         final axisRects = [
           for (final (m, _) in axis)
@@ -223,14 +282,6 @@ class _CurveState extends State<_Curve> {
             ),
         ];
         final axisVisible = visibleLabels(axisRects);
-
-        final lowText = low.formatRounded(locale);
-        final lowSize = measureLabel(lowText, lowStyle);
-        final lowX = xOf(lowIndex);
-        final lowLeft = (lowX - lowSize.width / 2).clamp(
-          _leftReserved,
-          box.maxWidth - lowSize.width,
-        );
 
         final touched = _touched;
         Widget? tooltip;
@@ -298,6 +349,16 @@ class _CurveState extends State<_Curve> {
                   minY: minY,
                   maxY: maxY,
                   gridData: const FlGridData(show: false),
+                  extraLinesData: ExtraLinesData(
+                    horizontalLines: [
+                      for (final (m, _) in axis)
+                        HorizontalLine(
+                          y: m.cents / 100,
+                          color: p.ink.withValues(alpha: 0.08),
+                          strokeWidth: 1,
+                        ),
+                    ],
+                  ),
                   borderData: FlBorderData(show: false),
                   titlesData: const FlTitlesData(show: false),
                   lineTouchData: LineTouchData(
@@ -314,7 +375,7 @@ class _CurveState extends State<_Curve> {
                         for (final (i, pt) in points.indexed)
                           FlSpot(i.toDouble(), pt.balance.cents / 100),
                       ],
-                      color: p.a1,
+                      color: p.ink,
                       barWidth: 2.5,
                       dotData: FlDotData(
                         checkToShowDot: (spot, _) =>
@@ -324,19 +385,19 @@ class _CurveState extends State<_Curve> {
                             spot.x.round() == lowIndex
                             ? FlDotCirclePainter(
                                 radius: 4.5,
-                                color: lowColor,
+                                color: low.cents < 0 ? p.negative : p.ink,
                                 strokeWidth: 0,
                               )
                             : FlDotCirclePainter(
-                                radius: 3.5,
-                                color: p.a3,
-                                strokeWidth: 0,
+                                radius: 4,
+                                color: incomeDays.contains(spot.x.round())
+                                    ? p.a2
+                                    : p.card,
+                                strokeWidth: 1.5,
+                                strokeColor: p.ink,
                               ),
                       ),
-                      belowBarData: BarAreaData(
-                        show: true,
-                        color: p.a1.withValues(alpha: 0.25),
-                      ),
+                      belowBarData: BarAreaData(show: true, color: p.a1),
                     ),
                   ],
                 ),
@@ -344,17 +405,6 @@ class _CurveState extends State<_Curve> {
             ),
             for (final (i, (m, color)) in axis.indexed)
               if (axisVisible[i]) axisLabel(m, color),
-            Positioned(
-              left: lowLeft,
-              top: yOf(low.cents / 100) - 8 - lowSize.height,
-              child: IgnorePointer(
-                child: Text(
-                  lowText,
-                  key: const Key('balance.lowLabel'),
-                  style: lowStyle.copyWith(color: lowColor),
-                ),
-              ),
-            ),
             for (final i in [0, 10, 20, 30])
               if (i <= last)
                 Positioned(

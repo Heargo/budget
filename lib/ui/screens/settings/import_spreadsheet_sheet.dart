@@ -9,12 +9,12 @@ import '../../../domain/model/category.dart';
 import '../../../domain/money.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
+import '../../widgets/app_toast.dart';
 import '../../widgets/bottom_sheet_scaffold.dart';
 
 /// "Importer depuis une autre app": picks a file, previews it, lets the user adjust
 /// the matches, imports.
 Future<void> showImportSpreadsheetSheet(BuildContext context) {
-  final messenger = ScaffoldMessenger.of(context);
   final navigator = Navigator.of(context);
   final l10n = AppLocalizations.of(context);
   return showModalBottomSheet<void>(
@@ -24,7 +24,7 @@ Future<void> showImportSpreadsheetSheet(BuildContext context) {
     builder: (_) => _ImportSheet(
       onImported: (count) {
         navigator.popUntil((route) => route.isFirst);
-        messenger.showSnackBar(SnackBar(content: Text(l10n.importDone(count))));
+        if (context.mounted) showAppToast(context, l10n.importDone(count));
       },
     ),
   );

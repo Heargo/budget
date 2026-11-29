@@ -3,9 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../application/providers.dart';
 import '../../l10n/app_localizations.dart';
+import 'app_toast.dart';
 
 /// Asks to delete a yearly habit, deletes it on yes, then offers to undo from
-/// a snack bar that puts the habit back in its [wasEnabled] state.
+/// a toast that puts the habit back in its [wasEnabled] state.
 ///
 /// Always answers false to a [Dismissible]: the row leaves when the list
 /// updates, not before.
@@ -16,7 +17,6 @@ Future<bool> deleteHabitWithUndo(
   required bool wasEnabled,
 }) async {
   final l10n = AppLocalizations.of(context);
-  final messenger = ScaffoldMessenger.of(context);
   final repo = ref.read(annualHabitRepositoryProvider);
   final confirmed = await showDialog<bool>(
     context: context,
@@ -36,16 +36,12 @@ Future<bool> deleteHabitWithUndo(
   );
   if (confirmed != true) return false;
   await repo.delete(habitKey);
-  messenger
-    ..clearSnackBars()
-    ..showSnackBar(
-      SnackBar(
-        content: Text(l10n.habitDeleted),
-        action: SnackBarAction(
-          label: l10n.habitUndo,
-          onPressed: () => repo.setEnabled(habitKey, enabled: wasEnabled),
-        ),
-      ),
-    );
+  if (!context.mounted) return false;
+  showAppToast(
+    context,
+    l10n.habitDeleted,
+    actionLabel: l10n.habitUndo,
+    onAction: () => repo.setEnabled(habitKey, enabled: wasEnabled),
+  );
   return false;
 }

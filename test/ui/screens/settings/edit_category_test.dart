@@ -57,7 +57,8 @@ void main() {
     await tester.tap(find.text('Enregistrer'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(SnackBar), findsOneWidget);
+    expect(find.byKey(const Key('toast')), findsOneWidget);
+    expect(find.byType(SnackBar), findsNothing);
     expect((await _courses(tester, db)).type, 'expense');
   });
 

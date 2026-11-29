@@ -11,8 +11,8 @@ import '../../../helpers/pump_app.dart';
 // Contract: trash button Key('habit.<key>.delete') on every habit row of the
 // Season tab (visible or folded), rows are Dismissibles
 // (Key('stats.season.habit.<key>')), confirmation "Supprimer cette habitude ?"
-// (buttons "Supprimer" / "Annuler"), then a SnackBar "Habitude supprimée" with
-// "Annuler". Row Key('stats.season.deletedHabits') "N habitudes supprimées"
+// (buttons "Supprimer" / "Annuler"), then a top toast Key('toast')
+// "Habitude supprimée" with Key('toast.action') "Annuler". Row Key('stats.season.deletedHabits') "N habitudes supprimées"
 // opens a sheet with Key('habit.<key>.restore') buttons.
 const _blackFriday = 'cat:cat-misc@11';
 const _row = Key('stats.season.habit.$_blackFriday');
@@ -107,8 +107,21 @@ void main() {
 
     expect(find.byKey(_row), findsNothing);
     expect(find.text('Black Friday'), findsNothing);
-    expect(find.text('Habitude supprimée'), findsOneWidget);
-    expect(find.text('Annuler'), findsOneWidget);
+    final toast = find.byKey(const Key('toast'));
+    expect(
+      find.descendant(of: toast, matching: find.text('Habitude supprimée')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('toast.action')),
+        matching: find.text('Annuler'),
+      ),
+      findsOneWidget,
+    );
+    // At the top of the screen (view is 4000 dp tall), not at the bottom.
+    expect(tester.getTopLeft(toast).dy, lessThan(100));
+    expect(find.byType(SnackBar), findsNothing);
     expect(
       find.descendant(
         of: find.byKey(_deletedRow),
@@ -144,13 +157,14 @@ void main() {
     await _openSeason(tester);
     await _confirmDelete(tester);
 
-    await tester.tap(find.text('Annuler'));
+    await tester.tap(find.byKey(const Key('toast.action')));
     await _settle(tester);
 
     final sw = find.byKey(const Key('stats.season.habit.$_blackFriday.switch'));
     expect(sw, findsOneWidget);
     expect(tester.widget<Switch>(sw).value, isTrue);
     expect(find.byKey(_deletedRow), findsNothing);
+    expect(find.byKey(const Key('toast')), findsNothing);
   });
 
   testWidgets('"Annuler" in the message brings back a disabled habit '
@@ -163,7 +177,7 @@ void main() {
     expect(tester.widget<Switch>(sw).value, isFalse);
 
     await _confirmDelete(tester);
-    await tester.tap(find.text('Annuler'));
+    await tester.tap(find.byKey(const Key('toast.action')));
     await _settle(tester);
 
     expect(

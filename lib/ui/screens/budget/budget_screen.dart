@@ -12,7 +12,6 @@ import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/bottom_sheet_scaffold.dart';
 import '../../widgets/category_icons.dart';
-import '../../widgets/dark_card.dart';
 import '../../widgets/field_decoration.dart';
 import '../../widgets/icon_circle.dart';
 
@@ -79,52 +78,59 @@ class BudgetScreen extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 18),
-              DarkCard(
+              Container(
                 key: const Key('budget.summary'),
                 padding: const EdgeInsets.all(22),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _TotalRow(
-                      label: l10n.budgetAccountsTotalLabel,
-                      value: money(allocation.accountsTotal),
-                    ),
-                    const SizedBox(height: 8),
-                    _TotalRow(
-                      label: l10n.budgetCategoriesTotalLabel,
-                      value: money(allocation.categoriesTotal),
-                    ),
-                    const SizedBox(height: 14),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(6),
-                      child: LinearProgressIndicator(
-                        value: ratio,
-                        minHeight: 8,
-                        color: statusColor,
-                        backgroundColor: p.card.withValues(alpha: 0.2),
+                decoration: BoxDecoration(
+                  color: p.card,
+                  borderRadius: BorderRadius.circular(28),
+                ),
+                child: DefaultTextStyle.merge(
+                  style: TextStyle(color: p.ink),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _TotalRow(
+                        label: l10n.budgetAccountsTotalLabel,
+                        value: money(allocation.accountsTotal),
                       ),
-                    ),
-                    const SizedBox(height: 12),
-                    Container(
-                      key: const Key('budget.status'),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 5,
+                      const SizedBox(height: 8),
+                      _TotalRow(
+                        label: l10n.budgetCategoriesTotalLabel,
+                        value: money(allocation.categoriesTotal),
                       ),
-                      decoration: BoxDecoration(
-                        color: statusColor,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        status,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: p.ink,
+                      const SizedBox(height: 14),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(6),
+                        child: LinearProgressIndicator(
+                          value: ratio,
+                          minHeight: 8,
+                          color: statusColor,
+                          backgroundColor: p.line,
                         ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 12),
+                      Container(
+                        key: const Key('budget.status'),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: statusColor,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          status,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: p.ink,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(height: 22),
@@ -295,7 +301,12 @@ class _TotalRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      Expanded(child: Text(label, style: const TextStyle(fontSize: 13))),
+      Expanded(
+        child: Text(
+          label,
+          style: TextStyle(fontSize: 13, color: context.palette.textSecondary),
+        ),
+      ),
       Text(
         value,
         style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),

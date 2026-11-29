@@ -118,6 +118,28 @@ void main() {
     expect(find.text('Courses'), findsNothing);
   });
 
+  testWidgets('saving with an empty amount shows a warning toast at the top', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await _openAddScreen(tester);
+
+    await _tapText(tester, 'Enregistrer');
+
+    final toast = find.byKey(const Key('toast'));
+    expect(toast, findsOneWidget);
+    expect(
+      find.descendant(of: toast, matching: find.text('Saisissez un montant')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: toast, matching: find.text('!')),
+      findsOneWidget,
+    );
+    expect(tester.getTopLeft(toast).dy, lessThan(100));
+    expect(find.byType(SnackBar), findsNothing);
+  });
+
   testWidgets(
     'saving with an empty amount shows a message and writes nothing',
     (tester) async {

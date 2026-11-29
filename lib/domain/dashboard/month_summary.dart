@@ -47,14 +47,11 @@ class MonthSummary {
     required this.budgetPercent,
     required this.forecast,
     required this.forecastStatus,
-    required this.remaining,
-    required this.perDay,
     required this.topCategories,
     required this.upcoming,
     required this.recent,
     this.hasForecast = true,
     this.isCurrent = true,
-    this.monthlyAverage,
   });
 
   final Money spent;
@@ -62,8 +59,6 @@ class MonthSummary {
   final int budgetPercent;
   final Money forecast;
   final ForecastStatus forecastStatus;
-  final Money remaining;
-  final Money perDay;
   final List<CategorySpend> topCategories;
   final List<UpcomingPayment> upcoming;
   final List<Transaction> recent;
@@ -73,9 +68,6 @@ class MonthSummary {
 
   /// True when the period holds today: the remaining budget makes sense.
   final bool isCurrent;
-
-  /// Spent / months elapsed; only for a year.
-  final Money? monthlyAverage;
 }
 
 ForecastStatus forecastStatusOf(Money forecast, Money budget) {
@@ -137,17 +129,6 @@ MonthSummary summarizeMonth({
         ),
   ]..sort((a, b) => b.spent.cents.compareTo(a.spent.cents));
 
-  final remaining = Money(budget.cents > spent ? budget.cents - spent : 0);
-  final daysLeft = switch (shown.unit) {
-    PeriodUnit.month => forecast.remainingDays + 1,
-    PeriodUnit.week => DateTime.utc(
-      shown.end.year,
-      shown.end.month,
-      shown.end.day,
-    ).difference(DateTime.utc(day.year, day.month, day.day)).inDays,
-    _ => 1,
-  };
-
   final upcoming = <UpcomingPayment>[];
   for (final p in showsForecast ? scheduled : const <ScheduledPayment>[]) {
     if (!p.active || !filter.matches(p.accountId) || p.amount.cents >= 0) {
@@ -176,14 +157,9 @@ MonthSummary summarizeMonth({
       ? matching
       : matching.where((t) => shown.contains(t.date));
 
-  final monthsElapsed = isCurrent ? day.month : 12;
-
   return MonthSummary(
     hasForecast: showsForecast,
     isCurrent: isCurrent,
-    monthlyAverage: shown.unit == PeriodUnit.year
-        ? Money((spent * 2 + monthsElapsed) ~/ (2 * monthsElapsed))
-        : null,
     spent: Money(spent),
     budget: budget,
     budgetPercent: percent(spent, budget.cents) ?? 0,
@@ -192,10 +168,6 @@ MonthSummary summarizeMonth({
       showsForecast ? forecast.total : Money(spent),
       budget,
     ),
-    remaining: isCurrent ? remaining : const Money(0),
-    perDay: isCurrent && daysLeft > 0
-        ? Money(remaining.cents ~/ daysLeft)
-        : const Money(0),
     topCategories: top.take(4).toList(),
     upcoming: upcoming,
     recent: recent.take(6).toList(),

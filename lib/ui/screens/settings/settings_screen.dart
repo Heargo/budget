@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../application/bank_access.dart';
 import '../../../application/default_account.dart';
 import '../../../application/entry.dart';
 import '../../../application/palette.dart';
@@ -16,6 +17,7 @@ import '../../widgets/category_icons.dart';
 import '../../widgets/icon_circle.dart';
 import '../../widgets/new_category_sheet.dart';
 import '../../widgets/segmented_toggle.dart';
+import 'bank_access_sheet.dart';
 import 'export_backup_sheet.dart';
 import 'import_spreadsheet_sheet.dart';
 import 'restore_backup_sheet.dart';
@@ -131,34 +133,7 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  _Card(
-                    child: Row(
-                      children: [
-                        IconCircle(
-                          icon: Icons.account_balance_rounded,
-                          color: p.a2,
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            l10n.settingsBankAccess,
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                              color: p.ink,
-                            ),
-                          ),
-                        ),
-                        Text(
-                          l10n.settingsNotConfigured,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: p.textSecondary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  const _BankAccessCard(),
                   const SizedBox(height: 22),
                   _Title(l10n.settingsDataTitle),
                   _Card(
@@ -587,6 +562,70 @@ class _HomeFilterRow extends ConsumerWidget {
                   ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Bank access: status of the key and application id, with its action.
+class _BankAccessCard extends ConsumerWidget {
+  const _BankAccessCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final p = context.palette;
+    final l10n = AppLocalizations.of(context);
+    final status =
+        ref.watch(bankAccessStatusProvider).value ??
+        BankAccessStatus.notConfigured;
+    final label = switch (status) {
+      BankAccessStatus.notConfigured => l10n.settingsNotConfigured,
+      BankAccessStatus.configured => l10n.settingsBankConfigured,
+      BankAccessStatus.keyInvalidated => l10n.settingsBankKeyInvalidated,
+    };
+    return _Card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              IconCircle(icon: Icons.account_balance_rounded, color: p.a2),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  l10n.settingsBankAccess,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: p.ink,
+                  ),
+                ),
+              ),
+              Text(
+                label,
+                style: TextStyle(fontSize: 13, color: p.textSecondary),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          if (status == BankAccessStatus.notConfigured)
+            TextButton(
+              key: const Key('settings.bank.configure'),
+              onPressed: () => showBankAccessSheet(context),
+              child: Text(l10n.settingsBankConfigure),
+            )
+          else
+            TextButton(
+              key: const Key('settings.bank.regenerate'),
+              onPressed: () async {
+                final done = await confirmRegenerateKey(context, ref);
+                if (done && context.mounted) {
+                  await showBankAccessSheet(context, keyGenerated: true);
+                }
+              },
+              child: Text(l10n.settingsBankRegenerate),
+            ),
         ],
       ),
     );

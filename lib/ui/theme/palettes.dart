@@ -39,6 +39,12 @@ class Palette extends ThemeExtension<Palette> {
   Color get ink => const Color(0xFF141416);
   Color get card => const Color(0xFFFFFFFF);
   Color get textSecondary => const Color(0xFF66666E);
+
+  /// Hairlines, gauge tracks and neutral chips on a white card.
+  Color get line => const Color(0xFFEFEFF2);
+
+  /// Outline of secondary buttons.
+  Color get outline => const Color(0xFFD5D5DB);
   Color get positive => const Color(0xFF1F7A55);
 
   /// Error and warning text.
@@ -172,3 +178,15 @@ extension PaletteContext on BuildContext {
   /// The current palette (see `BudgetTheme`).
   Palette get palette => Theme.of(this).extension<Palette>()!;
 }
+
+/// Series colours of the charts (donut slices), cycled by rank: dark enough
+/// to tell neighbours apart on a white card.
+List<Color> chartSeriesColors(Palette p) => [
+  p.ink,
+  p.accent,
+  const Color(0xFF7A7A83),
+  const Color(0xFFB9B9C0),
+  p.a1,
+  p.a2,
+  p.a3,
+];

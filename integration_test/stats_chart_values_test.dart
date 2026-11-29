@@ -11,7 +11,7 @@ import '../test/helpers/pump_app.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('Statistiques → Évolution shows the spent amount on the chart', (
+  testWidgets('Statistiques → Évolution shows the chart legend', (
     tester,
   ) async {
     final db = await demoDatabase();
@@ -34,16 +34,17 @@ void main() {
     await tester.tap(find.text('Évolution'));
     await tester.pumpAndSettle();
 
-    final label = find.byKey(const Key('stats.evolution.todayLabel'));
-    expect(label, findsOneWidget);
+    final legend = find.byKey(const Key('chart.legend'));
+    expect(legend, findsOneWidget);
     final texts = find.descendant(
-      of: label,
+      of: legend,
       matching: find.byType(Text),
       matchRoot: true,
     );
     final shown = [for (final w in tester.widgetList<Text>(texts)) w.data ?? '']
-        .join()
+        .join('|')
         .replaceAll(RegExp('[\\u00a0\\u202f]'), ' ');
-    expect(shown, contains('2 043 €'));
+    expect(shown, contains('Ce mois|2 043 €'));
+    expect(shown, contains('Budget'));
   });
 }

@@ -114,3 +114,19 @@ final class InvalidDate extends BackupError {
 
   final String value;
 }
+
+/// The user refused or cancelled the authentication.
+final class AuthDenied extends BudgetError {
+  const AuthDenied();
+
+  @override
+  String toString() => 'AuthDenied()';
+}
+
+/// The Keystore invalidated the key (e.g. new fingerprint enrolled).
+final class KeyInvalidated extends BudgetError {
+  const KeyInvalidated();
+
+  @override
+  String toString() => 'KeyInvalidated()';
+}

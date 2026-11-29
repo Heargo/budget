@@ -8,7 +8,6 @@ import '../../../domain/model/account.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../shell.dart';
 import '../../theme/palettes.dart';
-import '../../widgets/dark_card.dart';
 import '../../widgets/dashed_border_painter.dart';
 import '../../widgets/round_icon_button.dart';
 import '../add/add_screen.dart';
@@ -73,68 +72,79 @@ class AccountsScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 16),
-            DarkCard(
+            Container(
               padding: const EdgeInsets.all(22),
-              child: Stack(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.only(
-                      right: onOpenBudget == null ? 0 : 104,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.accountsTotal(accounts.length),
-                          style: const TextStyle(fontSize: 13),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          total?.format(locale) ?? '',
-                          style: const TextStyle(
-                            fontSize: 28,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: p.a2,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Text(
-                            l10n.syncOkPill,
+              decoration: BoxDecoration(
+                color: p.card,
+                borderRadius: BorderRadius.circular(28),
+              ),
+              child: DefaultTextStyle.merge(
+                style: TextStyle(color: p.ink),
+                child: Stack(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.only(
+                        right: onOpenBudget == null ? 0 : 104,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.accountsTotal(accounts.length),
                             style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: p.ink,
+                              fontSize: 13,
+                              color: p.textSecondary,
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (onOpenBudget != null)
-                    Positioned(
-                      top: 0,
-                      right: 0,
-                      child: TextButton.icon(
-                        key: const Key('accounts.budget'),
-                        onPressed: onOpenBudget,
-                        style: TextButton.styleFrom(
-                          foregroundColor: p.card,
-                          minimumSize: const Size(48, 48),
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                        ),
-                        icon: const Icon(Icons.pie_chart_rounded, size: 18),
-                        label: Text(l10n.accountsBudgetButton),
+                          const SizedBox(height: 6),
+                          Text(
+                            total?.format(locale) ?? '',
+                            style: const TextStyle(
+                              fontSize: 28,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: p.a2,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text(
+                              l10n.syncOkPill,
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: p.ink,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                ],
+                    if (onOpenBudget != null)
+                      Positioned(
+                        top: 0,
+                        right: 0,
+                        child: TextButton.icon(
+                          key: const Key('accounts.budget'),
+                          onPressed: onOpenBudget,
+                          style: TextButton.styleFrom(
+                            foregroundColor: p.ink,
+                            side: BorderSide(color: p.outline),
+                            minimumSize: const Size(48, 48),
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                          ),
+                          icon: const Icon(Icons.pie_chart_rounded, size: 18),
+                          label: Text(l10n.accountsBudgetButton),
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: 14),

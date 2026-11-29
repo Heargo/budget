@@ -37,20 +37,14 @@ void main() {
     expect(container.read(accountFilterProvider), const AccountFilter.all());
   });
 
-  test(
-    'all accounts: spending, budget, share, forecast, rest, per day',
-    () async {
-      final s = await summary(const AccountFilter.all());
-      expect(s.spent, const Money(204257));
-      expect(s.budget, const Money(245000));
-      expect(s.budgetPercent, 83);
-      expect(s.forecast, const Money(209677));
-      expect(s.forecastStatus, ForecastStatus.onTrack);
-      expect(s.remaining, const Money(40743));
-      // 4 days left on 27/11 (27, 28, 29, 30), integer division: 40743 ~/ 4.
-      expect(s.perDay, const Money(10185));
-    },
-  );
+  test('all accounts: spending, budget, share, forecast', () async {
+    final s = await summary(const AccountFilter.all());
+    expect(s.spent, const Money(204257));
+    expect(s.budget, const Money(245000));
+    expect(s.budgetPercent, 83);
+    expect(s.forecast, const Money(209677));
+    expect(s.forecastStatus, ForecastStatus.onTrack);
+  });
 
   test(
     'all accounts: top 4 categories by spending, with budget share',
@@ -106,8 +100,6 @@ void main() {
     expect(s.budgetPercent, 71);
     expect(s.forecast, const Money(178647));
     expect(s.forecastStatus, ForecastStatus.onTrack);
-    expect(s.remaining, const Money(71773));
-    expect(s.perDay, const Money(17943));
     expect(s.topCategories.map((c) => c.category.id), [
       'cat-housing',
       'cat-groceries',

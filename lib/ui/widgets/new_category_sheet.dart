@@ -8,6 +8,7 @@ import '../../domain/model/color_ref.dart';
 import '../../domain/money.dart';
 import '../../l10n/app_localizations.dart';
 import '../theme/palettes.dart';
+import 'app_toast.dart';
 import 'bottom_sheet_scaffold.dart';
 import 'category_icons.dart';
 import 'color_row.dart';
@@ -185,10 +186,10 @@ class _NewCategorySheetState extends ConsumerState<_NewCategorySheet> {
       navigator.pop(category);
     } on CategoryTypeLocked {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context).categoryTypeLocked),
-        ),
+      showAppToast(
+        context,
+        AppLocalizations.of(context).categoryTypeLocked,
+        kind: AppToastKind.warning,
       );
     } finally {
       _creating = false;
