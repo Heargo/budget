@@ -198,7 +198,7 @@ class EnableBankingClient {
         LogCategory.http,
         '$method $shownPath failed (network) in ${timer.elapsedMilliseconds} ms',
       );
-      await _fail(const BankUnavailable());
+      throw await _failed(const BankUnavailable());
     }
     final status = response.statusCode;
     final ok = status >= 200 && status < 300;
@@ -209,20 +209,29 @@ class EnableBankingClient {
     );
     final code = _errorCode(response);
     if (status == 401 || _expiredSession(response)) {
-      await _fail(const BankAuthExpired(), status: status, code: code);
+      throw await _failed(const BankAuthExpired(), status: status, code: code);
     }
     if (status == 429 || code == 'ASPSP_RATE_LIMIT_EXCEEDED') {
-      await _fail(const BankRateLimited(), status: status, code: code);
+      throw await _failed(const BankRateLimited(), status: status, code: code);
     }
-    if (!ok) await _fail(const BankUnavailable(), status: status, code: code);
+    if (!ok) {
+      throw await _failed(const BankUnavailable(), status: status, code: code);
+    }
     return _guard(
       () => jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>,
     );
   }
 
   /// Journals [error] (with the HTTP [status] and the error [code] of the
-  /// response when there is one), then throws it.
-  Future<Never> _fail(BudgetError error, {int? status, String? code}) async {
+  /// response when there is one), then returns it for the caller to throw.
+  ///
+  /// Not a `Future<Never>`: awaiting one inside a `catch` crashed the AOT
+  /// compiler (linear scan "unreachable code") in release builds.
+  Future<BudgetError> _failed(
+    BudgetError error, {
+    int? status,
+    String? code,
+  }) async {
     final details = [
       if (status != null) 'HTTP $status',
       if (code != null && _plainCode.hasMatch(code)) code,
@@ -232,7 +241,7 @@ class EnableBankingClient {
       'Enable Banking error ${budgetErrorName(error)}'
       '${details.isEmpty ? '' : ' (${details.join(', ')})'}',
     );
-    throw error;
+    return error;
   }
 
   /// Runs [parse], turning a malformed response into [BankUnavailable].
