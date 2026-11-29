@@ -151,7 +151,7 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
 | ✓ | 29 | **B01** Clé Keystore et configuration de l'accès | Rien ne part vers la banque sans ça. | X01, R01 |
-|   | 30 | **B02** Client Enable Banking | | B01 |
+| ✓ | 30 | **B02** Client Enable Banking | | B01 |
 |   | 31 | **B03** Connexion d'une banque | | B02 |
 |   | 32 | **B04** Synchro avec Enable Banking | **Jalon F : synchro réelle.** | B03, Z02, U07 |
 |   | 33 | **B05** Synchro au lancement | | B04 |

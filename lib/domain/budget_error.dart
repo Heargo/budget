@@ -130,3 +130,27 @@ final class KeyInvalidated extends BudgetError {
   @override
   String toString() => 'KeyInvalidated()';
 }
+
+/// The bank session or the JWT was refused (HTTP 401): consent must be renewed.
+final class BankAuthExpired extends BudgetError {
+  const BankAuthExpired();
+
+  @override
+  String toString() => 'BankAuthExpired()';
+}
+
+/// The bank API throttled the request (HTTP 429).
+final class BankRateLimited extends BudgetError {
+  const BankRateLimited();
+
+  @override
+  String toString() => 'BankRateLimited()';
+}
+
+/// The bank API failed (5xx, unexpected status) or cannot be reached.
+final class BankUnavailable extends BudgetError {
+  const BankUnavailable();
+
+  @override
+  String toString() => 'BankUnavailable()';
+}

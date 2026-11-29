@@ -1,0 +1,190 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as web;
+
+import '../../domain/banking_key.dart';
+import '../../domain/budget_error.dart';
+import '../../domain/clock.dart';
+import '../../domain/money.dart';
+import '../../domain/reconciliation/reconciliation.dart';
+import 'banking_jwt.dart';
+import 'banking_mapping.dart';
+
+typedef Aspsp = ({String name, String country});
+typedef BankAccountRef = ({String uid});
+typedef BankSession = ({String sessionId, List<BankAccountRef> accounts});
+typedef BankBalance = ({String type, Money amount});
+
+/// Enable Banking REST client; every call is signed with a fresh JWT.
+class EnableBankingClient {
+  EnableBankingClient({
+    required this.http,
+    required this.key,
+    required this.applicationId,
+    required this.clock,
+  });
+
+  static const _maxPages = 100;
+  static const _host = 'api.enablebanking.com';
+
+  final web.Client http;
+  final BankingKey key;
+  final String applicationId;
+  final Clock clock;
+
+  Future<List<Aspsp>> listAspsps(String country) async {
+    final json = await _send('GET', '/aspsps', query: {'country': country});
+    return _guard(
+      () => [
+        for (final a in json['aspsps'] as List<dynamic>)
+          (
+            name: (a as Map<String, dynamic>)['name'] as String,
+            country: a['country'] as String,
+          ),
+      ],
+    );
+  }
+
+  Future<({String url})> startAuth({
+    required String aspspName,
+    required String aspspCountry,
+    required String state,
+    required String redirectUrl,
+    required DateTime validUntil,
+  }) async {
+    final json = await _send(
+      'POST',
+      '/auth',
+      body: {
+        'access': {'valid_until': _utcIso(validUntil)},
+        'aspsp': {'name': aspspName, 'country': aspspCountry},
+        'state': state,
+        'redirect_url': redirectUrl,
+        'psu_type': 'personal',
+      },
+    );
+    return _guard(() => (url: json['url'] as String));
+  }
+
+  Future<BankSession> createSession(String code) async =>
+      _session(await _send('POST', '/sessions', body: {'code': code}));
+
+  Future<BankSession> getSession(String id) async =>
+      _session(await _send('GET', '/sessions/$id'));
+
+  Future<List<BankBalance>> getBalances(String uid) async {
+    final json = await _send('GET', '/accounts/$uid/balances');
+    return _guard(
+      () => [
+        for (final b in json['balances'] as List<dynamic>)
+          (
+            type: (b as Map<String, dynamic>)['balance_type'] as String,
+            amount: parseBankAmount(
+              (b['balance_amount'] as Map<String, dynamic>)['amount'] as String,
+            ),
+          ),
+      ],
+    );
+  }
+
+  Future<List<BankTransaction>> getTransactions(
+    String uid, {
+    required DateTime from,
+    required DateTime to,
+  }) async {
+    final result = <BankTransaction>[];
+    String? continuation;
+    final seen = <String>{};
+    do {
+      final json = await _send(
+        'GET',
+        '/accounts/$uid/transactions',
+        query: {
+          'date_from': _day(from),
+          'date_to': _day(to),
+          'continuation_key': ?continuation,
+        },
+      );
+      _guard(() {
+        for (final t in json['transactions'] as List<dynamic>? ?? const []) {
+          result.add(
+            mapBankTransaction(t as Map<String, dynamic>, accountId: uid),
+          );
+        }
+        continuation = json['continuation_key'] as String?;
+      });
+      // A repeated key (or too many pages) would loop forever.
+      if (!seen.add(continuation ?? '') || seen.length > _maxPages) {
+        throw const BankUnavailable();
+      }
+    } while (continuation != null && continuation!.isNotEmpty);
+    return result;
+  }
+
+  BankSession _session(Map<String, dynamic> json) => _guard(
+    () => (
+      sessionId: json['session_id'] as String,
+      accounts: [
+        for (final a in json['accounts'] as List<dynamic>)
+          (uid: (a as Map<String, dynamic>)['uid'] as String),
+      ],
+    ),
+  );
+
+  Future<Map<String, dynamic>> _send(
+    String method,
+    String path, {
+    Map<String, String>? query,
+    Map<String, Object?>? body,
+  }) async {
+    // Signing first: a refused authentication sends nothing.
+    final jwt = await buildBankingJwt(
+      key: key,
+      applicationId: applicationId,
+      clock: clock,
+    );
+    final request = web.Request(
+      method,
+      Uri.https(_host, path, query == null || query.isEmpty ? null : query),
+    )..headers['Authorization'] = 'Bearer $jwt';
+    if (body != null) {
+      request.headers['Content-Type'] = 'application/json';
+      request.body = jsonEncode(body);
+    }
+    final web.Response response;
+    try {
+      response = await web.Response.fromStream(await http.send(request));
+    } on web.ClientException {
+      throw const BankUnavailable();
+    }
+    final status = response.statusCode;
+    if (status == 401) throw const BankAuthExpired();
+    if (status == 429) throw const BankRateLimited();
+    if (status < 200 || status >= 300) throw const BankUnavailable();
+    return _guard(
+      () => jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>,
+    );
+  }
+}
+
+String _two(int n) => n.toString().padLeft(2, '0');
+
+String _day(DateTime d) => '${d.year}-${_two(d.month)}-${_two(d.day)}';
+
+String _utcIso(DateTime d) {
+  final u = d.toUtc();
+  return '${_day(u)}T${_two(u.hour)}:${_two(u.minute)}:${_two(u.second)}Z';
+}
+
+/// Runs [parse], turning a malformed response into [BankUnavailable].
+T _guard<T>(T Function() parse) {
+  try {
+    return parse();
+  } on FormatException {
+    throw const BankUnavailable();
+  } on TypeError {
+    throw const BankUnavailable();
+  } on BankUnavailable {
+    rethrow;
+  }
+}
