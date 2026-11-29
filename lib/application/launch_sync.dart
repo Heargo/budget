@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../domain/log_entry.dart';
 import '../domain/secret_store.dart';
+import 'app_log.dart';
 import 'providers.dart';
 import 'scheduled.dart';
 import 'settings.dart';
@@ -15,15 +17,34 @@ const launchSyncInterval = Duration(hours: 24);
 /// including a refused authentication or a failure: never blocks the app.
 final launchSyncProvider = FutureProvider<SyncResult?>((ref) async {
   await ref.read(launchMaterializationProvider.future);
-  if (!await ref.read(syncOnLaunchProvider.future)) return null;
+  final log = ref.read(appLogProvider);
+  Future<SyncResult?> skip(String why) async {
+    await log.info(LogCategory.sync, 'Sync on launch skipped: $why');
+    return null;
+  }
+
+  if (!await ref.read(syncOnLaunchProvider.future)) {
+    return skip('option is off');
+  }
   final id = await ref.read(secretStoreProvider).read(SecretKeys.applicationId);
-  if (id == null || id.isEmpty) return null;
+  if (id == null || id.isEmpty) return skip('bank access not configured');
   final last = await ref.read(bankSyncRepositoryProvider).lastSync();
   final now = ref.read(clockProvider).now();
-  if (last != null && now.difference(last) < launchSyncInterval) return null;
+  if (last != null && now.difference(last) < launchSyncInterval) {
+    return skip('last sync is recent');
+  }
   try {
-    return await ref.read(runSyncProvider)();
-  } on Exception {
+    final result = await ref.read(runSyncProvider)();
+    await log.info(
+      LogCategory.sync,
+      'Sync on launch done: imported ${result.imported}',
+    );
+    return result;
+  } on Exception catch (e) {
+    await log.warning(
+      LogCategory.sync,
+      'Sync on launch failed: ${describeError(e)}',
+    );
     return null;
   }
 });

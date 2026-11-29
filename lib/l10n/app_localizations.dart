@@ -2930,17 +2930,107 @@ abstract class AppLocalizations {
   /// **'Écart de solde noté'**
   String get syncDoneAcknowledge;
 
-  /// No description provided for @syncFailed.
-  ///
-  /// In fr, this message translates to:
-  /// **'Synchronisation impossible'**
-  String get syncFailed;
-
   /// No description provided for @settingsBankExpired.
   ///
   /// In fr, this message translates to:
   /// **'Accès expiré'**
   String get settingsBankExpired;
+
+  /// No description provided for @syncErrorAuthDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Authentification refusée'**
+  String get syncErrorAuthDenied;
+
+  /// No description provided for @syncErrorExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès bancaire expiré'**
+  String get syncErrorExpired;
+
+  /// No description provided for @syncErrorUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Banque indisponible'**
+  String get syncErrorUnavailable;
+
+  /// No description provided for @syncErrorUnexpected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur inattendue'**
+  String get syncErrorUnexpected;
+
+  /// No description provided for @syncImported.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} opération importée} other{{count} opérations importées}}'**
+  String syncImported(int count);
+
+  /// No description provided for @settingsLog.
+  ///
+  /// In fr, this message translates to:
+  /// **'Journal'**
+  String get settingsLog;
+
+  /// No description provided for @logTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Journal'**
+  String get logTitle;
+
+  /// No description provided for @logEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le journal est vide'**
+  String get logEmpty;
+
+  /// No description provided for @logExport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter'**
+  String get logExport;
+
+  /// No description provided for @logClear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer'**
+  String get logClear;
+
+  /// No description provided for @logClearTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer le journal ?'**
+  String get logClearTitle;
+
+  /// No description provided for @logClearConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer'**
+  String get logClearConfirm;
+
+  /// No description provided for @logLevelInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Info'**
+  String get logLevelInfo;
+
+  /// No description provided for @logLevelWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avertissement'**
+  String get logLevelWarning;
+
+  /// No description provided for @logLevelError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur'**
+  String get logLevelError;
+
+  /// No description provided for @logExported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Journal exporté'**
+  String get logExported;
 }
 
 class _AppLocalizationsDelegate

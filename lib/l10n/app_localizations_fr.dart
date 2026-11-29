@@ -1678,8 +1678,61 @@ class AppLocalizationsFr extends AppLocalizations {
   String get syncDoneAcknowledge => 'Écart de solde noté';
 
   @override
-  String get syncFailed => 'Synchronisation impossible';
+  String get settingsBankExpired => 'Accès expiré';
 
   @override
-  String get settingsBankExpired => 'Accès expiré';
+  String get syncErrorAuthDenied => 'Authentification refusée';
+
+  @override
+  String get syncErrorExpired => 'Accès bancaire expiré';
+
+  @override
+  String get syncErrorUnavailable => 'Banque indisponible';
+
+  @override
+  String get syncErrorUnexpected => 'Erreur inattendue';
+
+  @override
+  String syncImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opérations importées',
+      one: '$count opération importée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsLog => 'Journal';
+
+  @override
+  String get logTitle => 'Journal';
+
+  @override
+  String get logEmpty => 'Le journal est vide';
+
+  @override
+  String get logExport => 'Exporter';
+
+  @override
+  String get logClear => 'Effacer';
+
+  @override
+  String get logClearTitle => 'Effacer le journal ?';
+
+  @override
+  String get logClearConfirm => 'Effacer';
+
+  @override
+  String get logLevelInfo => 'Info';
+
+  @override
+  String get logLevelWarning => 'Avertissement';
+
+  @override
+  String get logLevelError => 'Erreur';
+
+  @override
+  String get logExported => 'Journal exporté';
 }

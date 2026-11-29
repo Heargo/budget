@@ -7,7 +7,9 @@ import '../data/banking/enable_banking_client.dart';
 import '../domain/auth_browser.dart';
 import '../domain/bank_access_expiry.dart';
 import '../domain/budget_error.dart';
+import '../domain/log_entry.dart';
 import '../domain/secret_store.dart';
+import 'app_log.dart';
 import 'providers.dart';
 
 const _uuid = Uuid();
@@ -81,6 +83,7 @@ class BankConnection {
       key: _ref.read(bankingKeyProvider),
       applicationId: id,
       clock: _ref.read(clockProvider),
+      log: _ref.read(appLogProvider),
     );
   }
 
@@ -90,6 +93,20 @@ class BankConnection {
   /// Consent in the browser, then the session. Nothing is stored unless the
   /// `state` coming back is the one sent.
   Future<BankSession> connect(Aspsp bank) async {
+    final log = _ref.read(appLogProvider);
+    await log.info(LogCategory.bank, 'Bank connection started');
+    try {
+      return await _connect(bank, log);
+    } on Object catch (e) {
+      await log.error(
+        LogCategory.bank,
+        'Bank connection failed: ${describeError(e)}',
+      );
+      rethrow;
+    }
+  }
+
+  Future<BankSession> _connect(Aspsp bank, AppLog log) async {
     final client = await this.client();
     final state = _uuid.v4();
     final auth = await client.startAuth(
@@ -102,12 +119,22 @@ class BankConnection {
     final back = await _ref
         .read(authBrowserProvider)
         .authorize(Uri.parse(auth.url));
+    await log.info(LogCategory.bank, 'Callback received');
     if (back.queryParameters['state'] != state) {
+      await log.warning(LogCategory.bank, 'Callback state mismatch');
       throw const BankStateMismatch();
     }
+    await log.info(LogCategory.bank, 'Callback state matches');
     final code = back.queryParameters['code'];
-    if (code == null || code.isEmpty) throw const AuthDenied();
+    if (code == null || code.isEmpty) {
+      await log.warning(LogCategory.bank, 'Callback without code');
+      throw const AuthDenied();
+    }
     final session = await client.createSession(code);
+    await log.info(
+      LogCategory.bank,
+      'Session created (${session.accounts.length} accounts)',
+    );
     _ref.read(bankAuthRejectedProvider.notifier).clear();
     await _store.write(SecretKeys.sessionId, session.sessionId);
     await _store.write(

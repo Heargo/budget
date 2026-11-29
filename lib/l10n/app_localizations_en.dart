@@ -1684,8 +1684,61 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncDoneAcknowledge => 'Balance gap noted';
 
   @override
-  String get syncFailed => 'Sync failed';
+  String get settingsBankExpired => 'Access expired';
 
   @override
-  String get settingsBankExpired => 'Access expired';
+  String get syncErrorAuthDenied => 'Authentication refused';
+
+  @override
+  String get syncErrorExpired => 'Bank access expired';
+
+  @override
+  String get syncErrorUnavailable => 'Bank unavailable';
+
+  @override
+  String get syncErrorUnexpected => 'Unexpected error';
+
+  @override
+  String syncImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count operations imported',
+      one: '$count operation imported',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsLog => 'Log';
+
+  @override
+  String get logTitle => 'Log';
+
+  @override
+  String get logEmpty => 'The log is empty';
+
+  @override
+  String get logExport => 'Export';
+
+  @override
+  String get logClear => 'Clear';
+
+  @override
+  String get logClearTitle => 'Clear the log?';
+
+  @override
+  String get logClearConfirm => 'Clear';
+
+  @override
+  String get logLevelInfo => 'Info';
+
+  @override
+  String get logLevelWarning => 'Warning';
+
+  @override
+  String get logLevelError => 'Error';
+
+  @override
+  String get logExported => 'Log exported';
 }

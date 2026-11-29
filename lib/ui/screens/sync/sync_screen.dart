@@ -1,11 +1,14 @@
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../application/app_log.dart';
 import '../../../application/entry.dart';
 import '../../../application/providers.dart';
 import '../../../application/sync.dart';
 import '../../../domain/budget_error.dart';
+import '../../../domain/log_entry.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/category.dart';
 import '../../../domain/model/transaction_source.dart';
@@ -16,10 +19,14 @@ import '../../shell.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/app_toast.dart';
 import '../../widgets/pastel_card.dart';
+import '../../widgets/round_icon_button.dart';
 
 /// Reconciliation: sync status, items awaiting a decision, learned rules.
 class SyncScreen extends ConsumerStatefulWidget {
-  const SyncScreen({super.key});
+  const SyncScreen({super.key, this.onOpenSettings});
+
+  /// Opens the settings screen (navigation is the shell's job).
+  final VoidCallback? onOpenSettings;
 
   @override
   ConsumerState<SyncScreen> createState() => _SyncScreenState();
@@ -31,14 +38,28 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
   Future<void> _sync() async {
     setState(() => _running = true);
     try {
-      await ref.read(runSyncProvider)();
-    } on BudgetError {
+      final result = await ref.read(runSyncProvider)();
       if (mounted) {
         showAppToast(
           context,
-          AppLocalizations.of(context).syncFailed,
-          kind: AppToastKind.warning,
+          AppLocalizations.of(context).syncImported(result.imported),
         );
+      }
+    } on Object catch (e) {
+      // The use case journals the failure; a bug before it is journaled here.
+      if (e is! BudgetError && e is! PlatformException) {
+        await ref
+            .read(appLogProvider)
+            .error(LogCategory.ui, 'Sync button: ${describeError(e)}');
+      }
+      if (mounted) {
+        final l10n = AppLocalizations.of(context);
+        showAppToast(context, switch (e) {
+          AuthDenied() || KeyInvalidated() => l10n.syncErrorAuthDenied,
+          BankAuthExpired() => l10n.syncErrorExpired,
+          BankUnavailable() || BankRateLimited() => l10n.syncErrorUnavailable,
+          _ => l10n.syncErrorUnexpected,
+        }, kind: AppToastKind.warning);
       }
     } finally {
       if (mounted) setState(() => _running = false);
@@ -139,6 +160,16 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
                   style: TextStyle(fontWeight: FontWeight.w600, color: p.ink),
                 ),
               ),
+              if (widget.onOpenSettings != null) ...[
+                const SizedBox(width: 10),
+                RoundIconButton(
+                  key: const Key('sync.settings'),
+                  icon: Icons.tune_rounded,
+                  color: p.a3,
+                  tooltip: l10n.settingsTooltip,
+                  onTap: widget.onOpenSettings!,
+                ),
+              ],
             ],
           ),
           const SizedBox(height: 16),

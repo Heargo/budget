@@ -133,3 +133,5 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - B05 : aucun test ne restaure une ancienne sauvegarde contenant `dailySync` (elle passe, mais la clé orpheline reste en base) ; `launch_sync.dart` absorbe toute `Exception` sans trace : un log sobre, sans jeton, aiderait ; une matérialisation qui échoue saute la synchro en silence.
 
 - B06 : deux transactions identiques sans référence (même compte, jour, montant, libellé) fusionnent à la déduplication (limite de la référence de repli) ; un `transaction_amount` absent ou mal formé (champ requis par la doc) fait encore échouer toute la synchro.
+
+- J01 : le filet `maskSensitive` ne voit pas un IBAN en minuscules, un libellé ou un nom de compte ; il reste une seconde barrière derrière les gabarits (rien de tel n'est journalisé aujourd'hui).

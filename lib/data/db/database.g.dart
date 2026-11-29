@@ -4705,6 +4705,356 @@ class AnnualHabitsCompanion extends UpdateCompanion<AnnualHabitRow> {
   }
 }
 
+class $LogEntriesTable extends LogEntries
+    with TableInfo<$LogEntriesTable, LogEntryRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LogEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _timestampMeta = const VerificationMeta(
+    'timestamp',
+  );
+  @override
+  late final GeneratedColumn<DateTime> timestamp = GeneratedColumn<DateTime>(
+    'timestamp',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _levelMeta = const VerificationMeta('level');
+  @override
+  late final GeneratedColumn<String> level = GeneratedColumn<String>(
+    'level',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryMeta = const VerificationMeta(
+    'category',
+  );
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+    'category',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _messageMeta = const VerificationMeta(
+    'message',
+  );
+  @override
+  late final GeneratedColumn<String> message = GeneratedColumn<String>(
+    'message',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    timestamp,
+    level,
+    category,
+    message,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'log_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LogEntryRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('timestamp')) {
+      context.handle(
+        _timestampMeta,
+        timestamp.isAcceptableOrUnknown(data['timestamp']!, _timestampMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_timestampMeta);
+    }
+    if (data.containsKey('level')) {
+      context.handle(
+        _levelMeta,
+        level.isAcceptableOrUnknown(data['level']!, _levelMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_levelMeta);
+    }
+    if (data.containsKey('category')) {
+      context.handle(
+        _categoryMeta,
+        category.isAcceptableOrUnknown(data['category']!, _categoryMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryMeta);
+    }
+    if (data.containsKey('message')) {
+      context.handle(
+        _messageMeta,
+        message.isAcceptableOrUnknown(data['message']!, _messageMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_messageMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LogEntryRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LogEntryRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      timestamp: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}timestamp'],
+      )!,
+      level: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}level'],
+      )!,
+      category: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category'],
+      )!,
+      message: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}message'],
+      )!,
+    );
+  }
+
+  @override
+  $LogEntriesTable createAlias(String alias) {
+    return $LogEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class LogEntryRow extends DataClass implements Insertable<LogEntryRow> {
+  final int id;
+  final DateTime timestamp;
+  final String level;
+  final String category;
+  final String message;
+  const LogEntryRow({
+    required this.id,
+    required this.timestamp,
+    required this.level,
+    required this.category,
+    required this.message,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['timestamp'] = Variable<DateTime>(timestamp);
+    map['level'] = Variable<String>(level);
+    map['category'] = Variable<String>(category);
+    map['message'] = Variable<String>(message);
+    return map;
+  }
+
+  LogEntriesCompanion toCompanion(bool nullToAbsent) {
+    return LogEntriesCompanion(
+      id: Value(id),
+      timestamp: Value(timestamp),
+      level: Value(level),
+      category: Value(category),
+      message: Value(message),
+    );
+  }
+
+  factory LogEntryRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LogEntryRow(
+      id: serializer.fromJson<int>(json['id']),
+      timestamp: serializer.fromJson<DateTime>(json['timestamp']),
+      level: serializer.fromJson<String>(json['level']),
+      category: serializer.fromJson<String>(json['category']),
+      message: serializer.fromJson<String>(json['message']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'timestamp': serializer.toJson<DateTime>(timestamp),
+      'level': serializer.toJson<String>(level),
+      'category': serializer.toJson<String>(category),
+      'message': serializer.toJson<String>(message),
+    };
+  }
+
+  LogEntryRow copyWith({
+    int? id,
+    DateTime? timestamp,
+    String? level,
+    String? category,
+    String? message,
+  }) => LogEntryRow(
+    id: id ?? this.id,
+    timestamp: timestamp ?? this.timestamp,
+    level: level ?? this.level,
+    category: category ?? this.category,
+    message: message ?? this.message,
+  );
+  LogEntryRow copyWithCompanion(LogEntriesCompanion data) {
+    return LogEntryRow(
+      id: data.id.present ? data.id.value : this.id,
+      timestamp: data.timestamp.present ? data.timestamp.value : this.timestamp,
+      level: data.level.present ? data.level.value : this.level,
+      category: data.category.present ? data.category.value : this.category,
+      message: data.message.present ? data.message.value : this.message,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LogEntryRow(')
+          ..write('id: $id, ')
+          ..write('timestamp: $timestamp, ')
+          ..write('level: $level, ')
+          ..write('category: $category, ')
+          ..write('message: $message')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, timestamp, level, category, message);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LogEntryRow &&
+          other.id == this.id &&
+          other.timestamp == this.timestamp &&
+          other.level == this.level &&
+          other.category == this.category &&
+          other.message == this.message);
+}
+
+class LogEntriesCompanion extends UpdateCompanion<LogEntryRow> {
+  final Value<int> id;
+  final Value<DateTime> timestamp;
+  final Value<String> level;
+  final Value<String> category;
+  final Value<String> message;
+  const LogEntriesCompanion({
+    this.id = const Value.absent(),
+    this.timestamp = const Value.absent(),
+    this.level = const Value.absent(),
+    this.category = const Value.absent(),
+    this.message = const Value.absent(),
+  });
+  LogEntriesCompanion.insert({
+    this.id = const Value.absent(),
+    required DateTime timestamp,
+    required String level,
+    required String category,
+    required String message,
+  }) : timestamp = Value(timestamp),
+       level = Value(level),
+       category = Value(category),
+       message = Value(message);
+  static Insertable<LogEntryRow> custom({
+    Expression<int>? id,
+    Expression<DateTime>? timestamp,
+    Expression<String>? level,
+    Expression<String>? category,
+    Expression<String>? message,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (timestamp != null) 'timestamp': timestamp,
+      if (level != null) 'level': level,
+      if (category != null) 'category': category,
+      if (message != null) 'message': message,
+    });
+  }
+
+  LogEntriesCompanion copyWith({
+    Value<int>? id,
+    Value<DateTime>? timestamp,
+    Value<String>? level,
+    Value<String>? category,
+    Value<String>? message,
+  }) {
+    return LogEntriesCompanion(
+      id: id ?? this.id,
+      timestamp: timestamp ?? this.timestamp,
+      level: level ?? this.level,
+      category: category ?? this.category,
+      message: message ?? this.message,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (timestamp.present) {
+      map['timestamp'] = Variable<DateTime>(timestamp.value);
+    }
+    if (level.present) {
+      map['level'] = Variable<String>(level.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (message.present) {
+      map['message'] = Variable<String>(message.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LogEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('timestamp: $timestamp, ')
+          ..write('level: $level, ')
+          ..write('category: $category, ')
+          ..write('message: $message')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4722,6 +5072,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ScheduledPaymentsTable scheduledPayments =
       $ScheduledPaymentsTable(this);
   late final $AnnualHabitsTable annualHabits = $AnnualHabitsTable(this);
+  late final $LogEntriesTable logEntries = $LogEntriesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4737,6 +5088,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     settings,
     scheduledPayments,
     annualHabits,
+    logEntries,
   ];
 }
 
@@ -7869,6 +8221,207 @@ typedef $$AnnualHabitsTableProcessedTableManager =
       AnnualHabitRow,
       PrefetchHooks Function()
     >;
+typedef $$LogEntriesTableCreateCompanionBuilder = LogEntriesCompanion Function({
+  Value<int> id,
+  required DateTime timestamp,
+  required String level,
+  required String category,
+  required String message,
+});
+typedef $$LogEntriesTableUpdateCompanionBuilder = LogEntriesCompanion Function({
+  Value<int> id,
+  Value<DateTime> timestamp,
+  Value<String> level,
+  Value<String> category,
+  Value<String> message,
+});
+
+class $$LogEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $LogEntriesTable> {
+  $$LogEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get timestamp => $composableBuilder(
+    column: $table.timestamp,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get level => $composableBuilder(
+    column: $table.level,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get message => $composableBuilder(
+    column: $table.message,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LogEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $LogEntriesTable> {
+  $$LogEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get timestamp => $composableBuilder(
+    column: $table.timestamp,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get level => $composableBuilder(
+    column: $table.level,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get message => $composableBuilder(
+    column: $table.message,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LogEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LogEntriesTable> {
+  $$LogEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get timestamp =>
+      $composableBuilder(column: $table.timestamp, builder: (column) => column);
+
+  GeneratedColumn<String> get level =>
+      $composableBuilder(column: $table.level, builder: (column) => column);
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<String> get message =>
+      $composableBuilder(column: $table.message, builder: (column) => column);
+}
+
+class $$LogEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LogEntriesTable,
+          LogEntryRow,
+          $$LogEntriesTableFilterComposer,
+          $$LogEntriesTableOrderingComposer,
+          $$LogEntriesTableAnnotationComposer,
+          $$LogEntriesTableCreateCompanionBuilder,
+          $$LogEntriesTableUpdateCompanionBuilder,
+          (
+            LogEntryRow,
+            BaseReferences<_$AppDatabase, $LogEntriesTable, LogEntryRow>,
+          ),
+          LogEntryRow,
+          PrefetchHooks Function()
+        > {
+  $$LogEntriesTableTableManager(_$AppDatabase db, $LogEntriesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LogEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LogEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LogEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<DateTime> timestamp = const Value.absent(),
+                Value<String> level = const Value.absent(),
+                Value<String> category = const Value.absent(),
+                Value<String> message = const Value.absent(),
+              }) => LogEntriesCompanion(
+                id: id,
+                timestamp: timestamp,
+                level: level,
+                category: category,
+                message: message,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required DateTime timestamp,
+                required String level,
+                required String category,
+                required String message,
+              }) => LogEntriesCompanion.insert(
+                id: id,
+                timestamp: timestamp,
+                level: level,
+                category: category,
+                message: message,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LogEntriesTable, LogEntryRow>(table),
+                  BaseReferences<_$AppDatabase, $LogEntriesTable, LogEntryRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LogEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LogEntriesTable,
+      LogEntryRow,
+      $$LogEntriesTableFilterComposer,
+      $$LogEntriesTableOrderingComposer,
+      $$LogEntriesTableAnnotationComposer,
+      $$LogEntriesTableCreateCompanionBuilder,
+      $$LogEntriesTableUpdateCompanionBuilder,
+      (
+        LogEntryRow,
+        BaseReferences<_$AppDatabase, $LogEntriesTable, LogEntryRow>,
+      ),
+      LogEntryRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -7893,4 +8446,6 @@ class $AppDatabaseManager {
       $$ScheduledPaymentsTableTableManager(_db, _db.scheduledPayments);
   $$AnnualHabitsTableTableManager get annualHabits =>
       $$AnnualHabitsTableTableManager(_db, _db.annualHabits);
+  $$LogEntriesTableTableManager get logEntries =>
+      $$LogEntriesTableTableManager(_db, _db.logEntries);
 }

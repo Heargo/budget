@@ -28,6 +28,7 @@ import 'add_bank_screen.dart';
 import 'bank_access_sheet.dart';
 import 'export_backup_sheet.dart';
 import 'import_spreadsheet_sheet.dart';
+import 'log_screen.dart';
 import 'restore_backup_sheet.dart';
 
 String _paletteName(AppLocalizations l10n, PaletteId id) => switch (id) {
@@ -159,6 +160,16 @@ class SettingsScreen extends ConsumerWidget {
                           icon: Icons.table_chart_rounded,
                           label: l10n.settingsImportSpreadsheet,
                           onTap: () => showImportSpreadsheetSheet(context),
+                        ),
+                        _ActionRow(
+                          rowKey: const Key('settings.log'),
+                          icon: Icons.receipt_long_rounded,
+                          label: l10n.settingsLog,
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const LogScreen(),
+                            ),
+                          ),
                         ),
                       ],
                     ),
