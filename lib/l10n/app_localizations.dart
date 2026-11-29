@@ -2684,6 +2684,30 @@ abstract class AppLocalizations {
   /// **'Revenir à aujourd\'hui'**
   String get periodBackToToday;
 
+  /// No description provided for @periodSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Période affichée'**
+  String get periodSheetTitle;
+
+  /// No description provided for @periodCurrentSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois en cours · prévision'**
+  String get periodCurrentSub;
+
+  /// No description provided for @periodPastSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réel'**
+  String get periodPastSub;
+
+  /// No description provided for @periodNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget de la période au prorata du budget mensuel. La prévision n\'existe que pour le mois en cours.'**
+  String get periodNote;
+
   /// No description provided for @settingsBankConfigured.
   ///
   /// In fr, this message translates to:

@@ -45,6 +45,13 @@ class Palette extends ThemeExtension<Palette> {
 
   /// Outline of secondary buttons.
   Color get outline => const Color(0xFFD5D5DB);
+
+  /// Grab handle of bottom sheets.
+  Color get handle => const Color(0xFFCFCFD5);
+
+  /// Small explanatory notes.
+  Color get textMuted => const Color(0xFF55555D);
+
   Color get positive => const Color(0xFF1F7A55);
 
   /// Error and warning text.

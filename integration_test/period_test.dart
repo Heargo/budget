@@ -1,6 +1,9 @@
 import 'package:budget/application/providers.dart';
+import 'package:budget/data/db/database.dart';
+import 'package:budget/data/demo/history.dart';
 import 'package:budget/domain/clock.dart';
 import 'package:budget/ui/app.dart';
+import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -46,6 +49,43 @@ void main() {
     expect(find.text('Dépenses de la semaine'), findsOneWidget);
     expect(find.text('27,60 €'), findsWidgets);
     expect(find.text('2 042,57 €'), findsNothing);
+    expect(find.text('Prévision fin de mois'), findsNothing);
+  });
+
+  testWidgets('Accueil → feuille Période : titre, montants, choisir octobre '
+      '2026', (tester) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    await seedDemoWithHistory(db);
+    addTearDown(db.close);
+    addTearDown(() => tester.pumpWidget(const SizedBox()));
+    tester.view.physicalSize = const Size(800, 3200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          clockProvider.overrideWithValue(FixedClock(testNow)),
+        ],
+        child: const BudgetApp(locale: Locale('fr')),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('home.month')));
+    await tester.pumpAndSettle();
+    expect(find.text('Période affichée'), findsOneWidget);
+    expect(find.text('Mois en cours · prévision'), findsOneWidget);
+    expect(find.text('2 043 €'), findsOneWidget);
+    expect(find.text('960 €'), findsOneWidget);
+    expect(find.text('Réel'), findsWidgets);
+
+    await tester.tap(find.byKey(const Key('period.item.2026-10-01')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Période affichée'), findsNothing);
+    expect(find.text('Octobre 2026'), findsOneWidget);
+    expect(find.text('960,00 €'), findsWidgets);
     expect(find.text('Prévision fin de mois'), findsNothing);
   });
 }

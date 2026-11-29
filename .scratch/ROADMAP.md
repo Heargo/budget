@@ -166,7 +166,7 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
 | ✓ | 38 | **K01** Libellé personnalisé et suggestions de libellés | L'ancienne app le permettait ; des suggestions selon catégorie, montant et date évitent de retaper. | aucun |
-|   | 39 | **C01** Conformité : feuille Période affichée | Retour d'usage : écrans éloignés de la maquette. | aucun |
+| ✓ | 39 | **C01** Conformité : feuille Période affichée | Retour d'usage : écrans éloignés de la maquette. | aucun |
 |   | 40 | **C02** Conformité : liste des catégories des réglages | Catégories coupées sur une ligne qui défile. | aucun |
 |   | 41 | **C03** Conformité : écran Budget mensuel | | C02 |
 |   | 42 | **C04** Conformité : écran Régularisation | Titre coupé en deux. | aucun |

@@ -1552,6 +1552,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get periodBackToToday => 'Back to today';
 
   @override
+  String get periodSheetTitle => 'Period shown';
+
+  @override
+  String get periodCurrentSub => 'Current month · forecast';
+
+  @override
+  String get periodPastSub => 'Actual';
+
+  @override
+  String get periodNote =>
+      'Period budget is prorated from the monthly budget. The forecast only exists for the current month.';
+
+  @override
   String get settingsBankConfigured => 'Access configured';
 
   @override
