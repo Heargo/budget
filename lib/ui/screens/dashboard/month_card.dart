@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../application/dashboard/month_summary.dart';
+import '../../../domain/dashboard/period.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/dark_card.dart';
@@ -12,9 +13,15 @@ const _trackColor = Color(0xFF2C2C31);
 
 /// The black card: spent, budget ring, forecast, rest and per-day tiles.
 class MonthCard extends StatelessWidget {
-  const MonthCard({super.key, required this.summary, required this.monthName});
+  const MonthCard({
+    super.key,
+    required this.summary,
+    required this.unit,
+    required this.monthName,
+  });
 
   final MonthSummary summary;
+  final PeriodUnit unit;
   final String monthName;
 
   @override
@@ -39,10 +46,12 @@ class MonthCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      l10n.spentInMonth(monthName),
-                      style: TextStyle(fontSize: 13, color: muted),
-                    ),
+                    Text(switch (unit) {
+                      PeriodUnit.day => l10n.spentInDay,
+                      PeriodUnit.week => l10n.spentInWeek,
+                      PeriodUnit.month => l10n.spentInMonth(monthName),
+                      PeriodUnit.year => l10n.spentInYear,
+                    }, style: TextStyle(fontSize: 13, color: muted)),
                     const SizedBox(height: 4),
                     Text(
                       summary.spent.format(locale),
@@ -109,7 +118,15 @@ class MonthCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+          ],
+          if (summary.isCurrent) ...[
+            if (summary.hasForecast)
+              const SizedBox(height: 16)
+            else ...[
+              const SizedBox(height: 18),
+              Divider(height: 1, color: p.card.withValues(alpha: 0.12)),
+              const SizedBox(height: 18),
+            ],
             Row(
               children: [
                 Expanded(
@@ -118,13 +135,21 @@ class MonthCard extends StatelessWidget {
                     value: summary.remaining.format(locale),
                   ),
                 ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: _Tile(
-                    label: l10n.perDayTile,
-                    value: summary.perDay.format(locale),
+                if (unit != PeriodUnit.day) ...[
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: unit == PeriodUnit.year
+                        ? _Tile(
+                            label: l10n.monthlyAverageTile,
+                            value: (summary.monthlyAverage ?? summary.spent)
+                                .format(locale),
+                          )
+                        : _Tile(
+                            label: l10n.perDayTile,
+                            value: summary.perDay.format(locale),
+                          ),
                   ),
-                ),
+                ],
               ],
             ),
           ],

@@ -2527,6 +2527,78 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count, plural, one{{count} catégorie sans budget} other{{count} catégories sans budget}}'**
   String budgetWithoutBudget(int count);
+
+  /// No description provided for @daySpendingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses du jour'**
+  String get daySpendingTitle;
+
+  /// No description provided for @weekSpendingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses de la semaine'**
+  String get weekSpendingTitle;
+
+  /// No description provided for @yearSpendingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses de l\'année'**
+  String get yearSpendingTitle;
+
+  /// No description provided for @spentInDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépensé ce jour'**
+  String get spentInDay;
+
+  /// No description provided for @spentInWeek.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépensé sur la semaine'**
+  String get spentInWeek;
+
+  /// No description provided for @spentInYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépensé sur l\'année'**
+  String get spentInYear;
+
+  /// No description provided for @monthlyAverageTile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyenne par mois'**
+  String get monthlyAverageTile;
+
+  /// No description provided for @periodUnitDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour'**
+  String get periodUnitDay;
+
+  /// No description provided for @periodUnitWeek.
+  ///
+  /// In fr, this message translates to:
+  /// **'Semaine'**
+  String get periodUnitWeek;
+
+  /// No description provided for @periodUnitMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois'**
+  String get periodUnitMonth;
+
+  /// No description provided for @periodUnitYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Année'**
+  String get periodUnitYear;
+
+  /// No description provided for @periodBackToToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenir à aujourd\'hui'**
+  String get periodBackToToday;
 }
 
 class _AppLocalizationsDelegate

@@ -761,5 +761,17 @@
   "budgetAccountsSection": "Accounts",
   "budgetCategoriesSection": "Expense categories",
   "budgetWithoutBudget": "{count, plural, one{{count} category without a budget} other{{count} categories without a budget}}",
-  "@budgetWithoutBudget": {"placeholders": {"count": {"type": "int"}}}
+  "@budgetWithoutBudget": {"placeholders": {"count": {"type": "int"}}},
+  "daySpendingTitle": "Daily spending",
+  "weekSpendingTitle": "Weekly spending",
+  "yearSpendingTitle": "Yearly spending",
+  "spentInDay": "Spent this day",
+  "spentInWeek": "Spent over the week",
+  "spentInYear": "Spent over the year",
+  "monthlyAverageTile": "Monthly average",
+  "periodUnitDay": "Day",
+  "periodUnitWeek": "Week",
+  "periodUnitMonth": "Month",
+  "periodUnitYear": "Year",
+  "periodBackToToday": "Back to today"
 }

@@ -4,15 +4,16 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../application/dashboard/account_filter.dart';
 import '../../../application/dashboard/month_summary.dart';
-import '../../../application/dashboard/shown_month.dart';
+import '../../../application/dashboard/shown_period.dart';
 import '../../../application/entry.dart';
 import '../../../application/navigation.dart';
+import '../../../domain/dashboard/period.dart';
 import '../../../domain/forecast/account_filter.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../shell.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/account_pill.dart';
-import '../../widgets/month_picker.dart';
+import '../../widgets/period_sheet.dart';
 import '../../widgets/round_icon_button.dart';
 import '../../widgets/section_header.dart';
 import 'month_card.dart';
@@ -45,9 +46,14 @@ class HomeScreen extends ConsumerWidget {
     final accounts = ref.watch(accountsProvider).value ?? const [];
     final categories = ref.watch(categoriesProvider).value ?? const [];
     final summary = ref.watch(monthSummaryProvider(filter)).value;
-    final now = ref.watch(shownMonthProvider);
-    final monthName = DateFormat.MMMM(locale).format(now);
-    final monthText = formatMonthLabel(locale, now);
+    final period = ref.watch(shownPeriodProvider);
+    final monthName = DateFormat.MMMM(locale).format(period.start);
+    final title = switch (period.unit) {
+      PeriodUnit.day => l10n.daySpendingTitle,
+      PeriodUnit.week => l10n.weekSpendingTitle,
+      PeriodUnit.month => l10n.monthSpendingTitle,
+      PeriodUnit.year => l10n.yearSpendingTitle,
+    };
     final accountNames = {for (final a in accounts) a.id: a.shortName};
 
     return ColoredBox(
@@ -63,9 +69,9 @@ class HomeScreen extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  MonthButton(
-                    label: monthText,
-                    onTap: () => _pickMonth(context, ref, now),
+                  PeriodButton(
+                    label: period.label(locale),
+                    onTap: () => _pickPeriod(context, ref, period),
                   ),
                   const Spacer(),
                   RoundIconButton(
@@ -91,7 +97,7 @@ class HomeScreen extends ConsumerWidget {
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 190),
                   child: Text(
-                    l10n.monthSpendingTitle,
+                    title,
                     style: TextStyle(
                       fontSize: 31,
                       height: 1.15,
@@ -128,7 +134,11 @@ class HomeScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 18),
               if (summary != null) ...[
-                MonthCard(summary: summary, monthName: monthName),
+                MonthCard(
+                  summary: summary,
+                  unit: period.unit,
+                  monthName: monthName,
+                ),
                 const SizedBox(height: 26),
                 SectionHeader(
                   title: l10n.byCategoryTitle,
@@ -173,11 +183,11 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-Future<void> _pickMonth(
+Future<void> _pickPeriod(
   BuildContext context,
   WidgetRef ref,
-  DateTime shown,
+  Period shown,
 ) async {
-  final picked = await pickMonth(context, ref, shown);
-  if (picked != null) ref.read(shownMonthProvider.notifier).select(picked);
+  final picked = await pickPeriod(context, ref, shown);
+  if (picked != null) ref.read(shownPeriodProvider.notifier).select(picked);
 }

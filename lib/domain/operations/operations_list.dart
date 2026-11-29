@@ -1,3 +1,4 @@
+import '../dashboard/period.dart';
 import '../forecast/account_filter.dart';
 import '../model/category.dart';
 import '../model/transaction.dart';
@@ -8,14 +9,17 @@ enum OperationType { all, expense, income, transfer }
 /// What the operations list shows; usable as a provider family key.
 class OperationsFilter {
   OperationsFilter({
-    required DateTime month,
+    DateTime? month,
+    Period? period,
     this.account = const AccountFilter.all(),
     this.type = OperationType.all,
     this.query = '',
-  }) : month = DateTime(month.year, month.month);
+  }) : period =
+           period ??
+           Period.containing(PeriodUnit.month, month ?? DateTime(2000));
 
-  /// First day of the month shown.
-  final DateTime month;
+  /// The period shown (a month when built from [month]).
+  final Period period;
   final AccountFilter account;
   final OperationType type;
   final String query;
@@ -23,13 +27,13 @@ class OperationsFilter {
   @override
   bool operator ==(Object other) =>
       other is OperationsFilter &&
-      other.month == month &&
+      other.period == period &&
       other.account == account &&
       other.type == type &&
       other.query == query;
 
   @override
-  int get hashCode => Object.hash(month, account, type, query);
+  int get hashCode => Object.hash(period, account, type, query);
 }
 
 /// One line of the list: a transaction, or a transfer seen once through its
@@ -112,10 +116,7 @@ OperationsView buildOperations({
 
   final rows = <OperationRow>[];
   for (final t in transactions) {
-    if (t.date.year != filter.month.year ||
-        t.date.month != filter.month.month) {
-      continue;
-    }
+    if (!filter.period.contains(t.date)) continue;
     final transferId = t.transferId;
     final OperationRow row;
     if (transferId == null) {
