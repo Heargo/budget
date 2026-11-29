@@ -568,7 +568,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statsCumulativeTitle => 'Cumul des dépenses';
 
   @override
-  String get statsForecastLegend => 'Prévision';
+  String get statsLegendThisMonth => 'Ce mois';
+
+  @override
+  String get statsLegendProjection => 'Projection';
+
+  @override
+  String get statsLegendAverage => 'Moy. 3 mois';
+
+  @override
+  String get statsLegendBudget => 'Budget';
+
+  @override
+  String statsForecastPlanned(String amount) {
+    return '→ $amount prévu';
+  }
 
   @override
   String get statsVsAverage => 'vs moyenne 3 mois';
@@ -655,21 +669,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String statsEvolutionTooltip(String day, String amount) {
     return '$day · $amount';
-  }
-
-  @override
-  String statsEvolutionSpentLabel(String amount) {
-    return 'Dépensé : $amount';
-  }
-
-  @override
-  String statsEvolutionForecastLabel(String amount) {
-    return 'Prévu : $amount';
-  }
-
-  @override
-  String statsEvolutionBudgetLabel(String amount) {
-    return 'Budget : $amount';
   }
 
   @override

@@ -31,6 +31,10 @@ String _text(WidgetTester tester, String key) {
       .join('|');
 }
 
+/// The texts of the chart legend, joined with `|`, plain spaces.
+String _legend(WidgetTester tester) =>
+    _text(tester, 'chart.legend').replaceAll(RegExp('[\\u00a0\\u202f]'), ' ');
+
 /// Mounts the app on the history database; unmounts it on teardown so a
 /// failing test does not hang on the open database streams.
 Future<void> _pump(WidgetTester tester) async {
@@ -52,7 +56,7 @@ void main() {
     await _openEvolution(tester);
 
     expect(find.text('Cumul des dépenses'), findsOneWidget);
-    expect(find.textContaining('2 042,57 €'), findsWidgets);
+    expect(_legend(tester), contains('Ce mois|2 043 €'));
   });
 
   testWidgets('the tiles show signed percentages vs the 3-month average and '
@@ -101,8 +105,8 @@ void main() {
 
     await _openEvolution(tester);
 
-    expect(find.textContaining('1 732,27 €'), findsWidgets);
-    expect(find.textContaining('2 042,57 €'), findsNothing);
+    expect(_legend(tester), contains('Ce mois|1 732 €'));
+    expect(_legend(tester), isNot(contains('2 043 €')));
     expect(_text(tester, 'stats.vsAverage'), matches(RegExp(r'\+57\s?%')));
     expect(_text(tester, 'stats.vsLastYear'), matches(RegExp(r'\+85\s?%')));
   });

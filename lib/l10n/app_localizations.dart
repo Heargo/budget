@@ -1112,11 +1112,35 @@ abstract class AppLocalizations {
   /// **'Cumul des dépenses'**
   String get statsCumulativeTitle;
 
-  /// No description provided for @statsForecastLegend.
+  /// No description provided for @statsLegendThisMonth.
   ///
   /// In fr, this message translates to:
-  /// **'Prévision'**
-  String get statsForecastLegend;
+  /// **'Ce mois'**
+  String get statsLegendThisMonth;
+
+  /// No description provided for @statsLegendProjection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Projection'**
+  String get statsLegendProjection;
+
+  /// No description provided for @statsLegendAverage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moy. 3 mois'**
+  String get statsLegendAverage;
+
+  /// No description provided for @statsLegendBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget'**
+  String get statsLegendBudget;
+
+  /// No description provided for @statsForecastPlanned.
+  ///
+  /// In fr, this message translates to:
+  /// **'→ {amount} prévu'**
+  String statsForecastPlanned(String amount);
 
   /// No description provided for @statsVsAverage.
   ///
@@ -1243,24 +1267,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{day} · {amount}'**
   String statsEvolutionTooltip(String day, String amount);
-
-  /// No description provided for @statsEvolutionSpentLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Dépensé : {amount}'**
-  String statsEvolutionSpentLabel(String amount);
-
-  /// No description provided for @statsEvolutionForecastLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Prévu : {amount}'**
-  String statsEvolutionForecastLabel(String amount);
-
-  /// No description provided for @statsEvolutionBudgetLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Budget : {amount}'**
-  String statsEvolutionBudgetLabel(String amount);
 
   /// No description provided for @statsCategoriesTooltip.
   ///

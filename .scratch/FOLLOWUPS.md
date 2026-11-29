@@ -107,3 +107,5 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - [ ] **G07** `OperationsFilter.month` hérité (`month ?? DateTime(2000)`) : migrer les appelants vers `period`. Statistiques reçoivent `shownPeriodProvider.start` (janvier pour une année, mois du lundi pour une semaine) : à trancher. Noms de mois fr / en en dur dans `period.dart`. Pas de test de domaine sur une semaine de changement d'heure (la suite tourne en UTC).
 
 - U08 : le choix solde total / solde du compte et son libellé sont calculés dans `HomeScreen.build` ; à déplacer en fonction pure ou provider sous `lib/application/dashboard/`. Couleurs `#66666E` / `#EFEFF2` et « •••• € » en dur dans `month_card.dart`.
+
+- U10 : boucle « 3 mois précédents » dupliquée entre `lib/domain/stats/cumulative_series.dart` et `spending_comparison.dart` (extraire un helper) ; `EvolutionTab.build` > 200 lignes (extraire `_DailyBars`, clé `stats.dayBar.<date>` calculée 3 fois) ; `ChartLegend` à grand facteur de police : tester libellé tronqué et valeur.

@@ -140,7 +140,7 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
 | ✓ | 28v | **U08** Accueil : carte récap blanche, solde des comptes masqué | Carte noire peu lisible ; le solde est le chiffre utile, masqué pour montrer l'écran sans montrer son argent. | aucun |
-|   | 28w | **U10** Graphiques lisibles : légende partagée, cartes claires, Évolution | Priorité : chiffres illisibles et aucune légende. | aucun |
+| ✓ | 28w | **U10** Graphiques lisibles : légende partagée, cartes claires, Évolution | Priorité : chiffres illisibles et aucune légende. | aucun |
 |   | 28x | **U11** Graphiques lisibles : Catégories, Saison, Tendance | | U10 |
 |   | 28y | **U12** Graphique Solde prévu lisible | | U10 |
 |   | 28y2 | **U13** Plus de carte noire : Comptes, Synchro, Budget | Même lisibilité partout ; `DarkCard` disparaît. | U10, U11, U12 |
