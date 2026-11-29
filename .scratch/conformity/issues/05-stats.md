@@ -1,6 +1,6 @@
 # Conformité : Statistiques
 
-Status: ready-for-agent
+Status: claimed
 Type: task
 Blocked by: aucun
 UI: oui
@@ -34,7 +34,12 @@ Hors périmètre : le manque d'historique de `DemoData` (Saison et Tendance affi
 
 ## Baseline
 
+`flutter test` : ~1188 tests verts (après C04), plus l'instable connu `account_budget_test`.
+
 ## Seams
+
+- **Écran Statistiques en test widget** (`pumpApp`, `DemoData` et, pour Saison / Évolution / Catégories, un historique synthétique écrit par les helpers existants des tests T01–T04 / U10–U11) par les textes, les clés existantes et de nouvelles clés (`stats.accountChip.<id>`, `stats.daily.bar.<i>`, `stats.categoryRow.<id>`, `stats.nextMonth.forecast`, `stats.nextMonth.lastYear`) : attrape les pastilles de comptes sur les quatre onglets et le filtre partagé avec l'accueil, tuiles « vs » blanches, barres en pilule avec valeur et sous-titre, carte unique des catégories (icône, évolution, jauge, budget, catégories à 0 €), titre et tuiles de Saison, message sans habitude, carte d'explication de Tendance ; rate le rendu exact.
+- **E2E `integration_test/stats_test.dart`** (nouveau ou existant) : Statistiques › pastille Joint › le total change.
 
 ## Red
 
