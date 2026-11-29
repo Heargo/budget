@@ -12,26 +12,62 @@ class DriftCategoryRepository implements CategoryRepository {
   final AppDatabase _db;
 
   @override
-  Stream<List<Category>> watchAll() => _db
-      .select(_db.categories)
-      .watch()
-      .map((rows) => rows.map(_toDomain).toList());
+  Stream<List<Category>> watchAll() =>
+      (_db.select(_db.categories)..orderBy([
+            (c) => OrderingTerm.asc(c.archived),
+            (c) => OrderingTerm.asc(c.sortOrder),
+            (c) => OrderingTerm.asc(const CustomExpression<int>('rowid')),
+          ]))
+          .watch()
+          .map((rows) => rows.map(_toDomain).toList());
 
   @override
-  Future<void> upsert(Category c) => _db
-      .into(_db.categories)
-      .insertOnConflictUpdate(
-        CategoriesCompanion.insert(
-          id: c.id,
-          type: c.type.name,
-          name: c.name,
-          iconId: c.iconId,
-          colorIndex: Value(c.colorRef.paletteIndex),
-          colorArgb: Value(c.colorRef.argb),
-          monthlyBudget: Value(c.monthlyBudget?.cents),
-          archived: Value(c.archived),
-        ),
-      );
+  Future<void> upsert(Category c) => _db.transaction(() async {
+    final existing = await getById(c.id);
+    if (existing == null) {
+      final last = await _db
+          .customSelect(
+            'SELECT COALESCE(MAX(sort_order), -1) AS m FROM categories',
+            readsFrom: {_db.categories},
+          )
+          .getSingle();
+      await _db
+          .into(_db.categories)
+          .insert(
+            CategoriesCompanion.insert(
+              id: c.id,
+              type: c.type.name,
+              name: c.name,
+              iconId: c.iconId,
+              colorIndex: Value(c.colorRef.paletteIndex),
+              colorArgb: Value(c.colorRef.argb),
+              monthlyBudget: Value(c.monthlyBudget?.cents),
+              archived: Value(c.archived),
+              sortOrder: Value(last.read<int>('m') + 1),
+            ),
+          );
+      return;
+    }
+    await (_db.update(_db.categories)..where((r) => r.id.equals(c.id))).write(
+      CategoriesCompanion(
+        type: Value(c.type.name),
+        name: Value(c.name),
+        iconId: Value(c.iconId),
+        colorIndex: Value(c.colorRef.paletteIndex),
+        colorArgb: Value(c.colorRef.argb),
+        monthlyBudget: Value(c.monthlyBudget?.cents),
+        archived: Value(c.archived),
+      ),
+    );
+  });
+
+  @override
+  Future<void> reorder(List<String> ids) => _db.transaction(() async {
+    for (var i = 0; i < ids.length; i++) {
+      await (_db.update(_db.categories)..where((r) => r.id.equals(ids[i])))
+          .write(CategoriesCompanion(sortOrder: Value(i)));
+    }
+  });
 
   @override
   Future<Category?> getById(String id) async {

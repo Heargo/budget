@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
@@ -13,6 +15,7 @@ import '../data/repositories/drift_scheduled_payment_repository.dart';
 import '../data/repositories/drift_settings_repository.dart';
 import '../data/repositories/drift_transaction_repository.dart';
 import '../data/secure/android_banking_key.dart';
+import '../data/secure/memory_secret_store.dart';
 import '../data/secure/secure_secret_store.dart';
 import '../data/secure/share_certificate_sharer.dart';
 import '../domain/account_repository.dart';
@@ -80,8 +83,12 @@ final bankingKeyProvider = Provider<BankingKey>(
 );
 
 /// Encrypted storage for the application id; overridden in tests.
+/// Keystore-backed on Android only: libsecret crashes the app without a
+/// keyring (Linux desktop, Xvfb), so elsewhere secrets stay in memory.
 final secretStoreProvider = Provider<SecretStore>(
-  (ref) => const SecureSecretStore(),
+  (ref) => defaultTargetPlatform == TargetPlatform.android
+      ? const SecureSecretStore()
+      : MemorySecretStore(),
 );
 
 /// The share sheet for the certificate; overridden in tests.

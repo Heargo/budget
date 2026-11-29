@@ -2887,6 +2887,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Accès bancaire : renouvelez-le avant le {date}'**
   String homeBankExpiry(String date);
+
+  /// No description provided for @reorderButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réorganiser'**
+  String get reorderButton;
+
+  /// No description provided for @reorderDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminé'**
+  String get reorderDone;
+
+  /// No description provided for @reorderHandleTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déplacer'**
+  String get reorderHandleTooltip;
 }
 
 class _AppLocalizationsDelegate

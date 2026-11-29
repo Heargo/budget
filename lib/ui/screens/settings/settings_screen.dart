@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../application/bank_access.dart';
 import '../../../application/bank_connection.dart';
+import '../../../application/categories.dart'
+    show reorderCategories, useCaseRefProvider;
 import '../../../application/default_account.dart';
 import '../../../application/entry.dart';
 import '../../../application/palette.dart';
@@ -20,6 +22,7 @@ import '../../widgets/app_toast.dart';
 import '../../widgets/category_icons.dart';
 import '../../widgets/icon_circle.dart';
 import '../../widgets/new_category_sheet.dart';
+import '../../widgets/reorder_rows.dart';
 import '../../widgets/segmented_toggle.dart';
 import 'add_bank_screen.dart';
 import 'bank_access_sheet.dart';
@@ -334,7 +337,12 @@ class _PaletteChoice extends StatelessWidget {
   }
 }
 
-class _CategoryGroup extends StatelessWidget {
+final _compactButton = TextButton.styleFrom(
+  padding: const EdgeInsets.symmetric(horizontal: 8),
+  minimumSize: const Size(48, 48),
+);
+
+class _CategoryGroup extends ConsumerStatefulWidget {
   const _CategoryGroup({
     required this.label,
     required this.categories,
@@ -348,54 +356,132 @@ class _CategoryGroup extends StatelessWidget {
   final CategoryType type;
 
   @override
+  ConsumerState<_CategoryGroup> createState() => _CategoryGroupState();
+}
+
+class _CategoryGroupState extends ConsumerState<_CategoryGroup> {
+  /// The order being edited; null outside the reorder mode.
+  List<Category>? _draft;
+
+  Future<void> _toggleReorder() async {
+    final draft = _draft;
+    if (draft == null) {
+      setState(() => _draft = widget.categories);
+      return;
+    }
+    await reorderCategories(ref.read(useCaseRefProvider), [
+      for (final c in draft) c.id,
+    ]);
+    if (mounted) setState(() => _draft = null);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final label = widget.label;
+    final addKey = widget.addKey;
+    final type = widget.type;
+    final draft = _draft;
+    final categories = widget.categories;
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
     return _Card(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Expanded(
-                child: Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                    color: p.ink,
-                  ),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: p.ink,
                 ),
               ),
-              TextButton(
-                key: addKey,
-                onPressed: () =>
-                    showNewCategorySheet(context, initialType: type),
-                child: Text(
-                  l10n.settingsAddCategory,
-                  style: TextStyle(color: p.textSecondary),
-                ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextButton(
+                    key: Key('settings.reorder.${type.name}'),
+                    style: _compactButton,
+                    onPressed: _toggleReorder,
+                    child: Text(
+                      draft == null ? l10n.reorderButton : l10n.reorderDone,
+                      style: TextStyle(color: p.textSecondary),
+                    ),
+                  ),
+                  if (draft == null)
+                    TextButton(
+                      key: addKey,
+                      style: _compactButton,
+                      onPressed: () =>
+                          showNewCategorySheet(context, initialType: type),
+                      child: Text(
+                        l10n.settingsAddCategory,
+                        style: TextStyle(color: p.textSecondary),
+                      ),
+                    ),
+                ],
               ),
             ],
           ),
           const SizedBox(height: 8),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: [
-              for (final c in categories)
-                Tooltip(
-                  message: c.name,
-                  child: InkResponse(
-                    onTap: () => showNewCategorySheet(context, category: c),
-                    child: IconCircle(
-                      icon: categoryIcon(c.iconId),
-                      color: p.resolve(c.colorRef),
+          if (draft != null)
+            ReorderRows<Category>(
+              items: draft,
+              idOf: (c) => c.id,
+              rowBuilder: (context, c) => Row(
+                children: [
+                  IconCircle(
+                    icon: categoryIcon(c.iconId),
+                    color: p.resolve(c.colorRef),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      c.name,
+                      style: TextStyle(fontSize: 14, color: p.ink),
                     ),
                   ),
-                ),
-            ],
-          ),
+                ],
+              ),
+              onReorder: (next) => setState(() => _draft = next),
+            )
+          else
+            // One scrollable row: names stay readable and the card short.
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  for (final c in categories)
+                    Tooltip(
+                      message: c.name,
+                      child: InkResponse(
+                        onTap: () => showNewCategorySheet(context, category: c),
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 14),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconCircle(
+                                icon: categoryIcon(c.iconId),
+                                color: p.resolve(c.colorRef),
+                              ),
+                              const SizedBox(width: 6),
+                              Text(
+                                c.name,
+                                style: TextStyle(fontSize: 12, color: p.ink),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
         ],
       ),
     );

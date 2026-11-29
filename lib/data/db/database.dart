@@ -15,6 +15,9 @@ class Accounts extends Table {
   TextColumn get bankAccountUid => text().nullable()();
   IntColumn get monthlyBudget => integer().nullable()();
 
+  /// Position chosen by the user (ascending).
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -29,6 +32,9 @@ class Categories extends Table {
   IntColumn get colorArgb => integer().nullable()();
   IntColumn get monthlyBudget => integer().nullable()();
   BoolColumn get archived => boolean().withDefault(const Constant(false))();
+
+  /// Position chosen by the user within its type (ascending).
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -185,7 +191,7 @@ class AppDatabase extends _$AppDatabase {
     : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -245,6 +251,13 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 8 && to >= 8) {
         await m.addColumn(accounts, accounts.monthlyBudget);
+      }
+      if (from < 9 && to >= 9) {
+        await m.addColumn(accounts, accounts.sortOrder);
+        await m.addColumn(categories, categories.sortOrder);
+        // Existing rows keep their current (insertion) order.
+        await customStatement('UPDATE accounts SET sort_order = rowid');
+        await customStatement('UPDATE categories SET sort_order = rowid');
       }
     },
   );
