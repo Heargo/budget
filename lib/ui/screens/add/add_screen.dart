@@ -18,6 +18,7 @@ import '../../../domain/recurrence/recurrence.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/account_picker_sheet.dart';
+import '../../widgets/app_toast.dart';
 import '../../widgets/new_category_sheet.dart';
 import '../../widgets/operation_dialogs.dart';
 import 'category_grid.dart';
@@ -274,17 +275,18 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     required String? categoryName,
   }) async {
     final l10n = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
     final cents = _cents;
     if (cents == null || cents <= 0) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.amountRequired)));
+      showAppToast(context, l10n.amountRequired, kind: AppToastKind.warning);
       return;
     }
     if (account == null) return;
     if (_type == _EntryType.transfer && toAccount == null) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.transferNeedsTwoAccounts)),
+      showAppToast(
+        context,
+        l10n.transferNeedsTwoAccounts,
+        kind: AppToastKind.warning,
       );
       return;
     }
@@ -303,13 +305,14 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     } on BudgetError {
       if (!mounted) return;
       setState(() => _saving = false);
-      messenger.showSnackBar(SnackBar(content: Text(l10n.transactionLocked)));
+      showAppToast(context, l10n.transactionLocked, kind: AppToastKind.warning);
       return;
     }
     final message = future
         ? l10n.scheduledSaved(DateFormat.MMMd(locale).format(_date))
         : l10n.transactionSaved;
-    messenger.showSnackBar(SnackBar(content: Text(message)));
+    if (!mounted) return;
+    showAppToast(context, message);
     navigator.pop();
   }
 

@@ -13,7 +13,6 @@ import '../../../domain/reconciliation/reconciliation.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../shell.dart';
 import '../../theme/palettes.dart';
-import '../../widgets/dark_card.dart';
 import '../../widgets/pastel_card.dart';
 
 /// Reconciliation: sync status, items awaiting a decision, learned rules.
@@ -79,14 +78,22 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
     }
 
     Widget counter(String value, String label) => Expanded(
-      child: Column(
-        children: [
-          Text(
-            value,
-            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
-          ),
-          Text(label, style: const TextStyle(fontSize: 12)),
-        ],
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 4),
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        decoration: BoxDecoration(
+          color: p.bg,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          children: [
+            Text(
+              value,
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+            ),
+            Text(label, style: TextStyle(fontSize: 12, color: p.textSecondary)),
+          ],
+        ),
       ),
     );
 
@@ -125,13 +132,20 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
             ],
           ),
           const SizedBox(height: 16),
-          DarkCard(
+          PastelCard(
+            color: p.card,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.syncSource, style: const TextStyle(fontSize: 13)),
+                Text(
+                  l10n.syncSource,
+                  style: TextStyle(fontSize: 13, color: p.textSecondary),
+                ),
                 const SizedBox(height: 4),
-                Text(lastSyncText(), style: const TextStyle(fontSize: 13)),
+                Text(
+                  lastSyncText(),
+                  style: TextStyle(fontSize: 13, color: p.textSecondary),
+                ),
                 const SizedBox(height: 16),
                 Row(
                   children: [
@@ -147,8 +161,8 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
                   child: FilledButton(
                     onPressed: _running ? null : _sync,
                     style: FilledButton.styleFrom(
-                      backgroundColor: p.card,
-                      foregroundColor: p.ink,
+                      backgroundColor: p.ink,
+                      foregroundColor: p.card,
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,

@@ -382,12 +382,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statusOverrun => 'Dépassement prévu';
 
   @override
-  String get remainingTile => 'Reste à dépenser';
-
-  @override
-  String get perDayTile => 'Soit par jour';
-
-  @override
   String get byCategoryTitle => 'Par catégorie';
 
   @override
@@ -542,6 +536,21 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get balanceDays30 => '30 jours';
+
+  @override
+  String get balanceLegendBalance => 'Solde prévu';
+
+  @override
+  String get balanceLegendIncome => 'Rentrée';
+
+  @override
+  String get balanceLegendDebit => 'Prélèvement';
+
+  @override
+  String get balanceLegendLow => 'Point bas';
+
+  @override
   String get balanceAxisToday => 'auj.';
 
   @override
@@ -574,7 +583,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statsCumulativeTitle => 'Cumul des dépenses';
 
   @override
-  String get statsForecastLegend => 'Prévision';
+  String get statsLegendThisMonth => 'Ce mois';
+
+  @override
+  String get statsLegendProjection => 'Projection';
+
+  @override
+  String get statsLegendAverage => 'Moy. 3 mois';
+
+  @override
+  String get statsLegendBudget => 'Budget';
+
+  @override
+  String statsForecastPlanned(String amount) {
+    return '→ $amount prévu';
+  }
 
   @override
   String get statsVsAverage => 'vs moyenne 3 mois';
@@ -596,7 +619,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statsTabCategories => 'Catégories';
 
   @override
-  String get statsCategoriesTitle => 'Dépenses par catégorie';
+  String get statsCategoriesTitle => 'Répartition des dépenses';
 
   @override
   String get statsCategoriesSpent => 'dépensé';
@@ -613,7 +636,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statsTabSeason => 'Saison';
 
   @override
-  String get statsSeasonTitle => 'Coefficient saisonnier';
+  String statsSeasonTitle(String years) {
+    return 'Saisonnalité · $years';
+  }
 
   @override
   String get statsSeasonHabitsTitle => 'Habitudes annuelles';
@@ -656,6 +681,45 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statsTrendTitle => '6 derniers mois';
 
   @override
+  String get statsSeasonForecastMonths => 'Mois prévus';
+
+  @override
+  String get statsSeasonOtherMonths => 'Autres mois';
+
+  @override
+  String statsSeasonAverageMonth(String value) {
+    return 'Mois moyen (×$value)';
+  }
+
+  @override
+  String get statsSeasonExplain =>
+      'Coefficient = dépenses du mois par rapport à un mois moyen. Chiffres affichés pour les mois prévus et les écarts marqués.';
+
+  @override
+  String get statsSeasonNoHistory =>
+      'Pas encore assez d\'historique pour calculer la saisonnalité.';
+
+  @override
+  String statsTrendRange(String start, String end) {
+    return '$start → $end';
+  }
+
+  @override
+  String get statsTrendActual => 'Réel';
+
+  @override
+  String statsTrendForecastUntil(String month) {
+    return 'Prévu d\'ici fin $month';
+  }
+
+  @override
+  String get statsTrendNoValue => '—';
+
+  @override
+  String get statsTrendNoHistory =>
+      'Pas encore assez d\'historique pour afficher la tendance.';
+
+  @override
   String get statsTrendBudget => 'Budget';
 
   @override
@@ -664,33 +728,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String statsEvolutionSpentLabel(String amount) {
-    return 'Dépensé : $amount';
-  }
-
-  @override
-  String statsEvolutionForecastLabel(String amount) {
-    return 'Prévu : $amount';
-  }
-
-  @override
-  String statsEvolutionBudgetLabel(String amount) {
-    return 'Budget : $amount';
-  }
-
-  @override
   String statsCategoriesTooltip(String category, String amount, String share) {
     return '$category · $amount · $share %';
-  }
-
-  @override
-  String statsSeasonLegend(String value) {
-    return 'Pointillés = $value';
-  }
-
-  @override
-  String statsTrendProjected(String amount) {
-    return '+$amount prévu';
   }
 
   @override
@@ -1471,6 +1510,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get yearSpendingTitle => 'Dépenses de l\'année';
 
   @override
+  String get balanceTile => 'Solde des comptes';
+
+  @override
+  String balanceTileAccount(String name) {
+    return 'Solde · $name';
+  }
+
+  @override
+  String get showBalance => 'Afficher le solde';
+
+  @override
+  String get hideBalance => 'Masquer le solde';
+
+  @override
   String get spentInDay => 'Dépensé ce jour';
 
   @override
@@ -1478,9 +1531,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get spentInYear => 'Dépensé sur l\'année';
-
-  @override
-  String get monthlyAverageTile => 'Moyenne par mois';
 
   @override
   String get periodUnitDay => 'Jour';

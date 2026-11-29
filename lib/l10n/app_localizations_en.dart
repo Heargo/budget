@@ -394,12 +394,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusOverrun => 'Overrun expected';
 
   @override
-  String get remainingTile => 'Left to spend';
-
-  @override
-  String get perDayTile => 'Per day';
-
-  @override
   String get byCategoryTitle => 'By category';
 
   @override
@@ -553,6 +547,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get balanceDays30 => '30 days';
+
+  @override
+  String get balanceLegendBalance => 'Forecast balance';
+
+  @override
+  String get balanceLegendIncome => 'Income';
+
+  @override
+  String get balanceLegendDebit => 'Direct debit';
+
+  @override
+  String get balanceLegendLow => 'Low point';
+
+  @override
   String get balanceAxisToday => 'today';
 
   @override
@@ -585,7 +594,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsCumulativeTitle => 'Cumulative spending';
 
   @override
-  String get statsForecastLegend => 'Forecast';
+  String get statsLegendThisMonth => 'This month';
+
+  @override
+  String get statsLegendProjection => 'Projection';
+
+  @override
+  String get statsLegendAverage => '3-mo. avg.';
+
+  @override
+  String get statsLegendBudget => 'Budget';
+
+  @override
+  String statsForecastPlanned(String amount) {
+    return '→ $amount forecast';
+  }
 
   @override
   String get statsVsAverage => 'vs 3-month average';
@@ -607,7 +630,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsTabCategories => 'Categories';
 
   @override
-  String get statsCategoriesTitle => 'Spending by category';
+  String get statsCategoriesTitle => 'Spending breakdown';
 
   @override
   String get statsCategoriesSpent => 'spent';
@@ -624,7 +647,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsTabSeason => 'Season';
 
   @override
-  String get statsSeasonTitle => 'Seasonal coefficient';
+  String statsSeasonTitle(String years) {
+    return 'Seasonality · $years';
+  }
 
   @override
   String get statsSeasonHabitsTitle => 'Yearly habits';
@@ -667,6 +692,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsTrendTitle => 'Last 6 months';
 
   @override
+  String get statsSeasonForecastMonths => 'Forecast months';
+
+  @override
+  String get statsSeasonOtherMonths => 'Other months';
+
+  @override
+  String statsSeasonAverageMonth(String value) {
+    return 'Average month (×$value)';
+  }
+
+  @override
+  String get statsSeasonExplain =>
+      'Coefficient = the month\'s spending relative to an average month. Numbers are shown for the forecast months and the marked gaps.';
+
+  @override
+  String get statsSeasonNoHistory =>
+      'Not enough history yet to compute seasonality.';
+
+  @override
+  String statsTrendRange(String start, String end) {
+    return '$start → $end';
+  }
+
+  @override
+  String get statsTrendActual => 'Actual';
+
+  @override
+  String statsTrendForecastUntil(String month) {
+    return 'Forecast until end of $month';
+  }
+
+  @override
+  String get statsTrendNoValue => '—';
+
+  @override
+  String get statsTrendNoHistory => 'Not enough history yet to show the trend.';
+
+  @override
   String get statsTrendBudget => 'Budget';
 
   @override
@@ -675,33 +738,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String statsEvolutionSpentLabel(String amount) {
-    return 'Spent: $amount';
-  }
-
-  @override
-  String statsEvolutionForecastLabel(String amount) {
-    return 'Forecast: $amount';
-  }
-
-  @override
-  String statsEvolutionBudgetLabel(String amount) {
-    return 'Budget: $amount';
-  }
-
-  @override
   String statsCategoriesTooltip(String category, String amount, String share) {
     return '$category · $amount · $share%';
-  }
-
-  @override
-  String statsSeasonLegend(String value) {
-    return 'Dotted line = $value';
-  }
-
-  @override
-  String statsTrendProjected(String amount) {
-    return '+$amount forecast';
   }
 
   @override
@@ -1479,6 +1517,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yearSpendingTitle => 'Yearly spending';
 
   @override
+  String get balanceTile => 'Account balance';
+
+  @override
+  String balanceTileAccount(String name) {
+    return 'Balance · $name';
+  }
+
+  @override
+  String get showBalance => 'Show balance';
+
+  @override
+  String get hideBalance => 'Hide balance';
+
+  @override
   String get spentInDay => 'Spent this day';
 
   @override
@@ -1486,9 +1538,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get spentInYear => 'Spent over the year';
-
-  @override
-  String get monthlyAverageTile => 'Monthly average';
 
   @override
   String get periodUnitDay => 'Day';

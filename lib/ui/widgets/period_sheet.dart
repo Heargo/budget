@@ -130,12 +130,16 @@ class PeriodButton extends StatelessWidget {
             children: [
               Icon(Icons.calendar_month_rounded, size: 20, color: p.ink),
               const SizedBox(width: 8),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: p.ink,
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: p.ink,
+                  ),
                 ),
               ),
             ],

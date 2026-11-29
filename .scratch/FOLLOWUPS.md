@@ -105,3 +105,17 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - [ ] **G08** Avec « Accueil ouvert sur = compte par défaut », l'accueil s'affiche brièvement sur « Tous » le temps du chargement des réglages (non testé). Clés `defaultAccountIdKey` / `homeAccountFilterKey` publiques sans lecteur externe. `SelectedAccountNotifier` retombe sur le premier compte (et non plus le premier compte courant) sans réglage.
 - [ ] **G09** `setAccountMonthlyBudget` / `setCategoryMonthlyBudget` recopient tous les champs : ajouter `copyWith` à `Account` et `Category`. `summarizeMonth(accounts: const [])` optionnel : un oubli donne en silence le repli sur les catégories, le rendre `required`.
 - [ ] **G07** `OperationsFilter.month` hérité (`month ?? DateTime(2000)`) : migrer les appelants vers `period`. Statistiques reçoivent `shownPeriodProvider.start` (janvier pour une année, mois du lundi pour une semaine) : à trancher. Noms de mois fr / en en dur dans `period.dart`. Pas de test de domaine sur une semaine de changement d'heure (la suite tourne en UTC).
+
+- U08 : le choix solde total / solde du compte et son libellé sont calculés dans `HomeScreen.build` ; à déplacer en fonction pure ou provider sous `lib/application/dashboard/`. Couleurs `#66666E` / `#EFEFF2` et « •••• € » en dur dans `month_card.dart`.
+
+- U10 : boucle « 3 mois précédents » dupliquée entre `lib/domain/stats/cumulative_series.dart` et `spending_comparison.dart` (extraire un helper) ; `EvolutionTab.build` > 200 lignes (extraire `_DailyBars`, clé `stats.dayBar.<date>` calculée 3 fois) ; `ChartLegend` à grand facteur de police : tester libellé tronqué et valeur.
+
+- U11 : aucun test ne garde la ligne budget ni la hachure de Tendance dans la zone visible (deux régressions trouvées en capture seulement) ; ajouter un test de position (`stats.trend.budgetLine` dans le rectangle de la carte) et une clé sur la part hachurée avec taille non nulle. `ChartLegend` : pas de test de non-troncature à 360 dp pour un libellé long.
+
+- U12 : `niceTicks` (onglet Évolution, depuis 0, multiples 1/1,5/3) et `axisTicks` (Solde prévu, étendue bas–haut, 1/2/5 × 10^n) coexistent ; unifier si possible. Le test « legend is read as a list » du solde prévu ne vérifie que 2 des 4 entrées.
+
+- U13 : en-tête de Synchro, la tuile « Rapprochées auto » passe sur deux lignes à 360–400 dp et devient plus haute que ses voisines (chiffre décalé) ; aligner les trois tuiles (même hauteur, chiffre en haut) ou raccourcir le libellé.
+
+- U13 : motif « Container blanc rayon 28 + DefaultTextStyle ink » dupliqué dans `accounts_screen.dart` et `budget_screen.dart` ; utiliser `PastelCard(color: p.card)`.
+
+- U09 : un glissement commencé sur un toast fait aussi défiler le contenu dessous (fond non captant, `Listener` translucide) ; test de live region de `app_toast_test.dart` à simplifier.

@@ -135,6 +135,17 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 | ✓ | 28t | **G09** Budget mensuel par compte et répartition | Un budget par compte, et des catégories qui le respectent. | G08 |
 | ✓ | 28u | **G07** Période affichée : jour, semaine, mois, année | Le budget par période s'appuie sur G09. | G01, G09 |
 
+## Phase 8f : retours d'usage
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+| ✓ | 28v | **U08** Accueil : carte récap blanche, solde des comptes masqué | Carte noire peu lisible ; le solde est le chiffre utile, masqué pour montrer l'écran sans montrer son argent. | aucun |
+| ✓ | 28w | **U10** Graphiques lisibles : légende partagée, cartes claires, Évolution | Priorité : chiffres illisibles et aucune légende. | aucun |
+| ✓ | 28x | **U11** Graphiques lisibles : Catégories, Saison, Tendance | | U10 |
+| ✓ | 28y | **U12** Graphique Solde prévu lisible | | U10 |
+| ✓ | 28y2 | **U13** Plus de carte noire : Comptes, Synchro, Budget | Même lisibilité partout ; `DarkCard` disparaît. | U10, U11, U12 |
+| ✓ | 28z | **U09** Toasts ancrés en haut, au style de l'app | En bas, ils se perdent près de la barre de navigation et du clavier ; style Material qui détonne. | aucun |
+
 ## Phase 9 : open banking (Enable Banking)
 
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |

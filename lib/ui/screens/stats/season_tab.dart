@@ -11,7 +11,8 @@ import '../../../domain/forecast/annual_habits.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/bottom_sheet_scaffold.dart';
-import '../../widgets/dark_card.dart';
+import '../../widgets/chart_card.dart';
+import '../../widgets/chart_legend.dart';
 import '../../widgets/habit_actions.dart';
 
 /// Seasonality of the spending: one bar per month and the yearly habits.
@@ -38,30 +39,62 @@ class _SeasonTabState extends ConsumerState<SeasonTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        DarkCard(
-          padding: const EdgeInsets.all(22),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.statsSeasonTitle,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 16),
-              _Bars(season: season),
-              const SizedBox(height: 10),
-              Text(
-                l10n.statsSeasonLegend(NumberFormat('0.00', locale).format(1)),
-                style: TextStyle(
-                  fontSize: 11,
-                  color: context.palette.card.withValues(alpha: 0.7),
-                ),
-              ),
-            ],
+        ChartCard(
+          color: context.palette.a2,
+          title: l10n.statsSeasonTitle(
+            season.firstYear == season.lastYear
+                ? '${season.lastYear}'
+                : '${season.firstYear} → ${season.lastYear}',
           ),
+          child: season.hasHistory
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 12),
+                    _Bars(season: season),
+                    const SizedBox(height: 12),
+                    ChartLegend(
+                      items: [
+                        ChartLegendItem(
+                          marker: ChartLegendMarker.square,
+                          label: l10n.statsSeasonForecastMonths,
+                          color: context.palette.ink,
+                        ),
+                        ChartLegendItem(
+                          marker: ChartLegendMarker.square,
+                          label: l10n.statsSeasonOtherMonths,
+                          color: context.palette.ink.withValues(alpha: 0.28),
+                        ),
+                        ChartLegendItem(
+                          marker: ChartLegendMarker.dashed,
+                          label: l10n.statsSeasonAverageMonth(
+                            NumberFormat('0.00', locale).format(1),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      l10n.statsSeasonExplain,
+                      style: TextStyle(
+                        fontSize: 11,
+                        height: 1.45,
+                        color: context.palette.textSecondary,
+                      ),
+                    ),
+                  ],
+                )
+              : Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 24),
+                  child: Text(
+                    l10n.statsSeasonNoHistory,
+                    key: const Key('stats.season.noHistory'),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: context.palette.textSecondary,
+                    ),
+                  ),
+                ),
         ),
         const SizedBox(height: 22),
         Text(
@@ -181,7 +214,7 @@ class _Bars extends StatelessWidget {
   final Season season;
 
   static const _maxHeight = 110.0;
-  static const _valueHeight = 14.0;
+  static const _valueHeight = 16.0;
   static const _labelHeight = 16.0;
   static const _labelGap = 6.0;
 
@@ -201,7 +234,7 @@ class _Bars extends StatelessWidget {
           child: CustomPaint(
             key: const Key('stats.season.unitLine'),
             size: const Size.fromHeight(1),
-            painter: _DottedLine(p.card.withValues(alpha: 0.5)),
+            painter: _DottedLine(p.ink),
           ),
         ),
         Row(
@@ -218,19 +251,21 @@ class _Bars extends StatelessWidget {
                     children: [
                       SizedBox(
                         height: _valueHeight,
-                        child: Text(
-                          number.format(season.coefficients[m - 1]),
-                          key: Key('stats.season.bar.$m.value'),
-                          maxLines: 1,
-                          style: TextStyle(
-                            fontSize: 9,
-                            fontWeight:
-                                m == season.currentMonth ||
-                                    m == season.nextMonth
-                                ? FontWeight.w700
-                                : FontWeight.w400,
-                          ),
-                        ),
+                        child: season.showsValue(m)
+                            ? Text(
+                                number.format(season.coefficients[m - 1]),
+                                key: Key('stats.season.bar.$m.value'),
+                                maxLines: 1,
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight:
+                                      m == season.currentMonth ||
+                                          m == season.nextMonth
+                                      ? FontWeight.w700
+                                      : FontWeight.w400,
+                                ),
+                              )
+                            : null,
                       ),
                       Container(
                         height: _maxHeight * season.coefficients[m - 1] / max,
@@ -238,8 +273,8 @@ class _Bars extends StatelessWidget {
                         decoration: BoxDecoration(
                           color:
                               m == season.currentMonth || m == season.nextMonth
-                              ? p.accent
-                              : p.a1,
+                              ? p.ink
+                              : p.ink.withValues(alpha: 0.28),
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),

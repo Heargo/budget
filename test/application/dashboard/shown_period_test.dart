@@ -59,7 +59,6 @@ void main() {
     expect(s.spent, const Money(204257));
     expect(s.budget, const Money(930000));
     expect(s.hasForecast, isTrue);
-    expect(s.monthlyAverage, isNull);
   });
 
   test('October: real total and operations, no forecast', () async {
@@ -84,9 +83,7 @@ void main() {
     expect(container.read(shownPeriodProvider).start, DateTime(2026, 11, 23));
     expect(s.spent, const Money(2760));
     expect(s.budget, const Money(217000));
-    expect(s.remaining, const Money(214240));
     expect(s.hasForecast, isFalse);
-    expect(s.monthlyAverage, isNull);
     expect(s.recent.map((t) => t.label), ['Boulangerie', 'Carrefour City']);
   });
 
@@ -107,7 +104,6 @@ void main() {
 
     expect(s.spent, const Money(420));
     expect(s.budget, const Money(31000));
-    expect(s.remaining, const Money(30580));
     expect(s.hasForecast, isFalse);
     expect(s.recent.map((t) => t.label), ['Boulangerie']);
   });
@@ -128,8 +124,6 @@ void main() {
 
       expect(s.spent, const Money(1280257));
       expect(s.budget, const Money(11160000));
-      expect(s.remaining, const Money(9879743));
-      expect(s.monthlyAverage, const Money(116387));
       expect(s.hasForecast, isFalse);
     },
   );

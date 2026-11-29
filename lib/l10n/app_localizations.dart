@@ -794,18 +794,6 @@ abstract class AppLocalizations {
   /// **'Dépassement prévu'**
   String get statusOverrun;
 
-  /// No description provided for @remainingTile.
-  ///
-  /// In fr, this message translates to:
-  /// **'Reste à dépenser'**
-  String get remainingTile;
-
-  /// No description provided for @perDayTile.
-  ///
-  /// In fr, this message translates to:
-  /// **'Soit par jour'**
-  String get perDayTile;
-
   /// No description provided for @byCategoryTitle.
   ///
   /// In fr, this message translates to:
@@ -1076,6 +1064,36 @@ abstract class AppLocalizations {
   /// **'Solde prévu · {account}'**
   String balanceTitle(String account);
 
+  /// No description provided for @balanceDays30.
+  ///
+  /// In fr, this message translates to:
+  /// **'30 jours'**
+  String get balanceDays30;
+
+  /// No description provided for @balanceLegendBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde prévu'**
+  String get balanceLegendBalance;
+
+  /// No description provided for @balanceLegendIncome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rentrée'**
+  String get balanceLegendIncome;
+
+  /// No description provided for @balanceLegendDebit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prélèvement'**
+  String get balanceLegendDebit;
+
+  /// No description provided for @balanceLegendLow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point bas'**
+  String get balanceLegendLow;
+
   /// No description provided for @balanceAxisToday.
   ///
   /// In fr, this message translates to:
@@ -1124,11 +1142,35 @@ abstract class AppLocalizations {
   /// **'Cumul des dépenses'**
   String get statsCumulativeTitle;
 
-  /// No description provided for @statsForecastLegend.
+  /// No description provided for @statsLegendThisMonth.
   ///
   /// In fr, this message translates to:
-  /// **'Prévision'**
-  String get statsForecastLegend;
+  /// **'Ce mois'**
+  String get statsLegendThisMonth;
+
+  /// No description provided for @statsLegendProjection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Projection'**
+  String get statsLegendProjection;
+
+  /// No description provided for @statsLegendAverage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moy. 3 mois'**
+  String get statsLegendAverage;
+
+  /// No description provided for @statsLegendBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget'**
+  String get statsLegendBudget;
+
+  /// No description provided for @statsForecastPlanned.
+  ///
+  /// In fr, this message translates to:
+  /// **'→ {amount} prévu'**
+  String statsForecastPlanned(String amount);
 
   /// No description provided for @statsVsAverage.
   ///
@@ -1163,7 +1205,7 @@ abstract class AppLocalizations {
   /// No description provided for @statsCategoriesTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Dépenses par catégorie'**
+  /// **'Répartition des dépenses'**
   String get statsCategoriesTitle;
 
   /// No description provided for @statsCategoriesSpent.
@@ -1193,8 +1235,8 @@ abstract class AppLocalizations {
   /// No description provided for @statsSeasonTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Coefficient saisonnier'**
-  String get statsSeasonTitle;
+  /// **'Saisonnalité · {years}'**
+  String statsSeasonTitle(String years);
 
   /// No description provided for @statsSeasonHabitsTitle.
   ///
@@ -1244,6 +1286,66 @@ abstract class AppLocalizations {
   /// **'6 derniers mois'**
   String get statsTrendTitle;
 
+  /// No description provided for @statsSeasonForecastMonths.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois prévus'**
+  String get statsSeasonForecastMonths;
+
+  /// No description provided for @statsSeasonOtherMonths.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autres mois'**
+  String get statsSeasonOtherMonths;
+
+  /// No description provided for @statsSeasonAverageMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois moyen (×{value})'**
+  String statsSeasonAverageMonth(String value);
+
+  /// No description provided for @statsSeasonExplain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coefficient = dépenses du mois par rapport à un mois moyen. Chiffres affichés pour les mois prévus et les écarts marqués.'**
+  String get statsSeasonExplain;
+
+  /// No description provided for @statsSeasonNoHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore assez d\'historique pour calculer la saisonnalité.'**
+  String get statsSeasonNoHistory;
+
+  /// No description provided for @statsTrendRange.
+  ///
+  /// In fr, this message translates to:
+  /// **'{start} → {end}'**
+  String statsTrendRange(String start, String end);
+
+  /// No description provided for @statsTrendActual.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réel'**
+  String get statsTrendActual;
+
+  /// No description provided for @statsTrendForecastUntil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prévu d\'ici fin {month}'**
+  String statsTrendForecastUntil(String month);
+
+  /// No description provided for @statsTrendNoValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'—'**
+  String get statsTrendNoValue;
+
+  /// No description provided for @statsTrendNoHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore assez d\'historique pour afficher la tendance.'**
+  String get statsTrendNoHistory;
+
   /// No description provided for @statsTrendBudget.
   ///
   /// In fr, this message translates to:
@@ -1256,41 +1358,11 @@ abstract class AppLocalizations {
   /// **'{day} · {amount}'**
   String statsEvolutionTooltip(String day, String amount);
 
-  /// No description provided for @statsEvolutionSpentLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Dépensé : {amount}'**
-  String statsEvolutionSpentLabel(String amount);
-
-  /// No description provided for @statsEvolutionForecastLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Prévu : {amount}'**
-  String statsEvolutionForecastLabel(String amount);
-
-  /// No description provided for @statsEvolutionBudgetLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Budget : {amount}'**
-  String statsEvolutionBudgetLabel(String amount);
-
   /// No description provided for @statsCategoriesTooltip.
   ///
   /// In fr, this message translates to:
   /// **'{category} · {amount} · {share} %'**
   String statsCategoriesTooltip(String category, String amount, String share);
-
-  /// No description provided for @statsSeasonLegend.
-  ///
-  /// In fr, this message translates to:
-  /// **'Pointillés = {value}'**
-  String statsSeasonLegend(String value);
-
-  /// No description provided for @statsTrendProjected.
-  ///
-  /// In fr, this message translates to:
-  /// **'+{amount} prévu'**
-  String statsTrendProjected(String amount);
 
   /// No description provided for @statsTrendForecastTitle.
   ///
@@ -2546,6 +2618,30 @@ abstract class AppLocalizations {
   /// **'Dépenses de l\'année'**
   String get yearSpendingTitle;
 
+  /// No description provided for @balanceTile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde des comptes'**
+  String get balanceTile;
+
+  /// No description provided for @balanceTileAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde · {name}'**
+  String balanceTileAccount(String name);
+
+  /// No description provided for @showBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher le solde'**
+  String get showBalance;
+
+  /// No description provided for @hideBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer le solde'**
+  String get hideBalance;
+
   /// No description provided for @spentInDay.
   ///
   /// In fr, this message translates to:
@@ -2563,12 +2659,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Dépensé sur l\'année'**
   String get spentInYear;
-
-  /// No description provided for @monthlyAverageTile.
-  ///
-  /// In fr, this message translates to:
-  /// **'Moyenne par mois'**
-  String get monthlyAverageTile;
 
   /// No description provided for @periodUnitDay.
   ///
