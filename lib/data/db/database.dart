@@ -170,6 +170,16 @@ class SyncState extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
+/// The application journal (`level` and `category` hold enum names).
+@DataClassName('LogEntryRow')
+class LogEntries extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  DateTimeColumn get timestamp => dateTime()();
+  TextColumn get level => text()();
+  TextColumn get category => text()();
+  TextColumn get message => text()();
+}
+
 @DriftDatabase(
   tables: [
     BankTransactions,
@@ -182,6 +192,7 @@ class SyncState extends Table {
     Settings,
     ScheduledPayments,
     AnnualHabits,
+    LogEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -191,7 +202,7 @@ class AppDatabase extends _$AppDatabase {
     : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -258,6 +269,9 @@ class AppDatabase extends _$AppDatabase {
         // Existing rows keep their current (insertion) order.
         await customStatement('UPDATE accounts SET sort_order = rowid');
         await customStatement('UPDATE categories SET sort_order = rowid');
+      }
+      if (from < 10 && to >= 10) {
+        await m.createTable(logEntries);
       }
     },
   );

@@ -1,10 +1,13 @@
+import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:http/http.dart' as web;
 
 import '../../domain/banking_key.dart';
 import '../../domain/budget_error.dart';
 import '../../domain/clock.dart';
+import '../../domain/log_entry.dart';
 import '../../domain/money.dart';
 import '../../domain/reconciliation/reconciliation.dart';
 import 'banking_jwt.dart';
@@ -30,6 +33,7 @@ class EnableBankingClient {
     required this.key,
     required this.applicationId,
     required this.clock,
+    this.log,
   });
 
   static const _maxPages = 100;
@@ -40,6 +44,9 @@ class EnableBankingClient {
   final BankingKey key;
   final String applicationId;
   final Clock clock;
+
+  /// Journal of the calls; none in most tests.
+  final AppLogger? log;
 
   Future<List<Aspsp>> listAspsps(String country) async {
     final json = await _send('GET', '/aspsps', query: {'country': country});
@@ -85,10 +92,14 @@ class EnableBankingClient {
       _session(await _send('POST', '/sessions', body: {'code': code}));
 
   Future<BankSession> getSession(String id) async =>
-      _session(await _send('GET', '/sessions/$id'));
+      _session(await _send('GET', '/sessions/$id', logPath: '/sessions/{id}'));
 
   Future<List<BankBalance>> getBalances(String uid) async {
-    final json = await _send('GET', '/accounts/$uid/balances');
+    final json = await _send(
+      'GET',
+      '/accounts/$uid/balances',
+      logPath: '/accounts/{id}/balances',
+    );
     return _guard(
       () => [
         for (final b in json['balances'] as List<dynamic>)
@@ -114,6 +125,7 @@ class EnableBankingClient {
       final json = await _send(
         'GET',
         '/accounts/$uid/transactions',
+        logPath: '/accounts/{id}/transactions',
         query: {
           'date_from': _day(from),
           'date_to': _day(to),
@@ -152,15 +164,24 @@ class EnableBankingClient {
   Future<Map<String, dynamic>> _send(
     String method,
     String path, {
+    String? logPath,
     Map<String, String>? query,
     Map<String, Object?>? body,
   }) async {
+    final shownPath = logPath ?? path;
+    final timer = Stopwatch()..start();
     // Signing first: a refused authentication sends nothing.
-    final jwt = await buildBankingJwt(
-      key: key,
-      applicationId: applicationId,
-      clock: clock,
-    );
+    final String jwt;
+    try {
+      jwt = await buildBankingJwt(
+        key: key,
+        applicationId: applicationId,
+        clock: clock,
+      );
+    } on PlatformException catch (e) {
+      await log?.error(LogCategory.bank, 'Keystore error ${e.code}');
+      rethrow;
+    }
     final request = web.Request(
       method,
       Uri.https(_host, path, query == null || query.isEmpty ? null : query),
@@ -173,21 +194,68 @@ class EnableBankingClient {
     try {
       response = await web.Response.fromStream(await http.send(request));
     } on web.ClientException {
-      throw const BankUnavailable();
+      await log?.warning(
+        LogCategory.http,
+        '$method $shownPath failed (network) in ${timer.elapsedMilliseconds} ms',
+      );
+      await _fail(const BankUnavailable());
     }
     final status = response.statusCode;
+    final ok = status >= 200 && status < 300;
+    final level = ok ? log?.info : log?.warning;
+    await level?.call(
+      LogCategory.http,
+      '$method $shownPath $status in ${timer.elapsedMilliseconds} ms',
+    );
+    final code = _errorCode(response);
     if (status == 401 || _expiredSession(response)) {
-      throw const BankAuthExpired();
+      await _fail(const BankAuthExpired(), status: status, code: code);
     }
-    if (status == 429 || _errorCode(response) == 'ASPSP_RATE_LIMIT_EXCEEDED') {
-      throw const BankRateLimited();
+    if (status == 429 || code == 'ASPSP_RATE_LIMIT_EXCEEDED') {
+      await _fail(const BankRateLimited(), status: status, code: code);
     }
-    if (status < 200 || status >= 300) throw const BankUnavailable();
+    if (!ok) await _fail(const BankUnavailable(), status: status, code: code);
     return _guard(
       () => jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>,
     );
   }
+
+  /// Journals [error] (with the HTTP [status] and the error [code] of the
+  /// response when there is one), then throws it.
+  Future<Never> _fail(BudgetError error, {int? status, String? code}) async {
+    final details = [
+      if (status != null) 'HTTP $status',
+      if (code != null && _plainCode.hasMatch(code)) code,
+    ];
+    await log?.error(
+      LogCategory.bank,
+      'Enable Banking error ${budgetErrorName(error)}'
+      '${details.isEmpty ? '' : ' (${details.join(', ')})'}',
+    );
+    throw error;
+  }
+
+  /// Runs [parse], turning a malformed response into [BankUnavailable].
+  T _guard<T>(T Function() parse) {
+    try {
+      return parse();
+    } on FormatException {
+      _malformed('FormatException');
+      throw const BankUnavailable();
+    } on TypeError {
+      _malformed('TypeError');
+      throw const BankUnavailable();
+    } on BankUnavailable {
+      rethrow;
+    }
+  }
+
+  void _malformed(String type) => unawaited(
+    log?.error(LogCategory.bank, 'Malformed Enable Banking response ($type)'),
+  );
 }
+
+final _plainCode = RegExp(r'^[A-Z0-9_]{1,64}$');
 
 /// Whether an error body says the session is gone, whatever the HTTP status.
 bool _expiredSession(web.Response response) {
@@ -214,17 +282,4 @@ String _day(DateTime d) => '${d.year}-${_two(d.month)}-${_two(d.day)}';
 String _utcIso(DateTime d) {
   final u = d.toUtc();
   return '${_day(u)}T${_two(u.hour)}:${_two(u.minute)}:${_two(u.second)}Z';
-}
-
-/// Runs [parse], turning a malformed response into [BankUnavailable].
-T _guard<T>(T Function() parse) {
-  try {
-    return parse();
-  } on FormatException {
-    throw const BankUnavailable();
-  } on TypeError {
-    throw const BankUnavailable();
-  } on BankUnavailable {
-    rethrow;
-  }
 }

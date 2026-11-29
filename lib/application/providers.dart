@@ -11,6 +11,7 @@ import '../data/repositories/drift_account_repository.dart';
 import '../data/repositories/drift_annual_habit_repository.dart';
 import '../data/repositories/drift_bank_sync_repository.dart';
 import '../data/repositories/drift_category_repository.dart';
+import '../data/repositories/drift_log_repository.dart';
 import '../data/repositories/drift_scheduled_payment_repository.dart';
 import '../data/repositories/drift_settings_repository.dart';
 import '../data/repositories/drift_transaction_repository.dart';
@@ -28,6 +29,7 @@ import '../domain/category_repository.dart';
 import '../domain/certificate_sharer.dart';
 import '../domain/clock.dart';
 import '../domain/file_gateway.dart';
+import '../domain/log_repository.dart';
 import '../domain/scheduled_payment_repository.dart';
 import '../domain/secret_store.dart';
 import '../domain/settings_repository.dart';
@@ -67,6 +69,10 @@ final annualHabitRepositoryProvider = Provider<AnnualHabitRepository>(
 
 final bankSyncRepositoryProvider = Provider<BankSyncRepository>(
   (ref) => DriftBankSyncRepository(ref.watch(databaseProvider)),
+);
+
+final logRepositoryProvider = Provider<LogRepository>(
+  (ref) => DriftLogRepository(ref.watch(databaseProvider)),
 );
 
 /// The bank behind the sync: Enable Banking. `main` swaps in the simulated

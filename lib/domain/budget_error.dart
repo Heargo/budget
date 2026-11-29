@@ -170,3 +170,15 @@ final class BankStateMismatch extends BudgetError {
   @override
   String toString() => 'BankStateMismatch()';
 }
+
+/// The type name of [error], safe to journal (stable in obfuscated builds).
+String budgetErrorName(BudgetError error) => switch (error) {
+  AuthDenied() => 'AuthDenied',
+  KeyInvalidated() => 'KeyInvalidated',
+  BankAuthExpired() => 'BankAuthExpired',
+  BankRateLimited() => 'BankRateLimited',
+  BankUnavailable() => 'BankUnavailable',
+  BankNotConfigured() => 'BankNotConfigured',
+  BankStateMismatch() => 'BankStateMismatch',
+  _ => 'BudgetError',
+};

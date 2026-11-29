@@ -85,7 +85,13 @@ class _ShellState extends ConsumerState<Shell> {
         ),
         onOpenBudget: openBudget,
       ),
-      MainTab.sync => const SyncScreen(),
+      MainTab.sync => SyncScreen(
+        onOpenSettings: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => SettingsScreen(onOpenBudget: openBudget),
+          ),
+        ),
+      ),
     };
     return PopScope(
       canPop: tab == MainTab.home,
