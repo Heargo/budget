@@ -2578,7 +2578,7 @@ class Component extends DCLogic {
       goAccts: function () { self.go('accts'); }
     };
 
-    var tabs = [['evo', 'Évolution'], ['cats', 'Catégories'], ['season', 'Saison'], ['trend', 'Tendance'], ['save', 'Épargne']].map(function (t) {
+    var tabs = [['evo', 'Évolution'], ['cats', 'Catégories'], ['save', 'Épargne'], ['season', 'Saison'], ['trend', 'Tendance']].map(function (t) {
       var on = st.statsTab === t[0];
       return { label: t[1], on: on, bg: on ? INK : 'transparent', fg: on ? '#FFFFFF' : INK, pick: function () { self.setState({ statsTab: t[0] }); } };
     });

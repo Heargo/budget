@@ -22,7 +22,7 @@ Retour : « Ajouter dans Statistiques un graphique pour visualiser les économie
 
 ### Onglet Épargne des Statistiques (W02)
 
-- Cinquième onglet « Épargne », après Tendance.
+- Troisième onglet « Épargne » : Évolution, Catégories, Épargne, Saison, Tendance.
 - Sur cet onglet, la ligne de pastilles de comptes (filtre des autres onglets) est remplacée par **deux pastilles** : « Tous les comptes » et « Comptes d'épargne ». Pas d'autre sélecteur. Le filtre de comptes des autres onglets n'est pas modifié.
   - **Tous les comptes** (économies brutes) : revenus − dépenses de la période, sur tous les comptes actifs. Les virements entre comptes de l'app sont exclus (ni revenu ni dépense). Peut être négatif.
   - **Comptes d'épargne** : variation du solde de tous les comptes marqués épargne sur la période = versements (virements entrants, revenus) − retraits (virements sortants, dépenses) + intérêts (revenus sur ce compte). Aucun compte d'épargne ⇒ carte « Aucun compte d'épargne » avec un texte et un bouton « Ouvrir Comptes ».
