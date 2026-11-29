@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:drift/drift.dart' show Value;
+import 'package:drift/drift.dart' show OrderingTerm, Value;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/db/database.dart';
@@ -53,8 +53,14 @@ Future<BackupData> exportBackup(Ref ref) async {
   final db = ref.read(databaseProvider);
   final now = ref.read(clockProvider).now();
 
-  final accounts = await db.select(db.accounts).get();
-  final categories = await db.select(db.categories).get();
+  // Accounts and categories are exported in display order: the position in
+  // the file is the order restored.
+  final accounts = await (db.select(
+    db.accounts,
+  )..orderBy([(r) => OrderingTerm.asc(r.sortOrder)])).get();
+  final categories = await (db.select(
+    db.categories,
+  )..orderBy([(r) => OrderingTerm.asc(r.sortOrder)])).get();
   final transactions = await db.select(db.transactions).get();
   final scheduled = await db.select(db.scheduledPayments).get();
   final habits = await db.select(db.annualHabits).get();
@@ -72,12 +78,13 @@ Future<BackupData> exportBackup(Ref ref) async {
     rows,
   )..sort((a, b) => key(a).compareTo(key(b)))).map(f).toList();
 
+  List<R> inOrder<T, R>(List<T> rows, R Function(T) f) => rows.map(f).toList();
+
   return BackupData(
     exportedAt: _timestamp(now),
     app: appVersion,
-    accounts: sortedBy<AccountRow, Map<String, Object?>>(
+    accounts: inOrder<AccountRow, Map<String, Object?>>(
       accounts,
-      (r) => r.id,
       (r) => {
         'id': r.id,
         'name': r.name,
@@ -90,9 +97,8 @@ Future<BackupData> exportBackup(Ref ref) async {
         if (r.monthlyBudget != null) 'monthlyBudgetCents': r.monthlyBudget,
       },
     ),
-    categories: sortedBy<CategoryRow, Map<String, Object?>>(
+    categories: inOrder<CategoryRow, Map<String, Object?>>(
       categories,
-      (r) => r.id,
       (r) => {
         'id': r.id,
         'type': r.type,
@@ -273,7 +279,8 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
     await db.delete(db.categories).go();
     await db.delete(db.accounts).go();
 
-    for (final a in data.accounts) {
+    // The position in the file is the display order.
+    for (final (index, a) in data.accounts.indexed) {
       await db
           .into(db.accounts)
           .insert(
@@ -288,10 +295,11 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
               openingBalance: a['openingBalanceCents']! as int,
               bankAccountUid: Value(a['bankAccountUid'] as String?),
               monthlyBudget: Value(a['monthlyBudgetCents'] as int?),
+              sortOrder: Value(index),
             ),
           );
     }
-    for (final c in data.categories) {
+    for (final (index, c) in data.categories.indexed) {
       await db
           .into(db.categories)
           .insert(
@@ -304,6 +312,7 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
               colorArgb: _argb(c['color']),
               monthlyBudget: Value(c['monthlyBudgetCents'] as int?),
               archived: Value(c['archived']! as bool),
+              sortOrder: Value(index),
             ),
           );
     }
@@ -459,7 +468,6 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
     ..invalidate(seasonProvider)
     ..invalidate(trendProvider)
     ..invalidate(paletteProvider)
-    ..invalidate(dailySyncProvider)
     ..invalidate(syncOnLaunchProvider)
     ..invalidate(biometricLockProvider)
     ..invalidate(selectedAccountProvider)

@@ -332,9 +332,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsSyncTitle => 'Synchronisation';
 
   @override
-  String get settingsDailySync => 'Synchro quotidienne';
-
-  @override
   String get settingsSyncOnLaunch => 'Synchro au lancement';
 
   @override
@@ -1546,4 +1543,232 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get periodBackToToday => 'Revenir à aujourd\'hui';
+
+  @override
+  String get settingsBankConfigured => 'Accès configuré';
+
+  @override
+  String get settingsBankKeyInvalidated => 'Clé à régénérer';
+
+  @override
+  String get settingsBankConfigure => 'Configurer';
+
+  @override
+  String get settingsBankRegenerate => 'Régénérer la clé';
+
+  @override
+  String get bankConfigureTitle => 'Configurer l\'accès bancaire';
+
+  @override
+  String get bankStepGenerate => '1. Générer ou importer la clé';
+
+  @override
+  String get bankGenerateButton => 'Générer et sauvegarder';
+
+  @override
+  String get bankKeyGenerated => 'Clé générée';
+
+  @override
+  String get bankImportButton => 'Importer une clé';
+
+  @override
+  String get bankKeyHelp =>
+      'La clé est créée dans l\'app, sauvegardée dans un fichier chiffré par une phrase de passe, puis placée dans le Keystore du téléphone. Vous pouvez aussi importer une sauvegarde ou une clé PEM.';
+
+  @override
+  String get bankPassphraseLabel => 'Phrase de passe';
+
+  @override
+  String get bankPassphraseConfirmLabel => 'Confirmer la phrase de passe';
+
+  @override
+  String get bankPassphraseSubmit => 'Valider';
+
+  @override
+  String get bankPassphraseError =>
+      '12 caractères minimum, identiques dans les deux champs.';
+
+  @override
+  String get bankPassphraseCreateHelp =>
+      'Elle chiffre le fichier de sauvegarde. Quiconque a le fichier et la phrase de passe peut signer : gardez-les séparés.';
+
+  @override
+  String get bankPassphraseOpenHelp =>
+      'Saisissez la phrase de passe de cette sauvegarde.';
+
+  @override
+  String get bankGenerateError =>
+      'La clé n\'a pas pu être créée ou enregistrée. Rien n\'a été importé.';
+
+  @override
+  String get bankImportError =>
+      'Import impossible : phrase de passe fausse ou fichier qui n\'est pas une clé RSA.';
+
+  @override
+  String get bankStepShare => '2. Partager le certificat';
+
+  @override
+  String get bankShareHelp =>
+      'Dans le control panel d\'Enable Banking : créez une application, choisissez « Import your own public key », importez le certificat partagé, puis copiez l\'id de l\'application.';
+
+  @override
+  String get bankShareButton => 'Partager le certificat';
+
+  @override
+  String get bankStepAppId => '3. Saisir l\'id d\'application';
+
+  @override
+  String get bankAppIdLabel => 'Id d\'application';
+
+  @override
+  String get bankAppIdInvalid => 'Id invalide : un UUID est attendu.';
+
+  @override
+  String get bankSaveButton => 'Enregistrer';
+
+  @override
+  String get bankRegenerateTitle => 'Régénérer la clé ?';
+
+  @override
+  String get bankRegenerateBody =>
+      'L\'ancien enregistrement Enable Banking deviendra inutilisable : il faudra partager le nouveau certificat et saisir un nouvel id d\'application.';
+
+  @override
+  String get bankRegenerateConfirm => 'Régénérer';
+
+  @override
+  String get settingsBankAdd => 'Ajouter une banque';
+
+  @override
+  String get settingsBankRenew => 'Renouveler l\'accès';
+
+  @override
+  String settingsBankActive(String date) {
+    return 'Accès actif · renouveler avant le $date';
+  }
+
+  @override
+  String get bankAddTitle => 'Ajouter une banque';
+
+  @override
+  String get bankSearchLabel => 'Rechercher une banque';
+
+  @override
+  String get bankConnectError =>
+      'La connexion à la banque a échoué. Réessayez.';
+
+  @override
+  String get bankConnectErrorState =>
+      'Le retour de la banque ne correspond pas à la demande : connexion refusée.';
+
+  @override
+  String get bankLinkTitle => 'Associer les comptes';
+
+  @override
+  String get bankLinkHelp =>
+      'Choisissez le compte de l\'app qui correspond à chaque compte bancaire.';
+
+  @override
+  String get bankLinkUnlinked => 'Non associé';
+
+  @override
+  String get bankLinkNewAccount => 'Nouveau compte';
+
+  @override
+  String get bankLinkSave => 'Enregistrer';
+
+  @override
+  String get bankNewAccountName => 'Nom du compte';
+
+  @override
+  String get bankNewAccountSave => 'Créer le compte';
+
+  @override
+  String homeBankExpiry(String date) {
+    return 'Accès bancaire : renouvelez-le avant le $date';
+  }
+
+  @override
+  String get reorderButton => 'Réorganiser';
+
+  @override
+  String get reorderDone => 'Terminé';
+
+  @override
+  String get reorderHandleTooltip => 'Déplacer';
+
+  @override
+  String get syncKindGap => 'Écart de solde';
+
+  @override
+  String get syncExplainGap =>
+      'Le solde de la banque diffère de celui de l\'app. Vérifie tes saisies : rien n\'est corrigé automatiquement.';
+
+  @override
+  String get syncGapApp => 'APP';
+
+  @override
+  String get syncActionAcknowledge => 'Compris';
+
+  @override
+  String get syncDoneAcknowledge => 'Écart de solde noté';
+
+  @override
+  String get settingsBankExpired => 'Accès expiré';
+
+  @override
+  String get syncErrorAuthDenied => 'Authentification refusée';
+
+  @override
+  String get syncErrorExpired => 'Accès bancaire expiré';
+
+  @override
+  String get syncErrorUnavailable => 'Banque indisponible';
+
+  @override
+  String get syncErrorUnexpected => 'Erreur inattendue';
+
+  @override
+  String syncImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count opérations importées',
+      one: '$count opération importée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsLog => 'Journal';
+
+  @override
+  String get logTitle => 'Journal';
+
+  @override
+  String get logEmpty => 'Le journal est vide';
+
+  @override
+  String get logExport => 'Exporter';
+
+  @override
+  String get logClear => 'Effacer';
+
+  @override
+  String get logClearTitle => 'Effacer le journal ?';
+
+  @override
+  String get logClearConfirm => 'Effacer';
+
+  @override
+  String get logLevelInfo => 'Info';
+
+  @override
+  String get logLevelWarning => 'Avertissement';
+
+  @override
+  String get logLevelError => 'Erreur';
+
+  @override
+  String get logExported => 'Journal exporté';
 }

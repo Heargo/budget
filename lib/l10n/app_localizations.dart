@@ -710,12 +710,6 @@ abstract class AppLocalizations {
   /// **'Synchronisation'**
   String get settingsSyncTitle;
 
-  /// No description provided for @settingsDailySync.
-  ///
-  /// In fr, this message translates to:
-  /// **'Synchro quotidienne'**
-  String get settingsDailySync;
-
   /// No description provided for @settingsSyncOnLaunch.
   ///
   /// In fr, this message translates to:
@@ -2689,6 +2683,414 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Revenir à aujourd\'hui'**
   String get periodBackToToday;
+
+  /// No description provided for @settingsBankConfigured.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès configuré'**
+  String get settingsBankConfigured;
+
+  /// No description provided for @settingsBankKeyInvalidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clé à régénérer'**
+  String get settingsBankKeyInvalidated;
+
+  /// No description provided for @settingsBankConfigure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Configurer'**
+  String get settingsBankConfigure;
+
+  /// No description provided for @settingsBankRegenerate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Régénérer la clé'**
+  String get settingsBankRegenerate;
+
+  /// No description provided for @bankConfigureTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Configurer l\'accès bancaire'**
+  String get bankConfigureTitle;
+
+  /// No description provided for @bankStepGenerate.
+  ///
+  /// In fr, this message translates to:
+  /// **'1. Générer ou importer la clé'**
+  String get bankStepGenerate;
+
+  /// No description provided for @bankGenerateButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Générer et sauvegarder'**
+  String get bankGenerateButton;
+
+  /// No description provided for @bankKeyGenerated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clé générée'**
+  String get bankKeyGenerated;
+
+  /// No description provided for @bankImportButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer une clé'**
+  String get bankImportButton;
+
+  /// No description provided for @bankKeyHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'La clé est créée dans l\'app, sauvegardée dans un fichier chiffré par une phrase de passe, puis placée dans le Keystore du téléphone. Vous pouvez aussi importer une sauvegarde ou une clé PEM.'**
+  String get bankKeyHelp;
+
+  /// No description provided for @bankPassphraseLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Phrase de passe'**
+  String get bankPassphraseLabel;
+
+  /// No description provided for @bankPassphraseConfirmLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer la phrase de passe'**
+  String get bankPassphraseConfirmLabel;
+
+  /// No description provided for @bankPassphraseSubmit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get bankPassphraseSubmit;
+
+  /// No description provided for @bankPassphraseError.
+  ///
+  /// In fr, this message translates to:
+  /// **'12 caractères minimum, identiques dans les deux champs.'**
+  String get bankPassphraseError;
+
+  /// No description provided for @bankPassphraseCreateHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle chiffre le fichier de sauvegarde. Quiconque a le fichier et la phrase de passe peut signer : gardez-les séparés.'**
+  String get bankPassphraseCreateHelp;
+
+  /// No description provided for @bankPassphraseOpenHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez la phrase de passe de cette sauvegarde.'**
+  String get bankPassphraseOpenHelp;
+
+  /// No description provided for @bankGenerateError.
+  ///
+  /// In fr, this message translates to:
+  /// **'La clé n\'a pas pu être créée ou enregistrée. Rien n\'a été importé.'**
+  String get bankGenerateError;
+
+  /// No description provided for @bankImportError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Import impossible : phrase de passe fausse ou fichier qui n\'est pas une clé RSA.'**
+  String get bankImportError;
+
+  /// No description provided for @bankStepShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'2. Partager le certificat'**
+  String get bankStepShare;
+
+  /// No description provided for @bankShareHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans le control panel d\'Enable Banking : créez une application, choisissez « Import your own public key », importez le certificat partagé, puis copiez l\'id de l\'application.'**
+  String get bankShareHelp;
+
+  /// No description provided for @bankShareButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager le certificat'**
+  String get bankShareButton;
+
+  /// No description provided for @bankStepAppId.
+  ///
+  /// In fr, this message translates to:
+  /// **'3. Saisir l\'id d\'application'**
+  String get bankStepAppId;
+
+  /// No description provided for @bankAppIdLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Id d\'application'**
+  String get bankAppIdLabel;
+
+  /// No description provided for @bankAppIdInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Id invalide : un UUID est attendu.'**
+  String get bankAppIdInvalid;
+
+  /// No description provided for @bankSaveButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get bankSaveButton;
+
+  /// No description provided for @bankRegenerateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Régénérer la clé ?'**
+  String get bankRegenerateTitle;
+
+  /// No description provided for @bankRegenerateBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'ancien enregistrement Enable Banking deviendra inutilisable : il faudra partager le nouveau certificat et saisir un nouvel id d\'application.'**
+  String get bankRegenerateBody;
+
+  /// No description provided for @bankRegenerateConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Régénérer'**
+  String get bankRegenerateConfirm;
+
+  /// No description provided for @settingsBankAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une banque'**
+  String get settingsBankAdd;
+
+  /// No description provided for @settingsBankRenew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renouveler l\'accès'**
+  String get settingsBankRenew;
+
+  /// No description provided for @settingsBankActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès actif · renouveler avant le {date}'**
+  String settingsBankActive(String date);
+
+  /// No description provided for @bankAddTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une banque'**
+  String get bankAddTitle;
+
+  /// No description provided for @bankSearchLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une banque'**
+  String get bankSearchLabel;
+
+  /// No description provided for @bankConnectError.
+  ///
+  /// In fr, this message translates to:
+  /// **'La connexion à la banque a échoué. Réessayez.'**
+  String get bankConnectError;
+
+  /// No description provided for @bankConnectErrorState.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le retour de la banque ne correspond pas à la demande : connexion refusée.'**
+  String get bankConnectErrorState;
+
+  /// No description provided for @bankLinkTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Associer les comptes'**
+  String get bankLinkTitle;
+
+  /// No description provided for @bankLinkHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez le compte de l\'app qui correspond à chaque compte bancaire.'**
+  String get bankLinkHelp;
+
+  /// No description provided for @bankLinkUnlinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non associé'**
+  String get bankLinkUnlinked;
+
+  /// No description provided for @bankLinkNewAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau compte'**
+  String get bankLinkNewAccount;
+
+  /// No description provided for @bankLinkSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get bankLinkSave;
+
+  /// No description provided for @bankNewAccountName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du compte'**
+  String get bankNewAccountName;
+
+  /// No description provided for @bankNewAccountSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer le compte'**
+  String get bankNewAccountSave;
+
+  /// No description provided for @homeBankExpiry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès bancaire : renouvelez-le avant le {date}'**
+  String homeBankExpiry(String date);
+
+  /// No description provided for @reorderButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réorganiser'**
+  String get reorderButton;
+
+  /// No description provided for @reorderDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminé'**
+  String get reorderDone;
+
+  /// No description provided for @reorderHandleTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déplacer'**
+  String get reorderHandleTooltip;
+
+  /// No description provided for @syncKindGap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écart de solde'**
+  String get syncKindGap;
+
+  /// No description provided for @syncExplainGap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le solde de la banque diffère de celui de l\'app. Vérifie tes saisies : rien n\'est corrigé automatiquement.'**
+  String get syncExplainGap;
+
+  /// No description provided for @syncGapApp.
+  ///
+  /// In fr, this message translates to:
+  /// **'APP'**
+  String get syncGapApp;
+
+  /// No description provided for @syncActionAcknowledge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compris'**
+  String get syncActionAcknowledge;
+
+  /// No description provided for @syncDoneAcknowledge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écart de solde noté'**
+  String get syncDoneAcknowledge;
+
+  /// No description provided for @settingsBankExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès expiré'**
+  String get settingsBankExpired;
+
+  /// No description provided for @syncErrorAuthDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Authentification refusée'**
+  String get syncErrorAuthDenied;
+
+  /// No description provided for @syncErrorExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès bancaire expiré'**
+  String get syncErrorExpired;
+
+  /// No description provided for @syncErrorUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Banque indisponible'**
+  String get syncErrorUnavailable;
+
+  /// No description provided for @syncErrorUnexpected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur inattendue'**
+  String get syncErrorUnexpected;
+
+  /// No description provided for @syncImported.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} opération importée} other{{count} opérations importées}}'**
+  String syncImported(int count);
+
+  /// No description provided for @settingsLog.
+  ///
+  /// In fr, this message translates to:
+  /// **'Journal'**
+  String get settingsLog;
+
+  /// No description provided for @logTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Journal'**
+  String get logTitle;
+
+  /// No description provided for @logEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le journal est vide'**
+  String get logEmpty;
+
+  /// No description provided for @logExport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter'**
+  String get logExport;
+
+  /// No description provided for @logClear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer'**
+  String get logClear;
+
+  /// No description provided for @logClearTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer le journal ?'**
+  String get logClearTitle;
+
+  /// No description provided for @logClearConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer'**
+  String get logClearConfirm;
+
+  /// No description provided for @logLevelInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Info'**
+  String get logLevelInfo;
+
+  /// No description provided for @logLevelWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avertissement'**
+  String get logLevelWarning;
+
+  /// No description provided for @logLevelError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur'**
+  String get logLevelError;
+
+  /// No description provided for @logExported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Journal exporté'**
+  String get logExported;
 }
 
 class _AppLocalizationsDelegate

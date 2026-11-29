@@ -1,0 +1,13 @@
+{
+  "transactions": [
+    {
+      "entry_reference": "ref-4",
+      "transaction_amount": {"currency": "EUR", "amount": "4.20"},
+      "credit_debit_indicator": "DBIT",
+      "status": "BOOK",
+      "booking_date": "2026-11-23",
+      "remittance_information": ["CB BOULANGERIE"]
+    }
+  ],
+  "continuation_key": null
+}

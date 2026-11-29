@@ -1,0 +1,25 @@
+{
+  "transactions": [
+    {
+      "entry_reference": "ref-1",
+      "transaction_amount": {"currency": "EUR", "amount": "12.34"},
+      "credit_debit_indicator": "DBIT",
+      "status": "BOOK",
+      "booking_date": "2026-11-26",
+      "value_date": "2026-11-26",
+      "transaction_date": "2026-11-25",
+      "remittance_information": ["CB BOULANGERIE", "25/11"],
+      "creditor": {"name": "BOULANGERIE DUPONT"}
+    },
+    {
+      "entry_reference": "ref-2",
+      "transaction_amount": {"currency": "EUR", "amount": "1500.00"},
+      "credit_debit_indicator": "CRDT",
+      "status": "BOOK",
+      "booking_date": "2026-11-27",
+      "remittance_information": ["VIREMENT SALAIRE"],
+      "debtor": {"name": "EMPLOYEUR SA"}
+    }
+  ],
+  "continuation_key": "key-page-2"
+}

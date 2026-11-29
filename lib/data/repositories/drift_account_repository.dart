@@ -12,10 +12,13 @@ class DriftAccountRepository implements AccountRepository {
   final AppDatabase _db;
 
   @override
-  Stream<List<Account>> watchAll() => _db
-      .select(_db.accounts)
-      .watch()
-      .map((rows) => rows.map(_toDomain).toList());
+  Stream<List<Account>> watchAll() =>
+      (_db.select(_db.accounts)..orderBy([
+            (a) => OrderingTerm.asc(a.sortOrder),
+            (a) => OrderingTerm.asc(const CustomExpression<int>('rowid')),
+          ]))
+          .watch()
+          .map((rows) => rows.map(_toDomain).toList());
 
   @override
   Stream<Money> watchBalance(String accountId) {
@@ -37,22 +40,40 @@ class DriftAccountRepository implements AccountRepository {
   }
 
   @override
-  Future<void> add(Account a) => _db
-      .into(_db.accounts)
-      .insert(
-        AccountsCompanion.insert(
-          id: a.id,
-          name: a.name,
-          shortName: a.shortName,
-          number: a.number,
-          kind: a.kind.name,
-          colorIndex: Value(a.colorRef.paletteIndex),
-          colorArgb: Value(a.colorRef.argb),
-          openingBalance: a.openingBalance.cents,
-          bankAccountUid: Value(a.bankAccountUid),
-          monthlyBudget: Value(a.monthlyBudget?.cents),
-        ),
+  Future<void> add(Account a) async {
+    final last = await _db
+        .customSelect(
+          'SELECT COALESCE(MAX(sort_order), -1) AS m FROM accounts',
+          readsFrom: {_db.accounts},
+        )
+        .getSingle();
+    await _db
+        .into(_db.accounts)
+        .insert(
+          AccountsCompanion.insert(
+            id: a.id,
+            name: a.name,
+            shortName: a.shortName,
+            number: a.number,
+            kind: a.kind.name,
+            colorIndex: Value(a.colorRef.paletteIndex),
+            colorArgb: Value(a.colorRef.argb),
+            openingBalance: a.openingBalance.cents,
+            bankAccountUid: Value(a.bankAccountUid),
+            monthlyBudget: Value(a.monthlyBudget?.cents),
+            sortOrder: Value(last.read<int>('m') + 1),
+          ),
+        );
+  }
+
+  @override
+  Future<void> reorder(List<String> ids) => _db.transaction(() async {
+    for (var i = 0; i < ids.length; i++) {
+      await (_db.update(_db.accounts)..where((r) => r.id.equals(ids[i]))).write(
+        AccountsCompanion(sortOrder: Value(i)),
       );
+    }
+  });
 
   @override
   Future<void> update(Account a) =>

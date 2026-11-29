@@ -114,3 +114,89 @@ final class InvalidDate extends BackupError {
 
   final String value;
 }
+
+/// The user refused or cancelled the authentication.
+final class AuthDenied extends BudgetError {
+  const AuthDenied();
+
+  @override
+  String toString() => 'AuthDenied()';
+}
+
+/// The Keystore invalidated the key (e.g. new fingerprint enrolled).
+final class KeyInvalidated extends BudgetError {
+  const KeyInvalidated();
+
+  @override
+  String toString() => 'KeyInvalidated()';
+}
+
+/// The backup passphrase is wrong (or the backup was altered).
+final class WrongPassphrase extends BudgetError {
+  const WrongPassphrase();
+
+  @override
+  String toString() => 'WrongPassphrase()';
+}
+
+/// The file is not a banking key backup nor an unencrypted RSA private key.
+final class InvalidKeyFile extends BudgetError {
+  const InvalidKeyFile();
+
+  @override
+  String toString() => 'InvalidKeyFile()';
+}
+
+/// The bank session or the JWT was refused (HTTP 401): consent must be renewed.
+final class BankAuthExpired extends BudgetError {
+  const BankAuthExpired();
+
+  @override
+  String toString() => 'BankAuthExpired()';
+}
+
+/// The bank API throttled the request (HTTP 429).
+final class BankRateLimited extends BudgetError {
+  const BankRateLimited();
+
+  @override
+  String toString() => 'BankRateLimited()';
+}
+
+/// The bank API failed (5xx, unexpected status) or cannot be reached.
+final class BankUnavailable extends BudgetError {
+  const BankUnavailable();
+
+  @override
+  String toString() => 'BankUnavailable()';
+}
+
+/// The key or the application id is missing: bank access is not set up.
+final class BankNotConfigured extends BudgetError {
+  const BankNotConfigured();
+
+  @override
+  String toString() => 'BankNotConfigured()';
+}
+
+/// The consent came back with another `state` than the one sent.
+final class BankStateMismatch extends BudgetError {
+  const BankStateMismatch();
+
+  @override
+  String toString() => 'BankStateMismatch()';
+}
+
+/// The type name of [error], safe to journal (stable in obfuscated builds).
+String budgetErrorName(BudgetError error) => switch (error) {
+  AuthDenied() => 'AuthDenied',
+  KeyInvalidated() => 'KeyInvalidated',
+  WrongPassphrase() => 'WrongPassphrase',
+  InvalidKeyFile() => 'InvalidKeyFile',
+  BankAuthExpired() => 'BankAuthExpired',
+  BankRateLimited() => 'BankRateLimited',
+  BankUnavailable() => 'BankUnavailable',
+  BankNotConfigured() => 'BankNotConfigured',
+  BankStateMismatch() => 'BankStateMismatch',
+  _ => 'BudgetError',
+};

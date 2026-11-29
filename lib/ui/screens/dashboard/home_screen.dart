@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../application/accounts.dart';
+import '../../../application/bank_connection.dart';
 import '../../../application/dashboard/account_filter.dart';
 import '../../../application/dashboard/balance_visibility.dart';
 import '../../../application/dashboard/month_summary.dart';
@@ -104,6 +105,13 @@ class HomeScreen extends ConsumerWidget {
                   ),
                 ],
               ),
+              if (ref.watch(bankExpiryAlertProvider).value ?? false) ...[
+                const SizedBox(height: 14),
+                _BankExpiryAlert(
+                  validUntil: ref.watch(bankValidUntilProvider).value,
+                  locale: locale,
+                ),
+              ],
               const SizedBox(height: 18),
               Align(
                 alignment: Alignment.centerLeft,
@@ -208,4 +216,45 @@ Future<void> _pickPeriod(
 ) async {
   final picked = await pickPeriod(context, ref, shown);
   if (picked != null) ref.read(shownPeriodProvider.notifier).select(picked);
+}
+
+/// Warns that the bank consent ends soon (or has ended).
+class _BankExpiryAlert extends StatelessWidget {
+  const _BankExpiryAlert({required this.validUntil, required this.locale});
+
+  final DateTime? validUntil;
+  final String locale;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final l10n = AppLocalizations.of(context);
+    final date = validUntil == null
+        ? ''
+        : DateFormat.yMMMMd(locale).format(validUntil!.toLocal());
+    return Container(
+      key: const Key('home.bankExpiry'),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: p.a1,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.warning_amber_rounded, color: p.ink),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              l10n.homeBankExpiry(date),
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: p.ink,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

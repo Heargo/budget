@@ -1,0 +1,19 @@
+{
+  "session_id": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+  "accounts": [
+    {
+      "uid": "acc-uid-1",
+      "account_id": {"iban": "FR7600000000000000000000001"},
+      "name": "Compte courant",
+      "currency": "EUR"
+    },
+    {
+      "uid": "acc-uid-2",
+      "account_id": {"iban": "FR7600000000000000000000002"},
+      "name": "Livret A",
+      "currency": "EUR"
+    }
+  ],
+  "aspsp": {"name": "Banque Exemple", "country": "FR"},
+  "access": {"valid_until": "2027-05-20T10:00:00Z"}
+}

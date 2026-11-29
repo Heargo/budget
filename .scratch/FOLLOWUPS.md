@@ -119,3 +119,21 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - U13 : motif « Container blanc rayon 28 + DefaultTextStyle ink » dupliqué dans `accounts_screen.dart` et `budget_screen.dart` ; utiliser `PastelCard(color: p.card)`.
 
 - U09 : un glissement commencé sur un toast fait aussi défiler le contenu dessous (fond non captant, `Listener` translucide) ; test de live region de `app_toast_test.dart` à simplifier.
+
+- G11 : `reorderAccounts` (`lib/application/accounts.dart`) fige le compte par défaut quand aucun n'est choisi, sans test dédié ; il importe une constante de `data/repositories` depuis l'application : passer par une méthode du dépôt de réglages.
+- G11 : Réglages › Catégories affiche maintenant les noms dans une rangée défilante en mode normal ; seul « Réorganiser » en avait besoin.
+- G11 : `CategoryRepository.reorder` numérote 0..n par type (les `sortOrder` se chevauchent entre types) : correct car tout filtre par type, à documenter.
+- Fix libsecret : `MemorySecretStore` sans test et doublon de `test/helpers/fake_secret_store.dart`.
+
+- B04 : `runSync` (`lib/application/sync.dart`) appelle `fetchBalance` avant de vérifier que le compte lié existe (requête inutile pour un lien orphelin) ; commenter l'ordre « comptes liés d'abord ».
+- B04 : `BalanceGapItem` encodé dans `bankId`/`candidateIds` (`drift_bank_sync_repository.dart`) sans test de relecture ni d'aller-retour de sauvegarde ; passer à de vraies colonnes s'il y a un 3e usage.
+- B04 : décision « Compris » sur un écart de solde (ajout du green, hors ticket) : l'écart revient à chaque synchro tant qu'il persiste ; à valider côté produit.
+- B04 : `EnableBankingSource.fetchTransactions` construit le client même pour un compte non lié.
+
+- B05 : aucun test ne restaure une ancienne sauvegarde contenant `dailySync` (elle passe, mais la clé orpheline reste en base) ; `launch_sync.dart` absorbe toute `Exception` sans trace : un log sobre, sans jeton, aiderait ; une matérialisation qui échoue saute la synchro en silence.
+
+- B06 : deux transactions identiques sans référence (même compte, jour, montant, libellé) fusionnent à la déduplication (limite de la référence de repli) ; un `transaction_amount` absent ou mal formé (champ requis par la doc) fait encore échouer toute la synchro.
+
+- J01 : le filet `maskSensitive` ne voit pas un IBAN en minuscules, un libellé ou un nom de compte ; il reste une seconde barrière derrière les gabarits (rien de tel n'est journalisé aujourd'hui).
+
+- B08 : le certificat généré par l'app a une validité fixe (2020-01-01 → 2120-01-01), faute d'horloge dans la couche data.

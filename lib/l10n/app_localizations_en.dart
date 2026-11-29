@@ -344,9 +344,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSyncTitle => 'Sync';
 
   @override
-  String get settingsDailySync => 'Daily sync';
-
-  @override
   String get settingsSyncOnLaunch => 'Sync on launch';
 
   @override
@@ -1553,4 +1550,230 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get periodBackToToday => 'Back to today';
+
+  @override
+  String get settingsBankConfigured => 'Access configured';
+
+  @override
+  String get settingsBankKeyInvalidated => 'Key to regenerate';
+
+  @override
+  String get settingsBankConfigure => 'Configure';
+
+  @override
+  String get settingsBankRegenerate => 'Regenerate key';
+
+  @override
+  String get bankConfigureTitle => 'Set up bank access';
+
+  @override
+  String get bankStepGenerate => '1. Generate or import the key';
+
+  @override
+  String get bankGenerateButton => 'Generate and back up';
+
+  @override
+  String get bankKeyGenerated => 'Key generated';
+
+  @override
+  String get bankImportButton => 'Import a key';
+
+  @override
+  String get bankKeyHelp =>
+      'The key is created in the app, saved in a file encrypted with a passphrase, then placed in the phone\'s Keystore. You can also import a backup or a PEM key.';
+
+  @override
+  String get bankPassphraseLabel => 'Passphrase';
+
+  @override
+  String get bankPassphraseConfirmLabel => 'Confirm the passphrase';
+
+  @override
+  String get bankPassphraseSubmit => 'Confirm';
+
+  @override
+  String get bankPassphraseError =>
+      'At least 12 characters, identical in both fields.';
+
+  @override
+  String get bankPassphraseCreateHelp =>
+      'It encrypts the backup file. Anyone with the file and the passphrase can sign: keep them apart.';
+
+  @override
+  String get bankPassphraseOpenHelp => 'Enter the passphrase of this backup.';
+
+  @override
+  String get bankGenerateError =>
+      'The key could not be created or saved. Nothing was imported.';
+
+  @override
+  String get bankImportError =>
+      'Import failed: wrong passphrase, or the file is not an RSA key.';
+
+  @override
+  String get bankStepShare => '2. Share the certificate';
+
+  @override
+  String get bankShareHelp =>
+      'In the Enable Banking control panel: create an application, choose \"Import your own public key\", import the shared certificate, then copy the application id.';
+
+  @override
+  String get bankShareButton => 'Share the certificate';
+
+  @override
+  String get bankStepAppId => '3. Enter the application id';
+
+  @override
+  String get bankAppIdLabel => 'Application id';
+
+  @override
+  String get bankAppIdInvalid => 'Invalid id: a UUID is expected.';
+
+  @override
+  String get bankSaveButton => 'Save';
+
+  @override
+  String get bankRegenerateTitle => 'Regenerate the key?';
+
+  @override
+  String get bankRegenerateBody =>
+      'The previous Enable Banking registration will stop working: you will need to share the new certificate and enter a new application id.';
+
+  @override
+  String get bankRegenerateConfirm => 'Regenerate';
+
+  @override
+  String get settingsBankAdd => 'Add a bank';
+
+  @override
+  String get settingsBankRenew => 'Renew access';
+
+  @override
+  String settingsBankActive(String date) {
+    return 'Access active · renew before $date';
+  }
+
+  @override
+  String get bankAddTitle => 'Add a bank';
+
+  @override
+  String get bankSearchLabel => 'Search for a bank';
+
+  @override
+  String get bankConnectError => 'Connecting to the bank failed. Try again.';
+
+  @override
+  String get bankConnectErrorState =>
+      'The bank\'s reply does not match the request: connection refused.';
+
+  @override
+  String get bankLinkTitle => 'Link accounts';
+
+  @override
+  String get bankLinkHelp =>
+      'Pick the app account that matches each bank account.';
+
+  @override
+  String get bankLinkUnlinked => 'Not linked';
+
+  @override
+  String get bankLinkNewAccount => 'New account';
+
+  @override
+  String get bankLinkSave => 'Save';
+
+  @override
+  String get bankNewAccountName => 'Account name';
+
+  @override
+  String get bankNewAccountSave => 'Create account';
+
+  @override
+  String homeBankExpiry(String date) {
+    return 'Bank access: renew it before $date';
+  }
+
+  @override
+  String get reorderButton => 'Reorder';
+
+  @override
+  String get reorderDone => 'Done';
+
+  @override
+  String get reorderHandleTooltip => 'Move';
+
+  @override
+  String get syncKindGap => 'Balance gap';
+
+  @override
+  String get syncExplainGap =>
+      'The bank balance differs from the app balance. Check your entries: nothing is corrected automatically.';
+
+  @override
+  String get syncGapApp => 'APP';
+
+  @override
+  String get syncActionAcknowledge => 'Got it';
+
+  @override
+  String get syncDoneAcknowledge => 'Balance gap noted';
+
+  @override
+  String get settingsBankExpired => 'Access expired';
+
+  @override
+  String get syncErrorAuthDenied => 'Authentication refused';
+
+  @override
+  String get syncErrorExpired => 'Bank access expired';
+
+  @override
+  String get syncErrorUnavailable => 'Bank unavailable';
+
+  @override
+  String get syncErrorUnexpected => 'Unexpected error';
+
+  @override
+  String syncImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count operations imported',
+      one: '$count operation imported',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsLog => 'Log';
+
+  @override
+  String get logTitle => 'Log';
+
+  @override
+  String get logEmpty => 'The log is empty';
+
+  @override
+  String get logExport => 'Export';
+
+  @override
+  String get logClear => 'Clear';
+
+  @override
+  String get logClearTitle => 'Clear the log?';
+
+  @override
+  String get logClearConfirm => 'Clear';
+
+  @override
+  String get logLevelInfo => 'Info';
+
+  @override
+  String get logLevelWarning => 'Warning';
+
+  @override
+  String get logLevelError => 'Error';
+
+  @override
+  String get logExported => 'Log exported';
 }

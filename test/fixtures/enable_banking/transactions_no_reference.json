@@ -1,0 +1,12 @@
+{
+  "transactions": [
+    {
+      "transaction_amount": {"currency": "EUR", "amount": "8.50"},
+      "credit_debit_indicator": "DBIT",
+      "status": "BOOK",
+      "booking_date": "2026-11-26",
+      "remittance_information": ["CB CAFE"]
+    }
+  ],
+  "continuation_key": null
+}

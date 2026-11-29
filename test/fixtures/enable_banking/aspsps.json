@@ -1,0 +1,6 @@
+{
+  "aspsps": [
+    {"name": "Banque Exemple", "country": "FR", "psu_types": ["personal"], "maximum_consent_validity": 15552000},
+    {"name": "Credit Fictif", "country": "FR", "psu_types": ["personal", "business"], "maximum_consent_validity": 7776000}
+  ]
+}

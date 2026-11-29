@@ -1,0 +1,5 @@
+{
+  "code": 503,
+  "error": "ASPSP_RATE_LIMIT_EXCEEDED",
+  "message": "ASPSP Rate limit exceeded"
+}

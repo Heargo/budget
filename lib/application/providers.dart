@@ -1,25 +1,41 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
 
-import '../data/banking/fake_bank_source.dart';
+import '../data/banking/enable_banking_source.dart';
+import '../data/banking/key_backup.dart';
+import '../data/banking/system_auth_browser.dart';
 import '../data/db/database.dart';
 import '../data/files/system_file_gateway.dart';
 import '../data/repositories/drift_account_repository.dart';
 import '../data/repositories/drift_annual_habit_repository.dart';
 import '../data/repositories/drift_bank_sync_repository.dart';
 import '../data/repositories/drift_category_repository.dart';
+import '../data/repositories/drift_log_repository.dart';
 import '../data/repositories/drift_scheduled_payment_repository.dart';
 import '../data/repositories/drift_settings_repository.dart';
 import '../data/repositories/drift_transaction_repository.dart';
+import '../data/secure/android_banking_key.dart';
+import '../data/secure/memory_secret_store.dart';
+import '../data/secure/secure_secret_store.dart';
+import '../data/secure/share_certificate_sharer.dart';
 import '../domain/account_repository.dart';
 import '../domain/annual_habit_repository.dart';
+import '../domain/auth_browser.dart';
 import '../domain/bank_source.dart';
 import '../domain/bank_sync_repository.dart';
+import '../domain/banking_key.dart';
 import '../domain/category_repository.dart';
+import '../domain/certificate_sharer.dart';
 import '../domain/clock.dart';
 import '../domain/file_gateway.dart';
+import '../domain/log_repository.dart';
 import '../domain/scheduled_payment_repository.dart';
+import '../domain/secret_store.dart';
 import '../domain/settings_repository.dart';
 import '../domain/transaction_repository.dart';
+import 'bank_connection.dart';
 
 /// Overridden in `main` (on-disk database) and in tests (in-memory).
 final databaseProvider = Provider<AppDatabase>(
@@ -56,11 +72,66 @@ final bankSyncRepositoryProvider = Provider<BankSyncRepository>(
   (ref) => DriftBankSyncRepository(ref.watch(databaseProvider)),
 );
 
-/// The bank behind the sync. Until the Enable Banking client exists, an empty
-/// in-memory source; overridden in tests.
-final bankSourceProvider = Provider<BankSource>((ref) => FakeBankSource());
+final logRepositoryProvider = Provider<LogRepository>(
+  (ref) => DriftLogRepository(ref.watch(databaseProvider)),
+);
+
+/// The bank behind the sync: Enable Banking. `main` swaps in the simulated
+/// source in demo mode; tests override it.
+final bankSourceProvider = Provider<BankSource>(
+  (ref) => EnableBankingSource.lazy(
+    clientFactory: () => ref.read(bankConnectionProvider).client(),
+    store: ref.watch(secretStoreProvider),
+  ),
+);
 
 /// The system file picker; overridden in tests.
 final fileGatewayProvider = Provider<FileGateway>(
   (ref) => const SystemFileGateway(),
 );
+
+/// The Enable Banking signing key (Android Keystore); overridden in tests.
+final bankingKeyProvider = Provider<BankingKey>(
+  (ref) => const AndroidBankingKey(),
+);
+
+/// PBKDF2 iterations of a key backup; tests lower it.
+final keyBackupIterationsProvider = Provider<int>(
+  (ref) => defaultKeyBackupIterations,
+);
+
+/// Fewest PBKDF2 iterations accepted when opening a backup; tests lower it.
+final keyBackupMinIterationsProvider = Provider<int>(
+  (ref) => defaultMinKeyBackupIterations,
+);
+
+/// Makes the key and certificate to back up and import; tests return a fixture.
+final keyMaterialGeneratorProvider =
+    Provider<Future<BankingKeyMaterial> Function()>(
+      (ref) => generateBankingKeyMaterial,
+    );
+
+/// Encrypted storage for the application id; overridden in tests.
+/// Keystore-backed on Android only: libsecret crashes the app without a
+/// keyring (Linux desktop, Xvfb), so elsewhere secrets stay in memory.
+final secretStoreProvider = Provider<SecretStore>(
+  (ref) => defaultTargetPlatform == TargetPlatform.android
+      ? const SecureSecretStore()
+      : MemorySecretStore(),
+);
+
+/// The share sheet for the certificate; overridden in tests.
+final certificateSharerProvider = Provider<CertificateSharer>(
+  (ref) => const ShareCertificateSharer(),
+);
+
+/// HTTP client for the Enable Banking API; overridden in tests.
+final bankHttpClientProvider = Provider<http.Client>((ref) {
+  final client = http.Client();
+  ref.onDispose(client.close);
+  return client;
+});
+
+/// The system browser and the return link of the bank consent; overridden in
+/// tests.
+final authBrowserProvider = Provider<AuthBrowser>((ref) => SystemAuthBrowser());

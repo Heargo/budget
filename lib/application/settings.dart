@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'providers.dart';
 
-const dailySyncSettingKey = 'dailySync';
 const syncOnLaunchSettingKey = 'syncOnLaunch';
 const biometricLockSettingKey = 'biometricLock';
 
@@ -38,14 +37,9 @@ class BoolSettingNotifier extends AsyncNotifier<bool> {
   }
 }
 
-/// Daily bank sync (on by default).
-final dailySyncProvider = AsyncNotifierProvider<BoolSettingNotifier, bool>(
-  () => BoolSettingNotifier(dailySyncSettingKey, defaultValue: true),
-);
-
-/// Sync when the app starts (off by default).
+/// Sync when the app starts (on by default).
 final syncOnLaunchProvider = AsyncNotifierProvider<BoolSettingNotifier, bool>(
-  () => BoolSettingNotifier(syncOnLaunchSettingKey, defaultValue: false),
+  () => BoolSettingNotifier(syncOnLaunchSettingKey, defaultValue: true),
 );
 
 /// Biometric lock (off by default).

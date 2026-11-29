@@ -19,16 +19,13 @@ void main() {
     }
 
     final first = newContainer();
-    await first.read(dailySyncProvider.future);
     await first.read(syncOnLaunchProvider.future);
     await first.read(biometricLockProvider.future);
-    await first.read(dailySyncProvider.notifier).set(true);
     await first.read(syncOnLaunchProvider.notifier).set(false);
     await first.read(biometricLockProvider.notifier).set(true);
     first.dispose();
 
     final second = newContainer();
-    expect(await second.read(dailySyncProvider.future), isTrue);
     expect(await second.read(syncOnLaunchProvider.future), isFalse);
     expect(await second.read(biometricLockProvider.future), isTrue);
   });

@@ -2,8 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../application/entry.dart';
+import '../application/launch_sync.dart';
 import '../application/navigation.dart';
-import '../application/scheduled.dart';
 import '../application/settings.dart';
 import '../application/sync.dart';
 
@@ -36,7 +36,7 @@ class _ShellState extends ConsumerState<Shell> {
   @override
   void initState() {
     super.initState();
-    ref.read(launchMaterializationProvider);
+    ref.read(launchSyncProvider);
   }
 
   @override
@@ -45,7 +45,6 @@ class _ShellState extends ConsumerState<Shell> {
     ref.watch(accountsProvider);
     ref.watch(categoriesProvider);
     // Same for the settings screen's switches.
-    ref.watch(dailySyncProvider);
     ref.watch(syncOnLaunchProvider);
     ref.watch(biometricLockProvider);
     final tab = ref.watch(mainTabProvider);
@@ -86,7 +85,13 @@ class _ShellState extends ConsumerState<Shell> {
         ),
         onOpenBudget: openBudget,
       ),
-      MainTab.sync => const SyncScreen(),
+      MainTab.sync => SyncScreen(
+        onOpenSettings: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => SettingsScreen(onOpenBudget: openBudget),
+          ),
+        ),
+      ),
     };
     return PopScope(
       canPop: tab == MainTab.home,

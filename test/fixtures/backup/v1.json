@@ -54,17 +54,6 @@
       "archived": false
     },
     {
-      "id": "cat-health",
-      "type": "expense",
-      "name": "Santé",
-      "icon": "heart",
-      "color": {
-        "palette": 6
-      },
-      "monthlyBudgetCents": 8000,
-      "archived": false
-    },
-    {
       "id": "cat-housing",
       "type": "expense",
       "name": "Logement",
@@ -73,6 +62,28 @@
         "palette": 1
       },
       "monthlyBudgetCents": 90000,
+      "archived": false
+    },
+    {
+      "id": "cat-transport",
+      "type": "expense",
+      "name": "Transport",
+      "icon": "car",
+      "color": {
+        "palette": 2
+      },
+      "monthlyBudgetCents": 20000,
+      "archived": false
+    },
+    {
+      "id": "cat-restaurants",
+      "type": "expense",
+      "name": "Restaurants",
+      "icon": "fork",
+      "color": {
+        "palette": 3
+      },
+      "monthlyBudgetCents": 25000,
       "archived": false
     },
     {
@@ -87,6 +98,28 @@
       "archived": false
     },
     {
+      "id": "cat-subscriptions",
+      "type": "expense",
+      "name": "Abonnements",
+      "icon": "repeat",
+      "color": {
+        "palette": 5
+      },
+      "monthlyBudgetCents": 7000,
+      "archived": false
+    },
+    {
+      "id": "cat-health",
+      "type": "expense",
+      "name": "Santé",
+      "icon": "heart",
+      "color": {
+        "palette": 6
+      },
+      "monthlyBudgetCents": 8000,
+      "archived": false
+    },
+    {
       "id": "cat-misc",
       "type": "expense",
       "name": "Divers",
@@ -98,12 +131,12 @@
       "archived": false
     },
     {
-      "id": "cat-other-income",
+      "id": "cat-salary",
       "type": "income",
-      "name": "Autre revenu",
-      "icon": "plus",
+      "name": "Salaire",
+      "icon": "wallet",
       "color": {
-        "palette": 2
+        "palette": 0
       },
       "monthlyBudgetCents": null,
       "archived": false
@@ -120,47 +153,14 @@
       "archived": false
     },
     {
-      "id": "cat-restaurants",
-      "type": "expense",
-      "name": "Restaurants",
-      "icon": "fork",
-      "color": {
-        "palette": 3
-      },
-      "monthlyBudgetCents": 25000,
-      "archived": false
-    },
-    {
-      "id": "cat-salary",
+      "id": "cat-other-income",
       "type": "income",
-      "name": "Salaire",
-      "icon": "wallet",
-      "color": {
-        "palette": 0
-      },
-      "monthlyBudgetCents": null,
-      "archived": false
-    },
-    {
-      "id": "cat-subscriptions",
-      "type": "expense",
-      "name": "Abonnements",
-      "icon": "repeat",
-      "color": {
-        "palette": 5
-      },
-      "monthlyBudgetCents": 7000,
-      "archived": false
-    },
-    {
-      "id": "cat-transport",
-      "type": "expense",
-      "name": "Transport",
-      "icon": "car",
+      "name": "Autre revenu",
+      "icon": "plus",
       "color": {
         "palette": 2
       },
-      "monthlyBudgetCents": 20000,
+      "monthlyBudgetCents": null,
       "archived": false
     }
   ],

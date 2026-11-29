@@ -1,0 +1,16 @@
+/// The `redirect_url` sent to Enable Banking (`POST /auth`) and declared in the
+/// Enable Banking application: a static https page that forwards the browser
+/// to [bankCallbackLink] (`docs/bank-callback/index.html`).
+const bankRedirectUrl = 'https://heargo.github.io/budget/bank-callback/';
+
+/// The link the app listens to, reached through the https page above.
+///
+/// Must match the intent filter of `AndroidManifest.xml`.
+const bankCallbackLink = 'dev.budget.app://bank-callback';
+
+/// Opens the bank's consent page and waits for the user to come back.
+abstract interface class AuthBrowser {
+  /// Opens [url]; returns the return link (`bankCallbackLink?code=…&state=…`).
+  /// Throws `AuthDenied` when the user cancels.
+  Future<Uri> authorize(Uri url);
+}

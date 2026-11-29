@@ -1,0 +1,20 @@
+{
+  "transactions": [
+    {
+      "entry_reference": "ref-no-date",
+      "transaction_amount": {"currency": "EUR", "amount": "5.00"},
+      "credit_debit_indicator": "DBIT",
+      "status": "BOOK",
+      "remittance_information": ["CB SANS DATE"]
+    },
+    {
+      "entry_reference": "ref-dated",
+      "transaction_amount": {"currency": "EUR", "amount": "12.34"},
+      "credit_debit_indicator": "DBIT",
+      "status": "BOOK",
+      "booking_date": "2026-11-26",
+      "remittance_information": ["CB BOULANGERIE"]
+    }
+  ],
+  "continuation_key": null
+}

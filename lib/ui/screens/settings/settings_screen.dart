@@ -1,23 +1,34 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../application/bank_access.dart';
+import '../../../application/bank_connection.dart';
+import '../../../application/categories.dart'
+    show reorderCategories, useCaseRefProvider;
 import '../../../application/default_account.dart';
 import '../../../application/entry.dart';
 import '../../../application/palette.dart';
 import '../../../application/providers.dart';
 import '../../../application/settings.dart';
+import '../../../domain/budget_error.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/category.dart';
 import '../../../domain/settings_repository.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/account_picker_sheet.dart';
+import '../../widgets/app_toast.dart';
 import '../../widgets/category_icons.dart';
 import '../../widgets/icon_circle.dart';
 import '../../widgets/new_category_sheet.dart';
+import '../../widgets/reorder_rows.dart';
 import '../../widgets/segmented_toggle.dart';
+import 'add_bank_screen.dart';
+import 'bank_access_sheet.dart';
 import 'export_backup_sheet.dart';
 import 'import_spreadsheet_sheet.dart';
+import 'log_screen.dart';
 import 'restore_backup_sheet.dart';
 
 String _paletteName(AppLocalizations l10n, PaletteId id) => switch (id) {
@@ -113,11 +124,6 @@ class SettingsScreen extends ConsumerWidget {
                     child: Column(
                       children: [
                         _SwitchRow(
-                          switchKey: const Key('settings.dailySync'),
-                          label: l10n.settingsDailySync,
-                          provider: dailySyncProvider,
-                        ),
-                        _SwitchRow(
                           switchKey: const Key('settings.syncOnLaunch'),
                           label: l10n.settingsSyncOnLaunch,
                           provider: syncOnLaunchProvider,
@@ -131,34 +137,7 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  _Card(
-                    child: Row(
-                      children: [
-                        IconCircle(
-                          icon: Icons.account_balance_rounded,
-                          color: p.a2,
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            l10n.settingsBankAccess,
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                              color: p.ink,
-                            ),
-                          ),
-                        ),
-                        Text(
-                          l10n.settingsNotConfigured,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: p.textSecondary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  const _BankAccessCard(),
                   const SizedBox(height: 22),
                   _Title(l10n.settingsDataTitle),
                   _Card(
@@ -181,6 +160,16 @@ class SettingsScreen extends ConsumerWidget {
                           icon: Icons.table_chart_rounded,
                           label: l10n.settingsImportSpreadsheet,
                           onTap: () => showImportSpreadsheetSheet(context),
+                        ),
+                        _ActionRow(
+                          rowKey: const Key('settings.log'),
+                          icon: Icons.receipt_long_rounded,
+                          label: l10n.settingsLog,
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const LogScreen(),
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -354,7 +343,12 @@ class _PaletteChoice extends StatelessWidget {
   }
 }
 
-class _CategoryGroup extends StatelessWidget {
+final _compactButton = TextButton.styleFrom(
+  padding: const EdgeInsets.symmetric(horizontal: 8),
+  minimumSize: const Size(48, 48),
+);
+
+class _CategoryGroup extends ConsumerStatefulWidget {
   const _CategoryGroup({
     required this.label,
     required this.categories,
@@ -368,54 +362,132 @@ class _CategoryGroup extends StatelessWidget {
   final CategoryType type;
 
   @override
+  ConsumerState<_CategoryGroup> createState() => _CategoryGroupState();
+}
+
+class _CategoryGroupState extends ConsumerState<_CategoryGroup> {
+  /// The order being edited; null outside the reorder mode.
+  List<Category>? _draft;
+
+  Future<void> _toggleReorder() async {
+    final draft = _draft;
+    if (draft == null) {
+      setState(() => _draft = widget.categories);
+      return;
+    }
+    await reorderCategories(ref.read(useCaseRefProvider), [
+      for (final c in draft) c.id,
+    ]);
+    if (mounted) setState(() => _draft = null);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final label = widget.label;
+    final addKey = widget.addKey;
+    final type = widget.type;
+    final draft = _draft;
+    final categories = widget.categories;
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
     return _Card(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Expanded(
-                child: Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                    color: p.ink,
-                  ),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: p.ink,
                 ),
               ),
-              TextButton(
-                key: addKey,
-                onPressed: () =>
-                    showNewCategorySheet(context, initialType: type),
-                child: Text(
-                  l10n.settingsAddCategory,
-                  style: TextStyle(color: p.textSecondary),
-                ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextButton(
+                    key: Key('settings.reorder.${type.name}'),
+                    style: _compactButton,
+                    onPressed: _toggleReorder,
+                    child: Text(
+                      draft == null ? l10n.reorderButton : l10n.reorderDone,
+                      style: TextStyle(color: p.textSecondary),
+                    ),
+                  ),
+                  if (draft == null)
+                    TextButton(
+                      key: addKey,
+                      style: _compactButton,
+                      onPressed: () =>
+                          showNewCategorySheet(context, initialType: type),
+                      child: Text(
+                        l10n.settingsAddCategory,
+                        style: TextStyle(color: p.textSecondary),
+                      ),
+                    ),
+                ],
               ),
             ],
           ),
           const SizedBox(height: 8),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: [
-              for (final c in categories)
-                Tooltip(
-                  message: c.name,
-                  child: InkResponse(
-                    onTap: () => showNewCategorySheet(context, category: c),
-                    child: IconCircle(
-                      icon: categoryIcon(c.iconId),
-                      color: p.resolve(c.colorRef),
+          if (draft != null)
+            ReorderRows<Category>(
+              items: draft,
+              idOf: (c) => c.id,
+              rowBuilder: (context, c) => Row(
+                children: [
+                  IconCircle(
+                    icon: categoryIcon(c.iconId),
+                    color: p.resolve(c.colorRef),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      c.name,
+                      style: TextStyle(fontSize: 14, color: p.ink),
                     ),
                   ),
-                ),
-            ],
-          ),
+                ],
+              ),
+              onReorder: (next) => setState(() => _draft = next),
+            )
+          else
+            // One scrollable row: names stay readable and the card short.
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  for (final c in categories)
+                    Tooltip(
+                      message: c.name,
+                      child: InkResponse(
+                        onTap: () => showNewCategorySheet(context, category: c),
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 14),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconCircle(
+                                icon: categoryIcon(c.iconId),
+                                color: p.resolve(c.colorRef),
+                              ),
+                              const SizedBox(width: 6),
+                              Text(
+                                c.name,
+                                style: TextStyle(fontSize: 12, color: p.ink),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
         ],
       ),
     );
@@ -587,6 +659,119 @@ class _HomeFilterRow extends ConsumerWidget {
                   ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Bank access: status of the key and application id, with its action.
+class _BankAccessCard extends ConsumerWidget {
+  const _BankAccessCard();
+
+  Future<void> _renew(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    try {
+      await ref.read(bankConnectionProvider).renew();
+      ref.invalidate(bankValidUntilProvider);
+      ref.invalidate(bankAccessExpiredProvider);
+    } on BudgetError {
+      if (context.mounted) {
+        showAppToast(
+          context,
+          l10n.bankConnectError,
+          kind: AppToastKind.warning,
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final p = context.palette;
+    final l10n = AppLocalizations.of(context);
+    final status =
+        ref.watch(bankAccessStatusProvider).value ??
+        BankAccessStatus.notConfigured;
+    final validUntil = ref.watch(bankValidUntilProvider).value;
+    final expired = ref.watch(bankAccessExpiredProvider).value ?? false;
+    final label = switch (status) {
+      BankAccessStatus.notConfigured => l10n.settingsNotConfigured,
+      BankAccessStatus.configured => l10n.settingsBankConfigured,
+      BankAccessStatus.keyInvalidated => l10n.settingsBankKeyInvalidated,
+    };
+    return _Card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              IconCircle(icon: Icons.account_balance_rounded, color: p.a2),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  l10n.settingsBankAccess,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: p.ink,
+                  ),
+                ),
+              ),
+              Text(
+                label,
+                style: TextStyle(fontSize: 13, color: p.textSecondary),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          if (status != BankAccessStatus.keyInvalidated &&
+              (ref.watch(bankAppIdSetProvider).value ?? false)) ...[
+            if (validUntil == null)
+              TextButton(
+                key: const Key('settings.bank.add'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const AddBankScreen(),
+                  ),
+                ),
+                child: Text(l10n.settingsBankAdd),
+              )
+            else ...[
+              Text(
+                expired
+                    ? l10n.settingsBankExpired
+                    : l10n.settingsBankActive(
+                        DateFormat.yMMMMd(
+                          Localizations.localeOf(context).languageCode,
+                        ).format(validUntil.toLocal()),
+                      ),
+                style: TextStyle(fontSize: 13, color: p.textSecondary),
+              ),
+              TextButton(
+                key: const Key('settings.bank.renew'),
+                onPressed: () => _renew(context, ref),
+                child: Text(l10n.settingsBankRenew),
+              ),
+            ],
+          ],
+          if (status == BankAccessStatus.notConfigured)
+            TextButton(
+              key: const Key('settings.bank.configure'),
+              onPressed: () => showBankAccessSheet(context),
+              child: Text(l10n.settingsBankConfigure),
+            )
+          else
+            TextButton(
+              key: const Key('settings.bank.regenerate'),
+              onPressed: () async {
+                final done = await confirmRegenerateKey(context, ref);
+                if (done && context.mounted) {
+                  await showBankAccessSheet(context, keyGenerated: true);
+                }
+              },
+              child: Text(l10n.settingsBankRegenerate),
+            ),
         ],
       ),
     );
