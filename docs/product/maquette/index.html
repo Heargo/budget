@@ -87,18 +87,13 @@ button{font-family:inherit;cursor:pointer}
       <span style="padding: 7px 12px; border-radius: 14px; font-size: 11px; font-weight: 600; background: {{m.statusBg}}; color: #141416;">{{m.statusTxt}}</span>
     </div>
     </sc-if>
-    <sc-if value="{{per.tiles}}" hint-placeholder-val="{{true}}">
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
-      <div style="background: #232327; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;">
-        <span style="font-size: 11px; color: #B4B4BC;">{{per.leftLbl}}</span>
-        <span style="font-size: 14px; font-weight: 600;">{{m.leftTxt}}</span>
-      </div>
-      <div style="background: #232327; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;">
-        <span style="font-size: 11px; color: #B4B4BC;">{{per.tile2Lbl}}</span>
-        <span style="font-size: 14px; font-weight: 600;">{{per.tile2Txt}}</span>
-      </div>
-    </div>
-    </sc-if>
+    <button onClick="{{bal.toggle}}" aria-label="{{bal.aria}}" style="border: none; width: 100%; min-height: 56px; background: #232327; color: #FFFFFF; border-radius: 16px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left;">
+      <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+        <span style="font-size: 11px; color: #B4B4BC;">{{bal.label}}</span>
+        <span style="font-size: 16px; font-weight: 600; letter-spacing: {{bal.ls}};">{{bal.txt}}</span>
+      </span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B4B4BC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="{{bal.icon}}"></path></svg>
+    </button>
   </div>
 
   <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -1773,7 +1768,7 @@ class Component extends DCLogic {
     super(props);
     this.state = {
       screen: null, palette: null, acct: 'all', statsTab: 'evo', fAcct: 'cc',
-      toast: null, syncing: false, lastSync: "aujourd'hui 06:02", autoCount: 14,
+      toast: null, showBal: false, syncing: false, lastSync: "aujourd'hui 06:02", autoCount: 14,
       tg: { inclVar: true, daily: true, launch: true, bio: true, recurring: false },
       bal: { cc: 2148.62, joint: 964.10, la: 8420 },
       spent: {
@@ -2113,11 +2108,10 @@ class Component extends DCLogic {
     var pct = M.budget ? M.spent / M.budget : 0;
     var C = 2 * Math.PI * 36;
     var status = M.budget === 0 ? ['Pas de budget', '#FFFFFF'] : M.pred <= M.budget * 0.95 ? ['Dans le budget', p.a2] : M.pred <= M.budget ? ['Serré', p.a3] : ['Dépassement prévu', p.a1];
-    var left = Math.max(0, M.budget - M.spent);
     var m = {
       spentTxt: fmt(M.spent), spentShort: fmt(M.spent, 0), budgetTxt: fmt(M.budget, 0), predTxt: fmt(M.pred, 0),
       pctTxt: Math.round(pct * 100) + ' %', ringDash: (Math.min(pct, 1) * C).toFixed(1) + ' ' + C.toFixed(1),
-      statusTxt: status[0], statusBg: status[1], leftTxt: fmt(left), perDayTxt: fmt(left / 3),
+      statusTxt: status[0], statusBg: status[1],
       vsAvgTxt: (M.avg ? (M.pred >= M.avg ? '+' : '−') + Math.abs(Math.round((M.pred / M.avg - 1) * 100)) + ' %' : '—'),
       schedTxt: fmt(M.sched),
       vsLyTxt: M.ly ? (M.pred >= M.ly ? '+' : '−') + Math.abs(Math.round((M.pred / M.ly - 1) * 100)) + ' %' : '—',
@@ -2145,18 +2139,13 @@ class Component extends DCLogic {
       return { label: lbl, sub: i === 0 ? 'Mois en cours · prévision' : 'Réel', spent: i === 0 ? M.spent : (M.prev[5 - i] || M.avg), budget: M.budget };
     };
     var PD = periodOf(PU, PI);
-    var perLeft = Math.max(0, PD.budget - PD.spent);
-    var daysLeft = PU === 'week' ? 2 : PU === 'year' ? 34 : PU === 'day' ? 1 : 3;
     var unitSheet = st.perUnit || PU;
     var per = {
       label: PU === 'month' ? PD.label : PU === 'year' ? 'Année ' + PD.label : PU === 'week' ? 'Sem. ' + PD.label : PD.label,
       title2: { day: 'du jour', week: 'de la semaine', month: 'du mois', year: "de l'année" }[PU],
       spentLbl: PU === 'day' ? (cur ? "Dépensé aujourd'hui" : PI === 1 ? 'Dépensé hier' : 'Dépensé le ' + PD.label) : PU === 'week' ? (cur ? 'Dépensé cette semaine' : 'Dépensé du ' + PD.label) : PU === 'year' ? 'Dépensé en ' + PD.label : 'Dépensé en ' + PD.label.split(' ')[0].toLowerCase(),
-      fc: PU === 'month' && cur, noFc: !(PU === 'month' && cur), tiles: cur,
+      fc: PU === 'month' && cur, noFc: !(PU === 'month' && cur),
       noFcTxt: !cur ? 'Période passée : dépenses réelles, sans prévision.' : PU === 'year' ? 'Budget annuel = budget mensuel × 12. Pas de prévision sur l\'année.' : PU === 'week' ? 'Budget de la semaine = 7 jours au prorata du budget mensuel. Pas de prévision sur la semaine.' : 'Budget du jour = budget mensuel ÷ 30. Pas de prévision sur la journée.',
-      leftLbl: 'Reste à dépenser',
-      tile2Lbl: PU === 'year' ? 'Moyenne par mois' : PU === 'day' ? 'Budget du jour' : 'Soit par jour (' + daysLeft + ' j)',
-      tile2Txt: PU === 'year' ? fmt(PD.spent / PD.mo) : PU === 'day' ? fmt(PD.budget) : fmt(perLeft / daysLeft),
       sheet: st.perSheet,
       open: function () { self.setState({ perSheet: true, perUnit: null }); },
       close: function () { self.setState({ perSheet: false }); },
@@ -2179,7 +2168,7 @@ class Component extends DCLogic {
     if (!(PU === 'month' && cur)) {
       var ppct = PD.budget ? PD.spent / PD.budget : 0;
       m.spentTxt = fmt(PD.spent); m.budgetTxt = fmt(PD.budget, 0); m.pctTxt = Math.round(ppct * 100) + ' %';
-      m.ringDash = (Math.min(ppct, 1) * C).toFixed(1) + ' ' + C.toFixed(1); m.leftTxt = fmt(perLeft);
+      m.ringDash = (Math.min(ppct, 1) * C).toFixed(1) + ' ' + C.toFixed(1);
     }
 
     var chipsSrc = [{ id: 'all', label: 'Tous les comptes' }].concat(ACCTS.map(function (a) { return { id: a.id, label: a.short }; }));
@@ -2188,6 +2177,15 @@ class Component extends DCLogic {
       return { label: c.label, bg: on ? INK : '#FFFFFF', fg: on ? '#FFFFFF' : INK, pick: function () { self.setState({ acct: c.id }); } };
     });
     var acctLabel = st.acct === 'all' ? 'Tous les comptes' : acctById(st.acct).name;
+    // ---- solde des comptes du filtre, masqué par défaut (toucher pour afficher)
+    var balSum = st.acct === 'all' ? st.bal.cc + st.bal.joint + st.bal.la : st.bal[st.acct];
+    var bal = {
+      label: st.acct === 'all' ? 'Solde des comptes' : 'Solde · ' + acctById(st.acct).name,
+      txt: st.showBal ? fmt(balSum) : '•••• €', ls: st.showBal ? '0' : '1px',
+      aria: st.showBal ? 'Masquer le solde' : 'Afficher le solde',
+      icon: st.showBal ? 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z' : 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM4 4l16 16',
+      toggle: function () { self.setState({ showBal: !self.state.showBal }); }
+    };
 
     var ratio = st.acct === 'all' ? 1 : Math.min(1, M.budget / (st.acctBudget.cc + st.acctBudget.joint + st.acctBudget.la || M.budget));
     var pScale = PU === 'year' ? 12 : PU === 'week' ? 7 / 30 : PU === 'day' ? 1 / 30 : 1;
@@ -2805,7 +2803,7 @@ class Component extends DCLogic {
       seasonBars: seasonBars, seasonBaseY: seasonBaseY, annual: annual, decPredTxt: decPredTxt, decLyTxt: decLyTxt,
       cs: cs, catGroups: catGroups, newCat: function () { self.openCat(f.type === 'inc' ? 'inc' : 'exp'); },
       showNav: screen !== 'add',
-      m: m, chips: chips, acctLabel: acctLabel, catCards: catCards, catRows: catRows, donut: donut,
+      m: m, bal: bal, chips: chips, acctLabel: acctLabel, catCards: catCards, catRows: catRows, donut: donut,
       ch: ch, dayBars: dayBars, trend: trend, trendBudgetY: trendBudgetY, tabs: tabs,
       recent: recent, lastSync: st.lastSync,
       totalTxt: fmt(total), acctCards: acctCards, fc: fc, tg: tg,
