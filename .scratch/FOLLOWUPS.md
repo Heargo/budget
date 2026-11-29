@@ -129,3 +129,5 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - B04 : `BalanceGapItem` encodé dans `bankId`/`candidateIds` (`drift_bank_sync_repository.dart`) sans test de relecture ni d'aller-retour de sauvegarde ; passer à de vraies colonnes s'il y a un 3e usage.
 - B04 : décision « Compris » sur un écart de solde (ajout du green, hors ticket) : l'écart revient à chaque synchro tant qu'il persiste ; à valider côté produit.
 - B04 : `EnableBankingSource.fetchTransactions` construit le client même pour un compte non lié.
+
+- B05 : aucun test ne restaure une ancienne sauvegarde contenant `dailySync` (elle passe, mais la clé orpheline reste en base) ; `launch_sync.dart` absorbe toute `Exception` sans trace : un log sobre, sans jeton, aiderait ; une matérialisation qui échoue saute la synchro en silence.

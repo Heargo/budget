@@ -468,7 +468,6 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
     ..invalidate(seasonProvider)
     ..invalidate(trendProvider)
     ..invalidate(paletteProvider)
-    ..invalidate(dailySyncProvider)
     ..invalidate(syncOnLaunchProvider)
     ..invalidate(biometricLockProvider)
     ..invalidate(selectedAccountProvider)

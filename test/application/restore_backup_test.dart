@@ -254,7 +254,7 @@ void main() {
       );
       await container
           .read(settingsRepositoryProvider)
-          .set('dailySync', 'false');
+          .set('syncOnLaunch', 'false');
       await db.customStatement(
         "UPDATE reconciliation_items SET candidate_ids = '' WHERE key = "
         '(SELECT min(key) FROM reconciliation_items '

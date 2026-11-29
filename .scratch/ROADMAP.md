@@ -155,4 +155,4 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 | ✓ | 30 | **B02** Client Enable Banking | | B01 |
 | ✓ | 31 | **B03** Connexion d'une banque | | B02 |
 | ✓ | 32 | **B04** Synchro avec Enable Banking | **Jalon F : synchro réelle.** | B03, Z02, U07 |
-|   | 33 | **B05** Synchro au lancement | | B04 |
+| ✓ | 33 | **B05** Synchro au lancement | | B04 |
