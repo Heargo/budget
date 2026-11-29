@@ -117,3 +117,5 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - U13 : en-tête de Synchro, la tuile « Rapprochées auto » passe sur deux lignes à 360–400 dp et devient plus haute que ses voisines (chiffre décalé) ; aligner les trois tuiles (même hauteur, chiffre en haut) ou raccourcir le libellé.
 
 - U13 : motif « Container blanc rayon 28 + DefaultTextStyle ink » dupliqué dans `accounts_screen.dart` et `budget_screen.dart` ; utiliser `PastelCard(color: p.card)`.
+
+- U09 : un glissement commencé sur un toast fait aussi défiler le contenu dessous (fond non captant, `Listener` translucide) ; test de live region de `app_toast_test.dart` à simplifier.

@@ -7,11 +7,11 @@ import '../../../application/categories.dart';
 import '../../../domain/budget_error.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
+import '../../widgets/app_toast.dart';
 import '../../widgets/bottom_sheet_scaffold.dart';
 
 /// "Restaurer une sauvegarde": picks a file, summarises it, warns, restores.
 Future<void> showRestoreBackupSheet(BuildContext context) {
-  final messenger = ScaffoldMessenger.of(context);
   final navigator = Navigator.of(context);
   final message = AppLocalizations.of(context).backupRestored;
   return showModalBottomSheet<void>(
@@ -21,7 +21,7 @@ Future<void> showRestoreBackupSheet(BuildContext context) {
     builder: (_) => _RestoreBackupSheet(
       onRestored: () {
         navigator.popUntil((route) => route.isFirst);
-        messenger.showSnackBar(SnackBar(content: Text(message)));
+        if (context.mounted) showAppToast(context, message);
       },
     ),
   );

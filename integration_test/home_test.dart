@@ -65,6 +65,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    // The forecast over the demo history is computed asynchronously: give it
+    // real time before checking, as the other history-based E2E tests do.
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 500)),
+    );
+    await tester.pumpAndSettle();
     expect(find.text('Prévision fin de mois'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('home.month')));
