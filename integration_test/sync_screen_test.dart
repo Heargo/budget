@@ -52,4 +52,34 @@ void main() {
 
     expect(find.text('Tout est à jour'), findsOneWidget);
   });
+
+  testWidgets('Synchro : le titre et l\'en-tête Open banking', (tester) async {
+    tester.view.physicalSize = const Size(390, 3200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final source = fiveCasesSource();
+    final db = await syncedDemoDatabase(source: source);
+    addTearDown(db.close);
+    addTearDown(() => tester.pumpWidget(const SizedBox()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          clockProvider.overrideWithValue(FixedClock(testNow)),
+          bankSourceProvider.overrideWithValue(source),
+        ],
+        child: const BudgetApp(locale: Locale('fr')),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Synchro').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Régularisation'), findsOneWidget);
+    expect(tester.getSize(find.text('Régularisation')).height, lessThan(50));
+    expect(find.byKey(const Key('sync.back')), findsOneWidget);
+    expect(find.text('Open banking · 3 comptes'), findsOneWidget);
+    expect(find.text("Dernière synchro aujourd'hui 10:00"), findsOneWidget);
+  });
 }

@@ -1382,11 +1382,17 @@ abstract class AppLocalizations {
   /// **'Tout est à jour'**
   String get syncPillDone;
 
-  /// No description provided for @syncSource.
+  /// No description provided for @syncHeaderTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Source : banque (Enable Banking)'**
-  String get syncSource;
+  /// **'Open banking · {count, plural, one{{count} compte} other{{count} comptes}}'**
+  String syncHeaderTitle(int count);
+
+  /// No description provided for @syncAutoLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Auto chaque jour à 06:00 et au lancement si > 24 h · accès valide jusqu\'au {date}'**
+  String syncAutoLine(String date);
 
   /// No description provided for @syncLastSyncToday.
   ///

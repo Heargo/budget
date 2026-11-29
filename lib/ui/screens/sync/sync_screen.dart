@@ -4,7 +4,9 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../application/app_log.dart';
+import '../../../application/bank_connection.dart';
 import '../../../application/entry.dart';
+import '../../../application/navigation.dart';
 import '../../../application/providers.dart';
 import '../../../application/sync.dart';
 import '../../../domain/budget_error.dart';
@@ -83,6 +85,7 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
     final resolved = ref.watch(resolvedItemsProvider);
     final rules = ref.watch(rulesProvider).value ?? const [];
     final lastSync = ref.watch(lastSyncProvider).value;
+    final validUntil = ref.watch(bankValidUntilProvider).value;
     final now = ref.watch(clockProvider).now();
     final accounts = {
       for (final a in ref.watch(accountsProvider).value ?? const <Account>[])
@@ -111,18 +114,19 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
     Widget counter(String value, String label) => Expanded(
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 4),
-        padding: const EdgeInsets.symmetric(vertical: 10),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: p.bg,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               value,
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
             ),
-            Text(label, style: TextStyle(fontSize: 12, color: p.textSecondary)),
+            Text(label, style: TextStyle(fontSize: 10, color: p.textSecondary)),
           ],
         ),
       ),
@@ -134,17 +138,17 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
         children: [
           Row(
             children: [
-              Expanded(
-                child: Text(
-                  l10n.syncTitle,
-                  style: TextStyle(
-                    fontSize: 31,
-                    fontWeight: FontWeight.w700,
-                    color: p.ink,
-                  ),
-                ),
+              RoundIconButton(
+                key: const Key('sync.back'),
+                icon: Icons.arrow_back_rounded,
+                color: p.card,
+                tooltip: l10n.backTooltip,
+                onTap: () =>
+                    ref.read(mainTabProvider.notifier).select(MainTab.home),
               ),
+              const Spacer(),
               Container(
+                key: const Key('sync.status'),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 14,
                   vertical: 8,
@@ -172,20 +176,61 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
               ],
             ],
           ),
+          const SizedBox(height: 12),
+          Text(
+            l10n.syncTitle,
+            maxLines: 1,
+            style: TextStyle(
+              fontSize: 31,
+              fontWeight: FontWeight.w700,
+              color: p.ink,
+            ),
+          ),
           const SizedBox(height: 16),
           PastelCard(
+            key: const Key('sync.header'),
             color: p.card,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  l10n.syncSource,
-                  style: TextStyle(fontSize: 13, color: p.textSecondary),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  lastSyncText(),
-                  style: TextStyle(fontSize: 13, color: p.textSecondary),
+                Row(
+                  children: [
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: p.a2,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.account_balance_rounded,
+                        size: 20,
+                        color: p.ink,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.syncHeaderTitle(accounts.length),
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          Text(
+                            lastSyncText(),
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: p.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 16),
                 Row(
@@ -202,19 +247,20 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
                   child: FilledButton(
                     onPressed: _running ? null : _sync,
                     style: FilledButton.styleFrom(
-                      backgroundColor: p.ink,
-                      foregroundColor: p.card,
+                      backgroundColor: p.a2,
+                      foregroundColor: p.ink,
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        if (_running) ...[
+                        if (_running)
                           const SizedBox.square(
                             dimension: 18,
                             child: CircularProgressIndicator(strokeWidth: 2),
-                          ),
-                          const SizedBox(width: 10),
-                        ],
+                          )
+                        else
+                          const Icon(Icons.sync_rounded, size: 20),
+                        const SizedBox(width: 10),
                         Flexible(
                           child: Text(
                             _running ? l10n.syncRunning : l10n.syncNow,
@@ -226,6 +272,19 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
                     ),
                   ),
                 ),
+                if (validUntil != null) ...[
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    width: double.infinity,
+                    child: Text(
+                      l10n.syncAutoLine(
+                        DateFormat.yMMMMd(locale).format(validUntil.toLocal()),
+                      ),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 10, color: p.textSecondary),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
@@ -274,26 +333,58 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
           if (rules.isEmpty)
             Text(l10n.syncRulesEmpty, style: TextStyle(color: p.textSecondary))
           else
-            for (final rule in rules)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: PastelCard(
-                  color: p.card,
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      Expanded(child: Text(rule.pattern)),
-                      Text(
-                        categories[rule.categoryId]?.name ?? '',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          color: p.ink,
-                        ),
+            PastelCard(
+              color: p.card,
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  for (final rule in rules)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              rule.pattern,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontFamily: 'monospace',
+                                fontSize: 12,
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            child: Icon(
+                              Icons.arrow_forward_rounded,
+                              size: 16,
+                              color: p.textSecondary,
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: p.a1,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              categories[rule.categoryId]?.name ?? '',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: p.ink,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                ),
+                    ),
+                ],
               ),
+            ),
         ],
       ),
     );
@@ -337,25 +428,38 @@ class _ItemCard extends StatelessWidget {
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
 
-    final (kind, color, explanation) = switch (item) {
-      NewTransactionItem() => (l10n.syncKindNew, p.a1, l10n.syncExplainNew),
-      AmountMismatchItem() => (
-        l10n.syncKindMismatch,
+    final (kindKey, kind, color, explanation) = switch (item) {
+      NewTransactionItem() => (
+        'new',
+        l10n.syncKindNew,
         p.a3,
+        l10n.syncExplainNew,
+      ),
+      AmountMismatchItem() => (
+        'mismatch',
+        l10n.syncKindMismatch,
+        p.a1,
         l10n.syncExplainMismatch,
       ),
-      LabelToLinkItem() => (l10n.syncKindLabel, p.a2, l10n.syncExplainLabel),
+      LabelToLinkItem() => (
+        'label',
+        l10n.syncKindLabel,
+        p.a2,
+        l10n.syncExplainLabel,
+      ),
       InternalTransferItem() => (
+        'transfer',
         l10n.syncKindTransfer,
-        p.a1,
+        p.a2,
         l10n.syncExplainTransfer,
       ),
       MissingEntryItem() => (
+        'missing',
         l10n.syncKindMissing,
-        p.a3,
+        p.a1,
         l10n.syncExplainMissing,
       ),
-      BalanceGapItem() => (l10n.syncKindGap, p.a3, l10n.syncExplainGap),
+      BalanceGapItem() => ('gap', l10n.syncKindGap, p.a3, l10n.syncExplainGap),
     };
 
     final (DateTime? date, String accountId) = switch (item) {
@@ -371,63 +475,100 @@ class _ItemCard extends StatelessWidget {
     };
     final accountName = accounts[accountId]?.shortName ?? '';
 
-    Widget line(String tag, String label, Money amount) => Padding(
-      padding: const EdgeInsets.only(top: 6),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 72,
-            child: Text(
-              tag,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: p.textSecondary,
+    Widget line(String tag, String label, Money amount, {bool mono = false}) =>
+        Container(
+          margin: const EdgeInsets.only(top: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: p.bg,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 64,
+                child: Text(
+                  tag,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    color: p.textSecondary,
+                  ),
+                ),
               ),
-            ),
+              Expanded(
+                child: Text(
+                  label,
+                  overflow: TextOverflow.ellipsis,
+                  style: mono
+                      ? const TextStyle(fontFamily: 'monospace', fontSize: 12)
+                      : null,
+                ),
+              ),
+              Text(
+                amount.format(locale),
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+            ],
           ),
-          Expanded(child: Text(label, overflow: TextOverflow.ellipsis)),
-          Text(
-            amount.format(locale),
-            style: const TextStyle(fontWeight: FontWeight.w600),
-          ),
-        ],
-      ),
-    );
+        );
 
-    Widget action(String label, ReconciliationDecision d) => OutlinedButton(
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size(48, 48),
-        foregroundColor: p.ink,
-      ),
-      onPressed: () => onDecide(d),
-      child: Text(label),
-    );
+    Widget action(
+      String label,
+      ReconciliationDecision d, {
+      bool primary = false,
+    }) {
+      final child = FittedBox(fit: BoxFit.scaleDown, child: Text(label));
+      const size = Size(48, 44);
+      void onPressed() => onDecide(d);
+      return primary
+          ? FilledButton(
+              style: FilledButton.styleFrom(
+                minimumSize: size,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                backgroundColor: p.ink,
+                foregroundColor: p.card,
+              ),
+              onPressed: onPressed,
+              child: child,
+            )
+          : OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                minimumSize: size,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                foregroundColor: p.ink,
+                side: BorderSide(color: p.outline),
+              ),
+              onPressed: onPressed,
+              child: child,
+            );
+    }
 
     final (lines, actions) = switch (item) {
       NewTransactionItem(:final bank) => (
-        [line(l10n.syncBank, bank.rawLabel, bank.amount)],
+        [line(l10n.syncBank, bank.rawLabel, bank.amount, mono: true)],
         [
-          action(l10n.syncActionAdd, ReconciliationDecision.add),
+          action(l10n.syncActionAdd, ReconciliationDecision.add, primary: true),
           action(l10n.syncActionIgnore, ReconciliationDecision.ignore),
         ],
       ),
       AmountMismatchItem(:final bank, :final manual) => (
         [
-          line(l10n.syncBank, bank.rawLabel, bank.amount),
+          line(l10n.syncBank, bank.rawLabel, bank.amount, mono: true),
           line(l10n.syncEntry, manual.label, manual.amount),
         ],
         [
           action(
             l10n.syncActionCorrect(bank.amount.abs().format(locale)),
             ReconciliationDecision.correctToBank,
+            primary: true,
           ),
           action(l10n.syncActionKeep, ReconciliationDecision.keepEntry),
         ],
       ),
       LabelToLinkItem(:final bank, :final candidates) => (
         [
-          line(l10n.syncBank, bank.rawLabel, bank.amount),
+          line(l10n.syncBank, bank.rawLabel, bank.amount, mono: true),
           if (candidates.isNotEmpty)
             line(
               l10n.syncEntry,
@@ -436,19 +577,24 @@ class _ItemCard extends StatelessWidget {
             ),
         ],
         [
-          action(l10n.syncActionLink, ReconciliationDecision.link),
+          action(
+            l10n.syncActionLink,
+            ReconciliationDecision.link,
+            primary: true,
+          ),
           action(l10n.syncActionLinkRule, ReconciliationDecision.linkAndLearn),
         ],
       ),
       InternalTransferItem(:final outgoing, :final incoming) => (
         [
-          line(l10n.syncBank, outgoing.rawLabel, outgoing.amount),
-          line(l10n.syncBank, incoming.rawLabel, incoming.amount),
+          line(l10n.syncBank, outgoing.rawLabel, outgoing.amount, mono: true),
+          line(l10n.syncBank, incoming.rawLabel, incoming.amount, mono: true),
         ],
         [
           action(
             l10n.syncActionLinkTransfer,
             ReconciliationDecision.linkAsTransfer,
+            primary: true,
           ),
           action(l10n.syncActionSeparate, ReconciliationDecision.separate),
         ],
@@ -456,7 +602,11 @@ class _ItemCard extends StatelessWidget {
       MissingEntryItem(:final manual) => (
         [line(l10n.syncEntry, manual.label, manual.amount)],
         [
-          action(l10n.syncActionCash, ReconciliationDecision.paidInCash),
+          action(
+            l10n.syncActionCash,
+            ReconciliationDecision.paidInCash,
+            primary: true,
+          ),
           action(l10n.syncActionDelete, ReconciliationDecision.deleteEntry),
         ],
       ),
@@ -469,12 +619,14 @@ class _ItemCard extends StatelessWidget {
           action(
             l10n.syncActionAcknowledge,
             ReconciliationDecision.acknowledge,
+            primary: true,
           ),
         ],
       ),
     };
 
     return PastelCard(
+      key: Key('sync.item.$kindKey'),
       color: p.card,
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -505,7 +657,8 @@ class _ItemCard extends StatelessWidget {
                   date == null
                       ? accountName
                       : '${DateFormat.MMMd(locale).format(date)} · $accountName',
-                  style: TextStyle(fontSize: 12, color: p.textSecondary),
+                  textAlign: TextAlign.end,
+                  style: TextStyle(fontSize: 11, color: p.textSecondary),
                 ),
               ),
             ],
@@ -517,7 +670,14 @@ class _ItemCard extends StatelessWidget {
             style: TextStyle(fontSize: 13, color: p.textSecondary),
           ),
           const SizedBox(height: 12),
-          Wrap(spacing: 8, runSpacing: 8, children: actions),
+          Row(
+            children: [
+              for (var i = 0; i < actions.length; i++) ...[
+                if (i > 0) const SizedBox(width: 8),
+                Expanded(child: actions[i]),
+              ],
+            ],
+          ),
         ],
       ),
     );

@@ -745,7 +745,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get syncPillDone => 'Tout est à jour';
 
   @override
-  String get syncSource => 'Source : banque (Enable Banking)';
+  String syncHeaderTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comptes',
+      one: '$count compte',
+    );
+    return 'Open banking · $_temp0';
+  }
+
+  @override
+  String syncAutoLine(String date) {
+    return 'Auto chaque jour à 06:00 et au lancement si > 24 h · accès valide jusqu\'au $date';
+  }
 
   @override
   String syncLastSyncToday(String time) {

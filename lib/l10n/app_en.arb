@@ -464,7 +464,22 @@
     }
   },
   "syncPillDone": "All up to date",
-  "syncSource": "Source: bank (Enable Banking)",
+  "syncHeaderTitle": "Open banking · {count, plural, one{{count} account} other{{count} accounts}}",
+  "@syncHeaderTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncAutoLine": "Auto every day at 06:00 and on launch if > 24 h · access valid until {date}",
+  "@syncAutoLine": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "syncLastSyncToday": "Last sync today {time}",
   "@syncLastSyncToday": {
     "placeholders": {
