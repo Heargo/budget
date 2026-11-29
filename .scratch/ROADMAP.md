@@ -172,4 +172,3 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 |   | 42 | **C04** Conformité : écran Régularisation | Titre coupé en deux. | aucun |
 |   | 43 | **C05** Conformité : Statistiques | Filtre de comptes absent. | aucun |
 |   | 44 | **V01** Sauvegarde automatique dans un dossier du téléphone | Ne plus dépendre d'un export manuel. | aucun |
-|   | 45 | **V02** Sauvegarde automatique sur Google Drive | Prérequis Google Cloud à faire à la main. | V01 |
