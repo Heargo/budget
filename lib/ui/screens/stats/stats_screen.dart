@@ -3,7 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../application/dashboard/account_filter.dart';
-import '../../../application/dashboard/shown_month.dart';
+import '../../../application/dashboard/shown_period.dart';
 import '../../../application/entry.dart';
 import '../../../application/navigation.dart';
 import '../../../l10n/app_localizations.dart';
@@ -31,7 +31,7 @@ class StatsScreen extends ConsumerWidget {
     final tab = ref.watch(statsTabProvider);
     final filter = ref.watch(accountFilterProvider);
     final accounts = ref.watch(accountsProvider).value ?? const [];
-    final month = ref.watch(shownMonthProvider);
+    final month = ref.watch(shownPeriodProvider).start;
     final scope = filter.accountId == null
         ? l10n.allAccountsPill
         : accounts

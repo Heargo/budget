@@ -1460,4 +1460,40 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get daySpendingTitle => 'Dépenses du jour';
+
+  @override
+  String get weekSpendingTitle => 'Dépenses de la semaine';
+
+  @override
+  String get yearSpendingTitle => 'Dépenses de l\'année';
+
+  @override
+  String get spentInDay => 'Dépensé ce jour';
+
+  @override
+  String get spentInWeek => 'Dépensé sur la semaine';
+
+  @override
+  String get spentInYear => 'Dépensé sur l\'année';
+
+  @override
+  String get monthlyAverageTile => 'Moyenne par mois';
+
+  @override
+  String get periodUnitDay => 'Jour';
+
+  @override
+  String get periodUnitWeek => 'Semaine';
+
+  @override
+  String get periodUnitMonth => 'Mois';
+
+  @override
+  String get periodUnitYear => 'Année';
+
+  @override
+  String get periodBackToToday => 'Revenir à aujourd\'hui';
 }

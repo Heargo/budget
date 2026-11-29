@@ -32,7 +32,7 @@ Future<void> _pumpHome(WidgetTester tester) async {
 Future<void> _pickMonth(WidgetTester tester, String key) async {
   await tester.tap(find.byKey(const Key('home.month')));
   await _settle(tester);
-  await tester.tap(find.byKey(Key('home.monthPicker.$key')));
+  await tester.tap(find.byKey(Key('period.item.$key-01')));
   await _settle(tester);
 }
 
@@ -57,13 +57,13 @@ void main() {
     tester,
   ) async {
     await _pumpHome(tester);
-    expect(find.byKey(const Key('home.monthPicker.2026-10')), findsNothing);
+    expect(find.byKey(const Key('period.item.2026-10-01')), findsNothing);
 
     await tester.tap(find.byKey(const Key('home.month')));
     await _settle(tester);
 
-    final november = find.byKey(const Key('home.monthPicker.2026-11'));
-    final october = find.byKey(const Key('home.monthPicker.2026-10'));
+    final november = find.byKey(const Key('period.item.2026-11-01'));
+    final october = find.byKey(const Key('period.item.2026-10-01'));
     expect(november, findsOneWidget);
     expect(october, findsOneWidget);
     expect(
@@ -71,7 +71,7 @@ void main() {
       lessThan(tester.getTopLeft(october).dy),
     );
     // No future month.
-    expect(find.byKey(const Key('home.monthPicker.2026-12')), findsNothing);
+    expect(find.byKey(const Key('period.item.2026-12-01')), findsNothing);
   });
 
   testWidgets('October: its total and operations, no forecast', (tester) async {

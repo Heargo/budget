@@ -3,10 +3,11 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../application/dashboard/account_filter.dart';
-import '../../../application/dashboard/shown_month.dart';
+import '../../../application/dashboard/shown_period.dart';
 import '../../../application/entry.dart';
 import '../../../application/operations.dart';
 import '../../../application/providers.dart';
+import '../../../domain/dashboard/period.dart';
 import '../../../domain/forecast/account_filter.dart';
 import '../../../domain/model/category.dart';
 import '../../../l10n/app_localizations.dart';
@@ -14,13 +15,13 @@ import '../../theme/palettes.dart';
 import '../../widgets/account_pill.dart';
 import '../../widgets/category_icons.dart';
 import '../../widgets/icon_circle.dart';
-import '../../widgets/month_picker.dart';
 import '../../widgets/operation_dialogs.dart';
+import '../../widgets/period_sheet.dart';
 import '../../widgets/segmented_toggle.dart';
 import '../../widgets/source_badge.dart';
 import '../add/add_screen.dart';
 
-/// Every operation of a month: filter, edit, delete.
+/// Every operation of a period: filter, edit, delete.
 class OperationsScreen extends ConsumerStatefulWidget {
   const OperationsScreen({super.key, this.onOpenScheduled});
 
@@ -32,7 +33,7 @@ class OperationsScreen extends ConsumerStatefulWidget {
 }
 
 class _OperationsScreenState extends ConsumerState<OperationsScreen> {
-  late DateTime _month = ref.read(shownMonthProvider);
+  late Period _period = ref.read(shownPeriodProvider);
   late AccountFilter _account = ref.read(accountFilterProvider);
   OperationType _type = OperationType.all;
   String _query = '';
@@ -44,9 +45,9 @@ class _OperationsScreenState extends ConsumerState<OperationsScreen> {
     OperationType.transfer,
   ];
 
-  Future<void> _pickMonth() async {
-    final picked = await pickMonth(context, ref, _month);
-    if (picked != null) setState(() => _month = picked);
+  Future<void> _pickPeriod() async {
+    final picked = await pickPeriod(context, ref, _period);
+    if (picked != null) setState(() => _period = picked);
   }
 
   Future<bool> _confirmDelete(OperationRow row) async {
@@ -69,7 +70,7 @@ class _OperationsScreenState extends ConsumerState<OperationsScreen> {
         .watch(
           operationsProvider(
             OperationsFilter(
-              month: _month,
+              period: _period,
               account: _account,
               type: _type,
               query: _query,
@@ -111,10 +112,7 @@ class _OperationsScreenState extends ConsumerState<OperationsScreen> {
                     ),
                   ),
                 ),
-                MonthButton(
-                  label: formatMonthLabel(locale, _month),
-                  onTap: _pickMonth,
-                ),
+                PeriodButton(label: _period.label(locale), onTap: _pickPeriod),
               ],
             ),
             if (upcoming != null && upcoming > 0) ...[
