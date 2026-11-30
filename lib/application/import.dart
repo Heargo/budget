@@ -3,6 +3,7 @@ import 'package:uuid/uuid.dart';
 
 import '../data/import/legacy_backup_reader.dart';
 import '../domain/import/legacy_backup.dart';
+import '../domain/import/savings_name.dart';
 import '../domain/import/spreadsheet_parser.dart';
 import '../domain/model/account.dart';
 import '../domain/model/category.dart';
@@ -213,7 +214,9 @@ Future<ImportResult> applyImport(
         name: name,
         shortName: name,
         number: '0000',
-        kind: AccountKind.current,
+        kind: isSavingsAccountName(name)
+            ? AccountKind.savings
+            : AccountKind.current,
         colorRef: ColorRef.palette(accountCount++ % _paletteSize),
         openingBalance: const Money(0),
       );

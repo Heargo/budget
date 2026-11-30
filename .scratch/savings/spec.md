@@ -15,7 +15,7 @@ Retour : « Ajouter dans Statistiques un graphique pour visualiser les économie
 
 - **Révisé le 2026-11-30** : l'app a déjà un type de compte `AccountKind.savings` (« Épargne »), choisi dans la feuille de compte (Courant / Joint / Épargne), renseigné par l'import de l'ancienne app (`legacy.isSavings`) et porté par le Livret A de `DemoData`. Un « compte d'épargne » est donc un compte de type Épargne : pas de nouveau champ, pas de migration, pas de changement de sauvegarde.
 - Carte du compte dans Comptes : pastille « Épargne » (fond blanc, 10, 600) à côté du nom pour un compte de type Épargne (comme la maquette).
-- Import du tableur (E04), qui crée aujourd'hui tous les comptes en Courant : type Épargne si le nom contient « livret », « épargne », « LDDS », « LEP » ou « PEL » (sans casse ni accents). L'utilisateur peut corriger dans la feuille.
+- Import du tableur (E04), qui crée aujourd'hui tous les comptes en Courant : type Épargne si le nom contient « livret », « épargne » ou « LDDS », ou le mot « LEP » ou « PEL » (sans casse ni accents). L'utilisateur peut corriger dans la feuille.
 - La maquette montre un interrupteur « Compte d'épargne » dans « Modifier le compte » ; dans l'app, c'est le choix de type existant qui joue ce rôle.
 
 ### Onglet Épargne des Statistiques (W02)
