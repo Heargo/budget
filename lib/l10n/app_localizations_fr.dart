@@ -605,6 +605,26 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get statsDailySubtitle => '7 derniers jours';
+
+  @override
+  String statsVsPreviousMonth(String percent, String month) {
+    return '$percent vs $month';
+  }
+
+  @override
+  String get statsSeasonHabitsNote =>
+      'Repérées automatiquement quand une dépense similaire revient à la même période deux années de suite. Activées, elles s\'ajoutent à la prévision du mois et au solde prévu des comptes. Supprimée, une habitude disparaît des listes et ne revient pas ; ses dépenses comptent alors comme dépenses variables.';
+
+  @override
+  String get statsSeasonNoHabits => 'Aucune habitude détectée pour l\'instant';
+
+  @override
+  String statsNextMonthForecast(String month) {
+    return '$month prévu';
+  }
+
+  @override
   String get statsDailyTitle => 'Dépenses par jour';
 
   @override
@@ -638,7 +658,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get statsSeasonHabitsTitle => 'Habitudes annuelles';
+  String get statsSeasonHabitsTitle => 'Habitudes annuelles détectées';
 
   @override
   String statsSeasonEstimate(String amount) {
@@ -734,7 +754,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get statsTrendForecastBody =>
-      'La prévision part de ce que tu as déjà dépensé ce mois-ci, y ajoute tes paiements programmés restants et une estimation des dépenses variables selon tes habitudes et la saison.';
+      'Dépenses déjà passées + moyenne journalière des dépenses variables (3 derniers mois) × jours restants × coefficient saisonnier du mois (mêmes mois des années précédentes) + habitudes annuelles détectées + prélèvements et virements programmés.';
 
   @override
   String syncPillOpen(int count) {

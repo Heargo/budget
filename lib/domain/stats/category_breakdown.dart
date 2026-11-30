@@ -24,12 +24,14 @@ class CategorySpending {
 }
 
 /// Spending of the month of [today] by category, biggest first. Income and
-/// internal transfers are left out.
+/// internal transfers are left out. With [includeEmpty], every active expense
+/// category is listed, those without spending of the month last.
 List<CategorySpending> categoryBreakdown(
   List<Transaction> transactions,
   List<Category> categories,
-  DateTime today,
-) {
+  DateTime today, {
+  bool includeEmpty = false,
+}) {
   final previous = DateTime(today.year, today.month - 1);
   final current = <String, int>{};
   final before = <String, int>{};
@@ -46,7 +48,9 @@ List<CategorySpending> categoryBreakdown(
 
   final rows = <(Category, int)>[
     for (final c in categories)
-      if ((current[c.id] ?? 0) > 0) (c, current[c.id]!),
+      if ((current[c.id] ?? 0) > 0 ||
+          includeEmpty && c.type == CategoryType.expense && !c.archived)
+        (c, current[c.id] ?? 0),
   ]..sort((a, b) => b.$2.compareTo(a.$2));
 
   final total = rows.fold<int>(0, (sum, r) => sum + r.$2);

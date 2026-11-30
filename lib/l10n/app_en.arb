@@ -353,6 +353,13 @@
       }
     }
   },
+  "statsDailySubtitle": "Last 7 days",
+  "statsVsPreviousMonth": "{percent} vs {month}",
+  "@statsVsPreviousMonth": {"placeholders": {"percent": {"type": "String"}, "month": {"type": "String"}}},
+  "statsSeasonHabitsNote": "Detected automatically when a similar expense comes back at the same time two years in a row. When on, they are added to the month's forecast and to the accounts' forecast balance. A deleted habit disappears from the lists and does not come back; its spending then counts as variable spending.",
+  "statsSeasonNoHabits": "No habit detected yet",
+  "statsNextMonthForecast": "{month} forecast",
+  "@statsNextMonthForecast": {"placeholders": {"month": {"type": "String"}}},
   "statsDailyTitle": "Spending per day",
   "statsDayBarLabel": "{day}: {amount}",
   "@statsDayBarLabel": {
@@ -383,7 +390,7 @@
   "statsTabSeason": "Season",
   "statsSeasonTitle": "Seasonality · {years}",
   "@statsSeasonTitle": {"placeholders": {"years": {"type": "String"}}},
-  "statsSeasonHabitsTitle": "Yearly habits",
+  "statsSeasonHabitsTitle": "Detected yearly habits",
   "statsSeasonEstimate": "~{amount}",
   "@statsSeasonEstimate": {
     "placeholders": {
@@ -454,7 +461,7 @@
   "statsCategoriesTooltip": "{category} · {amount} · {share}%",
   "@statsCategoriesTooltip": {"placeholders": {"category": {"type": "String"}, "amount": {"type": "String"}, "share": {"type": "String"}}},
   "statsTrendForecastTitle": "How is the forecast calculated?",
-  "statsTrendForecastBody": "The forecast starts from what you have already spent this month, adds your remaining scheduled payments and an estimate of variable spending based on your habits and the season.",
+  "statsTrendForecastBody": "Spending so far + daily average of variable spending (last 3 months) × days left × the month's seasonal coefficient (same months of previous years) + detected yearly habits + scheduled debits and transfers.",
   "syncPillOpen": "{count} to review",
   "@syncPillOpen": {
     "placeholders": {

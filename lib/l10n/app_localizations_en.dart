@@ -616,6 +616,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get statsDailySubtitle => 'Last 7 days';
+
+  @override
+  String statsVsPreviousMonth(String percent, String month) {
+    return '$percent vs $month';
+  }
+
+  @override
+  String get statsSeasonHabitsNote =>
+      'Detected automatically when a similar expense comes back at the same time two years in a row. When on, they are added to the month\'s forecast and to the accounts\' forecast balance. A deleted habit disappears from the lists and does not come back; its spending then counts as variable spending.';
+
+  @override
+  String get statsSeasonNoHabits => 'No habit detected yet';
+
+  @override
+  String statsNextMonthForecast(String month) {
+    return '$month forecast';
+  }
+
+  @override
   String get statsDailyTitle => 'Spending per day';
 
   @override
@@ -649,7 +669,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get statsSeasonHabitsTitle => 'Yearly habits';
+  String get statsSeasonHabitsTitle => 'Detected yearly habits';
 
   @override
   String statsSeasonEstimate(String amount) {
@@ -744,7 +764,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsTrendForecastBody =>
-      'The forecast starts from what you have already spent this month, adds your remaining scheduled payments and an estimate of variable spending based on your habits and the season.';
+      'Spending so far + daily average of variable spending (last 3 months) × days left × the month\'s seasonal coefficient (same months of previous years) + detected yearly habits + scheduled debits and transfers.';
 
   @override
   String syncPillOpen(int count) {

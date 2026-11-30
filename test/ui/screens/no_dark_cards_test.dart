@@ -53,7 +53,7 @@ void main() {
 
     expect(find.text('Rapprochées auto'), findsOneWidget);
     expect(blackCards(), findsNothing);
-    _expectReadable(tester, find.text('Source : banque (Enable Banking)'));
+    _expectReadable(tester, find.textContaining('Open banking'));
     _expectReadable(tester, find.text('Rapprochées auto'));
     _expectReadable(tester, find.text('À vérifier'));
     _expectReadable(tester, find.text('Règles'));

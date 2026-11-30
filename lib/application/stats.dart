@@ -3,12 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../domain/budget/budget_allocation.dart';
 import '../domain/forecast/account_filter.dart';
 import '../domain/forecast/annual_habits.dart';
+import '../domain/forecast/next_month_forecast.dart';
 import '../domain/model/transaction.dart';
 import '../domain/money.dart';
 import '../domain/stats/category_breakdown.dart';
 import '../domain/stats/cumulative_series.dart';
 import '../domain/stats/daily_spending.dart';
 import '../domain/stats/monthly_trend.dart';
+import '../domain/stats/spending.dart';
 import '../domain/stats/spending_comparison.dart';
 import 'entry.dart';
 import 'forecast.dart';
@@ -110,6 +112,38 @@ final categoryBreakdownProvider =
       );
     });
 
+/// Every active expense category of the month, those without spending
+/// included, for one account filter.
+final categoryRowsProvider =
+    FutureProvider.family<List<CategorySpending>, AccountFilter>((
+      ref,
+      filter,
+    ) async {
+      final now = ref.watch(clockProvider).now();
+      final today = DateTime(now.year, now.month, now.day);
+      final transactionsNow = ref.watch(transactionsProvider);
+      final categoriesNow = ref.watch(categoriesProvider);
+      final (all, categories) = await (
+        valueOrFirst(
+          transactionsNow,
+          ref.read(transactionRepositoryProvider).watchAll,
+        ),
+        valueOrFirst(
+          categoriesNow,
+          ref.read(categoryRepositoryProvider).watchAll,
+        ),
+      ).wait;
+      return categoryBreakdown(
+        [
+          for (final t in all)
+            if (filter.matches(t.accountId)) t,
+        ],
+        categories,
+        today,
+        includeEmpty: true,
+      );
+    });
+
 /// What the statistics "Season" tab shows: the monthly coefficients, the
 /// highlighted months and the yearly habits.
 class Season {
@@ -120,6 +154,8 @@ class Season {
     required this.habits,
     required this.deletedHabits,
     required this.forecast,
+    required this.nextMonthForecast,
+    required this.nextMonthLastYear,
     required this.firstYear,
     required this.lastYear,
   });
@@ -150,6 +186,12 @@ class Season {
   /// Forecast of the current month.
   final Money forecast;
 
+  /// Forecast of the next month.
+  final Money nextMonthForecast;
+
+  /// Spending of the next month's calendar month one year earlier.
+  final Money nextMonthLastYear;
+
   /// Habits worth showing (at least 50 EUR), largest first.
   List<AnnualHabitState> get visibleHabits => [
     for (final h in habits)
@@ -174,13 +216,26 @@ final seasonProvider = FutureProvider.family<Season, AccountFilter>((
   ref
     ..watch(disabledHabitsProvider)
     ..watch(deletedHabitsProvider);
-  final (forecast, habits, deletedHabits, coefficients, firstYear) = await (
+  final transactionsNow = ref.watch(transactionsProvider);
+  final (
+    forecast,
+    habits,
+    deletedHabits,
+    coefficients,
+    firstYear,
+    all,
+  ) = await (
     computeMonthForecast(ref, filter),
     computeAnnualHabits(ref),
     computeDeletedHabits(ref),
     computeSeasonCoefficients(ref),
     computeFirstHistoryYear(ref),
+    valueOrFirst(
+      transactionsNow,
+      ref.read(transactionRepositoryProvider).watchAll,
+    ),
   ).wait;
+  final nextMonth = DateTime(today.year, today.month + 1);
   return Season(
     firstYear: firstYear ?? today.year,
     lastYear: today.year,
@@ -193,6 +248,21 @@ final seasonProvider = FutureProvider.family<Season, AccountFilter>((
     ]..sort((a, b) => b.habit.estimate.cents.compareTo(a.habit.estimate.cents)),
     deletedHabits: deletedHabits,
     forecast: forecast.total,
+    nextMonthForecast: nextMonthForecast(
+      today: today,
+      variableDailyAverage: forecast.variableDailyAverage,
+      seasonalCoefficient: coefficients[nextMonth.month - 1],
+    ),
+    nextMonthLastYear: Money(
+      spentThroughDay(
+        [
+          for (final t in all)
+            if (filter.matches(t.accountId)) t,
+        ],
+        DateTime(nextMonth.year - 1, nextMonth.month),
+        31,
+      ),
+    ),
   );
 });
 

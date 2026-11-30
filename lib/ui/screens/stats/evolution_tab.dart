@@ -7,6 +7,7 @@ import '../../../application/dashboard/account_filter.dart';
 import '../../../application/stats.dart';
 import '../../../domain/money.dart';
 import '../../../domain/stats/cumulative_series.dart';
+import '../../../domain/stats/daily_spending.dart';
 import '../../../domain/stats/nice_ticks.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
@@ -126,7 +127,7 @@ class EvolutionTab extends ConsumerWidget {
             Expanded(
               child: _Tile(
                 key: const Key('stats.vsAverage'),
-                color: p.a2,
+                color: p.card,
                 label: l10n.statsVsAverage,
                 value: percent(data.vsAverage),
               ),
@@ -135,7 +136,7 @@ class EvolutionTab extends ConsumerWidget {
             Expanded(
               child: _Tile(
                 key: const Key('stats.vsLastYear'),
-                color: p.a3,
+                color: p.card,
                 label: l10n.statsVsMonth(lastYearLabel),
                 value: percent(data.vsLastYear),
               ),
@@ -146,94 +147,114 @@ class EvolutionTab extends ConsumerWidget {
         ChartCard(
           color: p.a2,
           title: l10n.statsDailyTitle,
+          subtitle: l10n.statsDailySubtitle,
           child: Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: SizedBox(
-              height: 150,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  for (final d in data.lastDays)
-                    Expanded(
-                      child: Semantics(
-                        key: Key(
-                          'stats.dayBar.${DateFormat('yyyy-MM-dd').format(d.date)}',
-                        ),
-                        label: l10n.statsDayBarLabel(
-                          DateFormat.MMMd(locale).format(d.date),
-                          d.amount.format(locale),
-                        ),
-                        child: ExcludeSemantics(
-                          child: Column(
-                            children: [
-                              Expanded(
-                                child: LayoutBuilder(
-                                  builder: (context, box) {
-                                    final room = box.maxHeight - _valueHeight;
-                                    return Column(
-                                      mainAxisAlignment: MainAxisAlignment.end,
-                                      children: [
-                                        if (d.amount.cents > 0)
-                                          SizedBox(
-                                            height: _valueHeight,
-                                            child: Text(
-                                              d.amount.formatRounded(locale),
-                                              key: Key(
-                                                'stats.dayBar.${DateFormat('yyyy-MM-dd').format(d.date)}.value',
-                                              ),
-                                              maxLines: 1,
-                                              style: TextStyle(
-                                                fontSize: 10,
-                                                color: p.ink,
-                                              ),
-                                            ),
-                                          ),
-                                        SizedBox(
-                                          width: double.infinity,
-                                          height: d.amount.cents == 0
-                                              ? 2
-                                              : room * d.amount.cents / maxDay,
-                                          child: FractionallySizedBox(
-                                            widthFactor: 0.6,
-                                            child: DecoratedBox(
-                                              decoration: BoxDecoration(
-                                                color:
-                                                    _sameDay(d.date, data.today)
-                                                    ? p.accent
-                                                    : p.ink.withValues(
-                                                        alpha: 0.75,
-                                                      ),
-                                                borderRadius:
-                                                    BorderRadius.circular(6),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    );
-                                  },
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                '${DateFormat.E(locale).format(d.date)} ${d.date.day}',
-                                maxLines: 1,
-                                style: TextStyle(
-                                  fontSize: 10,
-                                  color: p.textSecondary,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                for (var i = 0; i < data.lastDays.length; i++)
+                  Expanded(
+                    child: _DayBar(
+                      index: i,
+                      day: data.lastDays[i],
+                      today: data.today,
+                      maxCents: maxDay,
                     ),
-                ],
-              ),
+                  ),
+              ],
             ),
           ),
         ),
       ],
+    );
+  }
+}
+
+const _barWidth = 14.0;
+const _trackHeight = 80.0;
+
+/// One day of "Dépenses par jour": value, pill track with its bar, weekday.
+class _DayBar extends StatelessWidget {
+  const _DayBar({
+    required this.index,
+    required this.day,
+    required this.today,
+    required this.maxCents,
+  });
+
+  final int index;
+  final DaySpending day;
+  final DateTime today;
+  final int maxCents;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    final id = DateFormat('yyyy-MM-dd').format(day.date);
+    final bar = 'stats.daily.bar.$index';
+    return Semantics(
+      key: Key('stats.dayBar.$id'),
+      label: l10n.statsDayBarLabel(
+        DateFormat.MMMd(locale).format(day.date),
+        day.amount.format(locale),
+      ),
+      child: ExcludeSemantics(
+        child: Column(
+          children: [
+            SizedBox(
+              key: day.amount.cents > 0 ? Key('stats.dayBar.$id.value') : null,
+              height: _valueHeight,
+              child: day.amount.cents > 0
+                  ? Text(
+                      day.amount.formatRounded(locale),
+                      key: Key('$bar.value'),
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                        color: p.ink,
+                      ),
+                    )
+                  : null,
+            ),
+            const SizedBox(height: 6),
+            DecoratedBox(
+              key: Key('stats.daily.track.$index'),
+              decoration: BoxDecoration(
+                color: p.card.withValues(alpha: 0.6),
+                borderRadius: BorderRadius.circular(_barWidth / 2),
+              ),
+              child: SizedBox(
+                width: _barWidth,
+                height: _trackHeight,
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: DecoratedBox(
+                    key: Key(bar),
+                    decoration: BoxDecoration(
+                      color: _sameDay(day.date, today) ? p.accent : p.ink,
+                      borderRadius: BorderRadius.circular(_barWidth / 2),
+                    ),
+                    child: SizedBox(
+                      width: _barWidth,
+                      height: _trackHeight * day.amount.cents / maxCents,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              '${DateFormat.E(locale).format(day.date)} ${day.date.day}',
+              maxLines: 1,
+              style: TextStyle(fontSize: 10, color: p.textSecondary),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -254,21 +275,27 @@ class _Tile extends StatelessWidget {
   Widget build(BuildContext context) {
     final ink = context.palette.ink;
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: TextStyle(fontSize: 11, color: ink)),
-          const SizedBox(height: 2),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 11,
+              color: context.palette.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 4),
           Text(
             value,
             style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
               color: ink,
             ),
           ),

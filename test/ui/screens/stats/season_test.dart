@@ -95,7 +95,7 @@ void main() {
       'Soldes d\'hiver',
       'Vacances d\'hiver',
     ]) {
-      expect(find.text(label), findsOneWidget, reason: label);
+      expect(find.textContaining(label), findsOneWidget, reason: label);
     }
     final bf = _text(tester, 'stats.season.habit.$_blackFriday');
     expect(bf, contains('~120 €'));
@@ -173,10 +173,10 @@ void main() {
       'Soldes d\'hiver',
       'Vacances d\'hiver',
     ]) {
-      expect(find.text(label), findsOneWidget, reason: label);
+      expect(find.textContaining(label), findsOneWidget, reason: label);
     }
-    expect(find.text('Fleurs maman'), findsNothing);
-    expect(find.text('Timbres fiscaux'), findsNothing);
+    expect(find.textContaining('Fleurs maman'), findsNothing);
+    expect(find.textContaining('Timbres fiscaux'), findsNothing);
     final more = find.byKey(const Key('stats.season.moreHabits'));
     expect(more, findsOneWidget);
     expect(
@@ -190,8 +190,8 @@ void main() {
 
     const flowers = 'stats.season.habit.label:fleurs maman@5';
     const stamps = 'stats.season.habit.label:timbres fiscaux@9';
-    expect(find.text('Fleurs maman'), findsOneWidget);
-    expect(find.text('Timbres fiscaux'), findsOneWidget);
+    expect(find.textContaining('Fleurs maman'), findsOneWidget);
+    expect(find.textContaining('Timbres fiscaux'), findsOneWidget);
     expect(_text(tester, flowers), contains('~40 €'));
     expect(_text(tester, flowers), contains('2024 : 38 € · 2025 : 42 €'));
     expect(_text(tester, stamps), contains('~33 €'));

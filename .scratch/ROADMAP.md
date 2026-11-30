@@ -170,7 +170,7 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 | ✓ | 40 | **C02** Conformité : liste des catégories des réglages | Catégories coupées sur une ligne qui défile. | aucun |
 | ✓ | 41 | **C03** Conformité : écran Budget mensuel | | C02 |
 | ✓ | 42 | **C04** Conformité : écran Régularisation | Titre coupé en deux. | aucun |
-|   | 43 | **C05** Conformité : Statistiques | Filtre de comptes absent. | aucun |
+| ✓ | 43 | **C05** Conformité : Statistiques | Filtre de comptes absent. | aucun |
 |   | 43b | **C06** Graphique Évolution lisible | Courbes difficiles à distinguer. | C05 |
 |   | 43c | **C07** Palettes plus vives, 16 couleurs | Plus de choix de couleurs de catégorie et de compte. | aucun |
 |   | 44 | **V01** Sauvegarde automatique dans un dossier du téléphone | Ne plus dépendre d'un export manuel. | aucun |

@@ -353,6 +353,13 @@
       }
     }
   },
+  "statsDailySubtitle": "7 derniers jours",
+  "statsVsPreviousMonth": "{percent} vs {month}",
+  "@statsVsPreviousMonth": {"placeholders": {"percent": {"type": "String"}, "month": {"type": "String"}}},
+  "statsSeasonHabitsNote": "Repérées automatiquement quand une dépense similaire revient à la même période deux années de suite. Activées, elles s'ajoutent à la prévision du mois et au solde prévu des comptes. Supprimée, une habitude disparaît des listes et ne revient pas ; ses dépenses comptent alors comme dépenses variables.",
+  "statsSeasonNoHabits": "Aucune habitude détectée pour l'instant",
+  "statsNextMonthForecast": "{month} prévu",
+  "@statsNextMonthForecast": {"placeholders": {"month": {"type": "String"}}},
   "statsDailyTitle": "Dépenses par jour",
   "statsDayBarLabel": "{day} : {amount}",
   "@statsDayBarLabel": {
@@ -383,7 +390,7 @@
   "statsTabSeason": "Saison",
   "statsSeasonTitle": "Saisonnalité · {years}",
   "@statsSeasonTitle": {"placeholders": {"years": {"type": "String"}}},
-  "statsSeasonHabitsTitle": "Habitudes annuelles",
+  "statsSeasonHabitsTitle": "Habitudes annuelles détectées",
   "statsSeasonEstimate": "~{amount}",
   "@statsSeasonEstimate": {
     "placeholders": {
@@ -454,7 +461,7 @@
   "statsCategoriesTooltip": "{category} · {amount} · {share} %",
   "@statsCategoriesTooltip": {"placeholders": {"category": {"type": "String"}, "amount": {"type": "String"}, "share": {"type": "String"}}},
   "statsTrendForecastTitle": "Comment est calculée la prévision ?",
-  "statsTrendForecastBody": "La prévision part de ce que tu as déjà dépensé ce mois-ci, y ajoute tes paiements programmés restants et une estimation des dépenses variables selon tes habitudes et la saison.",
+  "statsTrendForecastBody": "Dépenses déjà passées + moyenne journalière des dépenses variables (3 derniers mois) × jours restants × coefficient saisonnier du mois (mêmes mois des années précédentes) + habitudes annuelles détectées + prélèvements et virements programmés.",
   "syncPillOpen": "{count} à vérifier",
   "@syncPillOpen": {
     "placeholders": {

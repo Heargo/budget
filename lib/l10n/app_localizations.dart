@@ -1178,6 +1178,36 @@ abstract class AppLocalizations {
   /// **'vs {month}'**
   String statsVsMonth(String month);
 
+  /// No description provided for @statsDailySubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'7 derniers jours'**
+  String get statsDailySubtitle;
+
+  /// No description provided for @statsVsPreviousMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'{percent} vs {month}'**
+  String statsVsPreviousMonth(String percent, String month);
+
+  /// No description provided for @statsSeasonHabitsNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Repérées automatiquement quand une dépense similaire revient à la même période deux années de suite. Activées, elles s\'ajoutent à la prévision du mois et au solde prévu des comptes. Supprimée, une habitude disparaît des listes et ne revient pas ; ses dépenses comptent alors comme dépenses variables.'**
+  String get statsSeasonHabitsNote;
+
+  /// No description provided for @statsSeasonNoHabits.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune habitude détectée pour l\'instant'**
+  String get statsSeasonNoHabits;
+
+  /// No description provided for @statsNextMonthForecast.
+  ///
+  /// In fr, this message translates to:
+  /// **'{month} prévu'**
+  String statsNextMonthForecast(String month);
+
   /// No description provided for @statsDailyTitle.
   ///
   /// In fr, this message translates to:
@@ -1235,7 +1265,7 @@ abstract class AppLocalizations {
   /// No description provided for @statsSeasonHabitsTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Habitudes annuelles'**
+  /// **'Habitudes annuelles détectées'**
   String get statsSeasonHabitsTitle;
 
   /// No description provided for @statsSeasonEstimate.
@@ -1367,7 +1397,7 @@ abstract class AppLocalizations {
   /// No description provided for @statsTrendForecastBody.
   ///
   /// In fr, this message translates to:
-  /// **'La prévision part de ce que tu as déjà dépensé ce mois-ci, y ajoute tes paiements programmés restants et une estimation des dépenses variables selon tes habitudes et la saison.'**
+  /// **'Dépenses déjà passées + moyenne journalière des dépenses variables (3 derniers mois) × jours restants × coefficient saisonnier du mois (mêmes mois des années précédentes) + habitudes annuelles détectées + prélèvements et virements programmés.'**
   String get statsTrendForecastBody;
 
   /// No description provided for @syncPillOpen.

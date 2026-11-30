@@ -6,9 +6,11 @@ import '../../../application/dashboard/account_filter.dart';
 import '../../../application/dashboard/shown_period.dart';
 import '../../../application/entry.dart';
 import '../../../application/navigation.dart';
+import '../../../domain/forecast/account_filter.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../shell.dart';
 import '../../theme/palettes.dart';
+import '../../widgets/account_pill.dart';
 import '../../widgets/round_icon_button.dart';
 import '../../widgets/segmented_toggle.dart';
 import 'categories_tab.dart';
@@ -130,6 +132,33 @@ class StatsScreen extends ConsumerWidget {
                       onSelect: (i) => ref
                           .read(statsTabProvider.notifier)
                           .select(StatsTab.values[i]),
+                    ),
+                    const SizedBox(height: 12),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          AccountPill(
+                            key: const Key('stats.accountChip.all'),
+                            label: l10n.allAccountsPill,
+                            selected: filter == const AccountFilter.all(),
+                            onTap: () => ref
+                                .read(accountFilterProvider.notifier)
+                                .select(const AccountFilter.all()),
+                          ),
+                          for (final a in accounts) ...[
+                            const SizedBox(width: 8),
+                            AccountPill(
+                              key: Key('stats.accountChip.${a.id}'),
+                              label: a.shortName,
+                              selected: filter == AccountFilter.account(a.id),
+                              onTap: () => ref
+                                  .read(accountFilterProvider.notifier)
+                                  .select(AccountFilter.account(a.id)),
+                            ),
+                          ],
+                        ],
+                      ),
                     ),
                     const SizedBox(height: 18),
                     switch (tab) {
