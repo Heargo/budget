@@ -1,6 +1,6 @@
 # Statistiques : onglets défilants et filtre dans l'en-tête
 
-Status: ready-for-agent
+Status: claimed
 Type: task
 Blocked by: aucun
 UI: oui
@@ -38,3 +38,12 @@ Retour d'usage : le haut de l'écran est trop chargé. Cinq onglets tiennent dan
 - Clés proposées : `stats.tab.<evolution|categories|savings|season|trend>`, `stats.filter` (bouton de l'en-tête), `stats.filter.account.<all|accountId>` et `stats.filter.savings.<all|savings>` (lignes de la feuille).
 - Tests existants à revoir : `test/ui/screens/stats/stats_conformity_test.dart` (« the four chips are under the tabs » et les tests de couleur de `stats.accountChip.*`), `test/ui/screens/stats/savings_test.dart` (pastilles `stats.savings.mode.*`, absence de `stats.accountChip.*` sur l'onglet), `integration_test/stats_test.dart` (tap sur `stats.accountChip.acc-joint`, `stats.savings.mode.savings`). Ce que ces tests vérifiaient (filtre partagé avec l'accueil, mode d'épargne indépendant du filtre) reste vrai ; seul le chemin pour faire le choix change.
 - Les tests qui touchent un onglet par son texte (`find.text('Tendance')`) doivent d'abord le faire défiler pour le rendre visible, ou passer par la clé.
+
+## Baseline
+
+`just test-summary` : +1330 −1. Le test en échec, `test/ui/screens/settings/connect_bank_test.dart` « home alerts 7 days before the end of the access », sort du périmètre de ce ticket.
+
+## Seams
+
+- **Écran Statistiques en test widget** (`pumpApp`, `DemoData`, surface de 320 dp, et de 360 dp avec un facteur de texte de 1,3), par les onglets (`stats.tab.<…>`, `Semantics` d'onglet sélectionné), le bouton `stats.filter` et les lignes de la feuille (`stats.filter.account.<all|id>`, `stats.filter.savings.<all|savings>`). Il attrape : pas de débordement, libellés entiers, onglet rendu visible quand on le choisit, plus de pastilles, libellé du bouton selon l'onglet, filtre partagé avec l'accueil et conservé d'un onglet à l'autre, mode d'épargne indépendant du filtre, soldes dans la feuille, textes en anglais. Il ne vérifie pas le rendu au pixel près.
+- **E2E `integration_test/stats_test.dart`** (mis à jour) : Statistiques › filtre › Joint, puis Épargne › filtre › Comptes d'épargne › Par année, sur l'app complète.
