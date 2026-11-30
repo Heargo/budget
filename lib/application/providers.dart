@@ -7,6 +7,7 @@ import '../data/banking/enable_banking_source.dart';
 import '../data/banking/key_backup.dart';
 import '../data/banking/system_auth_browser.dart';
 import '../data/db/database.dart';
+import '../data/files/system_backup_destination.dart';
 import '../data/files/system_file_gateway.dart';
 import '../data/repositories/drift_account_repository.dart';
 import '../data/repositories/drift_annual_habit_repository.dart';
@@ -23,6 +24,7 @@ import '../data/secure/share_certificate_sharer.dart';
 import '../domain/account_repository.dart';
 import '../domain/annual_habit_repository.dart';
 import '../domain/auth_browser.dart';
+import '../domain/backup_destination.dart';
 import '../domain/bank_source.dart';
 import '../domain/bank_sync_repository.dart';
 import '../domain/banking_key.dart';
@@ -88,6 +90,12 @@ final bankSourceProvider = Provider<BankSource>(
 /// The system file picker; overridden in tests.
 final fileGatewayProvider = Provider<FileGateway>(
   (ref) => const SystemFileGateway(),
+);
+
+/// Where automatic backups are written (a folder chosen with the system
+/// picker); overridden in tests.
+final backupDestinationProvider = Provider<BackupDestination>(
+  (ref) => SystemBackupDestination(),
 );
 
 /// The Enable Banking signing key (Android Keystore); overridden in tests.

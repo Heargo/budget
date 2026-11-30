@@ -11,6 +11,15 @@ import 'sync.dart';
 /// A launch syncs when the last sync is at least this old.
 const launchSyncInterval = Duration(hours: 24);
 
+/// Whether the launch sync is talking to the bank right now.
+class LaunchSyncStatus {
+  bool running = false;
+}
+
+final launchSyncStatusProvider = Provider<LaunchSyncStatus>(
+  (ref) => LaunchSyncStatus(),
+);
+
 /// Syncs with the bank when the app starts: after the due scheduled payments
 /// are materialized, if the launch sync is on, bank access is configured and
 /// the last sync is missing or at least 24 h old. Null when nothing ran,
@@ -33,6 +42,7 @@ final launchSyncProvider = FutureProvider<SyncResult?>((ref) async {
   if (last != null && now.difference(last) < launchSyncInterval) {
     return skip('last sync is recent');
   }
+  final status = ref.read(launchSyncStatusProvider)..running = true;
   try {
     final result = await ref.read(runSyncProvider)();
     await log.info(
@@ -46,5 +56,7 @@ final launchSyncProvider = FutureProvider<SyncResult?>((ref) async {
       'Sync on launch failed: ${describeError(e)}',
     );
     return null;
+  } finally {
+    status.running = false;
   }
 });

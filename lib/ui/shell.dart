@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../application/auto_backup.dart';
+import '../application/categories.dart' show useCaseRefProvider;
 import '../application/entry.dart';
 import '../application/launch_sync.dart';
 import '../application/navigation.dart';
@@ -14,10 +16,12 @@ import 'screens/budget/budget_screen.dart';
 import 'screens/dashboard/home_screen.dart';
 import 'screens/operations/operations_screen.dart';
 import 'screens/scheduled/scheduled_screen.dart';
+import 'screens/settings/auto_backup_text.dart';
 import 'screens/settings/settings_screen.dart';
 import 'screens/stats/stats_screen.dart';
 import 'screens/sync/sync_screen.dart';
 import 'theme/palettes.dart';
+import 'widgets/app_toast.dart';
 
 /// Bottom padding for tab screens so the last item clears the floating bar:
 /// bar height (68) + its margin (16) + system inset + breathing room (24).
@@ -32,11 +36,44 @@ class Shell extends ConsumerStatefulWidget {
   ConsumerState<Shell> createState() => _ShellState();
 }
 
-class _ShellState extends ConsumerState<Shell> {
+class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
     ref.read(launchSyncProvider);
+    WidgetsBinding.instance.addObserver(this);
+    // After the first screen, and after the launch sync when it runs.
+    ref.listenManual(
+      launchAutoBackupProvider,
+      (_, next) => _warnIfFailed(next.value),
+      fireImmediately: true,
+    );
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+    runAutoBackup(ref.read(useCaseRefProvider)).then(_warnIfFailed);
+  }
+
+  Future<void> _warnIfFailed(AutoBackupResult? result) async {
+    if (result != AutoBackupResult.failed) return;
+    final settings = await ref.read(autoBackupSettingsProvider.future);
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context);
+    showAppToast(
+      context,
+      l10n.autoBackupFailed(
+        autoBackupReasonText(l10n, settings.lastFailureReason),
+      ),
+      kind: AppToastKind.warning,
+    );
   }
 
   @override
@@ -47,6 +84,7 @@ class _ShellState extends ConsumerState<Shell> {
     // Same for the settings screen's switches.
     ref.watch(syncOnLaunchProvider);
     ref.watch(biometricLockProvider);
+    ref.watch(autoBackupSettingsProvider);
     final tab = ref.watch(mainTabProvider);
     final openCount = ref.watch(openItemsProvider).value?.length ?? 0;
     void openBudget() => Navigator.of(context)

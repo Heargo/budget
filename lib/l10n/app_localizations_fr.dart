@@ -1910,4 +1910,62 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get labelFieldSemantics => 'Libellé';
+
+  @override
+  String get settingsAutoBackup => 'Sauvegarde automatique';
+
+  @override
+  String get autoBackupOff => 'Désactivée';
+
+  @override
+  String get autoBackupDaily => 'Chaque jour';
+
+  @override
+  String get autoBackupWeekly => 'Chaque semaine';
+
+  @override
+  String get autoBackupDestination => 'Dossier sur le téléphone';
+
+  @override
+  String get autoBackupChooseFolder => 'Choisir un dossier';
+
+  @override
+  String get autoBackupNow => 'Sauvegarder maintenant';
+
+  @override
+  String get autoBackupNotice =>
+      'Contient vos opérations, sans les secrets bancaires. Les 10 dernières sont gardées.';
+
+  @override
+  String autoBackupLastToday(String time) {
+    return 'dernière aujourd\'hui $time';
+  }
+
+  @override
+  String autoBackupLastOn(String date, String time) {
+    return 'dernière $date $time';
+  }
+
+  @override
+  String get autoBackupNever => 'aucune sauvegarde pour l\'instant';
+
+  @override
+  String autoBackupLastFailure(String reason) {
+    return 'Dernier échec : $reason';
+  }
+
+  @override
+  String get autoBackupDone => 'Sauvegarde effectuée';
+
+  @override
+  String autoBackupFailed(String reason) {
+    return 'Sauvegarde automatique impossible : $reason';
+  }
+
+  @override
+  String get autoBackupReasonFolderNotFound =>
+      'Dossier introuvable : choisissez-le de nouveau';
+
+  @override
+  String get autoBackupReasonOther => 'écriture impossible';
 }

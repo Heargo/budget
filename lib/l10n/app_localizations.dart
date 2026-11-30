@@ -3276,6 +3276,102 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Libellé'**
   String get labelFieldSemantics;
+
+  /// No description provided for @settingsAutoBackup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde automatique'**
+  String get settingsAutoBackup;
+
+  /// No description provided for @autoBackupOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivée'**
+  String get autoBackupOff;
+
+  /// No description provided for @autoBackupDaily.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque jour'**
+  String get autoBackupDaily;
+
+  /// No description provided for @autoBackupWeekly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque semaine'**
+  String get autoBackupWeekly;
+
+  /// No description provided for @autoBackupDestination.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier sur le téléphone'**
+  String get autoBackupDestination;
+
+  /// No description provided for @autoBackupChooseFolder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un dossier'**
+  String get autoBackupChooseFolder;
+
+  /// No description provided for @autoBackupNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarder maintenant'**
+  String get autoBackupNow;
+
+  /// No description provided for @autoBackupNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contient vos opérations, sans les secrets bancaires. Les 10 dernières sont gardées.'**
+  String get autoBackupNotice;
+
+  /// No description provided for @autoBackupLastToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'dernière aujourd\'hui {time}'**
+  String autoBackupLastToday(String time);
+
+  /// No description provided for @autoBackupLastOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'dernière {date} {time}'**
+  String autoBackupLastOn(String date, String time);
+
+  /// No description provided for @autoBackupNever.
+  ///
+  /// In fr, this message translates to:
+  /// **'aucune sauvegarde pour l\'instant'**
+  String get autoBackupNever;
+
+  /// No description provided for @autoBackupLastFailure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernier échec : {reason}'**
+  String autoBackupLastFailure(String reason);
+
+  /// No description provided for @autoBackupDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde effectuée'**
+  String get autoBackupDone;
+
+  /// No description provided for @autoBackupFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde automatique impossible : {reason}'**
+  String autoBackupFailed(String reason);
+
+  /// No description provided for @autoBackupReasonFolderNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier introuvable : choisissez-le de nouveau'**
+  String get autoBackupReasonFolderNotFound;
+
+  /// No description provided for @autoBackupReasonOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'écriture impossible'**
+  String get autoBackupReasonOther;
 }
 
 class _AppLocalizationsDelegate

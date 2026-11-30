@@ -187,6 +187,14 @@ final class BankStateMismatch extends BudgetError {
   String toString() => 'BankStateMismatch()';
 }
 
+/// The automatic backup folder is gone or no longer accessible.
+final class BackupFolderNotFound extends BudgetError {
+  const BackupFolderNotFound();
+
+  @override
+  String toString() => 'BackupFolderNotFound()';
+}
+
 /// The type name of [error], safe to journal (stable in obfuscated builds).
 String budgetErrorName(BudgetError error) => switch (error) {
   AuthDenied() => 'AuthDenied',
@@ -198,5 +206,6 @@ String budgetErrorName(BudgetError error) => switch (error) {
   BankUnavailable() => 'BankUnavailable',
   BankNotConfigured() => 'BankNotConfigured',
   BankStateMismatch() => 'BankStateMismatch',
+  BackupFolderNotFound() => 'BackupFolderNotFound',
   _ => 'BudgetError',
 };

@@ -10,6 +10,7 @@ import '../domain/model/scheduled_payment.dart';
 import '../domain/money.dart';
 import '../domain/recurrence/recurrence.dart';
 import 'accounts.dart';
+import 'auto_backup.dart';
 import 'dashboard/account_filter.dart';
 import 'dashboard/month_summary.dart';
 import 'forecast.dart';
@@ -153,7 +154,10 @@ Future<BackupData> exportBackup(Ref ref) async {
       (r) => r.key,
       (r) => {'key': r.key, 'state': r.state},
     ),
-    settings: _sorted({for (final r in settings) r.key: r.value}),
+    settings: _sorted({
+      for (final r in settings)
+        if (!autoBackupDeviceKeys.contains(r.key)) r.key: r.value,
+    }),
     learnedRules: sortedBy<LearnedRuleRow, Map<String, Object?>>(
       rules,
       (r) => r.pattern,
@@ -470,6 +474,7 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
     ..invalidate(paletteProvider)
     ..invalidate(syncOnLaunchProvider)
     ..invalidate(biometricLockProvider)
+    ..invalidate(autoBackupSettingsProvider)
     ..invalidate(selectedAccountProvider)
     ..invalidate(accountFilterProvider);
 }

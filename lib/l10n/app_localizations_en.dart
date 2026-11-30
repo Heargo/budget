@@ -1915,4 +1915,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get labelFieldSemantics => 'Label';
+
+  @override
+  String get settingsAutoBackup => 'Automatic backup';
+
+  @override
+  String get autoBackupOff => 'Off';
+
+  @override
+  String get autoBackupDaily => 'Every day';
+
+  @override
+  String get autoBackupWeekly => 'Every week';
+
+  @override
+  String get autoBackupDestination => 'Folder on the phone';
+
+  @override
+  String get autoBackupChooseFolder => 'Choose a folder';
+
+  @override
+  String get autoBackupNow => 'Back up now';
+
+  @override
+  String get autoBackupNotice =>
+      'Holds your operations, without the bank secrets. The last 10 are kept.';
+
+  @override
+  String autoBackupLastToday(String time) {
+    return 'last today $time';
+  }
+
+  @override
+  String autoBackupLastOn(String date, String time) {
+    return 'last $date $time';
+  }
+
+  @override
+  String get autoBackupNever => 'no backup yet';
+
+  @override
+  String autoBackupLastFailure(String reason) {
+    return 'Last failure: $reason';
+  }
+
+  @override
+  String get autoBackupDone => 'Backup done';
+
+  @override
+  String autoBackupFailed(String reason) {
+    return 'Automatic backup failed: $reason';
+  }
+
+  @override
+  String get autoBackupReasonFolderNotFound =>
+      'Folder not found: choose it again';
+
+  @override
+  String get autoBackupReasonOther => 'could not write';
 }

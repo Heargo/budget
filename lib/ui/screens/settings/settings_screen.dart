@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../application/auto_backup.dart';
 import '../../../application/bank_access.dart';
 import '../../../application/bank_connection.dart';
 import '../../../application/categories.dart';
@@ -26,6 +27,8 @@ import '../../widgets/new_category_sheet.dart';
 import '../../widgets/reorder_rows.dart';
 import '../../widgets/segmented_toggle.dart';
 import 'add_bank_screen.dart';
+import 'auto_backup_sheet.dart';
+import 'auto_backup_text.dart';
 import 'bank_access_sheet.dart';
 import 'export_backup_sheet.dart';
 import 'import_spreadsheet_sheet.dart';
@@ -146,6 +149,7 @@ class SettingsScreen extends ConsumerWidget {
                   _Card(
                     child: Column(
                       children: [
+                        const _AutoBackupRow(),
                         _ActionRow(
                           rowKey: const Key('settings.data.export'),
                           icon: Icons.upload_file_rounded,
@@ -712,6 +716,63 @@ class _ActionRow extends StatelessWidget {
                   fontSize: 15,
                   color: onTap == null ? p.textSecondary : p.ink,
                 ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "Sauvegarde automatique": the state in the subtitle, opens its sheet.
+class _AutoBackupRow extends ConsumerWidget {
+  const _AutoBackupRow();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final p = context.palette;
+    final l10n = AppLocalizations.of(context);
+    final settings =
+        ref.watch(autoBackupSettingsProvider).value ??
+        const AutoBackupSettings();
+    final subtitle = autoBackupSubtitle(
+      l10n,
+      settings,
+      ref.read(clockProvider).now(),
+      Localizations.localeOf(context).languageCode,
+    );
+    // Three failures in a row: the row turns into an alert.
+    final alert = settings.consecutiveFailures >= 3;
+    return InkWell(
+      key: const Key('settings.autoBackup'),
+      onTap: () => showAutoBackupSheet(context),
+      borderRadius: BorderRadius.circular(16),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Row(
+          children: [
+            IconCircle(
+              icon: alert ? Icons.warning_amber_rounded : Icons.backup_rounded,
+              color: alert ? p.danger : p.a2,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.settingsAutoBackup,
+                    style: TextStyle(fontSize: 15, color: p.ink),
+                  ),
+                  Text(
+                    subtitle,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: alert ? p.danger : p.textSecondary,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
