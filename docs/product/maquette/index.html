@@ -623,17 +623,17 @@ button{font-family:inherit;cursor:pointer}
           <span style="font-size: 10px; color: #66666E;">{{sv.sub}}</span>
         </div>
         <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
-          <div style="background: #FFFFFF; border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0;">
-            <span style="font-size: 10px; color: #66666E;">{{sv.totLbl}}</span>
-            <span style="font-size: 15px; font-weight: 600; white-space: nowrap;">{{sv.totTxt}}</span>
+          <div style="background: #FFFFFF; border-radius: 20px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-width: 0;">
+            <span style="font-size: 10px; line-height: 13px; min-height: 26px; color: #66666E;">{{sv.totLbl}}</span>
+            <span style="font-size: 15px; font-weight: 600; line-height: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: -0.3px;">{{sv.totTxt}}</span>
           </div>
-          <div style="background: #FFFFFF; border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0;">
-            <span style="font-size: 10px; color: #66666E;">{{sv.avgLbl}}</span>
-            <span style="font-size: 15px; font-weight: 600; white-space: nowrap;">{{sv.avgTxt}}</span>
+          <div style="background: #FFFFFF; border-radius: 20px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-width: 0;">
+            <span style="font-size: 10px; line-height: 13px; min-height: 26px; color: #66666E;">{{sv.avgLbl}}</span>
+            <span style="font-size: 15px; font-weight: 600; line-height: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: -0.3px;">{{sv.avgTxt}}</span>
           </div>
-          <div style="background: #FFFFFF; border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0;">
-            <span style="font-size: 10px; color: #66666E;">{{sv.rateLbl}}</span>
-            <span style="font-size: 15px; font-weight: 600;">{{sv.rateTxt}}</span>
+          <div style="background: #FFFFFF; border-radius: 20px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-width: 0;">
+            <span style="font-size: 10px; line-height: 13px; min-height: 26px; color: #66666E;">{{sv.rateLbl}}</span>
+            <span style="font-size: 15px; font-weight: 600; line-height: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: -0.3px;">{{sv.rateTxt}}</span>
           </div>
         </div>
         <div style="background: #FFFFFF; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 6px;">
@@ -2044,7 +2044,7 @@ class Component extends DCLogic {
       season: { bf: true, anniv: true, noel: true, soldes: true, ski: true },
       habDel: { rentree: true }, habDelOpen: false,
       paused: {}, extraSched: [], slAcct: 'all', slEnded: false, fTip: null,
-      savMode: 'brut', sfSheet: false, savUnit: 'month', savSel: null, savings: { la: true }, acctEdit: null,
+      savMode: null, sfSheet: false, savUnit: 'month', savSel: null, savings: { la: true }, acctEdit: null,
       period: { unit: 'month', idx: 0 }, perSheet: false, perUnit: null,
       defAcct: 'cc', homeOn: 'all', acctBudget: { cc: 2000, joint: 600, la: 0 },
       ops: { q: '', type: 'all' }, edit: null, editSched: null, back: null, dlg: null, undo: null,
@@ -2555,7 +2555,9 @@ class Component extends DCLogic {
 
     // ---- épargne
     var savAccts = ACCTS.filter(function (a) { return st.savings[a.id]; });
-    var savIsMonth = st.savUnit === 'month', savBrut = st.savMode === 'brut';
+    // sans choix explicite : comptes d'épargne s'il y en a, sinon tous les comptes
+    var savMode = st.savMode || (savAccts.length ? 'epargne' : 'brut');
+    var savIsMonth = st.savUnit === 'month', savBrut = savMode === 'brut';
     var share = 1;
     var sIn = savIsMonth ? SAV.inc : SAV.yInc, sEx = savIsMonth ? SAV.exp : SAV.yExp;
     var sDep = savIsMonth ? SAV.dep : SAV.yDep, sWd = savIsMonth ? SAV.wd : SAV.yWd, sInt = savIsMonth ? SAV.int : SAV.yInt;
@@ -2587,7 +2589,7 @@ class Component extends DCLogic {
     var pName = savIsMonth ? SAV_MONTHS_LONG[selI] : SAV.years[selI];
     var sv = {
       brut: savBrut, epargne: !savBrut, empty: !savBrut && !hasSavAcct, has: savBrut || hasSavAcct,
-      chips: [['brut', 'Tous les comptes'], ['epargne', "Comptes d'épargne"]].map(function (m) { var on = st.savMode === m[0]; return { label: m[1], on: on, bg: on ? INK : '#FFFFFF', fg: on ? '#FFFFFF' : INK, pick: function () { self.setState({ savMode: m[0], savSel: null }); } }; }),
+      chips: [['brut', 'Tous les comptes'], ['epargne', "Comptes d'épargne"]].map(function (m) { var on = savMode === m[0]; return { label: m[1], on: on, bg: on ? INK : 'transparent', fg: on ? '#FFFFFF' : INK, pick: function () { self.setState({ savMode: m[0], savSel: null }); } }; }),
       units: [['month', 'Par mois'], ['year', 'Par année']].map(function (m) { var on = st.savUnit === m[0]; return { label: m[1], on: on, bg: on ? INK : '#FFFFFF', fg: on ? '#FFFFFF' : INK, border: on ? INK : '#D5D5DB', pick: function () { self.setState({ savUnit: m[0], savSel: null }); } }; }),
       title: savBrut ? 'Économies : revenus − dépenses' : "Versé sur l'épargne",
       range: savIsMonth ? 'déc. 2025 → nov. 2026' : '2023 → 2026',
@@ -2617,14 +2619,14 @@ class Component extends DCLogic {
     // ---- filtre des statistiques : un seul sélecteur dans l'en-tête, contextuel à l'onglet
     var sfSave = st.statsTab === 'save';
     var sfOpts = sfSave
-      ? [['brut', 'Tous les comptes', 'Revenus − dépenses, quel que soit le compte'], ['epargne', "Comptes d'épargne", 'Ce qui a vraiment été versé sur l’épargne']]
+      ? [['epargne', "Comptes d'épargne", 'Seulement ce qui a été versé sur vos comptes d’épargne'], ['brut', 'Tous les comptes', 'Revenus − dépenses, quel que soit le compte']]
       : chipsSrc.map(function (c) { var a = c.id === 'all' ? null : acctById(c.id); return [c.id, a ? a.name : c.label, a ? 'Solde ' + fmt(st.bal[c.id]) : 'Tous les comptes réunis']; });
-    var sfCur = sfSave ? st.savMode : st.acct;
+    var sfCur = sfSave ? savMode : st.acct;
     var sfCurLbl = sfOpts.filter(function (o) { return o[0] === sfCur; })[0][1];
     var sf = {
       label: sfCurLbl, sheet: st.sfSheet,
       title: sfSave ? 'Épargne calculée sur' : 'Comptes affichés',
-      aria: (sfSave ? 'Épargne calculée sur ' : 'Comptes affichés : ') + sfCurLbl + '. Changer',
+      aria: (sfSave ? 'Épargne calculée sur : ' : 'Comptes affichés : ') + sfCurLbl + '. Changer',
       open: function () { self.setState({ sfSheet: true }); },
       close: function () { self.setState({ sfSheet: false }); },
       items: sfOpts.map(function (o, i) {
