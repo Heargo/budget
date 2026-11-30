@@ -1,6 +1,6 @@
 # Graphique Évolution lisible : couleurs, légende qui isole, lecture d'un jour
 
-Status: ready-for-agent
+Status: claimed
 Type: task
 Blocked by: C05
 UI: oui
@@ -32,7 +32,12 @@ Spec : `../spec.md` (Graphique Évolution). Maquette : `?screen=stats`, onglet �
 
 ## Baseline
 
+`flutter test` : ~1240 tests verts (après C05), plus les instables connus.
+
 ## Seams
+
+- **Onglet Évolution en test widget** (`pumpApp`, `DemoData` + historique synthétique des tests U10 / G05 pour la moyenne et N−1) par les clés de légende (`stats.evolution.legend.<serie>`), la clé du graphique (`stats.evolution.chart`), la bulle (`stats.evolution.tip`) et la sémantique : attrape carte blanche, couleurs et tracés des séries (lus sur les entrées de légende et sur les propriétés publiques du peintre / des séries exposées), mise en avant par la légende et retour, lecture d'un jour au toucher (date, lignes, valeurs = cumuls), passage à « Projection » après aujourd'hui, séries absentes sans historique ; rate le rendu pixel.
+- **E2E `integration_test/stats_test.dart`** (complété) : toucher le graphique Évolution, la bulle apparaît.
 
 ## Red
 
