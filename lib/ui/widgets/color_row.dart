@@ -36,23 +36,28 @@ class ColorRow extends StatelessWidget {
         onTap: onTap,
         child: Container(
           width: 36,
-          height: 36,
-          padding: const EdgeInsets.all(3),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: isSelected ? p.ink : Colors.transparent,
-              width: 2,
+          height: 44,
+          alignment: Alignment.center,
+          child: Container(
+            width: 34,
+            height: 34,
+            padding: const EdgeInsets.all(3),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: isSelected ? p.ink : Colors.transparent,
+                width: 2,
+              ),
             ),
+            child: DecoratedBox(decoration: decoration),
           ),
-          child: DecoratedBox(decoration: decoration),
         ),
       ),
     );
     final customSelected = selected.argb != null;
     return Wrap(
-      spacing: 6,
-      runSpacing: 6,
+      spacing: 0,
+      runSpacing: 0,
       children: [
         for (var i = 0; i < p.categoryColors.length; i++)
           pill(

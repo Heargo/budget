@@ -63,7 +63,7 @@ Le flux va dans un seul sens : **data → domaine → application → UI**, l'ap
 ## UI
 
 - Flutter 3.50, Material 3 via le paquet `material_ui` (importer `package:material_ui/material_ui.dart`, jamais `package:flutter/material.dart`), thème maison qui reprend la maquette : fond gris clair, cartes noires et pastel, police Poppins (`google_fonts` désactivé au runtime : la police est embarquée dans `assets/fonts/`).
-- **Palette modifiable en un seul endroit** : `lib/ui/theme/palettes.dart` déclare les palettes (Pastel, Océan, Sunset, Sauge) ; chacune fournit `bg`, `a1`, `a2`, `a3`, `accent`, `soft` et 8 couleurs de catégorie. L'UI lit les couleurs via `context.palette` (ThemeExtension), jamais en dur dans un écran.
+- **Palette modifiable en un seul endroit** : `lib/ui/theme/palettes.dart` déclare les palettes (Pastel, Océan, Sunset, Sauge) ; chacune fournit `bg`, `a1`, `a2`, `a3`, `accent`, `soft` et 16 couleurs de catégorie. L'UI lit les couleurs via `context.palette` (ThemeExtension), jamais en dur dans un écran.
 - État : Riverpod (`flutter_riverpod`, providers codés à la main, sans génération). Un écran lit des providers ; toute logique non triviale (formatage d'un résumé, construction d'une série de graphique) est une fonction pure testée dans `lib/domain/` ou un `*_logic.dart` à côté de l'écran.
 - Graphiques : `fl_chart` ; le donut, les anneaux simples et le cumul de l'onglet Évolution (`EvolutionChart`, lecture d'un jour au toucher) sont des `CustomPainter`.
 - Cibles tactiles ≥ 48 dp ; chaque bouton icône a un `tooltip` ou un `Semantics(label:)`.

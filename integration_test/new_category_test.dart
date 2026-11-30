@@ -36,7 +36,10 @@ void main() {
 
     await tester.enterText(find.widgetWithText(TextField, 'Nom'), 'Vacances');
     await tester.pump();
-    await tester.tap(find.byTooltip('Couleur 4'));
+    final twelfth = find.byTooltip('Couleur 12');
+    await tester.ensureVisible(twelfth);
+    await tester.pumpAndSettle();
+    await tester.tap(twelfth);
     await tester.pumpAndSettle();
     await tester.enterText(
       find.widgetWithText(TextField, 'Budget mensuel'),
@@ -58,6 +61,7 @@ void main() {
     final category = await (db.select(
       db.categories,
     )..where((c) => c.name.equals('Vacances'))).getSingle();
+    expect(category.colorIndex, 11);
     expect(
       saved.where((t) => t.categoryId == category.id && t.amount == -4000),
       hasLength(1),

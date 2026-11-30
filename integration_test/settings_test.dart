@@ -31,7 +31,7 @@ void main() {
     Color background() => tester
         .widget<ColoredBox>(find.byKey(const Key('app.background')))
         .color;
-    expect(background(), const Color(0xFFF2F2F4));
+    expect(background(), const Color(0xFFF4F3F7));
 
     await tester.tap(find.byTooltip('Réglages'));
     await tester.pumpAndSettle();
@@ -42,6 +42,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Dépenses du mois'), findsOneWidget);
-    expect(background(), const Color(0xFFF0F3F7));
+    expect(background(), const Color(0xFFF3F5F7));
   });
 }

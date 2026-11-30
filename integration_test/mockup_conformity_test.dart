@@ -41,6 +41,6 @@ void main() {
 
     await tester.tap(find.byKey(const Key('settings.palette.ocean')));
     await tester.pumpAndSettle();
-    expect(background(), const Color(0xFFF0F3F7));
+    expect(background(), const Color(0xFFF3F5F7));
   });
 }

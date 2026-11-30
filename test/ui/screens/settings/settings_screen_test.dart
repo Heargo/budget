@@ -19,17 +19,17 @@ ProviderContainer _container(WidgetTester tester) =>
     ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
 
 void main() {
-  testWidgets('choosing Sunset changes the app background to #F6F2F0', (
+  testWidgets('choosing Sunset changes the app background to #F7F4F3', (
     tester,
   ) async {
     await pumpApp(tester);
-    expect(_background(tester), const Color(0xFFF2F2F4));
+    expect(_background(tester), const Color(0xFFF4F3F7));
     await _openSettings(tester);
 
     await tester.tap(find.byKey(const Key('settings.palette.sunset')));
     await tester.pumpAndSettle();
 
-    expect(_background(tester), const Color(0xFFF6F2F0));
+    expect(_background(tester), const Color(0xFFF7F4F3));
     expect(
       await _container(tester).read(paletteProvider.future),
       PaletteId.sunset,
