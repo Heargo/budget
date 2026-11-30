@@ -18,7 +18,7 @@ Spec : `../spec.md` (Onglet Épargne). Maquette : Statistiques › Épargne.
 
 - [ ] Tous les comptes, par mois (historique synthétique) : revenus 2 650 €, dépenses 2 130 €, virement de 300 € vers le livret ⇒ +520 € (le virement ne compte pas) ; un mois à dépenses > revenus ⇒ barre négative.
 - [ ] Sur l'onglet Épargne, deux pastilles seulement ; revenir à Évolution retrouve la ligne de comptes et le filtre d'avant.
-- [ ] Comptes d'épargne : versement 300 €, retrait 600 €, intérêts 142 € ⇒ −158 € ; un compte non marqué n'y entre pas.
+- [ ] Comptes d'épargne : versement 300 €, retrait 600 €, intérêts 142 € ⇒ −158 € ; un compte d'un autre type n'y entre pas.
 - [ ] Par année : une barre par année de l'historique, année en cours hachurée ; total et moyenne par an justes.
 - [ ] Taux d'épargne = total des économies / total des revenus de la plage (arrondi à l'unité).
 - [ ] Toucher une barre : détail de cette période ; défaut : période en cours.

@@ -13,19 +13,17 @@ Retour : « Ajouter dans Statistiques un graphique pour visualiser les économie
 
 ### Compte d'épargne (W01)
 
-- Nouveau champ `Account.isSavings` (booléen, défaut `false`). Migration Drift (colonne ajoutée, comptes existants à `false`), schéma figé (`just schema-dump`), migration testée.
-- Feuille de compte (`showAccountSheet`, création et modification, U06) : interrupteur « Compte d'épargne », sous-titre « Ce qui entre sur ce compte compte comme mis de côté dans Statistiques › Épargne. »
-- Carte du compte dans Comptes : pastille « Épargne » (fond blanc, 10, 600) à côté du nom.
-- Sauvegarde JSON (ADR 0007) : champ `isSavings` du compte ; absent à la restauration ⇒ `false` (pas de nouvelle version de format).
-- Import de l'ancienne app (L02) et du tableur (E04) : `false`, sauf si le nom du compte contient « livret », « épargne », « LDDS », « LEP » ou « PEL » (sans casse ni accents) ⇒ `true`. L'utilisateur peut corriger.
-- `DemoData` : Livret A est un compte d'épargne.
+- **Révisé le 2026-11-30** : l'app a déjà un type de compte `AccountKind.savings` (« Épargne »), choisi dans la feuille de compte (Courant / Joint / Épargne), renseigné par l'import de l'ancienne app (`legacy.isSavings`) et porté par le Livret A de `DemoData`. Un « compte d'épargne » est donc un compte de type Épargne : pas de nouveau champ, pas de migration, pas de changement de sauvegarde.
+- Carte du compte dans Comptes : pastille « Épargne » (fond blanc, 10, 600) à côté du nom pour un compte de type Épargne (comme la maquette).
+- Import du tableur (E04), qui crée aujourd'hui tous les comptes en Courant : type Épargne si le nom contient « livret », « épargne », « LDDS », « LEP » ou « PEL » (sans casse ni accents). L'utilisateur peut corriger dans la feuille.
+- La maquette montre un interrupteur « Compte d'épargne » dans « Modifier le compte » ; dans l'app, c'est le choix de type existant qui joue ce rôle.
 
 ### Onglet Épargne des Statistiques (W02)
 
 - Troisième onglet « Épargne » : Évolution, Catégories, Épargne, Saison, Tendance.
 - Sur cet onglet, la ligne de pastilles de comptes (filtre des autres onglets) est remplacée par **deux pastilles** : « Tous les comptes » et « Comptes d'épargne ». Pas d'autre sélecteur. Le filtre de comptes des autres onglets n'est pas modifié.
   - **Tous les comptes** (économies brutes) : revenus − dépenses de la période, sur tous les comptes actifs. Les virements entre comptes de l'app sont exclus (ni revenu ni dépense). Peut être négatif.
-  - **Comptes d'épargne** : variation du solde de tous les comptes marqués épargne sur la période = versements (virements entrants, revenus) − retraits (virements sortants, dépenses) + intérêts (revenus sur ce compte). Aucun compte d'épargne ⇒ carte « Aucun compte d'épargne » avec un texte et un bouton « Ouvrir Comptes ».
+  - **Comptes d'épargne** : variation du solde de tous les comptes de type Épargne sur la période = versements (virements entrants, revenus) − retraits (virements sortants, dépenses) + intérêts (revenus sur ce compte). Aucun compte d'épargne ⇒ carte « Aucun compte d'épargne » avec un texte et un bouton « Ouvrir Comptes ».
 - Unité : « Par mois » (12 derniers mois, mois en cours compris) ou « Par année » (toutes les années de l'historique, année en cours comprise).
 - Graphique en barres sur carte blanche, autour d'une ligne zéro : positif en `positive` `#1F7A55`, négatif en `negative` `#B8322B` ; période en cours hachurée (incomplète). Étiquettes des mois en initiales (D J F M …) ; années en entier. Valeurs : sur toutes les barres en mode année ; en mode mois, seulement sur la barre sélectionnée (pas de chevauchement, règle 3 de U10).
 - Toucher une barre la sélectionne (contour `ink`, les autres à 55 %) ; défaut : la période en cours. Sous le graphique, un encadré de détail (`p.bg`) :
