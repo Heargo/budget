@@ -1,6 +1,6 @@
 # Marquer un compte comme compte d'épargne
 
-Status: ready-for-agent
+Status: claimed
 Type: task
 Blocked by: aucun
 UI: oui
@@ -27,7 +27,13 @@ Spec : `../spec.md` (Compte d'épargne). Maquette : Comptes › crayon › « Co
 
 ## Baseline
 
+`flutter test` : ~1280 tests verts (après V01), plus les instables connus.
+
 ## Seams
+
+- **Données et sauvegarde** : migration Drift testée (base au schéma précédent → colonne `is_savings`, lignes gardées, `false`), dépôt de comptes en mémoire, codec de sauvegarde (export / restauration avec et sans le champ), détection par le nom à l'import (fonction pure du domaine) et `DemoData` (Livret A épargne) : attrape la persistance, la compatibilité des sauvegardes, la détection ; rate l'UI.
+- **Feuille de compte et Comptes en test widget** (`pumpApp`, `DemoData`) par l'interrupteur « Compte d'épargne » (`Key('account.savings')`) et la pastille « Épargne » (`Key('accounts.card.<id>.savings')`) : attrape création et modification, pastille affichée / retirée ; rate le rendu exact.
+- **E2E `integration_test/savings_account_test.dart`** : Comptes › modifier Compte joint › activer Compte d'épargne › la pastille apparaît.
 
 ## Red
 
