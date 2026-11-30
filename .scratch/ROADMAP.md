@@ -176,3 +176,4 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 | ✓ | 44 | **V01** Sauvegarde automatique dans un dossier du téléphone | Ne plus dépendre d'un export manuel. | aucun |
 | ✓ | 46 | **W01** Comptes d'épargne : pastille et détection à l'import | Le type Épargne existe déjà ; base de l'onglet Épargne. | aucun |
 | ✓ | 47 | **W02** Statistiques : onglet Épargne | Voir ce qu'on met de côté, par mois ou par année. | W01, C05 |
+| | 48 | **T05** Statistiques : onglets défilants et filtre dans l'en-tête | Retour d'usage : cinq onglets serrés et une ligne de pastilles en plus. | aucun |

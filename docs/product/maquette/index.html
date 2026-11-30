@@ -305,7 +305,10 @@ button{font-family:inherit;cursor:pointer}
     <button onClick="{{go.dash}}" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #141416;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
     </button>
-    <span style="font-size: 13px; color: #B4B4BC;">{{acctLabel}} · nov. 2026</span>
+    <button onClick="{{sf.open}}" aria-haspopup="dialog" aria-label="{{sf.aria}}" style="min-width: 0; max-width: 200px; height: 44px; padding: 0 14px 0 16px; border-radius: 22px; border: none; background: rgba(255,255,255,0.12); color: #FFFFFF; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500;">
+      <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{sf.label}}</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="M6 9l6 6 6-6"></path></svg>
+    </button>
     <button onClick="{{go.settings}}" aria-label="Réglages" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: {{p.a3}}; display: flex; align-items: center; justify-content: center; color: #141416;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.sliders}}"></path></svg>
     </button>
@@ -313,15 +316,16 @@ button{font-family:inherit;cursor:pointer}
   <div style="flex: 1; background: {{p.bg}}; border-radius: 32px 32px 0 0; padding: 12px 20px 112px; display: flex; flex-direction: column; gap: 16px;">
     <div style="width: 40px; height: 4px; border-radius: 2px; background: #CFCFD5; align-self: center;"></div>
     <h1 style="margin: 0; font-size: 22px; font-weight: 600; text-align: center;">Statistiques</h1>
-    <div style="display: flex; background: #FFFFFF; border-radius: 24px; padding: 4px; gap: 4px;">
-      <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3">
-        <button onClick="{{tb.pick}}" aria-pressed="{{tb.on}}" style="flex: 1; height: 44px; border-radius: 20px; border: none; font-size: 12px; font-weight: 500; padding: 0 4px; background: {{tb.bg}}; color: {{tb.fg}};">{{tb.label}}</button>
-      </sc-for>
-    </div>
-    <div class="hs" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px;">
-      <sc-for list="{{statChips}}" as="c" hint-placeholder-count="4">
-        <button onClick="{{c.pick}}" style="flex: none; height: 36px; padding: 0 14px; border-radius: 18px; border: none; font-size: 12px; font-weight: 500; background: {{c.bg}}; color: {{c.fg}};">{{c.label}}</button>
-      </sc-for>
+    <div style="position: relative; margin: 0 -20px;">
+      <div id="statTabs" class="hs" role="tablist" aria-label="Type de statistique" style="display: flex; gap: 4px; overflow-x: auto; padding: 0 20px; border-bottom: 1px solid #E2E2E7; scroll-behavior: smooth;">
+        <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="5">
+          <button onClick="{{tb.pick}}" role="tab" aria-selected="{{tb.on}}" data-on="{{tb.on}}" style="flex: none; height: 48px; padding: 0 12px; border: none; border-bottom: 3px solid {{tb.line}}; margin-bottom: -1px; background: transparent; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: {{tb.weight}}; color: {{tb.fg}}; white-space: nowrap;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{tb.icon}}"></path></svg>
+            {{tb.label}}
+          </button>
+        </sc-for>
+      </div>
+      <div aria-hidden="true" style="position: absolute; top: 0; right: 0; bottom: 1px; width: 32px; background: linear-gradient(to right, transparent, {{p.bg}}); pointer-events: none;"></div>
     </div>
 
     <sc-if value="{{tab.evo}}" hint-placeholder-val="{{true}}">
@@ -1178,6 +1182,28 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </sc-if>
 
+<!-- ================= FEUILLE : FILTRE DES STATISTIQUES ================= -->
+<sc-if value="{{sf.sheet}}" hint-placeholder-val="{{false}}">
+  <div style="position: absolute; inset: 0; background: rgba(20,20,22,0.45); display: flex; flex-direction: column; justify-content: flex-end; z-index: 2;">
+    <button onClick="{{sf.close}}" aria-label="Fermer" style="flex: 1; min-height: 40px; border: none; background: transparent;"></button>
+    <div role="dialog" aria-label="{{sf.title}}" style="background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 12px;">
+      <div style="width: 40px; height: 4px; border-radius: 2px; background: #CFCFD5; align-self: center;"></div>
+      <span style="font-size: 18px; font-weight: 600;">{{sf.title}}</span>
+      <div style="background: {{p.bg}}; border-radius: 20px; padding: 0 14px;">
+        <sc-for list="{{sf.items}}" as="it" hint-placeholder-count="4">
+          <button onClick="{{it.pick}}" role="radio" aria-checked="{{it.on}}" style="width: 100%; min-height: 56px; border: none; border-bottom: {{it.border}}; background: transparent; display: flex; align-items: center; gap: 10px; padding: 8px 0; text-align: left; color: #141416;">
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-size: 14px; font-weight: {{it.weight}};">{{it.label}}</span>
+              <span style="font-size: 11px; color: #66666E;">{{it.sub}}</span>
+            </span>
+            <span style="width: 22px; height: 22px; border-radius: 11px; border: 1.5px solid #141416; background: {{it.checkBg}}; flex: none;"></span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
 <!-- ================= FEUILLE : PÉRIODE ================= -->
 <sc-if value="{{per.sheet}}" hint-placeholder-val="{{false}}">
   <div style="position: absolute; inset: 0; background: rgba(20,20,22,0.45); display: flex; flex-direction: column; justify-content: flex-end; z-index: 2;">
@@ -2018,7 +2044,7 @@ class Component extends DCLogic {
       season: { bf: true, anniv: true, noel: true, soldes: true, ski: true },
       habDel: { rentree: true }, habDelOpen: false,
       paused: {}, extraSched: [], slAcct: 'all', slEnded: false, fTip: null,
-      savMode: 'brut', savUnit: 'month', savSel: null, savings: { la: true }, acctEdit: null,
+      savMode: 'brut', sfSheet: false, savUnit: 'month', savSel: null, savings: { la: true }, acctEdit: null,
       period: { unit: 'month', idx: 0 }, perSheet: false, perUnit: null,
       defAcct: 'cc', homeOn: 'all', acctBudget: { cc: 2000, joint: 600, la: 0 },
       ops: { q: '', type: 'all' }, edit: null, editSched: null, back: null, dlg: null, undo: null,
@@ -2579,10 +2605,34 @@ class Component extends DCLogic {
       goAccts: function () { self.go('accts'); }
     };
 
+    var TAB_IC = { evo: 'M3 17l6-6 4 4 8-8M15 7h6v6', cats: 'M12 3v9h9M21 12a9 9 0 1 1-9-9', save: 'M5 8h14v12H5zM9 4h6v4H9zM12 12v4', season: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', trend: 'M5 20V11M12 20V5M19 20v-6' };
     var tabs = [['evo', 'Évolution'], ['cats', 'Catégories'], ['save', 'Épargne'], ['season', 'Saison'], ['trend', 'Tendance']].map(function (t) {
       var on = st.statsTab === t[0];
-      return { label: t[1], on: on, bg: on ? INK : 'transparent', fg: on ? '#FFFFFF' : INK, pick: function () { self.setState({ statsTab: t[0] }); } };
+      return { label: t[1], on: on, icon: TAB_IC[t[0]], line: on ? INK : 'transparent', weight: on ? 600 : 500, fg: on ? INK : '#66666E',
+        pick: function () {
+          self.setState({ statsTab: t[0] });
+          setTimeout(function () { var b = document.querySelector('#statTabs [data-on="true"]'); if (b) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }, 0);
+        } };
     });
+    // ---- filtre des statistiques : un seul sélecteur dans l'en-tête, contextuel à l'onglet
+    var sfSave = st.statsTab === 'save';
+    var sfOpts = sfSave
+      ? [['brut', 'Tous les comptes', 'Revenus − dépenses, quel que soit le compte'], ['epargne', "Comptes d'épargne", 'Ce qui a vraiment été versé sur l’épargne']]
+      : chipsSrc.map(function (c) { var a = c.id === 'all' ? null : acctById(c.id); return [c.id, a ? a.name : c.label, a ? 'Solde ' + fmt(st.bal[c.id]) : 'Tous les comptes réunis']; });
+    var sfCur = sfSave ? st.savMode : st.acct;
+    var sfCurLbl = sfOpts.filter(function (o) { return o[0] === sfCur; })[0][1];
+    var sf = {
+      label: sfCurLbl, sheet: st.sfSheet,
+      title: sfSave ? 'Épargne calculée sur' : 'Comptes affichés',
+      aria: (sfSave ? 'Épargne calculée sur ' : 'Comptes affichés : ') + sfCurLbl + '. Changer',
+      open: function () { self.setState({ sfSheet: true }); },
+      close: function () { self.setState({ sfSheet: false }); },
+      items: sfOpts.map(function (o, i) {
+        var on = o[0] === sfCur;
+        return { label: o[1], sub: o[2], on: on, weight: on ? 600 : 500, checkBg: on ? INK : 'transparent', border: i < sfOpts.length - 1 ? '1px solid #E2E2E7' : 'none',
+          pick: function () { self.setState(sfSave ? { savMode: o[0], savSel: null, sfSheet: false } : { acct: o[0], sfSheet: false }); } };
+      })
+    };
 
     // ---- recent
     var inAcct = function (t) { return st.acct === 'all' || t.acct === st.acct || t.to === st.acct; };
@@ -3134,8 +3184,8 @@ class Component extends DCLogic {
       trendPredTxt: trendPredTxt, trendHasBudget: !!M.budget, seasonBars: seasonBars, seasonBaseY: seasonBaseY, annual: annual, decPredTxt: decPredTxt, decLyTxt: decLyTxt,
       cs: cs, catGroups: catGroups, newCat: function () { self.openCat(f.type === 'inc' ? 'inc' : 'exp'); },
       showNav: screen !== 'add',
-      m: m, bal: bal, chips: chips, statChips: st.statsTab === 'save' ? sv.chips : chips, acctLabel: acctLabel, catCards: catCards, catRows: catRows, donut: donut,
-      ch: ch, dayBars: dayBars, trend: trend, trendBudgetY: trendBudgetY, tabs: tabs,
+      m: m, bal: bal, chips: chips, acctLabel: acctLabel, catCards: catCards, catRows: catRows, donut: donut,
+      ch: ch, dayBars: dayBars, trend: trend, trendBudgetY: trendBudgetY, tabs: tabs, sf: sf,
       recent: recent, lastSync: st.lastSync,
       totalTxt: fmt(total), acctCards: acctCards, sv: sv, ae: ae, fc: fc, tg: tg,
       addSched: function () { var nf = self.blankForm(); nf.freq = 'month'; nf.acct = st.slAcct !== 'all' && screen === 'sched' ? st.slAcct : st.fAcct; self.setState({ form: nf, screen: 'add', back: screen, edit: null, editSched: null }); },
