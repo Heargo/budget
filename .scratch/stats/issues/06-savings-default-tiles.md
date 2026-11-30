@@ -1,6 +1,6 @@
 # Statistiques › Épargne : « Comptes d'épargne » par défaut s'il y en a, encadrés alignés
 
-Status: ready-for-agent
+Status: claimed
 Type: task
 Blocked by: T05
 UI: oui
@@ -39,3 +39,12 @@ Retours d'usage après T05 :
 
 - Écran en test widget (`pumpApp`, `test/helpers/savings_fixtures.dart`), avec les clés existantes `stats.filter`, `stats.filter.savings.<all|savings>` et `stats.savings.tile.<total|average|rate>`. Géométrie : `tester.getRect` des encadrés, et des `Text` de valeur. Taille de police : `tester.widget<Text>` ou `RenderParagraph.textSize`.
 - Tests existants qui supposent « Tous les comptes » par défaut : `test/ui/screens/stats/savings_test.dart` (`_pickSavings` et les tests « tous les comptes » sans choix explicite), `test/ui/screens/stats/stats_filter_tabs_test.dart` (feuille d'Épargne et libellé Semantics du bouton), `integration_test/stats_test.dart`. Ils doivent soit choisir « Tous les comptes » explicitement, soit partir du nouveau défaut.
+
+## Baseline
+
+`just test-summary` : +1338 −1. Le seul échec, `test/ui/screens/settings/connect_bank_test.dart` « home alerts 7 days before the end of the access », était déjà rouge avant ce ticket et sort de son périmètre.
+
+## Seams
+
+- **Onglet Épargne en test widget** (`pumpApp`, `test/helpers/savings_fixtures.dart` avec et sans compte d'épargne, surfaces de 390 et 320 dp), par `stats.filter`, `stats.filter.savings.<all|savings>` et `stats.savings.tile.<total|average|rate>`. Attrape : le mode par défaut selon les comptes, le choix explicite qui l'emporte et reste en mémoire d'un onglet à l'autre, l'ordre et les sous-libellés de la feuille, la hauteur égale des encadrés, les montants à la même ordonnée et à la même taille de police, l'absence de débordement à 320 dp. Rate : le rendu au pixel près.
+- **E2E `integration_test/stats_test.dart`** (mis à jour) : Statistiques › Épargne s'ouvre sur « Comptes d'épargne », puis par année, barres et détail.
