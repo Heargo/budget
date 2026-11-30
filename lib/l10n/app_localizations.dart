@@ -1337,7 +1337,7 @@ abstract class AppLocalizations {
   /// No description provided for @statsFilterSavingsSavingsSub.
   ///
   /// In fr, this message translates to:
-  /// **'Ce qui a vraiment été versé sur l\'épargne'**
+  /// **'Seulement ce qui a été versé sur vos comptes d\'épargne'**
   String get statsFilterSavingsSavingsSub;
 
   /// No description provided for @statsFilterBalance.

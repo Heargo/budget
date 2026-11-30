@@ -446,7 +446,7 @@
   "statsFilterSavingsTitle": "Savings based on",
   "statsFilterAllSub": "All accounts combined",
   "statsFilterSavingsAllSub": "Income − expenses, whatever the account",
-  "statsFilterSavingsSavingsSub": "What was actually paid into savings",
+  "statsFilterSavingsSavingsSub": "Only what was paid into your savings accounts",
   "statsFilterBalance": "Balance {amount}",
   "@statsFilterBalance": {"placeholders": {"amount": {"type": "String"}}},
   "statsFilterSemantics": "{title}: {choice}. Change",

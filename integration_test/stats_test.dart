@@ -99,8 +99,8 @@ void main() {
   );
 
   testWidgets(
-    'Statistiques › Épargne › Comptes d\'épargne › Par année : les barres '
-    'et le détail s\'affichent',
+    'Statistiques › Épargne s\'ouvre sur Comptes d\'épargne › Par année : '
+    'les barres et le détail s\'affichent',
     (tester) async {
       final db = AppDatabase(NativeDatabase.memory());
       await seedSavingsHistory(db);
@@ -129,8 +129,14 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      await press('stats.filter');
-      await press('stats.filter.savings.savings');
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('stats.filter')),
+          matching: find.text('Comptes d\'épargne'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Versé sur l\'épargne'), findsOneWidget);
       await press('stats.savings.unit.year');
 
       for (var i = 0; i < 3; i++) {

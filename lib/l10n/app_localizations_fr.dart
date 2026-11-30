@@ -712,7 +712,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get statsFilterSavingsSavingsSub =>
-      'Ce qui a vraiment été versé sur l\'épargne';
+      'Seulement ce qui a été versé sur vos comptes d\'épargne';
 
   @override
   String statsFilterBalance(String amount) {

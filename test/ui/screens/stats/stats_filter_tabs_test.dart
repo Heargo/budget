@@ -341,8 +341,9 @@ void main() {
       await _tap(tester, 'stats.filter.account.acc-joint');
 
       await _tab(tester, 'savings');
+      // The history has a savings account: the tab opens on it.
       expect(
-        find.descendant(of: _filter, matching: find.text('Tous les comptes')),
+        find.descendant(of: _filter, matching: find.text('Comptes d\'épargne')),
         findsOneWidget,
       );
       await _tap(tester, 'stats.filter');
@@ -354,23 +355,23 @@ void main() {
       );
       expect(
         _texts(tester, find.byKey(const Key('stats.filter.savings.savings'))),
-        contains('Ce qui a vraiment été versé sur l\'épargne'),
+        contains("Seulement ce qui a été versé sur vos comptes d'épargne"),
       );
       expect(
         find.byKey(const Key('stats.filter.account.acc-joint')),
         findsNothing,
       );
 
-      await _tap(tester, 'stats.filter.savings.savings');
+      await _tap(tester, 'stats.filter.savings.all');
 
       expect(find.text('Épargne calculée sur'), findsNothing);
       expect(
         _container(tester).read(savingsViewProvider).mode,
-        SavingsMode.savings,
+        SavingsMode.all,
       );
-      expect(find.text('Versé sur l\'épargne'), findsWidgets);
+      expect(find.text('Économies : revenus − dépenses'), findsWidgets);
       expect(
-        find.descendant(of: _filter, matching: find.text('Comptes d\'épargne')),
+        find.descendant(of: _filter, matching: find.text('Tous les comptes')),
         findsOneWidget,
       );
       expect(
@@ -397,8 +398,6 @@ void main() {
       await pumpApp(tester, database: db);
       await _openStats(tester);
       await _tab(tester, 'savings');
-      await _tap(tester, 'stats.filter');
-      await _tap(tester, 'stats.filter.savings.savings');
 
       expect(
         find.bySemanticsLabel(
@@ -428,7 +427,13 @@ void main() {
       await _tap(tester, 'stats.filter');
       expect(find.text('Savings based on'), findsOneWidget);
       expect(find.text('All accounts'), findsWidgets);
-      expect(find.text('Savings accounts'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('stats.filter.savings.savings')),
+          matching: find.text('Savings accounts'),
+        ),
+        findsOneWidget,
+      );
     });
   });
 }

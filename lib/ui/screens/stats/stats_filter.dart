@@ -25,7 +25,7 @@ class StatsFilterButton extends ConsumerWidget {
     final String choice;
     if (isSavings) {
       title = l10n.statsFilterSavingsTitle;
-      choice = ref.watch(savingsViewProvider).mode == SavingsMode.savings
+      choice = ref.watch(savingsModeProvider) == SavingsMode.savings
           ? l10n.statsSavingsModeSavings
           : l10n.allAccountsPill;
     } else {
@@ -96,7 +96,7 @@ class _FilterSheet extends ConsumerWidget {
     final isSavings = ref.watch(statsTabProvider) == StatsTab.savings;
     final rows = <Widget>[];
     if (isSavings) {
-      final mode = ref.watch(savingsViewProvider).mode;
+      final mode = ref.watch(savingsModeProvider);
       void pick(SavingsMode m) {
         ref.read(savingsViewProvider.notifier).setMode(m);
         Navigator.of(context).pop();
@@ -105,20 +105,20 @@ class _FilterSheet extends ConsumerWidget {
       rows
         ..add(
           _FilterRow(
-            rowKey: const Key('stats.filter.savings.all'),
-            label: l10n.allAccountsPill,
-            sub: l10n.statsFilterSavingsAllSub,
-            selected: mode == SavingsMode.all,
-            onTap: () => pick(SavingsMode.all),
-          ),
-        )
-        ..add(
-          _FilterRow(
             rowKey: const Key('stats.filter.savings.savings'),
             label: l10n.statsSavingsModeSavings,
             sub: l10n.statsFilterSavingsSavingsSub,
             selected: mode == SavingsMode.savings,
             onTap: () => pick(SavingsMode.savings),
+          ),
+        )
+        ..add(
+          _FilterRow(
+            rowKey: const Key('stats.filter.savings.all'),
+            label: l10n.allAccountsPill,
+            sub: l10n.statsFilterSavingsAllSub,
+            selected: mode == SavingsMode.all,
+            onTap: () => pick(SavingsMode.all),
           ),
         );
     } else {

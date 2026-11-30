@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+import 'dart:ui' as ui show FontFeature, TextDirection;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,14 +23,15 @@ class SavingsTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final data = ref.watch(savingsDataProvider);
     final view = ref.watch(savingsViewProvider);
+    final mode = ref.watch(savingsModeProvider);
     if (data == null) return const SizedBox.shrink();
-    if (view.mode == SavingsMode.savings && !data.hasSavingsAccount) {
+    if (mode == SavingsMode.savings && !data.hasSavingsAccount) {
       return const _EmptyCard();
     }
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
     final locale = Localizations.localeOf(context).languageCode;
-    final all = view.mode == SavingsMode.all;
+    final all = mode == SavingsMode.all;
     final byMonth = view.unit == SavingsUnit.month;
     final periods = data.periods;
     final selected = (view.selected ?? periods.length - 1).clamp(
@@ -59,22 +63,26 @@ class SavingsTab extends ConsumerWidget {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  _UnitButton(
-                    key: const Key('stats.savings.unit.month'),
-                    label: l10n.statsSavingsUnitMonth,
-                    selected: byMonth,
-                    onTap: () => ref
-                        .read(savingsViewProvider.notifier)
-                        .setUnit(SavingsUnit.month),
+                  Flexible(
+                    child: _UnitButton(
+                      key: const Key('stats.savings.unit.month'),
+                      label: l10n.statsSavingsUnitMonth,
+                      selected: byMonth,
+                      onTap: () => ref
+                          .read(savingsViewProvider.notifier)
+                          .setUnit(SavingsUnit.month),
+                    ),
                   ),
                   const SizedBox(width: 6),
-                  _UnitButton(
-                    key: const Key('stats.savings.unit.year'),
-                    label: l10n.statsSavingsUnitYear,
-                    selected: !byMonth,
-                    onTap: () => ref
-                        .read(savingsViewProvider.notifier)
-                        .setUnit(SavingsUnit.year),
+                  Flexible(
+                    child: _UnitButton(
+                      key: const Key('stats.savings.unit.year'),
+                      label: l10n.statsSavingsUnitYear,
+                      selected: !byMonth,
+                      onTap: () => ref
+                          .read(savingsViewProvider.notifier)
+                          .setUnit(SavingsUnit.year),
+                    ),
                   ),
                 ],
               ),
@@ -127,43 +135,60 @@ class SavingsTab extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 14),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: _Tile(
-                tileKey: const Key('stats.savings.tile.total'),
-                label: byMonth
-                    ? l10n.statsSavingsTotalMonths
-                    : l10n.statsSavingsTotalSince(
-                        '${periods.first.start.year}',
-                      ),
-                value: signedEuros(totals.total, locale),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final values = [
+              signedEuros(totals.total, locale),
+              signedEuros(totals.average, locale),
+              totals.rate == null ? l10n.statsTrendNoValue : '${totals.rate} %',
+            ];
+            final scale = _commonScale(
+              context,
+              values,
+              (constraints.maxWidth - 16) / 3 - 24,
+            );
+            return IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: _Tile(
+                      tileKey: const Key('stats.savings.tile.total'),
+                      label: byMonth
+                          ? l10n.statsSavingsTotalMonths
+                          : l10n.statsSavingsTotalSince(
+                              '${periods.first.start.year}',
+                            ),
+                      value: values[0],
+                      valueScale: scale,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _Tile(
+                      tileKey: const Key('stats.savings.tile.average'),
+                      label: byMonth
+                          ? l10n.statsSavingsAverageMonth
+                          : l10n.statsSavingsAverageYear,
+                      value: values[1],
+                      valueScale: scale,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _Tile(
+                      tileKey: const Key('stats.savings.tile.rate'),
+                      label: all
+                          ? l10n.statsSavingsRateAll
+                          : l10n.statsSavingsRateSavings,
+                      value: values[2],
+                      valueScale: scale,
+                    ),
+                  ),
+                ],
               ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: _Tile(
-                tileKey: const Key('stats.savings.tile.average'),
-                label: byMonth
-                    ? l10n.statsSavingsAverageMonth
-                    : l10n.statsSavingsAverageYear,
-                value: signedEuros(totals.average, locale),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: _Tile(
-                tileKey: const Key('stats.savings.tile.rate'),
-                label: all
-                    ? l10n.statsSavingsRateAll
-                    : l10n.statsSavingsRateSavings,
-                value: totals.rate == null
-                    ? l10n.statsTrendNoValue
-                    : '${totals.rate} %',
-              ),
-            ),
-          ],
+            );
+          },
         ),
         const SizedBox(height: 14),
         Container(
@@ -228,6 +253,7 @@ class _UnitButton extends StatelessWidget {
         child: SizedBox(
           height: 48,
           child: Center(
+            widthFactor: 1,
             child: Container(
               height: 32,
               padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -237,12 +263,15 @@ class _UnitButton extends StatelessWidget {
                 border: Border.all(color: selected ? p.ink : p.outline),
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: selected ? p.card : p.ink,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: selected ? p.card : p.ink,
+                  ),
                 ),
               ),
             ),
@@ -253,16 +282,46 @@ class _UnitButton extends StatelessWidget {
   }
 }
 
+/// One scale for the three amounts: 1, or the one that fits the widest.
+double _commonScale(BuildContext context, List<String> values, double inner) {
+  final user = MediaQuery.textScalerOf(context);
+  var scale = 1.0;
+  for (final v in values) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: v,
+        style: DefaultTextStyle.of(context).style.merge(_valueStyle),
+      ),
+      textDirection: ui.TextDirection.ltr,
+      textScaler: user,
+    )..layout();
+    if (painter.width > inner) scale = math.min(scale, inner / painter.width);
+    painter.dispose();
+  }
+  return scale;
+}
+
+const _valueStyle = TextStyle(
+  fontSize: 15,
+  fontWeight: FontWeight.w600,
+  letterSpacing: -0.3,
+  fontFeatures: [ui.FontFeature.tabularFigures()],
+);
+
 class _Tile extends StatelessWidget {
   const _Tile({
     required this.tileKey,
     required this.label,
     required this.value,
+    required this.valueScale,
   });
 
   final Key tileKey;
   final String label;
   final String value;
+
+  /// Common scale of the three amounts, so they all share one font size.
+  final double valueScale;
 
   @override
   Widget build(BuildContext context) {
@@ -276,21 +335,30 @@ class _Tile extends StatelessWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: TextStyle(fontSize: 10, color: p.textSecondary)),
-          const SizedBox(height: 4),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
+          SizedBox(
+            height: 26,
             child: Text(
-              value,
-              maxLines: 1,
+              label,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-                color: p.ink,
+                fontSize: 10,
+                height: 13 / 10,
+                color: p.textSecondary,
               ),
             ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            maxLines: 1,
+            softWrap: false,
+            textScaler: TextScaler.linear(
+              MediaQuery.textScalerOf(context).scale(1) * valueScale,
+            ),
+            style: _valueStyle.copyWith(color: p.ink),
           ),
         ],
       ),
@@ -379,7 +447,7 @@ class _Detail extends StatelessWidget {
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: p.ink,
-                    fontFeatures: const [FontFeature.tabularFigures()],
+                    fontFeatures: const [ui.FontFeature.tabularFigures()],
                   ),
                 ),
               ],
@@ -599,7 +667,7 @@ class _BarSlot extends StatelessWidget {
                           fontSize: 10,
                           fontWeight: FontWeight.w600,
                           color: p.ink,
-                          fontFeatures: const [FontFeature.tabularFigures()],
+                          fontFeatures: const [ui.FontFeature.tabularFigures()],
                         ),
                       ),
                     ),

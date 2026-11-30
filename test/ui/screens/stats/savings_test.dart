@@ -41,11 +41,21 @@ Future<void> _pump(
   await pumpApp(tester, database: db, locale: locale);
 }
 
-Future<void> _openSavings(WidgetTester tester, {bool en = false}) async {
+/// Opens Statistiques › Épargne. The tab now opens on the savings accounts
+/// when there are some; [all] (default) chooses "Tous les comptes" explicitly.
+Future<void> _openSavings(
+  WidgetTester tester, {
+  bool en = false,
+  bool all = true,
+}) async {
   await tester.tap(find.byTooltip(en ? 'Statistics' : 'Statistiques'));
   await tester.pumpAndSettle();
   await tester.tap(find.text(en ? 'Savings' : 'Épargne'));
   await tester.pumpAndSettle();
+  if (all) {
+    await _tap(tester, 'stats.filter');
+    await _tap(tester, 'stats.filter.savings.all');
+  }
 }
 
 Future<void> _pickSavings(WidgetTester tester) async {
@@ -93,7 +103,7 @@ void main() {
       tester,
     ) async {
       await _pump(tester);
-      await _openSavings(tester);
+      await _openSavings(tester, all: false);
 
       expect(find.byKey(const Key('stats.savings.mode.all')), findsNothing);
       expect(find.byKey(const Key('stats.accountChip.all')), findsNothing);

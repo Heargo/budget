@@ -8,13 +8,10 @@ import 'providers.dart';
 /// The choices of the statistics "Savings" tab: mode, unit and the selected
 /// bar ([selected] null = the current period).
 class SavingsView {
-  const SavingsView({
-    this.mode = SavingsMode.all,
-    this.unit = SavingsUnit.month,
-    this.selected,
-  });
+  const SavingsView({this.mode, this.unit = SavingsUnit.month, this.selected});
 
-  final SavingsMode mode;
+  /// The explicit choice; null = follow the accounts ([savingsModeProvider]).
+  final SavingsMode? mode;
   final SavingsUnit unit;
   final int? selected;
 }
@@ -36,6 +33,17 @@ class SavingsViewNotifier extends Notifier<SavingsView> {
   void select(int index) =>
       state = SavingsView(mode: state.mode, unit: state.unit, selected: index);
 }
+
+/// The mode in force: the explicit choice, else "Savings accounts" when one
+/// exists and "All accounts" otherwise.
+final savingsModeProvider = Provider.autoDispose<SavingsMode>((ref) {
+  final chosen = ref.watch(savingsViewProvider).mode;
+  if (chosen != null) return chosen;
+  final accounts = ref.watch(accountsProvider).value ?? const [];
+  return accounts.any((a) => a.kind == AccountKind.savings)
+      ? SavingsMode.savings
+      : SavingsMode.all;
+});
 
 /// What the "Savings" tab shows for the chosen mode and unit.
 class SavingsData {
@@ -59,6 +67,7 @@ class SavingsData {
 /// Null while the accounts or the transactions load.
 final savingsDataProvider = Provider.autoDispose<SavingsData?>((ref) {
   final view = ref.watch(savingsViewProvider);
+  final mode = ref.watch(savingsModeProvider);
   final now = ref.watch(clockProvider).now();
   final today = DateTime(now.year, now.month, now.day);
   final transactions = ref.watch(transactionsProvider).value;
@@ -67,7 +76,7 @@ final savingsDataProvider = Provider.autoDispose<SavingsData?>((ref) {
   final periods = savingsByPeriod(
     transactions,
     accounts,
-    view.mode,
+    mode,
     view.unit,
     today,
   );

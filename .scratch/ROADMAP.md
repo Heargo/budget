@@ -177,4 +177,4 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 | ✓ | 46 | **W01** Comptes d'épargne : pastille et détection à l'import | Le type Épargne existe déjà ; base de l'onglet Épargne. | aucun |
 | ✓ | 47 | **W02** Statistiques : onglet Épargne | Voir ce qu'on met de côté, par mois ou par année. | W01, C05 |
 | ✓ | 48 | **T05** Statistiques : onglets défilants et filtre dans l'en-tête | Retour d'usage : cinq onglets serrés et une ligne de pastilles en plus. | aucun |
-| | 49 | **T06** Statistiques › Épargne : « Comptes d'épargne » par défaut s'il y en a, encadrés alignés | Retour d'usage : on vient voir son épargne ; montants décalés d'un encadré à l'autre. | T05 |
+| ✓ | 49 | **T06** Statistiques › Épargne : « Comptes d'épargne » par défaut s'il y en a, encadrés alignés | Retour d'usage : on vient voir son épargne ; montants décalés d'un encadré à l'autre. | T05 |
