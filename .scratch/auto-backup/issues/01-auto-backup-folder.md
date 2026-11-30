@@ -1,6 +1,6 @@
 # Sauvegarde automatique dans un dossier du téléphone
 
-Status: ready-for-agent
+Status: claimed
 Type: task
 Blocked by: aucun
 UI: oui
@@ -30,7 +30,13 @@ Spec : `../spec.md`, ADR 0007.
 
 ## Baseline
 
+`flutter test` : 1242 tests, All tests passed! (après C07). E2E : 52, verts après correction de 2 libellés.
+
 ## Seams
+
+- **Règles pures et cas d'usage** : `isAutoBackupDue` et `backupFilesToDelete` (`lib/domain/backup/`, Dart pur, `today` en paramètre), puis `runAutoBackup` / `backupNow` (`lib/application/`) dans un `ProviderContainer` (base Drift `DemoData` en mémoire, `Clock` fixe, `FakeBackupDestination` en override de `backupDestinationProvider`, faux journal J01) : attrape la règle « due », la rétention, le fichier écrit (nom, contenu = `exportBackup`), le remplacement du jour, l'échec enregistré et journalisé, la persistance des réglages et la sauvegarde JSON restaurée (fréquence et dernière réussite, pas le dossier) ; rate l'UI et le vrai SAF.
+- **Réglages › Données en test widget** (`pumpApp`, `DemoData`, `FakeBackupDestination`) par `Key('settings.autoBackup')` et les textes de la feuille : attrape sous-titre, choix de fréquence, choix du dossier (annulé ⇒ Désactivée), « Sauvegarder maintenant » et son toast, toast d'avertissement en cas d'échec, premier écran affiché sans attendre une destination bloquée ; rate le vrai SAF.
+- **E2E `integration_test/auto_backup_test.dart`** : activer Chaque jour avec un dossier (fake), relancer l'app, le fichier du jour est écrit.
 
 ## Red
 
