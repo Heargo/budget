@@ -41,7 +41,7 @@ void main() {
       await tester.tap(find.text('Saison'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Black Friday'), findsOneWidget);
+      expect(find.textContaining('Black Friday'), findsOneWidget);
       final trash = find.byKey(const Key('habit.cat:cat-misc@11.delete'));
       await tester.ensureVisible(trash);
       await tester.tap(trash);
@@ -50,7 +50,7 @@ void main() {
       await tester.tap(find.text('Supprimer'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Black Friday'), findsNothing);
+      expect(find.textContaining('Black Friday'), findsNothing);
       final toast = find.byKey(const Key('toast'));
       expect(
         find.descendant(of: toast, matching: find.text('Habitude supprimée')),

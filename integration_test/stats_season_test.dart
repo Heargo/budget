@@ -93,14 +93,14 @@ void main() {
     ];
     final tops = <double>[];
     for (final label in order) {
-      await tester.ensureVisible(find.text(label));
-      expect(find.text(label), findsOneWidget, reason: label);
-      tops.add(tester.getTopLeft(find.text(label)).dy);
+      await tester.ensureVisible(find.textContaining(label));
+      expect(find.textContaining(label), findsOneWidget, reason: label);
+      tops.add(tester.getTopLeft(find.textContaining(label)).dy);
     }
     expect(tops, orderedEquals([...tops]..sort()));
 
     // The two small habits are folded.
-    expect(find.text('Fleurs maman'), findsNothing);
+    expect(find.textContaining('Fleurs maman'), findsNothing);
     final more = find.byKey(const Key('stats.season.moreHabits'));
     expect(more, findsOneWidget);
     expect(find.text('2 autres habitudes'), findsOneWidget);
@@ -109,8 +109,8 @@ void main() {
     await tester.tap(more);
     await tester.pumpAndSettle();
 
-    expect(find.text('Fleurs maman'), findsOneWidget);
-    expect(find.text('Timbres fiscaux'), findsOneWidget);
+    expect(find.textContaining('Fleurs maman'), findsOneWidget);
+    expect(find.textContaining('Timbres fiscaux'), findsOneWidget);
     final sw = find.byKey(
       const Key('stats.season.habit.label:fleurs maman@5.switch'),
     );
