@@ -750,8 +750,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsTrendBudget => 'Budget';
 
   @override
-  String statsEvolutionTooltip(String day, String amount) {
-    return '$day · $amount';
+  String get statsEvolutionHelp =>
+      'Touch the chart to read a day, a legend line to isolate its curve.';
+
+  @override
+  String statsEvolutionTipToday(String date) {
+    return '$date · today';
+  }
+
+  @override
+  String statsEvolutionTipForecast(String date) {
+    return '$date · forecast';
+  }
+
+  @override
+  String statsEvolutionSummary(
+    String month,
+    String spent,
+    int day,
+    String forecast,
+  ) {
+    return 'Cumulative spending for $month: $spent on day $day, $forecast forecast';
+  }
+
+  @override
+  String statsEvolutionSummaryAverage(String amount) {
+    return '3-month average $amount';
   }
 
   @override

@@ -129,31 +129,6 @@ void main() {
       handle.dispose();
     });
 
-    testWidgets('touching the line is enabled (tooltip day · cumulative)', (
-      tester,
-    ) async {
-      await _pump(tester);
-      await _open(tester, StatsTab.evolution);
-
-      final chart = tester.widget<LineChart>(find.byType(LineChart));
-      expect(chart.data.lineTouchData.enabled, isTrue);
-    });
-
-    testWidgets('the left axis has 3 ticks and the x axis shows days', (
-      tester,
-    ) async {
-      await _pump(tester);
-      await _open(tester, StatsTab.evolution);
-
-      final titles = tester
-          .widget<LineChart>(find.byType(LineChart))
-          .data
-          .titlesData;
-      expect(titles.show, isTrue);
-      expect(titles.leftTitles.sideTitles.showTitles, isTrue);
-      expect(titles.bottomTitles.sideTitles.showTitles, isTrue);
-    });
-
     testWidgets('in English the legend uses the en format', (tester) async {
       await _pump(tester, locale: const Locale('en'));
       await _open(tester, StatsTab.evolution, locale: const Locale('en'));

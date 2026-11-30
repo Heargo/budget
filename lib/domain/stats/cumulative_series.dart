@@ -83,3 +83,23 @@ int _sum3(List<Transaction> transactions, DateTime month, int day) => [
   for (var i = 1; i <= 3; i++)
     spentThroughDay(transactions, DateTime(month.year, month.month - i), day),
 ].fold(0, (a, b) => a + b);
+
+/// The cumulative amount of [points] on [day], linear between two points;
+/// null before the first point or after the last one.
+Money? cumulativeAtDay(List<CumulativePoint> points, int day) {
+  if (points.isEmpty || day < points.first.day || day > points.last.day) {
+    return null;
+  }
+  for (var i = 0; i < points.length; i++) {
+    final b = points[i];
+    if (b.day == day) return b.amount;
+    if (b.day > day) {
+      final a = points[i - 1];
+      final t = (day - a.day) / (b.day - a.day);
+      return Money(
+        (a.amount.cents + (b.amount.cents - a.amount.cents) * t).round(),
+      );
+    }
+  }
+  return null;
+}

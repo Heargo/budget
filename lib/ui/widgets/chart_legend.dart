@@ -21,6 +21,12 @@ class ChartLegendItem {
     this.value,
     this.color,
     this.fill,
+    this.entryKey,
+    this.strokeWidth = 2.5,
+    this.dash,
+    this.selected = false,
+    this.dimmed = false,
+    this.onTap,
   });
 
   final ChartLegendMarker marker;
@@ -32,6 +38,18 @@ class ChartLegendItem {
 
   /// Fill of an outlined marker; the card colour when null.
   final Color? fill;
+
+  /// Key of the [ChartLegendEntry] drawn for a tappable item.
+  final Key? entryKey;
+
+  /// Stroke of a tappable item (see [ChartLegendEntry]).
+  final double strokeWidth;
+  final List<double>? dash;
+  final bool selected;
+  final bool dimmed;
+
+  /// When set, the item is a button that puts its series forward.
+  final VoidCallback? onTap;
 }
 
 /// The legend under a chart: two columns, a hairline above, each entry read
@@ -66,7 +84,19 @@ class ChartLegend extends StatelessWidget {
                   for (final item in items)
                     SizedBox(
                       width: _fits(context, item, w) ? w : box.maxWidth,
-                      child: _Entry(item: item),
+                      child: item.onTap == null
+                          ? _Entry(item: item)
+                          : ChartLegendEntry(
+                              key: item.entryKey,
+                              label: item.label,
+                              value: item.value,
+                              color: item.color ?? p.ink,
+                              strokeWidth: item.strokeWidth,
+                              dash: item.dash,
+                              selected: item.selected,
+                              dimmed: item.dimmed,
+                              onTap: item.onTap!,
+                            ),
                     ),
                 ],
               );
@@ -95,13 +125,139 @@ bool _fits(BuildContext context, ChartLegendItem item, double width) {
     return result;
   }
 
-  // Marker (22) + gap (6), then the label and the value.
+  // Marker (22) + gap (6), then the label and the value; a button also has
+  // its padding and outline.
   final value = item.value;
   final used =
-      28 +
+      (item.onTap == null ? 28 : 40) +
       measure(item.label, FontWeight.w400) +
       (value == null ? 0 : measure(value, FontWeight.w600) + 6);
   return used <= width;
+}
+
+/// A legend entry that is a button: it draws the stroke of its series
+/// (colour, width, dash) and puts the series forward when touched.
+class ChartLegendEntry extends StatelessWidget {
+  const ChartLegendEntry({
+    super.key,
+    required this.label,
+    this.value,
+    required this.color,
+    required this.strokeWidth,
+    this.dash,
+    required this.selected,
+    required this.dimmed,
+    required this.onTap,
+  });
+
+  final String label;
+  final String? value;
+  final Color color;
+  final double strokeWidth;
+  final List<double>? dash;
+  final bool selected;
+  final bool dimmed;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final value = this.value;
+    return Semantics(
+      container: true,
+      button: true,
+      selected: selected,
+      label: value == null ? label : '$label, $value',
+      onTap: onTap,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Opacity(
+          opacity: dimmed ? 0.5 : 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 36),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: selected ? p.soft : null,
+                border: Border.all(
+                  color: selected ? p.ink : const Color(0x00000000),
+                ),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 5),
+                child: Row(
+                  children: [
+                    CustomPaint(
+                      size: const Size(22, 12),
+                      painter: _StrokePainter(color, strokeWidth, dash),
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 11, color: p.textSecondary),
+                      ),
+                    ),
+                    if (value != null)
+                      Text(
+                        value,
+                        maxLines: 1,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: p.ink,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StrokePainter extends CustomPainter {
+  const _StrokePainter(this.color, this.strokeWidth, this.dash);
+
+  final Color color;
+  final double strokeWidth;
+  final List<double>? dash;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final dash = this.dash;
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = strokeWidth
+      ..style = PaintingStyle.stroke
+      ..strokeCap = (dash?.first ?? 2) <= 1 ? StrokeCap.round : StrokeCap.butt;
+    final y = size.height / 2;
+    if (dash == null) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
+      return;
+    }
+    var x = 0.0;
+    var i = 0;
+    while (x < size.width) {
+      final on = dash[i % dash.length];
+      final end = x + on > size.width ? size.width : x + on;
+      canvas.drawLine(Offset(x, y), Offset(end, y), paint);
+      x += on + dash[(i + 1) % dash.length];
+      i += 2;
+    }
+  }
+
+  @override
+  bool shouldRepaint(_StrokePainter old) =>
+      old.color != color || old.strokeWidth != strokeWidth || old.dash != dash;
 }
 
 class _Entry extends StatelessWidget {

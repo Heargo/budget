@@ -740,8 +740,32 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statsTrendBudget => 'Budget';
 
   @override
-  String statsEvolutionTooltip(String day, String amount) {
-    return '$day · $amount';
+  String get statsEvolutionHelp =>
+      'Touchez le graphique pour lire un jour, une ligne de la légende pour isoler sa courbe.';
+
+  @override
+  String statsEvolutionTipToday(String date) {
+    return '$date · aujourd\'hui';
+  }
+
+  @override
+  String statsEvolutionTipForecast(String date) {
+    return '$date · prévu';
+  }
+
+  @override
+  String statsEvolutionSummary(
+    String month,
+    String spent,
+    int day,
+    String forecast,
+  ) {
+    return 'Cumul des dépenses de $month : $spent au $day, $forecast prévus';
+  }
+
+  @override
+  String statsEvolutionSummaryAverage(String amount) {
+    return 'moyenne 3 mois $amount';
   }
 
   @override

@@ -57,6 +57,9 @@ class Palette extends ThemeExtension<Palette> {
   /// Error and warning text.
   Color get negative => const Color(0xFFB8322B);
 
+  /// "3-month average" series of the cumulative chart.
+  Color get seriesAverage => const Color(0xFFD9731F);
+
   /// Budget overrun: gauge fill and status chip, with white text.
   Color get danger => const Color(0xFFB42318);
 

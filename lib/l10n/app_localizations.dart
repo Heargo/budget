@@ -1376,11 +1376,40 @@ abstract class AppLocalizations {
   /// **'Budget'**
   String get statsTrendBudget;
 
-  /// No description provided for @statsEvolutionTooltip.
+  /// No description provided for @statsEvolutionHelp.
   ///
   /// In fr, this message translates to:
-  /// **'{day} · {amount}'**
-  String statsEvolutionTooltip(String day, String amount);
+  /// **'Touchez le graphique pour lire un jour, une ligne de la légende pour isoler sa courbe.'**
+  String get statsEvolutionHelp;
+
+  /// No description provided for @statsEvolutionTipToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} · aujourd\'hui'**
+  String statsEvolutionTipToday(String date);
+
+  /// No description provided for @statsEvolutionTipForecast.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} · prévu'**
+  String statsEvolutionTipForecast(String date);
+
+  /// No description provided for @statsEvolutionSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cumul des dépenses de {month} : {spent} au {day}, {forecast} prévus'**
+  String statsEvolutionSummary(
+    String month,
+    String spent,
+    int day,
+    String forecast,
+  );
+
+  /// No description provided for @statsEvolutionSummaryAverage.
+  ///
+  /// In fr, this message translates to:
+  /// **'moyenne 3 mois {amount}'**
+  String statsEvolutionSummaryAverage(String amount);
 
   /// No description provided for @statsCategoriesTooltip.
   ///

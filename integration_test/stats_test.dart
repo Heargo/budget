@@ -52,4 +52,38 @@ void main() {
     expect(legend(), contains('Ce mois|310 €'));
     expect(find.text('Compte joint · nov. 2026'), findsOneWidget);
   });
+
+  testWidgets(
+    'Statistiques › Évolution › toucher le graphique ouvre la bulle',
+    (tester) async {
+      final db = await demoDatabase();
+      addTearDown(db.close);
+      addTearDown(() => tester.pumpWidget(const SizedBox()));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            databaseProvider.overrideWithValue(db),
+            clockProvider.overrideWithValue(FixedClock(testNow)),
+          ],
+          child: const BudgetApp(locale: Locale('fr')),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Statistiques'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Évolution'));
+      await tester.pumpAndSettle();
+
+      final chart = find.byKey(const Key('stats.evolution.chart'));
+      await tester.ensureVisible(chart);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('stats.evolution.tip')), findsNothing);
+
+      final r = tester.getRect(chart);
+      await tester.tapAt(Offset(r.left + 48 + (r.width - 48) / 2, r.center.dy));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('stats.evolution.tip')), findsOneWidget);
+    },
+  );
 }
