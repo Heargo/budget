@@ -2460,11 +2460,10 @@ class Component extends DCLogic {
         border: i === arr.length - 1 ? 'none' : '1px solid #EFEFF2'
       };
     });
-    var dcols = [INK, p.accent, '#7A7A83', '#B9B9C0', p.a1, p.a2, p.a3];
     var Cd = 2 * Math.PI * 52, off = 0;
     var donut = cats.filter(function (x) { return x.amt > 0; }).map(function (x, i) {
       var len = M.spent ? x.amt / M.spent * Cd : 0;
-      var s = { name: x.c.name, amtTxt: fmt(x.amt, 0), color: dcols[i % dcols.length], dash: Math.max(0, len - 2).toFixed(1) + ' ' + Cd.toFixed(1), off: (-off).toFixed(1), pct: Math.round(x.amt / M.spent * 100) + ' %' };
+      var s = { name: x.c.name, amtTxt: fmt(x.amt, 0), color: tone(x.c.tone), dash: Math.max(0, len - 2).toFixed(1) + ' ' + Cd.toFixed(1), off: (-off).toFixed(1), pct: Math.round(x.amt / M.spent * 100) + ' %' };
       off += len; return s;
     });
 

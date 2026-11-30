@@ -35,7 +35,6 @@ class _CategoriesTabState extends ConsumerState<CategoriesTab> {
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
-    final series = chartSeriesColors(p);
     final filter = ref.watch(accountFilterProvider);
     final items = ref.watch(categoryBreakdownProvider(filter)).value;
     final rows = ref.watch(categoryRowsProvider(filter)).value;
@@ -79,7 +78,7 @@ class _CategoriesTabState extends ConsumerState<CategoriesTab> {
                           for (var i = 0; i < items.length; i++)
                             PieChartSectionData(
                               value: items[i].spent.cents.toDouble(),
-                              color: series[i % series.length],
+                              color: p.resolve(items[i].category.colorRef),
                               radius: 28,
                               showTitle: false,
                             ),
@@ -153,7 +152,10 @@ class _CategoriesTabState extends ConsumerState<CategoriesTab> {
                       ),
                       child: Row(
                         children: [
-                          _Dot(color: series[i % series.length], size: 12),
+                          _Dot(
+                            color: p.resolve(items[i].category.colorRef),
+                            size: 12,
+                          ),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
