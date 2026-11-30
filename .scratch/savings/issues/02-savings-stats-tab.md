@@ -1,6 +1,6 @@
 # Statistiques : onglet Épargne (tous les comptes ou comptes d'épargne, par mois ou par année)
 
-Status: ready-for-agent
+Status: claimed
 Type: task
 Blocked by: W01, C05
 UI: oui
@@ -27,7 +27,13 @@ Spec : `../spec.md` (Onglet Épargne). Maquette : Statistiques › Épargne.
 
 ## Baseline
 
+`flutter test` : ~1286 tests verts (après W01), plus les instables connus.
+
 ## Seams
+
+- **`savingsByPeriod` (`lib/domain/stats/`, Dart pur, `today` en paramètre)** sur un historique synthétique : attrape tous comptes (revenus − dépenses, virements internes exclus, négatif possible), comptes d'épargne (versements, retraits, intérêts, comptes d'un autre type exclus), par mois (12 derniers) et par année, période en cours, totaux, moyenne, taux ; rate l'UI.
+- **Onglet Épargne en test widget** (`pumpApp`, `DemoData` + historique synthétique) par l'onglet « Épargne » (3e), les pastilles « Tous les comptes » / « Comptes d'épargne » (`stats.savings.mode.<all|savings>`), l'unité (`stats.savings.unit.<month|year>`), les barres (`stats.savings.bar.<i>`, `Semantics` bouton), le détail (`stats.savings.detail`), les tuiles, la carte « Aucun compte d'épargne » : attrape le remplacement de la ligne de comptes sur cet onglet seulement (filtre des autres onglets intact), la sélection d'une barre, le détail ; rate le rendu exact.
+- **E2E `integration_test/stats_test.dart`** (complété) : Statistiques › Épargne › Comptes d'épargne › Par année.
 
 ## Red
 
