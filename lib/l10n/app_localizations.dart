@@ -1304,6 +1304,210 @@ abstract class AppLocalizations {
   /// **'Tendance'**
   String get statsTabTrend;
 
+  /// No description provided for @statsTabSavings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épargne'**
+  String get statsTabSavings;
+
+  /// No description provided for @statsSavingsModeSavings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes d\'épargne'**
+  String get statsSavingsModeSavings;
+
+  /// No description provided for @statsSavingsUnitMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par mois'**
+  String get statsSavingsUnitMonth;
+
+  /// No description provided for @statsSavingsUnitYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par année'**
+  String get statsSavingsUnitYear;
+
+  /// No description provided for @statsSavingsTitleAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Économies : revenus − dépenses'**
+  String get statsSavingsTitleAll;
+
+  /// No description provided for @statsSavingsTitleSavings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versé sur l\'épargne'**
+  String get statsSavingsTitleSavings;
+
+  /// No description provided for @statsSavingsSubAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les comptes · virements entre vos comptes exclus'**
+  String get statsSavingsSubAll;
+
+  /// No description provided for @statsSavingsSubSavings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde de {accounts} : versements − retraits + intérêts'**
+  String statsSavingsSubSavings(String accounts);
+
+  /// No description provided for @statsSavingsDetailMonthNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'{period} · en cours'**
+  String statsSavingsDetailMonthNow(String period);
+
+  /// No description provided for @statsSavingsDetailYearNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'{period} · jusqu\'à fin {month}'**
+  String statsSavingsDetailYearNow(String period, String month);
+
+  /// No description provided for @statsSavingsIncome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenus'**
+  String get statsSavingsIncome;
+
+  /// No description provided for @statsSavingsExpenses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses'**
+  String get statsSavingsExpenses;
+
+  /// No description provided for @statsSavingsSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Économies'**
+  String get statsSavingsSaved;
+
+  /// No description provided for @statsSavingsDeposits.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versements'**
+  String get statsSavingsDeposits;
+
+  /// No description provided for @statsSavingsWithdrawals.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retraits'**
+  String get statsSavingsWithdrawals;
+
+  /// No description provided for @statsSavingsInterest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Intérêts'**
+  String get statsSavingsInterest;
+
+  /// No description provided for @statsSavingsVariation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Variation'**
+  String get statsSavingsVariation;
+
+  /// No description provided for @statsSavingsTotalMonths.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total 12 mois'**
+  String get statsSavingsTotalMonths;
+
+  /// No description provided for @statsSavingsTotalSince.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total depuis {year}'**
+  String statsSavingsTotalSince(String year);
+
+  /// No description provided for @statsSavingsAverageMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyenne par mois'**
+  String get statsSavingsAverageMonth;
+
+  /// No description provided for @statsSavingsAverageYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyenne par an'**
+  String get statsSavingsAverageYear;
+
+  /// No description provided for @statsSavingsRateAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taux d\'épargne'**
+  String get statsSavingsRateAll;
+
+  /// No description provided for @statsSavingsRateSavings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Part des revenus'**
+  String get statsSavingsRateSavings;
+
+  /// No description provided for @statsSavingsLegendSetAside.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mis de côté'**
+  String get statsSavingsLegendSetAside;
+
+  /// No description provided for @statsSavingsLegendOverspent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépensé plus que gagné'**
+  String get statsSavingsLegendOverspent;
+
+  /// No description provided for @statsSavingsLegendWithdrawn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retiré'**
+  String get statsSavingsLegendWithdrawn;
+
+  /// No description provided for @statsSavingsLegendCurrent.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get statsSavingsLegendCurrent;
+
+  /// No description provided for @statsSavingsExplainTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment c\'est calculé ?'**
+  String get statsSavingsExplainTitle;
+
+  /// No description provided for @statsSavingsExplainAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les comptes : tout ce qui reste à la fin de la période, quel que soit le compte. Une économie négative est un mois où vous avez dépensé plus que vos revenus.'**
+  String get statsSavingsExplainAll;
+
+  /// No description provided for @statsSavingsExplainSavings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes d\'épargne : ce qui a vraiment été mis de côté. Choisissez le type Épargne d\'un compte depuis Comptes › Modifier.'**
+  String get statsSavingsExplainSavings;
+
+  /// No description provided for @statsSavingsEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun compte d\'épargne'**
+  String get statsSavingsEmptyTitle;
+
+  /// No description provided for @statsSavingsEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez le type Épargne pour votre livret ou votre compte épargne, pour voir ce que vous mettez de côté chaque mois.'**
+  String get statsSavingsEmptyBody;
+
+  /// No description provided for @statsSavingsOpenAccounts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir Comptes'**
+  String get statsSavingsOpenAccounts;
+
+  /// No description provided for @statsSavingsBar.
+  ///
+  /// In fr, this message translates to:
+  /// **'{period} : {value}'**
+  String statsSavingsBar(String period, String value);
+
   /// No description provided for @statsTrendTitle.
   ///
   /// In fr, this message translates to:

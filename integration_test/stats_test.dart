@@ -1,12 +1,15 @@
 import 'package:budget/application/providers.dart';
+import 'package:budget/data/db/database.dart';
 import 'package:budget/domain/clock.dart';
 import 'package:budget/ui/app.dart';
+import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../test/helpers/pump_app.dart';
+import '../test/helpers/savings_fixtures.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -84,6 +87,64 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('stats.evolution.tip')), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Statistiques › Épargne › Comptes d\'épargne › Par année : les barres '
+    'et le détail s\'affichent',
+    (tester) async {
+      final db = AppDatabase(NativeDatabase.memory());
+      await seedSavingsHistory(db);
+      addTearDown(db.close);
+      addTearDown(() => tester.pumpWidget(const SizedBox()));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            databaseProvider.overrideWithValue(db),
+            clockProvider.overrideWithValue(FixedClock(testNow)),
+          ],
+          child: const BudgetApp(locale: Locale('fr')),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Statistiques'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Épargne'));
+      await tester.pumpAndSettle();
+
+      Future<void> press(String key) async {
+        final f = find.byKey(Key(key));
+        await tester.ensureVisible(f);
+        await tester.pumpAndSettle();
+        await tester.tap(f);
+        await tester.pumpAndSettle();
+      }
+
+      await press('stats.savings.mode.savings');
+      await press('stats.savings.unit.year');
+
+      for (var i = 0; i < 3; i++) {
+        final bar = find.byKey(Key('stats.savings.bar.$i'));
+        await tester.ensureVisible(bar);
+        expect(bar, findsOneWidget, reason: '$i');
+      }
+      await press('stats.savings.bar.1');
+
+      final detail = find
+          .descendant(
+            of: find.byKey(const Key('stats.savings.detail')),
+            matching: find.byType(Text),
+          )
+          .evaluate()
+          .map((e) => (e.widget as Text).data ?? '')
+          .join('|')
+          .replaceAll(RegExp('[\\u00a0\\u202f]'), ' ');
+      expect(
+        detail,
+        '2025|Versements|+300 €|Retraits|0 €|Intérêts|+142 €|'
+        'Variation|+442 €',
+      );
     },
   );
 }

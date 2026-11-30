@@ -706,6 +706,122 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsTabTrend => 'Trend';
 
   @override
+  String get statsTabSavings => 'Savings';
+
+  @override
+  String get statsSavingsModeSavings => 'Savings accounts';
+
+  @override
+  String get statsSavingsUnitMonth => 'By month';
+
+  @override
+  String get statsSavingsUnitYear => 'By year';
+
+  @override
+  String get statsSavingsTitleAll => 'Savings: income − expenses';
+
+  @override
+  String get statsSavingsTitleSavings => 'Set aside in savings';
+
+  @override
+  String get statsSavingsSubAll =>
+      'All accounts · transfers between your accounts excluded';
+
+  @override
+  String statsSavingsSubSavings(String accounts) {
+    return 'Balance of $accounts: deposits − withdrawals + interest';
+  }
+
+  @override
+  String statsSavingsDetailMonthNow(String period) {
+    return '$period · in progress';
+  }
+
+  @override
+  String statsSavingsDetailYearNow(String period, String month) {
+    return '$period · through end of $month';
+  }
+
+  @override
+  String get statsSavingsIncome => 'Income';
+
+  @override
+  String get statsSavingsExpenses => 'Expenses';
+
+  @override
+  String get statsSavingsSaved => 'Savings';
+
+  @override
+  String get statsSavingsDeposits => 'Deposits';
+
+  @override
+  String get statsSavingsWithdrawals => 'Withdrawals';
+
+  @override
+  String get statsSavingsInterest => 'Interest';
+
+  @override
+  String get statsSavingsVariation => 'Change';
+
+  @override
+  String get statsSavingsTotalMonths => 'Total 12 months';
+
+  @override
+  String statsSavingsTotalSince(String year) {
+    return 'Total since $year';
+  }
+
+  @override
+  String get statsSavingsAverageMonth => 'Average per month';
+
+  @override
+  String get statsSavingsAverageYear => 'Average per year';
+
+  @override
+  String get statsSavingsRateAll => 'Savings rate';
+
+  @override
+  String get statsSavingsRateSavings => 'Share of income';
+
+  @override
+  String get statsSavingsLegendSetAside => 'Set aside';
+
+  @override
+  String get statsSavingsLegendOverspent => 'Spent more than earned';
+
+  @override
+  String get statsSavingsLegendWithdrawn => 'Withdrawn';
+
+  @override
+  String get statsSavingsLegendCurrent => 'In progress';
+
+  @override
+  String get statsSavingsExplainTitle => 'How is this calculated?';
+
+  @override
+  String get statsSavingsExplainAll =>
+      'All accounts: whatever is left at the end of the period, whichever account. A negative saving is a month when you spent more than your income.';
+
+  @override
+  String get statsSavingsExplainSavings =>
+      'Savings accounts: what was really set aside. Set an account\'s type to Savings from Accounts › Edit.';
+
+  @override
+  String get statsSavingsEmptyTitle => 'No savings account';
+
+  @override
+  String get statsSavingsEmptyBody =>
+      'Set the type of your savings book or savings account to Savings to see what you set aside each month.';
+
+  @override
+  String get statsSavingsOpenAccounts => 'Open Accounts';
+
+  @override
+  String statsSavingsBar(String period, String value) {
+    return '$period: $value';
+  }
+
+  @override
   String get statsTrendTitle => 'Last 6 months';
 
   @override

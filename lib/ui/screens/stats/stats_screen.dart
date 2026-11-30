@@ -6,7 +6,9 @@ import '../../../application/dashboard/account_filter.dart';
 import '../../../application/dashboard/shown_period.dart';
 import '../../../application/entry.dart';
 import '../../../application/navigation.dart';
+import '../../../application/savings.dart';
 import '../../../domain/forecast/account_filter.dart';
+import '../../../domain/stats/savings.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../shell.dart';
 import '../../theme/palettes.dart';
@@ -15,6 +17,7 @@ import '../../widgets/round_icon_button.dart';
 import '../../widgets/segmented_toggle.dart';
 import 'categories_tab.dart';
 import 'evolution_tab.dart';
+import 'savings_tab.dart';
 import 'season_tab.dart';
 import 'trend_tab.dart';
 
@@ -125,6 +128,7 @@ class StatsScreen extends ConsumerWidget {
                       labels: [
                         l10n.statsTabEvolution,
                         l10n.statsTabCategories,
+                        l10n.statsTabSavings,
                         l10n.statsTabSeason,
                         l10n.statsTabTrend,
                       ],
@@ -134,36 +138,45 @@ class StatsScreen extends ConsumerWidget {
                           .select(StatsTab.values[i]),
                     ),
                     const SizedBox(height: 12),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: [
-                          AccountPill(
-                            key: const Key('stats.accountChip.all'),
-                            label: l10n.allAccountsPill,
-                            selected: filter == const AccountFilter.all(),
-                            onTap: () => ref
-                                .read(accountFilterProvider.notifier)
-                                .select(const AccountFilter.all()),
-                          ),
-                          for (final a in accounts) ...[
-                            const SizedBox(width: 8),
+                    if (tab == StatsTab.savings)
+                      _SavingsModePills(
+                        mode: ref.watch(savingsViewProvider).mode,
+                        onSelect: ref
+                            .read(savingsViewProvider.notifier)
+                            .setMode,
+                      )
+                    else
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
                             AccountPill(
-                              key: Key('stats.accountChip.${a.id}'),
-                              label: a.shortName,
-                              selected: filter == AccountFilter.account(a.id),
+                              key: const Key('stats.accountChip.all'),
+                              label: l10n.allAccountsPill,
+                              selected: filter == const AccountFilter.all(),
                               onTap: () => ref
                                   .read(accountFilterProvider.notifier)
-                                  .select(AccountFilter.account(a.id)),
+                                  .select(const AccountFilter.all()),
                             ),
+                            for (final a in accounts) ...[
+                              const SizedBox(width: 8),
+                              AccountPill(
+                                key: Key('stats.accountChip.${a.id}'),
+                                label: a.shortName,
+                                selected: filter == AccountFilter.account(a.id),
+                                onTap: () => ref
+                                    .read(accountFilterProvider.notifier)
+                                    .select(AccountFilter.account(a.id)),
+                              ),
+                            ],
                           ],
-                        ],
+                        ),
                       ),
-                    ),
                     const SizedBox(height: 18),
                     switch (tab) {
                       StatsTab.evolution => const EvolutionTab(),
                       StatsTab.categories => const CategoriesTab(),
+                      StatsTab.savings => const SavingsTab(),
                       StatsTab.season => const SeasonTab(),
                       StatsTab.trend => const TrendTab(),
                     },
@@ -173,6 +186,39 @@ class StatsScreen extends ConsumerWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The two pills that replace the account chips on the savings tab.
+class _SavingsModePills extends StatelessWidget {
+  const _SavingsModePills({required this.mode, required this.onSelect});
+
+  final SavingsMode mode;
+  final ValueChanged<SavingsMode> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          AccountPill(
+            key: const Key('stats.savings.mode.all'),
+            label: l10n.allAccountsPill,
+            selected: mode == SavingsMode.all,
+            onTap: () => onSelect(SavingsMode.all),
+          ),
+          const SizedBox(width: 8),
+          AccountPill(
+            key: const Key('stats.savings.mode.savings'),
+            label: l10n.statsSavingsModeSavings,
+            selected: mode == SavingsMode.savings,
+            onTap: () => onSelect(SavingsMode.savings),
+          ),
+        ],
       ),
     );
   }

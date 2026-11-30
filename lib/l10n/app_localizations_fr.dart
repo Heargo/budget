@@ -695,6 +695,122 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statsTabTrend => 'Tendance';
 
   @override
+  String get statsTabSavings => 'Épargne';
+
+  @override
+  String get statsSavingsModeSavings => 'Comptes d\'épargne';
+
+  @override
+  String get statsSavingsUnitMonth => 'Par mois';
+
+  @override
+  String get statsSavingsUnitYear => 'Par année';
+
+  @override
+  String get statsSavingsTitleAll => 'Économies : revenus − dépenses';
+
+  @override
+  String get statsSavingsTitleSavings => 'Versé sur l\'épargne';
+
+  @override
+  String get statsSavingsSubAll =>
+      'Tous les comptes · virements entre vos comptes exclus';
+
+  @override
+  String statsSavingsSubSavings(String accounts) {
+    return 'Solde de $accounts : versements − retraits + intérêts';
+  }
+
+  @override
+  String statsSavingsDetailMonthNow(String period) {
+    return '$period · en cours';
+  }
+
+  @override
+  String statsSavingsDetailYearNow(String period, String month) {
+    return '$period · jusqu\'à fin $month';
+  }
+
+  @override
+  String get statsSavingsIncome => 'Revenus';
+
+  @override
+  String get statsSavingsExpenses => 'Dépenses';
+
+  @override
+  String get statsSavingsSaved => 'Économies';
+
+  @override
+  String get statsSavingsDeposits => 'Versements';
+
+  @override
+  String get statsSavingsWithdrawals => 'Retraits';
+
+  @override
+  String get statsSavingsInterest => 'Intérêts';
+
+  @override
+  String get statsSavingsVariation => 'Variation';
+
+  @override
+  String get statsSavingsTotalMonths => 'Total 12 mois';
+
+  @override
+  String statsSavingsTotalSince(String year) {
+    return 'Total depuis $year';
+  }
+
+  @override
+  String get statsSavingsAverageMonth => 'Moyenne par mois';
+
+  @override
+  String get statsSavingsAverageYear => 'Moyenne par an';
+
+  @override
+  String get statsSavingsRateAll => 'Taux d\'épargne';
+
+  @override
+  String get statsSavingsRateSavings => 'Part des revenus';
+
+  @override
+  String get statsSavingsLegendSetAside => 'Mis de côté';
+
+  @override
+  String get statsSavingsLegendOverspent => 'Dépensé plus que gagné';
+
+  @override
+  String get statsSavingsLegendWithdrawn => 'Retiré';
+
+  @override
+  String get statsSavingsLegendCurrent => 'En cours';
+
+  @override
+  String get statsSavingsExplainTitle => 'Comment c\'est calculé ?';
+
+  @override
+  String get statsSavingsExplainAll =>
+      'Tous les comptes : tout ce qui reste à la fin de la période, quel que soit le compte. Une économie négative est un mois où vous avez dépensé plus que vos revenus.';
+
+  @override
+  String get statsSavingsExplainSavings =>
+      'Comptes d\'épargne : ce qui a vraiment été mis de côté. Choisissez le type Épargne d\'un compte depuis Comptes › Modifier.';
+
+  @override
+  String get statsSavingsEmptyTitle => 'Aucun compte d\'épargne';
+
+  @override
+  String get statsSavingsEmptyBody =>
+      'Choisissez le type Épargne pour votre livret ou votre compte épargne, pour voir ce que vous mettez de côté chaque mois.';
+
+  @override
+  String get statsSavingsOpenAccounts => 'Ouvrir Comptes';
+
+  @override
+  String statsSavingsBar(String period, String value) {
+    return '$period : $value';
+  }
+
+  @override
   String get statsTrendTitle => '6 derniers mois';
 
   @override

@@ -14,7 +14,7 @@ class MainTabNotifier extends Notifier<MainTab> {
   void select(MainTab tab) => state = tab;
 }
 
-enum StatsTab { evolution, categories, season, trend }
+enum StatsTab { evolution, categories, savings, season, trend }
 
 /// The statistics sub-tab currently shown.
 final statsTabProvider = NotifierProvider<StatsTabNotifier, StatsTab>(
