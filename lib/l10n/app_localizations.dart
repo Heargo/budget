@@ -1178,6 +1178,36 @@ abstract class AppLocalizations {
   /// **'vs {month}'**
   String statsVsMonth(String month);
 
+  /// No description provided for @statsDailySubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'7 derniers jours'**
+  String get statsDailySubtitle;
+
+  /// No description provided for @statsVsPreviousMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'{percent} vs {month}'**
+  String statsVsPreviousMonth(String percent, String month);
+
+  /// No description provided for @statsSeasonHabitsNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Repérées automatiquement quand une dépense similaire revient à la même période deux années de suite. Activées, elles s\'ajoutent à la prévision du mois et au solde prévu des comptes. Supprimée, une habitude disparaît des listes et ne revient pas ; ses dépenses comptent alors comme dépenses variables.'**
+  String get statsSeasonHabitsNote;
+
+  /// No description provided for @statsSeasonNoHabits.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune habitude détectée pour l\'instant'**
+  String get statsSeasonNoHabits;
+
+  /// No description provided for @statsNextMonthForecast.
+  ///
+  /// In fr, this message translates to:
+  /// **'{month} prévu'**
+  String statsNextMonthForecast(String month);
+
   /// No description provided for @statsDailyTitle.
   ///
   /// In fr, this message translates to:
@@ -1235,7 +1265,7 @@ abstract class AppLocalizations {
   /// No description provided for @statsSeasonHabitsTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Habitudes annuelles'**
+  /// **'Habitudes annuelles détectées'**
   String get statsSeasonHabitsTitle;
 
   /// No description provided for @statsSeasonEstimate.
@@ -1273,6 +1303,252 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Tendance'**
   String get statsTabTrend;
+
+  /// No description provided for @statsTabSavings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épargne'**
+  String get statsTabSavings;
+
+  /// No description provided for @statsFilterAccountsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes affichés'**
+  String get statsFilterAccountsTitle;
+
+  /// No description provided for @statsFilterSavingsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épargne calculée sur'**
+  String get statsFilterSavingsTitle;
+
+  /// No description provided for @statsFilterAllSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les comptes réunis'**
+  String get statsFilterAllSub;
+
+  /// No description provided for @statsFilterSavingsAllSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenus − dépenses, quel que soit le compte'**
+  String get statsFilterSavingsAllSub;
+
+  /// No description provided for @statsFilterSavingsSavingsSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seulement ce qui a été versé sur vos comptes d\'épargne'**
+  String get statsFilterSavingsSavingsSub;
+
+  /// No description provided for @statsFilterBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde {amount}'**
+  String statsFilterBalance(String amount);
+
+  /// No description provided for @statsFilterSemantics.
+  ///
+  /// In fr, this message translates to:
+  /// **'{title} : {choice}. Changer'**
+  String statsFilterSemantics(String title, String choice);
+
+  /// No description provided for @statsSavingsModeSavings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes d\'épargne'**
+  String get statsSavingsModeSavings;
+
+  /// No description provided for @statsSavingsUnitMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par mois'**
+  String get statsSavingsUnitMonth;
+
+  /// No description provided for @statsSavingsUnitYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par année'**
+  String get statsSavingsUnitYear;
+
+  /// No description provided for @statsSavingsTitleAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Économies : revenus − dépenses'**
+  String get statsSavingsTitleAll;
+
+  /// No description provided for @statsSavingsTitleSavings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versé sur l\'épargne'**
+  String get statsSavingsTitleSavings;
+
+  /// No description provided for @statsSavingsSubAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les comptes · virements entre vos comptes exclus'**
+  String get statsSavingsSubAll;
+
+  /// No description provided for @statsSavingsSubSavings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde de {accounts} : versements − retraits + intérêts'**
+  String statsSavingsSubSavings(String accounts);
+
+  /// No description provided for @statsSavingsDetailMonthNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'{period} · en cours'**
+  String statsSavingsDetailMonthNow(String period);
+
+  /// No description provided for @statsSavingsDetailYearNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'{period} · jusqu\'à fin {month}'**
+  String statsSavingsDetailYearNow(String period, String month);
+
+  /// No description provided for @statsSavingsIncome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenus'**
+  String get statsSavingsIncome;
+
+  /// No description provided for @statsSavingsExpenses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses'**
+  String get statsSavingsExpenses;
+
+  /// No description provided for @statsSavingsSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Économies'**
+  String get statsSavingsSaved;
+
+  /// No description provided for @statsSavingsDeposits.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versements'**
+  String get statsSavingsDeposits;
+
+  /// No description provided for @statsSavingsWithdrawals.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retraits'**
+  String get statsSavingsWithdrawals;
+
+  /// No description provided for @statsSavingsInterest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Intérêts'**
+  String get statsSavingsInterest;
+
+  /// No description provided for @statsSavingsVariation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Variation'**
+  String get statsSavingsVariation;
+
+  /// No description provided for @statsSavingsTotalMonths.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total 12 mois'**
+  String get statsSavingsTotalMonths;
+
+  /// No description provided for @statsSavingsTotalSince.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total depuis {year}'**
+  String statsSavingsTotalSince(String year);
+
+  /// No description provided for @statsSavingsAverageMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyenne par mois'**
+  String get statsSavingsAverageMonth;
+
+  /// No description provided for @statsSavingsAverageYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyenne par an'**
+  String get statsSavingsAverageYear;
+
+  /// No description provided for @statsSavingsRateAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taux d\'épargne'**
+  String get statsSavingsRateAll;
+
+  /// No description provided for @statsSavingsRateSavings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Part des revenus'**
+  String get statsSavingsRateSavings;
+
+  /// No description provided for @statsSavingsLegendSetAside.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mis de côté'**
+  String get statsSavingsLegendSetAside;
+
+  /// No description provided for @statsSavingsLegendOverspent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépensé plus que gagné'**
+  String get statsSavingsLegendOverspent;
+
+  /// No description provided for @statsSavingsLegendWithdrawn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retiré'**
+  String get statsSavingsLegendWithdrawn;
+
+  /// No description provided for @statsSavingsLegendCurrent.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get statsSavingsLegendCurrent;
+
+  /// No description provided for @statsSavingsExplainTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment c\'est calculé ?'**
+  String get statsSavingsExplainTitle;
+
+  /// No description provided for @statsSavingsExplainAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les comptes : tout ce qui reste à la fin de la période, quel que soit le compte. Une économie négative est un mois où vous avez dépensé plus que vos revenus.'**
+  String get statsSavingsExplainAll;
+
+  /// No description provided for @statsSavingsExplainSavings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes d\'épargne : ce qui a vraiment été mis de côté. Choisissez le type Épargne d\'un compte depuis Comptes › Modifier.'**
+  String get statsSavingsExplainSavings;
+
+  /// No description provided for @statsSavingsEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun compte d\'épargne'**
+  String get statsSavingsEmptyTitle;
+
+  /// No description provided for @statsSavingsEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez le type Épargne pour votre livret ou votre compte épargne, pour voir ce que vous mettez de côté chaque mois.'**
+  String get statsSavingsEmptyBody;
+
+  /// No description provided for @statsSavingsOpenAccounts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir Comptes'**
+  String get statsSavingsOpenAccounts;
+
+  /// No description provided for @statsSavingsBar.
+  ///
+  /// In fr, this message translates to:
+  /// **'{period} : {value}'**
+  String statsSavingsBar(String period, String value);
 
   /// No description provided for @statsTrendTitle.
   ///
@@ -1346,11 +1622,40 @@ abstract class AppLocalizations {
   /// **'Budget'**
   String get statsTrendBudget;
 
-  /// No description provided for @statsEvolutionTooltip.
+  /// No description provided for @statsEvolutionHelp.
   ///
   /// In fr, this message translates to:
-  /// **'{day} · {amount}'**
-  String statsEvolutionTooltip(String day, String amount);
+  /// **'Touchez le graphique pour lire un jour, une ligne de la légende pour isoler sa courbe.'**
+  String get statsEvolutionHelp;
+
+  /// No description provided for @statsEvolutionTipToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} · aujourd\'hui'**
+  String statsEvolutionTipToday(String date);
+
+  /// No description provided for @statsEvolutionTipForecast.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} · prévu'**
+  String statsEvolutionTipForecast(String date);
+
+  /// No description provided for @statsEvolutionSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cumul des dépenses de {month} : {spent} au {day}, {forecast} prévus'**
+  String statsEvolutionSummary(
+    String month,
+    String spent,
+    int day,
+    String forecast,
+  );
+
+  /// No description provided for @statsEvolutionSummaryAverage.
+  ///
+  /// In fr, this message translates to:
+  /// **'moyenne 3 mois {amount}'**
+  String statsEvolutionSummaryAverage(String amount);
 
   /// No description provided for @statsCategoriesTooltip.
   ///
@@ -1367,7 +1672,7 @@ abstract class AppLocalizations {
   /// No description provided for @statsTrendForecastBody.
   ///
   /// In fr, this message translates to:
-  /// **'La prévision part de ce que tu as déjà dépensé ce mois-ci, y ajoute tes paiements programmés restants et une estimation des dépenses variables selon tes habitudes et la saison.'**
+  /// **'Dépenses déjà passées + moyenne journalière des dépenses variables (3 derniers mois) × jours restants × coefficient saisonnier du mois (mêmes mois des années précédentes) + habitudes annuelles détectées + prélèvements et virements programmés.'**
   String get statsTrendForecastBody;
 
   /// No description provided for @syncPillOpen.
@@ -1382,11 +1687,17 @@ abstract class AppLocalizations {
   /// **'Tout est à jour'**
   String get syncPillDone;
 
-  /// No description provided for @syncSource.
+  /// No description provided for @syncHeaderTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Source : banque (Enable Banking)'**
-  String get syncSource;
+  /// **'Open banking · {count, plural, one{{count} compte} other{{count} comptes}}'**
+  String syncHeaderTitle(int count);
+
+  /// No description provided for @syncAutoLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Auto chaque jour à 06:00 et au lancement si > 24 h · accès valide jusqu\'au {date}'**
+  String syncAutoLine(String date);
 
   /// No description provided for @syncLastSyncToday.
   ///
@@ -2525,7 +2836,7 @@ abstract class AppLocalizations {
   /// No description provided for @budgetTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Budget'**
+  /// **'Budget mensuel'**
   String get budgetTitle;
 
   /// No description provided for @budgetOpenTooltip.
@@ -2537,8 +2848,14 @@ abstract class AppLocalizations {
   /// No description provided for @settingsBudget.
   ///
   /// In fr, this message translates to:
-  /// **'Répartition du budget'**
+  /// **'Budget mensuel'**
   String get settingsBudget;
+
+  /// No description provided for @settingsBudgetSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'{total} / mois · {status}'**
+  String settingsBudgetSummary(String total, String status);
 
   /// No description provided for @accountsBudgetButton.
   ///
@@ -2549,14 +2866,8 @@ abstract class AppLocalizations {
   /// No description provided for @budgetAccountsTotalLabel.
   ///
   /// In fr, this message translates to:
-  /// **'Budgets des comptes'**
+  /// **'Budget des comptes'**
   String get budgetAccountsTotalLabel;
-
-  /// No description provided for @budgetCategoriesTotalLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Budgets des catégories'**
-  String get budgetCategoriesTotalLabel;
 
   /// No description provided for @budgetUnallocated.
   ///
@@ -2575,6 +2886,66 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Dépassement de {amount}'**
   String budgetOver(String amount);
+
+  /// No description provided for @budgetCategoriesLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégories {amount}'**
+  String budgetCategoriesLine(String amount);
+
+  /// No description provided for @budgetRestLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non réparti {amount}'**
+  String budgetRestLine(String amount);
+
+  /// No description provided for @budgetBeyondLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au-delà {amount}'**
+  String budgetBeyondLine(String amount);
+
+  /// No description provided for @budgetSpentThisMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'dépensé ce mois {amount}'**
+  String budgetSpentThisMonth(String amount);
+
+  /// No description provided for @budgetNoBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans budget'**
+  String get budgetNoBudget;
+
+  /// No description provided for @budgetNoBudgetSpent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans budget · dépensé {amount}'**
+  String budgetNoBudgetSpent(String amount);
+
+  /// No description provided for @budgetShareSpent.
+  ///
+  /// In fr, this message translates to:
+  /// **'{share} % du total · dépensé {spent}'**
+  String budgetShareSpent(int share, String spent);
+
+  /// No description provided for @budgetNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les catégories sont communes à tous les comptes : leur total se compare à la somme des budgets des comptes. Un dépassement est signalé, pas bloqué.'**
+  String get budgetNote;
+
+  /// No description provided for @budgetDecTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moins {amount}'**
+  String budgetDecTooltip(String amount);
+
+  /// No description provided for @budgetIncTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus {amount}'**
+  String budgetIncTooltip(String amount);
 
   /// No description provided for @budgetAccountsSection.
   ///
@@ -2683,6 +3054,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Revenir à aujourd\'hui'**
   String get periodBackToToday;
+
+  /// No description provided for @periodSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Période affichée'**
+  String get periodSheetTitle;
+
+  /// No description provided for @periodCurrentSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois en cours · prévision'**
+  String get periodCurrentSub;
+
+  /// No description provided for @periodPastSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réel'**
+  String get periodPastSub;
+
+  /// No description provided for @periodNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget de la période au prorata du budget mensuel. La prévision n\'existe que pour le mois en cours.'**
+  String get periodNote;
 
   /// No description provided for @settingsBankConfigured.
   ///
@@ -3091,6 +3486,138 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Journal exporté'**
   String get logExported;
+
+  /// No description provided for @labelTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libellé'**
+  String get labelTitle;
+
+  /// No description provided for @labelHintEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'facultatif · vide : {name}'**
+  String labelHintEmpty(String name);
+
+  /// No description provided for @labelHintSuggestions.
+  ///
+  /// In fr, this message translates to:
+  /// **'suggestions : catégorie, montant, date'**
+  String get labelHintSuggestions;
+
+  /// No description provided for @labelClearTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer le libellé'**
+  String get labelClearTooltip;
+
+  /// No description provided for @labelSuggestionsSemantics.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libellés suggérés'**
+  String get labelSuggestionsSemantics;
+
+  /// No description provided for @labelFieldSemantics.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libellé'**
+  String get labelFieldSemantics;
+
+  /// No description provided for @settingsAutoBackup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde automatique'**
+  String get settingsAutoBackup;
+
+  /// No description provided for @autoBackupOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivée'**
+  String get autoBackupOff;
+
+  /// No description provided for @autoBackupDaily.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque jour'**
+  String get autoBackupDaily;
+
+  /// No description provided for @autoBackupWeekly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque semaine'**
+  String get autoBackupWeekly;
+
+  /// No description provided for @autoBackupDestination.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier sur le téléphone'**
+  String get autoBackupDestination;
+
+  /// No description provided for @autoBackupChooseFolder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un dossier'**
+  String get autoBackupChooseFolder;
+
+  /// No description provided for @autoBackupNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarder maintenant'**
+  String get autoBackupNow;
+
+  /// No description provided for @autoBackupNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contient vos opérations, sans les secrets bancaires. Les 10 dernières sont gardées.'**
+  String get autoBackupNotice;
+
+  /// No description provided for @autoBackupLastToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'dernière aujourd\'hui {time}'**
+  String autoBackupLastToday(String time);
+
+  /// No description provided for @autoBackupLastOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'dernière {date} {time}'**
+  String autoBackupLastOn(String date, String time);
+
+  /// No description provided for @autoBackupNever.
+  ///
+  /// In fr, this message translates to:
+  /// **'aucune sauvegarde pour l\'instant'**
+  String get autoBackupNever;
+
+  /// No description provided for @autoBackupLastFailure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernier échec : {reason}'**
+  String autoBackupLastFailure(String reason);
+
+  /// No description provided for @autoBackupDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde effectuée'**
+  String get autoBackupDone;
+
+  /// No description provided for @autoBackupFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde automatique impossible : {reason}'**
+  String autoBackupFailed(String reason);
+
+  /// No description provided for @autoBackupReasonFolderNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier introuvable : choisissez-le de nouveau'**
+  String get autoBackupReasonFolderNotFound;
+
+  /// No description provided for @autoBackupReasonOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'écriture impossible'**
+  String get autoBackupReasonOther;
 }
 
 class _AppLocalizationsDelegate

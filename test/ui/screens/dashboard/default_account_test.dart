@@ -23,7 +23,13 @@ void main() {
     );
     await tester.tap(find.byTooltip('Statistiques'));
     await tester.pumpAndSettle();
-    expect(find.text('Compte joint · nov. 2026'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('stats.filter')),
+        matching: find.text('Compte joint'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('with "all" (default) the launch filter is Tous les comptes '
@@ -37,7 +43,13 @@ void main() {
     );
     await tester.tap(find.byTooltip('Statistiques'));
     await tester.pumpAndSettle();
-    expect(find.text('Tous les comptes · nov. 2026'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('stats.filter')),
+        matching: find.text('Tous les comptes'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the pills still change the filter after launch', (tester) async {

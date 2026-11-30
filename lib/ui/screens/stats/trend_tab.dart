@@ -53,6 +53,7 @@ class TrendTab extends ConsumerWidget {
         ),
         const SizedBox(height: 18),
         Container(
+          key: const Key('stats.trend.explain'),
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             color: p.card,
@@ -64,15 +65,19 @@ class TrendTab extends ConsumerWidget {
               Text(
                 l10n.statsTrendForecastTitle,
                 style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: p.ink,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w500,
+                  color: p.textSecondary,
                 ),
               ),
               const SizedBox(height: 6),
               Text(
                 l10n.statsTrendForecastBody,
-                style: TextStyle(fontSize: 13, color: p.textSecondary),
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                  color: p.ink,
+                ),
               ),
             ],
           ),

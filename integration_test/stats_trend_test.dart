@@ -35,7 +35,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Statistiques'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Tendance'));
+    await tester.tap(find.byKey(const Key('stats.tab.trend')));
     await tester.pumpAndSettle();
 
     expect(find.text('Comment est calculée la prévision ?'), findsOneWidget);

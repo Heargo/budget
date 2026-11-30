@@ -1,4 +1,5 @@
 import 'package:budget/data/demo/demo_data.dart';
+import 'package:budget/ui/widgets/segmented_toggle.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -43,7 +44,13 @@ Future<void> _addLivretJeune(WidgetTester tester) async {
   await _tap(tester, find.text('Ajouter un compte'));
   await _type(tester, 'Nom', 'Livret jeune');
   await _type(tester, 'Nom court', 'Jeune');
-  await _tap(tester, find.text('Épargne'));
+  await _tap(
+    tester,
+    find.descendant(
+      of: find.bySubtype<SegmentedToggle>(),
+      matching: find.text('Épargne'),
+    ),
+  );
   await _type(tester, '4 derniers chiffres', '1234');
   await _tap(tester, find.byTooltip('Couleur 4'));
   await _type(tester, 'Solde actuel', '500');

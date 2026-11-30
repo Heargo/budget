@@ -321,13 +321,26 @@ class _AccountCard extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    account.name,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      color: p.ink,
-                    ),
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 6,
+                    runSpacing: 2,
+                    children: [
+                      Text(
+                        account.name,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: p.ink,
+                        ),
+                      ),
+                      if (account.kind == AccountKind.savings)
+                        _SavingsBadge(
+                          key: Key('accounts.card.${account.id}.savings'),
+                          label: AppLocalizations.of(context)
+                              .accountKindSavings,
+                        ),
+                    ],
                   ),
                   Text(
                     '•• ${account.number}',
@@ -367,6 +380,33 @@ class _AccountCard extends ConsumerWidget {
                 ),
               ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The "Épargne" pill on a savings account card.
+class _SavingsBadge extends StatelessWidget {
+  const _SavingsBadge({super.key, required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
+      decoration: BoxDecoration(
+        color: p.card,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontSize: 10,
+          fontWeight: FontWeight.w600,
+          color: p.ink,
         ),
       ),
     );

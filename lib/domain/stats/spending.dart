@@ -1,3 +1,4 @@
+import '../dashboard/period.dart';
 import '../model/transaction.dart';
 
 /// Expense cents (positive) of [t], or 0 for income and internal transfers.
@@ -22,6 +23,16 @@ int spentThroughDay(
     final d = DateTime(t.date.year, t.date.month, t.date.day);
     if (d.isBefore(start) || d.isAfter(end)) continue;
     sum += expenseCents(t);
+  }
+  return sum;
+}
+
+/// Expense cents of [transactions] dated within [period].
+int spentInPeriod(List<Transaction> transactions, Period period) {
+  var sum = 0;
+  for (final t in transactions) {
+    final d = DateTime(t.date.year, t.date.month, t.date.day);
+    if (period.contains(d)) sum += expenseCents(t);
   }
   return sum;
 }

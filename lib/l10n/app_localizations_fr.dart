@@ -605,6 +605,26 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get statsDailySubtitle => '7 derniers jours';
+
+  @override
+  String statsVsPreviousMonth(String percent, String month) {
+    return '$percent vs $month';
+  }
+
+  @override
+  String get statsSeasonHabitsNote =>
+      'Repérées automatiquement quand une dépense similaire revient à la même période deux années de suite. Activées, elles s\'ajoutent à la prévision du mois et au solde prévu des comptes. Supprimée, une habitude disparaît des listes et ne revient pas ; ses dépenses comptent alors comme dépenses variables.';
+
+  @override
+  String get statsSeasonNoHabits => 'Aucune habitude détectée pour l\'instant';
+
+  @override
+  String statsNextMonthForecast(String month) {
+    return '$month prévu';
+  }
+
+  @override
   String get statsDailyTitle => 'Dépenses par jour';
 
   @override
@@ -638,7 +658,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get statsSeasonHabitsTitle => 'Habitudes annuelles';
+  String get statsSeasonHabitsTitle => 'Habitudes annuelles détectées';
 
   @override
   String statsSeasonEstimate(String amount) {
@@ -673,6 +693,149 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get statsTabTrend => 'Tendance';
+
+  @override
+  String get statsTabSavings => 'Épargne';
+
+  @override
+  String get statsFilterAccountsTitle => 'Comptes affichés';
+
+  @override
+  String get statsFilterSavingsTitle => 'Épargne calculée sur';
+
+  @override
+  String get statsFilterAllSub => 'Tous les comptes réunis';
+
+  @override
+  String get statsFilterSavingsAllSub =>
+      'Revenus − dépenses, quel que soit le compte';
+
+  @override
+  String get statsFilterSavingsSavingsSub =>
+      'Seulement ce qui a été versé sur vos comptes d\'épargne';
+
+  @override
+  String statsFilterBalance(String amount) {
+    return 'Solde $amount';
+  }
+
+  @override
+  String statsFilterSemantics(String title, String choice) {
+    return '$title : $choice. Changer';
+  }
+
+  @override
+  String get statsSavingsModeSavings => 'Comptes d\'épargne';
+
+  @override
+  String get statsSavingsUnitMonth => 'Par mois';
+
+  @override
+  String get statsSavingsUnitYear => 'Par année';
+
+  @override
+  String get statsSavingsTitleAll => 'Économies : revenus − dépenses';
+
+  @override
+  String get statsSavingsTitleSavings => 'Versé sur l\'épargne';
+
+  @override
+  String get statsSavingsSubAll =>
+      'Tous les comptes · virements entre vos comptes exclus';
+
+  @override
+  String statsSavingsSubSavings(String accounts) {
+    return 'Solde de $accounts : versements − retraits + intérêts';
+  }
+
+  @override
+  String statsSavingsDetailMonthNow(String period) {
+    return '$period · en cours';
+  }
+
+  @override
+  String statsSavingsDetailYearNow(String period, String month) {
+    return '$period · jusqu\'à fin $month';
+  }
+
+  @override
+  String get statsSavingsIncome => 'Revenus';
+
+  @override
+  String get statsSavingsExpenses => 'Dépenses';
+
+  @override
+  String get statsSavingsSaved => 'Économies';
+
+  @override
+  String get statsSavingsDeposits => 'Versements';
+
+  @override
+  String get statsSavingsWithdrawals => 'Retraits';
+
+  @override
+  String get statsSavingsInterest => 'Intérêts';
+
+  @override
+  String get statsSavingsVariation => 'Variation';
+
+  @override
+  String get statsSavingsTotalMonths => 'Total 12 mois';
+
+  @override
+  String statsSavingsTotalSince(String year) {
+    return 'Total depuis $year';
+  }
+
+  @override
+  String get statsSavingsAverageMonth => 'Moyenne par mois';
+
+  @override
+  String get statsSavingsAverageYear => 'Moyenne par an';
+
+  @override
+  String get statsSavingsRateAll => 'Taux d\'épargne';
+
+  @override
+  String get statsSavingsRateSavings => 'Part des revenus';
+
+  @override
+  String get statsSavingsLegendSetAside => 'Mis de côté';
+
+  @override
+  String get statsSavingsLegendOverspent => 'Dépensé plus que gagné';
+
+  @override
+  String get statsSavingsLegendWithdrawn => 'Retiré';
+
+  @override
+  String get statsSavingsLegendCurrent => 'En cours';
+
+  @override
+  String get statsSavingsExplainTitle => 'Comment c\'est calculé ?';
+
+  @override
+  String get statsSavingsExplainAll =>
+      'Tous les comptes : tout ce qui reste à la fin de la période, quel que soit le compte. Une économie négative est un mois où vous avez dépensé plus que vos revenus.';
+
+  @override
+  String get statsSavingsExplainSavings =>
+      'Comptes d\'épargne : ce qui a vraiment été mis de côté. Choisissez le type Épargne d\'un compte depuis Comptes › Modifier.';
+
+  @override
+  String get statsSavingsEmptyTitle => 'Aucun compte d\'épargne';
+
+  @override
+  String get statsSavingsEmptyBody =>
+      'Choisissez le type Épargne pour votre livret ou votre compte épargne, pour voir ce que vous mettez de côté chaque mois.';
+
+  @override
+  String get statsSavingsOpenAccounts => 'Ouvrir Comptes';
+
+  @override
+  String statsSavingsBar(String period, String value) {
+    return '$period : $value';
+  }
 
   @override
   String get statsTrendTitle => '6 derniers mois';
@@ -720,8 +883,32 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statsTrendBudget => 'Budget';
 
   @override
-  String statsEvolutionTooltip(String day, String amount) {
-    return '$day · $amount';
+  String get statsEvolutionHelp =>
+      'Touchez le graphique pour lire un jour, une ligne de la légende pour isoler sa courbe.';
+
+  @override
+  String statsEvolutionTipToday(String date) {
+    return '$date · aujourd\'hui';
+  }
+
+  @override
+  String statsEvolutionTipForecast(String date) {
+    return '$date · prévu';
+  }
+
+  @override
+  String statsEvolutionSummary(
+    String month,
+    String spent,
+    int day,
+    String forecast,
+  ) {
+    return 'Cumul des dépenses de $month : $spent au $day, $forecast prévus';
+  }
+
+  @override
+  String statsEvolutionSummaryAverage(String amount) {
+    return 'moyenne 3 mois $amount';
   }
 
   @override
@@ -734,7 +921,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get statsTrendForecastBody =>
-      'La prévision part de ce que tu as déjà dépensé ce mois-ci, y ajoute tes paiements programmés restants et une estimation des dépenses variables selon tes habitudes et la saison.';
+      'Dépenses déjà passées + moyenne journalière des dépenses variables (3 derniers mois) × jours restants × coefficient saisonnier du mois (mêmes mois des années précédentes) + habitudes annuelles détectées + prélèvements et virements programmés.';
 
   @override
   String syncPillOpen(int count) {
@@ -745,7 +932,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get syncPillDone => 'Tout est à jour';
 
   @override
-  String get syncSource => 'Source : banque (Enable Banking)';
+  String syncHeaderTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comptes',
+      one: '$count compte',
+    );
+    return 'Open banking · $_temp0';
+  }
+
+  @override
+  String syncAutoLine(String date) {
+    return 'Auto chaque jour à 06:00 et au lancement si > 24 h · accès valide jusqu\'au $date';
+  }
 
   @override
   String syncLastSyncToday(String time) {
@@ -1450,22 +1650,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsHomeFilterDefault => 'Compte par défaut';
 
   @override
-  String get budgetTitle => 'Budget';
+  String get budgetTitle => 'Budget mensuel';
 
   @override
   String get budgetOpenTooltip => 'Ouvrir la répartition du budget';
 
   @override
-  String get settingsBudget => 'Répartition du budget';
+  String get settingsBudget => 'Budget mensuel';
+
+  @override
+  String settingsBudgetSummary(String total, String status) {
+    return '$total / mois · $status';
+  }
 
   @override
   String get accountsBudgetButton => 'Budget';
 
   @override
-  String get budgetAccountsTotalLabel => 'Budgets des comptes';
-
-  @override
-  String get budgetCategoriesTotalLabel => 'Budgets des catégories';
+  String get budgetAccountsTotalLabel => 'Budget des comptes';
 
   @override
   String budgetUnallocated(String amount) {
@@ -1478,6 +1680,53 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String budgetOver(String amount) {
     return 'Dépassement de $amount';
+  }
+
+  @override
+  String budgetCategoriesLine(String amount) {
+    return 'Catégories $amount';
+  }
+
+  @override
+  String budgetRestLine(String amount) {
+    return 'Non réparti $amount';
+  }
+
+  @override
+  String budgetBeyondLine(String amount) {
+    return 'Au-delà $amount';
+  }
+
+  @override
+  String budgetSpentThisMonth(String amount) {
+    return 'dépensé ce mois $amount';
+  }
+
+  @override
+  String get budgetNoBudget => 'Sans budget';
+
+  @override
+  String budgetNoBudgetSpent(String amount) {
+    return 'Sans budget · dépensé $amount';
+  }
+
+  @override
+  String budgetShareSpent(int share, String spent) {
+    return '$share % du total · dépensé $spent';
+  }
+
+  @override
+  String get budgetNote =>
+      'Les catégories sont communes à tous les comptes : leur total se compare à la somme des budgets des comptes. Un dépassement est signalé, pas bloqué.';
+
+  @override
+  String budgetDecTooltip(String amount) {
+    return 'Moins $amount';
+  }
+
+  @override
+  String budgetIncTooltip(String amount) {
+    return 'Plus $amount';
   }
 
   @override
@@ -1543,6 +1792,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get periodBackToToday => 'Revenir à aujourd\'hui';
+
+  @override
+  String get periodSheetTitle => 'Période affichée';
+
+  @override
+  String get periodCurrentSub => 'Mois en cours · prévision';
+
+  @override
+  String get periodPastSub => 'Réel';
+
+  @override
+  String get periodNote =>
+      'Budget de la période au prorata du budget mensuel. La prévision n\'existe que pour le mois en cours.';
 
   @override
   String get settingsBankConfigured => 'Accès configuré';
@@ -1771,4 +2033,82 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get logExported => 'Journal exporté';
+
+  @override
+  String get labelTitle => 'Libellé';
+
+  @override
+  String labelHintEmpty(String name) {
+    return 'facultatif · vide : $name';
+  }
+
+  @override
+  String get labelHintSuggestions => 'suggestions : catégorie, montant, date';
+
+  @override
+  String get labelClearTooltip => 'Effacer le libellé';
+
+  @override
+  String get labelSuggestionsSemantics => 'Libellés suggérés';
+
+  @override
+  String get labelFieldSemantics => 'Libellé';
+
+  @override
+  String get settingsAutoBackup => 'Sauvegarde automatique';
+
+  @override
+  String get autoBackupOff => 'Désactivée';
+
+  @override
+  String get autoBackupDaily => 'Chaque jour';
+
+  @override
+  String get autoBackupWeekly => 'Chaque semaine';
+
+  @override
+  String get autoBackupDestination => 'Dossier sur le téléphone';
+
+  @override
+  String get autoBackupChooseFolder => 'Choisir un dossier';
+
+  @override
+  String get autoBackupNow => 'Sauvegarder maintenant';
+
+  @override
+  String get autoBackupNotice =>
+      'Contient vos opérations, sans les secrets bancaires. Les 10 dernières sont gardées.';
+
+  @override
+  String autoBackupLastToday(String time) {
+    return 'dernière aujourd\'hui $time';
+  }
+
+  @override
+  String autoBackupLastOn(String date, String time) {
+    return 'dernière $date $time';
+  }
+
+  @override
+  String get autoBackupNever => 'aucune sauvegarde pour l\'instant';
+
+  @override
+  String autoBackupLastFailure(String reason) {
+    return 'Dernier échec : $reason';
+  }
+
+  @override
+  String get autoBackupDone => 'Sauvegarde effectuée';
+
+  @override
+  String autoBackupFailed(String reason) {
+    return 'Sauvegarde automatique impossible : $reason';
+  }
+
+  @override
+  String get autoBackupReasonFolderNotFound =>
+      'Dossier introuvable : choisissez-le de nouveau';
+
+  @override
+  String get autoBackupReasonOther => 'écriture impossible';
 }

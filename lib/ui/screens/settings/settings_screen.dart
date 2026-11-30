@@ -2,18 +2,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../application/auto_backup.dart';
 import '../../../application/bank_access.dart';
 import '../../../application/bank_connection.dart';
-import '../../../application/categories.dart'
-    show reorderCategories, useCaseRefProvider;
+import '../../../application/categories.dart';
 import '../../../application/default_account.dart';
 import '../../../application/entry.dart';
 import '../../../application/palette.dart';
 import '../../../application/providers.dart';
 import '../../../application/settings.dart';
+import '../../../domain/budget/budget_allocation.dart';
 import '../../../domain/budget_error.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/category.dart';
+import '../../../domain/money.dart';
 import '../../../domain/settings_repository.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
@@ -25,6 +27,8 @@ import '../../widgets/new_category_sheet.dart';
 import '../../widgets/reorder_rows.dart';
 import '../../widgets/segmented_toggle.dart';
 import 'add_bank_screen.dart';
+import 'auto_backup_sheet.dart';
+import 'auto_backup_text.dart';
 import 'bank_access_sheet.dart';
 import 'export_backup_sheet.dart';
 import 'import_spreadsheet_sheet.dart';
@@ -66,7 +70,7 @@ class SettingsScreen extends ConsumerWidget {
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final wide = constraints.maxWidth >= 600;
-                final first = <Widget>[
+                final palette = <Widget>[
                   _Title(l10n.settingsPaletteTitle),
                   GridView.count(
                     shrinkWrap: true,
@@ -86,39 +90,40 @@ class SettingsScreen extends ConsumerWidget {
                         ),
                     ],
                   ),
-                  const SizedBox(height: 22),
-                  _Title(l10n.settingsCategoriesTitle),
-                  _CategoryGroup(
-                    label: l10n.settingsExpensesGroup(expenses.length),
-                    categories: expenses.toList(),
-                    addKey: const Key('settings.addCategory.expense'),
-                    type: CategoryType.expense,
-                  ),
-                  const SizedBox(height: 12),
-                  _CategoryGroup(
-                    label: l10n.settingsIncomeGroup(incomes.length),
-                    categories: incomes.toList(),
-                    addKey: const Key('settings.addCategory.income'),
-                    type: CategoryType.income,
-                  ),
-                  if (onOpenBudget != null) ...[
-                    const SizedBox(height: 12),
-                    _Card(
-                      child: _ActionRow(
-                        rowKey: const Key('settings.budget'),
-                        icon: Icons.pie_chart_rounded,
-                        label: l10n.settingsBudget,
-                        onTap: onOpenBudget,
-                      ),
-                    ),
-                  ],
                 ];
-                final second = <Widget>[
+                final accountsSection = <Widget>[
                   _Title(l10n.settingsAccountsTitle),
                   const _DefaultAccountRow(),
                   const SizedBox(height: 12),
                   const _HomeFilterRow(),
-                  const SizedBox(height: 22),
+                  if (onOpenBudget != null) ...[
+                    const SizedBox(height: 12),
+                    _BudgetRow(onTap: onOpenBudget!),
+                  ],
+                ];
+                final categoriesSection = <Widget>[
+                  _Title(l10n.settingsCategoriesTitle),
+                  _Card(
+                    child: Column(
+                      children: [
+                        _CategoryGroup(
+                          label: l10n.settingsExpensesGroup(expenses.length),
+                          categories: expenses.toList(),
+                          addKey: const Key('settings.addCategory.expense'),
+                          type: CategoryType.expense,
+                        ),
+                        const SizedBox(height: 16),
+                        _CategoryGroup(
+                          label: l10n.settingsIncomeGroup(incomes.length),
+                          categories: incomes.toList(),
+                          addKey: const Key('settings.addCategory.income'),
+                          type: CategoryType.income,
+                        ),
+                      ],
+                    ),
+                  ),
+                ];
+                final sync = <Widget>[
                   _Title(l10n.settingsSyncTitle),
                   _Card(
                     child: Column(
@@ -138,11 +143,13 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 12),
                   const _BankAccessCard(),
-                  const SizedBox(height: 22),
+                ];
+                final data = <Widget>[
                   _Title(l10n.settingsDataTitle),
                   _Card(
                     child: Column(
                       children: [
+                        const _AutoBackupRow(),
                         _ActionRow(
                           rowKey: const Key('settings.data.export'),
                           icon: Icons.upload_file_rounded,
@@ -207,22 +214,38 @@ class SettingsScreen extends ConsumerWidget {
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
-                              children: first,
+                              children: [
+                                ...categoriesSection,
+                                const SizedBox(height: 22),
+                                ...accountsSection,
+                              ],
                             ),
                           ),
                           const SizedBox(width: 20),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
-                              children: second,
+                              children: [
+                                ...palette,
+                                const SizedBox(height: 22),
+                                ...sync,
+                                const SizedBox(height: 22),
+                                ...data,
+                              ],
                             ),
                           ),
                         ],
                       )
                     else ...[
-                      ...first,
+                      ...palette,
                       const SizedBox(height: 22),
-                      ...second,
+                      ...accountsSection,
+                      const SizedBox(height: 22),
+                      ...categoriesSection,
+                      const SizedBox(height: 22),
+                      ...sync,
+                      const SizedBox(height: 22),
+                      ...data,
                     ],
                   ],
                 );
@@ -343,10 +366,175 @@ class _PaletteChoice extends StatelessWidget {
   }
 }
 
-final _compactButton = TextButton.styleFrom(
-  padding: const EdgeInsets.symmetric(horizontal: 8),
-  minimumSize: const Size(48, 48),
-);
+/// A 32 dp pill: [fill] background, optional [outline] contour.
+class _Pill extends StatelessWidget {
+  const _Pill({
+    required this.pillKey,
+    required this.label,
+    required this.onTap,
+    this.fill,
+    this.outline,
+  });
+
+  final Key pillKey;
+  final String label;
+  final VoidCallback onTap;
+  final Color? fill;
+  final Color? outline;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    key: pillKey,
+    height: 32,
+    child: Material(
+      color: fill ?? Colors.transparent,
+      shape: StadiumBorder(
+        side: outline == null ? BorderSide.none : BorderSide(color: outline!),
+      ),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Center(
+            widthFactor: 1,
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: context.palette.ink,
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _CategoryChip extends StatelessWidget {
+  const _CategoryChip({required this.category});
+
+  final Category category;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final c = category;
+    return Tooltip(
+      message: c.name,
+      child: SizedBox(
+        key: Key('settings.category.${c.id}'),
+        height: 32,
+        child: Material(
+          color: p.resolve(c.colorRef),
+          borderRadius: BorderRadius.circular(16),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: () => showNewCategorySheet(context, category: c),
+            child: Padding(
+              padding: const EdgeInsets.only(left: 4, right: 12),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: p.card,
+                      shape: BoxShape.circle,
+                    ),
+                    child: SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: Icon(
+                        categoryIcon(c.iconId),
+                        size: 14,
+                        color: p.ink,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    c.name,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: p.ink,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// "Budget mensuel": total of the account budgets and what is unallocated.
+class _BudgetRow extends ConsumerWidget {
+  const _BudgetRow({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final p = context.palette;
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    final accounts = ref.watch(accountsProvider).value ?? const <Account>[];
+    final categories = ref.watch(categoriesProvider).value ?? const [];
+    final allocation = budgetAllocation(accounts, categories);
+    String money(Money m) => m.format(locale, dropZeroCents: true);
+    final status = switch (allocation.state) {
+      AllocationState.unallocated => l10n.budgetUnallocated(
+        money(allocation.gap),
+      ),
+      AllocationState.balanced => l10n.budgetBalanced,
+      AllocationState.over => l10n.budgetOver(money(allocation.gap)),
+    };
+    return _Card(
+      child: InkWell(
+        key: const Key('settings.budget'),
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Row(
+            children: [
+              IconCircle(icon: Icons.pie_chart_rounded, color: p.a2),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.settingsBudget,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                        color: p.ink,
+                      ),
+                    ),
+                    Text(
+                      l10n.settingsBudgetSummary(
+                        money(allocation.accountsTotal),
+                        status,
+                      ),
+                      style: TextStyle(fontSize: 11, color: p.textSecondary),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, size: 20, color: p.textMuted),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 class _CategoryGroup extends ConsumerStatefulWidget {
   const _CategoryGroup({
@@ -390,106 +578,76 @@ class _CategoryGroupState extends ConsumerState<_CategoryGroup> {
     final categories = widget.categories;
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
-    return _Card(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Text(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Flexible(
+              child: Text(
                 label,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: p.ink,
+                  color: p.textSecondary,
                 ),
               ),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  TextButton(
-                    key: Key('settings.reorder.${type.name}'),
-                    style: _compactButton,
-                    onPressed: _toggleReorder,
-                    child: Text(
-                      draft == null ? l10n.reorderButton : l10n.reorderDone,
-                      style: TextStyle(color: p.textSecondary),
-                    ),
-                  ),
-                  if (draft == null)
-                    TextButton(
-                      key: addKey,
-                      style: _compactButton,
-                      onPressed: () =>
-                          showNewCategorySheet(context, initialType: type),
-                      child: Text(
-                        l10n.settingsAddCategory,
-                        style: TextStyle(color: p.textSecondary),
-                      ),
-                    ),
-                ],
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          if (draft != null)
-            ReorderRows<Category>(
-              items: draft,
-              idOf: (c) => c.id,
-              rowBuilder: (context, c) => Row(
-                children: [
-                  IconCircle(
-                    icon: categoryIcon(c.iconId),
-                    color: p.resolve(c.colorRef),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      c.name,
-                      style: TextStyle(fontSize: 14, color: p.ink),
-                    ),
-                  ),
-                ],
-              ),
-              onReorder: (next) => setState(() => _draft = next),
-            )
-          else
-            // One scrollable row: names stay readable and the card short.
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  for (final c in categories)
-                    Tooltip(
-                      message: c.name,
-                      child: InkResponse(
-                        onTap: () => showNewCategorySheet(context, category: c),
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 14),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              IconCircle(
-                                icon: categoryIcon(c.iconId),
-                                color: p.resolve(c.colorRef),
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                c.name,
-                                style: TextStyle(fontSize: 12, color: p.ink),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
             ),
-        ],
-      ),
+            const SizedBox(width: 8),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _Pill(
+                  pillKey: Key('settings.reorder.${type.name}'),
+                  label: draft == null ? l10n.reorderButton : l10n.reorderDone,
+                  outline: p.outline,
+                  onTap: _toggleReorder,
+                ),
+                if (draft == null) ...[
+                  const SizedBox(width: 6),
+                  _Pill(
+                    pillKey: addKey,
+                    label: l10n.settingsAddCategory,
+                    fill: p.soft,
+                    onTap: () =>
+                        showNewCategorySheet(context, initialType: type),
+                  ),
+                ],
+              ],
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        if (draft != null)
+          ReorderRows<Category>(
+            items: draft,
+            idOf: (c) => c.id,
+            rowBuilder: (context, c) => Row(
+              children: [
+                IconCircle(
+                  icon: categoryIcon(c.iconId),
+                  color: p.resolve(c.colorRef),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    c.name,
+                    style: TextStyle(fontSize: 14, color: p.ink),
+                  ),
+                ),
+              ],
+            ),
+            onReorder: (next) => setState(() => _draft = next),
+          )
+        else
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [for (final c in categories) _CategoryChip(category: c)],
+          ),
+      ],
     );
   }
 }
@@ -558,6 +716,63 @@ class _ActionRow extends StatelessWidget {
                   fontSize: 15,
                   color: onTap == null ? p.textSecondary : p.ink,
                 ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "Sauvegarde automatique": the state in the subtitle, opens its sheet.
+class _AutoBackupRow extends ConsumerWidget {
+  const _AutoBackupRow();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final p = context.palette;
+    final l10n = AppLocalizations.of(context);
+    final settings =
+        ref.watch(autoBackupSettingsProvider).value ??
+        const AutoBackupSettings();
+    final subtitle = autoBackupSubtitle(
+      l10n,
+      settings,
+      ref.read(clockProvider).now(),
+      Localizations.localeOf(context).languageCode,
+    );
+    // Three failures in a row: the row turns into an alert.
+    final alert = settings.consecutiveFailures >= 3;
+    return InkWell(
+      key: const Key('settings.autoBackup'),
+      onTap: () => showAutoBackupSheet(context),
+      borderRadius: BorderRadius.circular(16),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Row(
+          children: [
+            IconCircle(
+              icon: alert ? Icons.warning_amber_rounded : Icons.backup_rounded,
+              color: alert ? p.danger : p.a2,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.settingsAutoBackup,
+                    style: TextStyle(fontSize: 15, color: p.ink),
+                  ),
+                  Text(
+                    subtitle,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: alert ? p.danger : p.textSecondary,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],

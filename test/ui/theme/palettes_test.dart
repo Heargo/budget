@@ -26,7 +26,7 @@ void _expectPalette(
   expect(p.accent, Color(accent));
   expect(p.soft, Color(soft));
   expect(p.categoryColors, _colors(categories));
-  expect(p.categoryColors, hasLength(8));
+  expect(p.categoryColors, hasLength(16));
   // Shared colors (same in every palette).
   expect(p.ink, const Color(0xFF141416));
   expect(p.card, const Color(0xFFFFFFFF));
@@ -47,15 +47,17 @@ void main() {
   test('Pastel palette values', () {
     _expectPalette(
       Palettes.pastel,
-      bg: 0xFFF2F2F4,
-      a1: 0xFFE3D8F6,
-      a2: 0xFFCDE8DF,
-      a3: 0xFFFBE2C4,
-      accent: 0xFF9F7AE0,
-      soft: 0xFFF1ECFA,
+      bg: 0xFFF4F3F7,
+      a1: 0xFFDBCDF3,
+      a2: 0xFFCDF3E5,
+      a3: 0xFFF3E0CD,
+      accent: 0xFF8251D6,
+      soft: 0xFFF0EBFA,
       categories: [
-        0xFFE3D8F6, 0xFFCDE8DF, 0xFFFBE2C4, 0xFFF7D4DE, //
-        0xFFD3E4F7, 0xFFF3EDC2, 0xFFD9EEC9, 0xFFE6E1DA,
+        0xFFDBCDF3, 0xFFCDF3E5, 0xFFF3E0CD, 0xFFF3CDD7, //
+        0xFFCDE0F3, 0xFFF3EECD, 0xFFDAF3CD, 0xFFE7E0DA,
+        0xFFCDEDF3, 0xFFF3CDF3, 0xFFF3D4CD, 0xFFCDF3D4,
+        0xFFCDD2F3, 0xFFECF3CD, 0xFFF3CDE5, 0xFFDDDBE6,
       ],
     );
   });
@@ -63,15 +65,17 @@ void main() {
   test('Ocean palette values', () {
     _expectPalette(
       Palettes.ocean,
-      bg: 0xFFF0F3F7,
-      a1: 0xFFD3E3F8,
-      a2: 0xFFCBECEA,
-      a3: 0xFFE4E0F8,
-      accent: 0xFF4E7FE0,
-      soft: 0xFFE9F1FC,
+      bg: 0xFFF3F5F7,
+      a1: 0xFFCDDEF3,
+      a2: 0xFFCDF3F0,
+      a3: 0xFFD1CDF3,
+      accent: 0xFF2F68DA,
+      soft: 0xFFEBF0FA,
       categories: [
-        0xFFD3E3F8, 0xFFCBECEA, 0xFFE4E0F8, 0xFFD6F0F7, //
-        0xFFDDE6EE, 0xFFE2F1DB, 0xFFF2E3EC, 0xFFF6ECD5,
+        0xFFCDDEF3, 0xFFCDF3F0, 0xFFD1CDF3, 0xFFCDEAF3, //
+        0xFFDAE0E7, 0xFFD4F3CD, 0xFFF3CDE0, 0xFFF3E8CD,
+        0xFFCDF3DA, 0xFFE7CDF3, 0xFFCDF3E7, 0xFFF3D7CD,
+        0xFFCDD2F3, 0xFFF3F2CD, 0xFFF3CDF3, 0xFFDBE4E6,
       ],
     );
   });
@@ -79,15 +83,17 @@ void main() {
   test('Sunset palette values', () {
     _expectPalette(
       Palettes.sunset,
-      bg: 0xFFF6F2F0,
-      a1: 0xFFF9D6CE,
-      a2: 0xFFFCE8C2,
-      a3: 0xFFE7DAF3,
-      accent: 0xFFE0704F,
-      soft: 0xFFFCEEEA,
+      bg: 0xFFF7F4F3,
+      a1: 0xFFF3D5CD,
+      a2: 0xFFF3E7CD,
+      a3: 0xFFE3CDF3,
+      accent: 0xFFDA572F,
+      soft: 0xFFFAEEEB,
       categories: [
-        0xFFF9D6CE, 0xFFFCE8C2, 0xFFE7DAF3, 0xFFF8D9E6, //
-        0xFFFBE0C9, 0xFFE5E9CF, 0xFFD8E6F0, 0xFFF1DCD3,
+        0xFFF3D5CD, 0xFFF3E7CD, 0xFFE3CDF3, 0xFFF3CDDA, //
+        0xFFF3DFCD, 0xFFEEF3CD, 0xFFCDE4F3, 0xFFE7DEDA,
+        0xFFF3CDCD, 0xFFF3CDF3, 0xFFF3F0CD, 0xFFCDF3F3,
+        0xFFD4CDF3, 0xFFCDF3CD, 0xFFF3CDE7, 0xFFE6E2DB,
       ],
     );
   });
@@ -95,15 +101,17 @@ void main() {
   test('Sage palette values', () {
     _expectPalette(
       Palettes.sage,
-      bg: 0xFFF1F3EE,
-      a1: 0xFFDAE6CF,
-      a2: 0xFFF0E5CC,
-      a3: 0xFFD0E2E6,
-      accent: 0xFF5E8E4A,
-      soft: 0xFFECF2E6,
+      bg: 0xFFF4F7F3,
+      a1: 0xFFDDF3CD,
+      a2: 0xFFF3E8CD,
+      a3: 0xFFCDEBF3,
+      accent: 0xFF519438,
+      soft: 0xFFEFFAEB,
       categories: [
-        0xFFDAE6CF, 0xFFF0E5CC, 0xFFD0E2E6, 0xFFE8DCCB, //
-        0xFFDDE3F0, 0xFFEAE2D3, 0xFFD5EADF, 0xFFF0D9D3,
+        0xFFDDF3CD, 0xFFF3E8CD, 0xFFCDEBF3, 0xFFF3E0CD, //
+        0xFFCDD7F3, 0xFFE7E3DA, 0xFFCDF3E0, 0xFFF3D2CD,
+        0xFFEDF3CD, 0xFFE0CDF3, 0xFFCDF3F3, 0xFFF3CDDA,
+        0xFFCDF3CD, 0xFFCDE0F3, 0xFFF3F0CD, 0xFFE0E6DB,
       ],
     );
   });

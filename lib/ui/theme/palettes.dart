@@ -45,10 +45,23 @@ class Palette extends ThemeExtension<Palette> {
 
   /// Outline of secondary buttons.
   Color get outline => const Color(0xFFD5D5DB);
+
+  /// Grab handle of bottom sheets.
+  Color get handle => const Color(0xFFCFCFD5);
+
+  /// Small explanatory notes.
+  Color get textMuted => const Color(0xFF55555D);
+
   Color get positive => const Color(0xFF1F7A55);
 
   /// Error and warning text.
   Color get negative => const Color(0xFFB8322B);
+
+  /// "3-month average" series of the cumulative chart.
+  Color get seriesAverage => const Color(0xFFD9731F);
+
+  /// Budget overrun: gauge fill and status chip, with white text.
+  Color get danger => const Color(0xFFB42318);
 
   @override
   Palette copyWith({
@@ -91,78 +104,110 @@ class Palette extends ThemeExtension<Palette> {
 /// The four palettes of the mockup.
 abstract final class Palettes {
   static const pastel = Palette(
-    bg: Color(0xFFF2F2F4),
-    a1: Color(0xFFE3D8F6),
-    a2: Color(0xFFCDE8DF),
-    a3: Color(0xFFFBE2C4),
-    accent: Color(0xFF9F7AE0),
-    soft: Color(0xFFF1ECFA),
+    bg: Color(0xFFF4F3F7),
+    a1: Color(0xFFDBCDF3),
+    a2: Color(0xFFCDF3E5),
+    a3: Color(0xFFF3E0CD),
+    accent: Color(0xFF8251D6),
+    soft: Color(0xFFF0EBFA),
     categoryColors: [
-      Color(0xFFE3D8F6),
-      Color(0xFFCDE8DF),
-      Color(0xFFFBE2C4),
-      Color(0xFFF7D4DE),
-      Color(0xFFD3E4F7),
-      Color(0xFFF3EDC2),
-      Color(0xFFD9EEC9),
-      Color(0xFFE6E1DA),
+      Color(0xFFDBCDF3),
+      Color(0xFFCDF3E5),
+      Color(0xFFF3E0CD),
+      Color(0xFFF3CDD7),
+      Color(0xFFCDE0F3),
+      Color(0xFFF3EECD),
+      Color(0xFFDAF3CD),
+      Color(0xFFE7E0DA),
+      Color(0xFFCDEDF3),
+      Color(0xFFF3CDF3),
+      Color(0xFFF3D4CD),
+      Color(0xFFCDF3D4),
+      Color(0xFFCDD2F3),
+      Color(0xFFECF3CD),
+      Color(0xFFF3CDE5),
+      Color(0xFFDDDBE6),
     ],
   );
 
   static const ocean = Palette(
-    bg: Color(0xFFF0F3F7),
-    a1: Color(0xFFD3E3F8),
-    a2: Color(0xFFCBECEA),
-    a3: Color(0xFFE4E0F8),
-    accent: Color(0xFF4E7FE0),
-    soft: Color(0xFFE9F1FC),
+    bg: Color(0xFFF3F5F7),
+    a1: Color(0xFFCDDEF3),
+    a2: Color(0xFFCDF3F0),
+    a3: Color(0xFFD1CDF3),
+    accent: Color(0xFF2F68DA),
+    soft: Color(0xFFEBF0FA),
     categoryColors: [
-      Color(0xFFD3E3F8),
-      Color(0xFFCBECEA),
-      Color(0xFFE4E0F8),
-      Color(0xFFD6F0F7),
-      Color(0xFFDDE6EE),
-      Color(0xFFE2F1DB),
-      Color(0xFFF2E3EC),
-      Color(0xFFF6ECD5),
+      Color(0xFFCDDEF3),
+      Color(0xFFCDF3F0),
+      Color(0xFFD1CDF3),
+      Color(0xFFCDEAF3),
+      Color(0xFFDAE0E7),
+      Color(0xFFD4F3CD),
+      Color(0xFFF3CDE0),
+      Color(0xFFF3E8CD),
+      Color(0xFFCDF3DA),
+      Color(0xFFE7CDF3),
+      Color(0xFFCDF3E7),
+      Color(0xFFF3D7CD),
+      Color(0xFFCDD2F3),
+      Color(0xFFF3F2CD),
+      Color(0xFFF3CDF3),
+      Color(0xFFDBE4E6),
     ],
   );
 
   static const sunset = Palette(
-    bg: Color(0xFFF6F2F0),
-    a1: Color(0xFFF9D6CE),
-    a2: Color(0xFFFCE8C2),
-    a3: Color(0xFFE7DAF3),
-    accent: Color(0xFFE0704F),
-    soft: Color(0xFFFCEEEA),
+    bg: Color(0xFFF7F4F3),
+    a1: Color(0xFFF3D5CD),
+    a2: Color(0xFFF3E7CD),
+    a3: Color(0xFFE3CDF3),
+    accent: Color(0xFFDA572F),
+    soft: Color(0xFFFAEEEB),
     categoryColors: [
-      Color(0xFFF9D6CE),
-      Color(0xFFFCE8C2),
-      Color(0xFFE7DAF3),
-      Color(0xFFF8D9E6),
-      Color(0xFFFBE0C9),
-      Color(0xFFE5E9CF),
-      Color(0xFFD8E6F0),
-      Color(0xFFF1DCD3),
+      Color(0xFFF3D5CD),
+      Color(0xFFF3E7CD),
+      Color(0xFFE3CDF3),
+      Color(0xFFF3CDDA),
+      Color(0xFFF3DFCD),
+      Color(0xFFEEF3CD),
+      Color(0xFFCDE4F3),
+      Color(0xFFE7DEDA),
+      Color(0xFFF3CDCD),
+      Color(0xFFF3CDF3),
+      Color(0xFFF3F0CD),
+      Color(0xFFCDF3F3),
+      Color(0xFFD4CDF3),
+      Color(0xFFCDF3CD),
+      Color(0xFFF3CDE7),
+      Color(0xFFE6E2DB),
     ],
   );
 
   static const sage = Palette(
-    bg: Color(0xFFF1F3EE),
-    a1: Color(0xFFDAE6CF),
-    a2: Color(0xFFF0E5CC),
-    a3: Color(0xFFD0E2E6),
-    accent: Color(0xFF5E8E4A),
-    soft: Color(0xFFECF2E6),
+    bg: Color(0xFFF4F7F3),
+    a1: Color(0xFFDDF3CD),
+    a2: Color(0xFFF3E8CD),
+    a3: Color(0xFFCDEBF3),
+    accent: Color(0xFF519438),
+    soft: Color(0xFFEFFAEB),
     categoryColors: [
-      Color(0xFFDAE6CF),
-      Color(0xFFF0E5CC),
-      Color(0xFFD0E2E6),
-      Color(0xFFE8DCCB),
-      Color(0xFFDDE3F0),
-      Color(0xFFEAE2D3),
-      Color(0xFFD5EADF),
-      Color(0xFFF0D9D3),
+      Color(0xFFDDF3CD),
+      Color(0xFFF3E8CD),
+      Color(0xFFCDEBF3),
+      Color(0xFFF3E0CD),
+      Color(0xFFCDD7F3),
+      Color(0xFFE7E3DA),
+      Color(0xFFCDF3E0),
+      Color(0xFFF3D2CD),
+      Color(0xFFEDF3CD),
+      Color(0xFFE0CDF3),
+      Color(0xFFCDF3F3),
+      Color(0xFFF3CDDA),
+      Color(0xFFCDF3CD),
+      Color(0xFFCDE0F3),
+      Color(0xFFF3F0CD),
+      Color(0xFFE0E6DB),
     ],
   );
 
@@ -178,15 +223,3 @@ extension PaletteContext on BuildContext {
   /// The current palette (see `BudgetTheme`).
   Palette get palette => Theme.of(this).extension<Palette>()!;
 }
-
-/// Series colours of the charts (donut slices), cycled by rank: dark enough
-/// to tell neighbours apart on a white card.
-List<Color> chartSeriesColors(Palette p) => [
-  p.ink,
-  p.accent,
-  const Color(0xFF7A7A83),
-  const Color(0xFFB9B9C0),
-  p.a1,
-  p.a2,
-  p.a3,
-];

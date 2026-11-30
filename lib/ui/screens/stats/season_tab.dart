@@ -28,11 +28,14 @@ class _SeasonTabState extends ConsumerState<SeasonTab> {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
     final filter = ref.watch(accountFilterProvider);
     final season = ref.watch(seasonProvider(filter)).value;
     if (season == null) return const SizedBox.shrink();
+    final now = ref.watch(clockProvider).now();
+    final nextMonth = DateTime(now.year, now.month + 1);
     final accounts = ref.watch(accountsProvider).value ?? const [];
     final accountNames = {for (final a in accounts) a.id: a.shortName};
 
@@ -96,69 +99,171 @@ class _SeasonTabState extends ConsumerState<SeasonTab> {
                   ),
                 ),
         ),
+        if (season.hasHistory) ...[
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                child: _Tile(
+                  key: const Key('stats.nextMonth.forecast'),
+                  label: l10n.statsNextMonthForecast(
+                    toBeginningOfSentenceCase(
+                      DateFormat.MMMM(locale).format(nextMonth),
+                      locale,
+                    ),
+                  ),
+                  value: season.nextMonthForecast.formatRounded(locale),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _Tile(
+                  key: const Key('stats.nextMonth.lastYear'),
+                  label: toBeginningOfSentenceCase(
+                    DateFormat.yMMMM(locale)
+                        .format(DateTime(nextMonth.year - 1, nextMonth.month)),
+                    locale,
+                  ),
+                  value: season.nextMonthLastYear.formatRounded(locale),
+                ),
+              ),
+            ],
+          ),
+        ],
         const SizedBox(height: 22),
         Text(
           l10n.statsSeasonHabitsTitle,
           style: TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w700,
-            color: context.palette.ink,
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+            color: p.ink,
           ),
         ),
         const SizedBox(height: 10),
-        for (final h in season.visibleHabits) ...[
-          _HabitRow(state: h, accountName: accountNames[h.habit.accountId]),
-          const SizedBox(height: 10),
-        ],
-        if (season.foldedHabits.isNotEmpty) ...[
-          if (_expanded)
-            for (final h in season.foldedHabits) ...[
-              _HabitRow(state: h, accountName: accountNames[h.habit.accountId]),
-              const SizedBox(height: 10),
-            ]
-          else
-            InkWell(
-              key: const Key('stats.season.moreHabits'),
-              borderRadius: BorderRadius.circular(22),
-              onTap: () => setState(() => _expanded = true),
-              child: Container(
-                constraints: const BoxConstraints(minHeight: 48),
-                alignment: Alignment.center,
-                child: Text(
-                  l10n.statsSeasonMoreHabits(season.foldedHabits.length),
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: context.palette.ink,
+        Container(
+          key: const Key('stats.season.habitList'),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          decoration: BoxDecoration(
+            color: p.card,
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: Column(
+            children: [
+              if (season.habits.isEmpty)
+                Container(
+                  key: const Key('stats.season.noHabits'),
+                  alignment: Alignment.centerLeft,
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: Text(
+                    l10n.statsSeasonNoHabits,
+                    style: TextStyle(fontSize: 13, color: p.textSecondary),
                   ),
                 ),
-              ),
-            ),
-        ],
-        if (season.deletedHabits.isNotEmpty)
-          InkWell(
-            key: const Key('stats.season.deletedHabits'),
-            borderRadius: BorderRadius.circular(22),
-            onTap: () => showModalBottomSheet<void>(
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Colors.transparent,
-              builder: (_) => const _DeletedHabitsSheet(),
-            ),
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 48),
-              alignment: Alignment.center,
-              child: Text(
-                l10n.habitDeletedCount(season.deletedHabits.length),
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: context.palette.textSecondary,
+              for (final (i, h) in season.visibleHabits.indexed)
+                _HabitRow(
+                  state: h,
+                  accountName: accountNames[h.habit.accountId],
+                  first: i == 0,
                 ),
-              ),
+              if (season.foldedHabits.isNotEmpty)
+                if (_expanded)
+                  for (final (i, h) in season.foldedHabits.indexed)
+                    _HabitRow(
+                      state: h,
+                      accountName: accountNames[h.habit.accountId],
+                      first: i == 0 && season.visibleHabits.isEmpty,
+                    )
+                else
+                  InkWell(
+                    key: const Key('stats.season.moreHabits'),
+                    onTap: () => setState(() => _expanded = true),
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 48),
+                      alignment: Alignment.center,
+                      child: Text(
+                        l10n.statsSeasonMoreHabits(season.foldedHabits.length),
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: p.ink,
+                        ),
+                      ),
+                    ),
+                  ),
+              if (season.deletedHabits.isNotEmpty)
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    border: Border(top: BorderSide(color: p.line)),
+                  ),
+                  child: InkWell(
+                    key: const Key('stats.season.deletedHabits'),
+                    onTap: () => showModalBottomSheet<void>(
+                      context: context,
+                      isScrollControlled: true,
+                      backgroundColor: Colors.transparent,
+                      builder: (_) => const _DeletedHabitsSheet(),
+                    ),
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 48),
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        l10n.habitDeletedCount(season.deletedHabits.length),
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: p.textMuted,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        Padding(
+          key: const Key('stats.season.note'),
+          padding: EdgeInsets.zero,
+          child: Text(
+            l10n.statsSeasonHabitsNote,
+            style: TextStyle(fontSize: 11, height: 1.45, color: p.textMuted),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Tile extends StatelessWidget {
+  const _Tile({super.key, required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: p.card,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: TextStyle(fontSize: 11, color: p.textSecondary)),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              color: p.ink,
             ),
           ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -319,10 +424,15 @@ class _DottedLine extends CustomPainter {
 }
 
 class _HabitRow extends ConsumerWidget {
-  const _HabitRow({required this.state, required this.accountName});
+  const _HabitRow({
+    required this.state,
+    required this.accountName,
+    required this.first,
+  });
 
   final AnnualHabitState state;
   final String? accountName;
+  final bool first;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -355,77 +465,82 @@ class _HabitRow extends ConsumerWidget {
         wasEnabled: state.enabled,
       ),
       background: Container(
-        decoration: BoxDecoration(
-          color: p.negative,
-          borderRadius: BorderRadius.circular(22),
-        ),
+        color: p.negative,
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 20),
         child: Icon(Icons.delete_outline_rounded, color: p.card),
       ),
-      child: Container(
-        padding: const EdgeInsets.all(16),
+      child: DecoratedBox(
         decoration: BoxDecoration(
           color: p.card,
-          borderRadius: BorderRadius.circular(22),
+          border: first ? null : Border(top: BorderSide(color: p.line)),
         ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    habit.label,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: p.ink,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Row(
+            children: [
+              DecoratedBox(
+                key: Key('$key.icon'),
+                decoration: BoxDecoration(color: p.a3, shape: BoxShape.circle),
+                child: SizedBox(
+                  width: 40,
+                  height: 40,
+                  child: Icon(
+                    Icons.calendar_today_rounded,
+                    size: 18,
+                    color: p.ink,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${habit.label} · ${l10n.statsSeasonEstimate(habit.estimate.format(locale, dropZeroCents: true))}',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: p.ink,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    detail,
-                    style: TextStyle(fontSize: 12, color: p.textSecondary),
-                  ),
-                  Text(
-                    history,
-                    style: TextStyle(fontSize: 12, color: p.textSecondary),
-                  ),
-                ],
+                    const SizedBox(height: 2),
+                    Text(
+                      detail,
+                      style: TextStyle(fontSize: 11, color: p.textMuted),
+                    ),
+                    Text(
+                      history,
+                      style: TextStyle(fontSize: 10, color: p.textSecondary),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Text(
-              l10n.statsSeasonEstimate(
-                habit.estimate.format(locale, dropZeroCents: true),
+              Switch(
+                key: Key('$key.switch'),
+                value: state.enabled,
+                onChanged: (v) => ref
+                    .read(annualHabitRepositoryProvider)
+                    .setEnabled(habit.key, enabled: v),
               ),
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
-                color: p.ink,
+              IconButton(
+                key: Key('habit.${habit.key}.delete'),
+                tooltip: l10n.habitDelete,
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                icon: Icon(
+                  Icons.delete_outline_rounded,
+                  color: p.textSecondary,
+                ),
+                onPressed: () => deleteHabitWithUndo(
+                  context,
+                  ref,
+                  habitKey: habit.key,
+                  wasEnabled: state.enabled,
+                ),
               ),
-            ),
-            Switch(
-              key: Key('$key.switch'),
-              value: state.enabled,
-              onChanged: (v) => ref
-                  .read(annualHabitRepositoryProvider)
-                  .setEnabled(habit.key, enabled: v),
-            ),
-            IconButton(
-              key: Key('habit.${habit.key}.delete'),
-              tooltip: l10n.habitDelete,
-              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-              icon: Icon(Icons.delete_outline_rounded, color: p.textSecondary),
-              onPressed: () => deleteHabitWithUndo(
-                context,
-                ref,
-                habitKey: habit.key,
-                wasEnabled: state.enabled,
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

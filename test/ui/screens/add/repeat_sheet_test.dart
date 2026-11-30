@@ -7,6 +7,8 @@ import '../../../helpers/pump_app.dart';
 Future<void> _openRepeatSheet(WidgetTester tester) async {
   await tester.tap(find.byTooltip('Ajouter une opération'));
   await tester.pumpAndSettle();
+  await tester.ensureVisible(find.text('Répétition'));
+  await tester.pumpAndSettle();
   await tester.tap(find.text('Répétition'));
   await tester.pumpAndSettle();
 }
@@ -50,6 +52,8 @@ void main() {
     await tester.tap(find.byTooltip('Ajouter une opération'));
     await tester.pumpAndSettle();
     expect(find.text('Une seule fois'), findsOneWidget);
+    await tester.ensureVisible(find.text('Répétition'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Répétition'));
     await tester.pumpAndSettle();
 

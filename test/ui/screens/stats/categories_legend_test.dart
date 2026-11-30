@@ -7,7 +7,9 @@ import 'package:budget/domain/model/color_ref.dart';
 import 'package:budget/domain/model/transaction.dart';
 import 'package:budget/domain/model/transaction_source.dart';
 import 'package:budget/domain/money.dart';
+import 'package:budget/ui/theme/palettes.dart';
 import 'package:drift/native.dart';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -140,5 +142,52 @@ void main() {
     expect(amount.style?.fontWeight?.value, greaterThanOrEqualTo(600));
     final share = tester.widget<Text>(_legendText('43 %'));
     expect(share.style?.fontWeight?.value ?? 400, lessThan(600));
+  });
+
+  testWidgets('donut slices and legend dots use each category\'s own colour '
+      '(Courses palette 0, Logement palette 1, Cadeaux palette 9)', (
+    tester,
+  ) async {
+    await _pump(tester);
+    final p = tester
+        .element(find.byKey(const Key('stats.categories.donut')))
+        .palette;
+    final expected = {
+      'Logement': p.resolve(const ColorRef.palette(1)),
+      'Courses': p.resolve(const ColorRef.palette(0)),
+      'Cadeaux': p.resolve(const ColorRef.palette(9)),
+    };
+
+    // Legend lines and donut slices are in the same order.
+    final names = [
+      for (final t in tester.widgetList<Text>(_inLegend(find.byType(Text))))
+        if (expected.containsKey(t.data)) t.data!,
+    ];
+    final allNames = [
+      for (final t in tester.widgetList<Text>(_inLegend(find.byType(Text))))
+        t.data ?? '',
+    ].where((n) => !n.contains('%') && !n.contains('€')).toList();
+    final sections = tester
+        .widget<PieChart>(find.byType(PieChart))
+        .data
+        .sections;
+    expect(sections, hasLength(allNames.length));
+
+    for (final name in names) {
+      final i = allNames.indexOf(name);
+      expect(sections[i].color, expected[name], reason: '$name slice');
+      final row = find
+          .ancestor(of: _legendText(name), matching: find.byType(Row))
+          .first;
+      final dots = tester
+          .widgetList<Container>(
+            find.descendant(of: row, matching: find.byType(Container)),
+          )
+          .map((c) => c.decoration)
+          .whereType<BoxDecoration>()
+          .where((d) => d.shape == BoxShape.circle)
+          .map((d) => d.color);
+      expect(dots, [expected[name]], reason: '$name dot');
+    }
   });
 }

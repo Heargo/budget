@@ -53,7 +53,7 @@ void main() {
 
     expect(find.text('Rapprochées auto'), findsOneWidget);
     expect(blackCards(), findsNothing);
-    _expectReadable(tester, find.text('Source : banque (Enable Banking)'));
+    _expectReadable(tester, find.textContaining('Open banking'));
     _expectReadable(tester, find.text('Rapprochées auto'));
     _expectReadable(tester, find.text('À vérifier'));
     _expectReadable(tester, find.text('Règles'));
@@ -72,8 +72,7 @@ void main() {
 
     expect(find.byKey(const Key('budget.summary')), findsOneWidget);
     expect(blackCards(), findsNothing);
-    _expectReadable(tester, find.text('Budgets des comptes'));
-    _expectReadable(tester, find.text('Budgets des catégories'));
+    _expectReadable(tester, find.text('Budget des comptes'));
   });
 
   test('DarkCard no longer exists in lib/', () {

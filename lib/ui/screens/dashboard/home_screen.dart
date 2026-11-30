@@ -81,13 +81,15 @@ class HomeScreen extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  Flexible(
-                    child: PeriodButton(
-                      label: period.label(locale),
-                      onTap: () => _pickPeriod(context, ref, period),
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: PeriodButton(
+                        label: period.label(locale),
+                        onTap: () => _pickPeriod(context, ref, period),
+                      ),
                     ),
                   ),
-                  const Spacer(),
                   RoundIconButton(
                     key: const Key('home.sync'),
                     icon: Icons.sync_rounded,

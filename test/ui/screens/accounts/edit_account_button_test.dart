@@ -51,6 +51,8 @@ void main() {
 
     await _type(tester, 'Nom', 'Compte perso');
     await _type(tester, 'Nom court', 'Perso');
+    await tester.ensureVisible(find.text('Enregistrer'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Enregistrer'));
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 100)),
@@ -72,6 +74,8 @@ void main() {
     expect(find.text('Courant'), findsNothing);
 
     await tester.tap(find.byTooltip('Ajouter une opération'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Compte'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Compte'));
     await tester.pumpAndSettle();

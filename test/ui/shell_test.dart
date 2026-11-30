@@ -20,10 +20,10 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester);
-    expect(_screenBackground(tester), const Color(0xFFF2F2F4));
+    expect(_screenBackground(tester), const Color(0xFFF4F3F7));
   });
 
-  testWidgets('selecting Ocean changes the screen background to #F0F3F7', (
+  testWidgets('selecting Ocean changes the screen background to #F3F5F7', (
     tester,
   ) async {
     await pumpApp(tester);
@@ -34,7 +34,7 @@ void main() {
     await container.read(paletteProvider.notifier).select(PaletteId.ocean);
     await tester.pumpAndSettle();
 
-    expect(_screenBackground(tester), const Color(0xFFF0F3F7));
+    expect(_screenBackground(tester), const Color(0xFFF3F5F7));
   });
 
   testWidgets('the app opens on Accueil', (tester) async {

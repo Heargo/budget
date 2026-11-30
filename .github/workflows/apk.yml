@@ -1,11 +1,9 @@
-# Builds the release APK on every push to main (and on demand), and publishes
+# Builds the release APK on demand only (Actions › APK › Run workflow), and publishes
 # it as a GitHub pre-release so it can be downloaded from a phone.
 # Signed with the debug key: the release keystore is not in the repository.
 name: APK
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

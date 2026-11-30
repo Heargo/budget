@@ -63,9 +63,9 @@ Le flux va dans un seul sens : **data → domaine → application → UI**, l'ap
 ## UI
 
 - Flutter 3.50, Material 3 via le paquet `material_ui` (importer `package:material_ui/material_ui.dart`, jamais `package:flutter/material.dart`), thème maison qui reprend la maquette : fond gris clair, cartes noires et pastel, police Poppins (`google_fonts` désactivé au runtime : la police est embarquée dans `assets/fonts/`).
-- **Palette modifiable en un seul endroit** : `lib/ui/theme/palettes.dart` déclare les palettes (Pastel, Océan, Sunset, Sauge) ; chacune fournit `bg`, `a1`, `a2`, `a3`, `accent`, `soft` et 8 couleurs de catégorie. L'UI lit les couleurs via `context.palette` (ThemeExtension), jamais en dur dans un écran.
+- **Palette modifiable en un seul endroit** : `lib/ui/theme/palettes.dart` déclare les palettes (Pastel, Océan, Sunset, Sauge) ; chacune fournit `bg`, `a1`, `a2`, `a3`, `accent`, `soft` et 16 couleurs de catégorie. L'UI lit les couleurs via `context.palette` (ThemeExtension), jamais en dur dans un écran.
 - État : Riverpod (`flutter_riverpod`, providers codés à la main, sans génération). Un écran lit des providers ; toute logique non triviale (formatage d'un résumé, construction d'une série de graphique) est une fonction pure testée dans `lib/domain/` ou un `*_logic.dart` à côté de l'écran.
-- Graphiques : `fl_chart` ; le donut et les anneaux simples peuvent être un `CustomPainter`.
+- Graphiques : `fl_chart` ; le donut, les anneaux simples et le cumul de l'onglet Évolution (`EvolutionChart`, lecture d'un jour au toucher) sont des `CustomPainter`.
 - Cibles tactiles ≥ 48 dp ; chaque bouton icône a un `tooltip` ou un `Semantics(label:)`.
 - Clés de widget (`Key('add.save')`) pour les éléments que pilotent les tests E2E quand le texte ne suffit pas.
 
@@ -105,7 +105,7 @@ Les tâches passent par [`just`](https://github.com/casey/just). Flutter est att
 - **Application** : `ProviderContainer` avec overrides (base en mémoire, `Clock` fixe).
 - **Widget** : `testWidgets` avec `pumpApp(tester, overrides: …)` (`test/helpers/pump_app.dart` : thème, l10n FR, base en mémoire chargée avec `DemoData`, `Clock` fixe au 2026-11-27).
 - **E2E** : `integration_test/*_test.dart`, l'app complète (`app.main` avec overrides de test), sur Linux desktop sous Xvfb. Un test par parcours principal de ticket d'UI ; on trouve les éléments par texte, par `Semantics` ou par `Key`, jamais par type de widget interne.
-- **Frontières mockées** (et seulement elles) : HTTP vers Enable Banking (`MockClient`), stockage sécurisé, clé de signature Keystore et biométrie (fakes en mémoire), `Clock`, lancement du navigateur pour le consentement bancaire, sélecteur de fichiers du système (`FileGateway`, `FakeFileGateway`). La base est toujours une vraie base Drift (en mémoire).
+- **Frontières mockées** (et seulement elles) : HTTP vers Enable Banking (`MockClient`), stockage sécurisé, clé de signature Keystore et biométrie (fakes en mémoire), `Clock`, lancement du navigateur pour le consentement bancaire, sélecteur de fichiers du système (`FileGateway`, `FakeFileGateway`), dossier de sauvegarde automatique (`BackupDestination`, `FakeBackupDestination` : sélecteur de dossier et écriture par le Storage Access Framework). La base est toujours une vraie base Drift (en mémoire).
 - Commandes d'un fichier : `flutter test test/<chemin>_test.dart`, `just e2e-file <fichier>` (jamais `flutter test integration_test` nu : sous Wayland, la fenêtre s'ouvre sur le bureau).
 - Pas d'aléatoire ni d'horloge réelle dans le code testé ; les ids des données de test sont fixes.
 

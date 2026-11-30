@@ -2,7 +2,7 @@
 
 Status: proposed (2026-11-27)
 
-Tickets répartis en 18 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai), `legacy-backup/` (L, sauvegarde de l'ancienne app), `habits/` (H, habitudes sans double comptage), `icons/` (I, icônes de catégorie), `management/` (G, gérer opérations, paiements programmés et habitudes), `diagnostics/` (J, journal de l'application). `S02` = `.scratch/entry/issues/02-*.md`.
+Tickets répartis en 22 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai), `legacy-backup/` (L, sauvegarde de l'ancienne app), `habits/` (H, habitudes sans double comptage), `icons/` (I, icônes de catégorie), `management/` (G, gérer opérations, paiements programmés et habitudes), `diagnostics/` (J, journal de l'application), `labels/` (K, libellés des opérations), `conformity/` (C, conformité à la maquette), `auto-backup/` (V, sauvegarde automatique), `savings/` (W, économies et comptes d'épargne). `S02` = `.scratch/entry/issues/02-*.md`.
 
 L'ordre suit les lignes `Blocked by:`, et à l'intérieur :
 
@@ -160,3 +160,21 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 | ✓ | 35 | **B07** URL de retour https et permission Internet | Enable Banking refuse le schéma custom ; l'APK release n'avait pas Internet. | B06 |
 | ✓ | 36 | **J01** Journal de l'application | La synchro réelle ne fait rien de visible : voir ce qui va pas, sans données sensibles. | aucun |
 | ✓ | 37 | **B08** Sauvegarder ou importer la clé privée | Ne pas refaire l'enregistrement Enable Banking à chaque téléphone. | B07 |
+
+## Phase 10 : retours d'usage
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+| ✓ | 38 | **K01** Libellé personnalisé et suggestions de libellés | L'ancienne app le permettait ; des suggestions selon catégorie, montant et date évitent de retaper. | aucun |
+| ✓ | 39 | **C01** Conformité : feuille Période affichée | Retour d'usage : écrans éloignés de la maquette. | aucun |
+| ✓ | 40 | **C02** Conformité : liste des catégories des réglages | Catégories coupées sur une ligne qui défile. | aucun |
+| ✓ | 41 | **C03** Conformité : écran Budget mensuel | | C02 |
+| ✓ | 42 | **C04** Conformité : écran Régularisation | Titre coupé en deux. | aucun |
+| ✓ | 43 | **C05** Conformité : Statistiques | Filtre de comptes absent. | aucun |
+| ✓ | 43b | **C06** Graphique Évolution lisible | Courbes difficiles à distinguer. | C05 |
+| ✓ | 43c | **C07** Palettes plus vives, 16 couleurs | Plus de choix de couleurs de catégorie et de compte. | aucun |
+| ✓ | 44 | **V01** Sauvegarde automatique dans un dossier du téléphone | Ne plus dépendre d'un export manuel. | aucun |
+| ✓ | 46 | **W01** Comptes d'épargne : pastille et détection à l'import | Le type Épargne existe déjà ; base de l'onglet Épargne. | aucun |
+| ✓ | 47 | **W02** Statistiques : onglet Épargne | Voir ce qu'on met de côté, par mois ou par année. | W01, C05 |
+| ✓ | 48 | **T05** Statistiques : onglets défilants et filtre dans l'en-tête | Retour d'usage : cinq onglets serrés et une ligne de pastilles en plus. | aucun |
+| ✓ | 49 | **T06** Statistiques › Épargne : « Comptes d'épargne » par défaut s'il y en a, encadrés alignés | Retour d'usage : on vient voir son épargne ; montants décalés d'un encadré à l'autre. | T05 |
