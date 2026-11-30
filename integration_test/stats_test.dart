@@ -14,7 +14,7 @@ import '../test/helpers/savings_fixtures.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('Statistiques › pastille Joint › le total change', (
+  testWidgets('Statistiques › filtre › Joint › le total change', (
     tester,
   ) async {
     final db = await demoDatabase();
@@ -34,7 +34,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Statistiques'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Évolution'));
+    await tester.tap(find.byKey(const Key('stats.tab.evolution')));
     await tester.pumpAndSettle();
 
     String legend() => [
@@ -49,11 +49,19 @@ void main() {
 
     expect(legend(), contains('Ce mois|2 043 €'));
 
-    await tester.tap(find.byKey(const Key('stats.accountChip.acc-joint')));
+    await tester.tap(find.byKey(const Key('stats.filter')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('stats.filter.account.acc-joint')));
     await tester.pumpAndSettle();
 
     expect(legend(), contains('Ce mois|310 €'));
-    expect(find.text('Compte joint · nov. 2026'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('stats.filter')),
+        matching: find.text('Compte joint'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets(
@@ -74,7 +82,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Statistiques'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Évolution'));
+      await tester.tap(find.byKey(const Key('stats.tab.evolution')));
       await tester.pumpAndSettle();
 
       final chart = find.byKey(const Key('stats.evolution.chart'));
@@ -110,7 +118,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Statistiques'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Épargne'));
+      await tester.tap(find.byKey(const Key('stats.tab.savings')));
       await tester.pumpAndSettle();
 
       Future<void> press(String key) async {
@@ -121,7 +129,8 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      await press('stats.savings.mode.savings');
+      await press('stats.filter');
+      await press('stats.filter.savings.savings');
       await press('stats.savings.unit.year');
 
       for (var i = 0; i < 3; i++) {

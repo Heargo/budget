@@ -1,24 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../application/dashboard/account_filter.dart';
-import '../../../application/dashboard/shown_period.dart';
-import '../../../application/entry.dart';
 import '../../../application/navigation.dart';
-import '../../../application/savings.dart';
-import '../../../domain/forecast/account_filter.dart';
-import '../../../domain/stats/savings.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../shell.dart';
 import '../../theme/palettes.dart';
-import '../../widgets/account_pill.dart';
 import '../../widgets/round_icon_button.dart';
-import '../../widgets/segmented_toggle.dart';
 import 'categories_tab.dart';
 import 'evolution_tab.dart';
 import 'savings_tab.dart';
 import 'season_tab.dart';
+import 'stats_filter.dart';
+import 'stats_tab_bar.dart';
 import 'trend_tab.dart';
 
 /// The statistics tab: "Evolution", "Categories", "Season" and "Trend" tabs.
@@ -32,20 +25,7 @@ class StatsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
-    final locale = Localizations.localeOf(context).languageCode;
     final tab = ref.watch(statsTabProvider);
-    final filter = ref.watch(accountFilterProvider);
-    final accounts = ref.watch(accountsProvider).value ?? const [];
-    final month = ref.watch(shownPeriodProvider).start;
-    final scope = filter.accountId == null
-        ? l10n.allAccountsPill
-        : accounts
-              .where((a) => a.id == filter.accountId)
-              .map((a) => a.name)
-              .firstOrNull;
-    final header =
-        '${scope ?? l10n.allAccountsPill} · '
-        '${DateFormat.yMMM(locale).format(month)}';
     return ColoredBox(
       color: p.ink,
       child: SafeArea(
@@ -65,18 +45,7 @@ class StatsScreen extends ConsumerWidget {
                     onTap: () =>
                         ref.read(mainTabProvider.notifier).select(MainTab.home),
                   ),
-                  Expanded(
-                    child: Text(
-                      header,
-                      textAlign: TextAlign.center,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: p.card.withValues(alpha: 0.7),
-                      ),
-                    ),
-                  ),
+                  const Expanded(child: Center(child: StatsFilterButton())),
                   RoundIconButton(
                     key: const Key('stats.settings'),
                     icon: Icons.tune_rounded,
@@ -96,11 +65,9 @@ class StatsScreen extends ConsumerWidget {
                   ),
                 ),
                 child: ListView(
-                  padding: EdgeInsets.fromLTRB(
-                    20,
-                    12,
-                    20,
-                    navBarClearance(context),
+                  padding: EdgeInsets.only(
+                    top: 12,
+                    bottom: navBarClearance(context),
                   ),
                   children: [
                     Center(
@@ -124,101 +91,27 @@ class StatsScreen extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    SegmentedToggle(
-                      labels: [
-                        l10n.statsTabEvolution,
-                        l10n.statsTabCategories,
-                        l10n.statsTabSavings,
-                        l10n.statsTabSeason,
-                        l10n.statsTabTrend,
-                      ],
-                      selected: tab.index,
-                      onSelect: (i) => ref
-                          .read(statsTabProvider.notifier)
-                          .select(StatsTab.values[i]),
+                    StatsTabBar(
+                      selected: tab,
+                      onSelect: ref.read(statsTabProvider.notifier).select,
                     ),
-                    const SizedBox(height: 12),
-                    if (tab == StatsTab.savings)
-                      _SavingsModePills(
-                        mode: ref.watch(savingsViewProvider).mode,
-                        onSelect: ref
-                            .read(savingsViewProvider.notifier)
-                            .setMode,
-                      )
-                    else
-                      SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: Row(
-                          children: [
-                            AccountPill(
-                              key: const Key('stats.accountChip.all'),
-                              label: l10n.allAccountsPill,
-                              selected: filter == const AccountFilter.all(),
-                              onTap: () => ref
-                                  .read(accountFilterProvider.notifier)
-                                  .select(const AccountFilter.all()),
-                            ),
-                            for (final a in accounts) ...[
-                              const SizedBox(width: 8),
-                              AccountPill(
-                                key: Key('stats.accountChip.${a.id}'),
-                                label: a.shortName,
-                                selected: filter == AccountFilter.account(a.id),
-                                onTap: () => ref
-                                    .read(accountFilterProvider.notifier)
-                                    .select(AccountFilter.account(a.id)),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
                     const SizedBox(height: 18),
-                    switch (tab) {
-                      StatsTab.evolution => const EvolutionTab(),
-                      StatsTab.categories => const CategoriesTab(),
-                      StatsTab.savings => const SavingsTab(),
-                      StatsTab.season => const SeasonTab(),
-                      StatsTab.trend => const TrendTab(),
-                    },
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: switch (tab) {
+                        StatsTab.evolution => const EvolutionTab(),
+                        StatsTab.categories => const CategoriesTab(),
+                        StatsTab.savings => const SavingsTab(),
+                        StatsTab.season => const SeasonTab(),
+                        StatsTab.trend => const TrendTab(),
+                      },
+                    ),
                   ],
                 ),
               ),
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// The two pills that replace the account chips on the savings tab.
-class _SavingsModePills extends StatelessWidget {
-  const _SavingsModePills({required this.mode, required this.onSelect});
-
-  final SavingsMode mode;
-  final ValueChanged<SavingsMode> onSelect;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
-          AccountPill(
-            key: const Key('stats.savings.mode.all'),
-            label: l10n.allAccountsPill,
-            selected: mode == SavingsMode.all,
-            onTap: () => onSelect(SavingsMode.all),
-          ),
-          const SizedBox(width: 8),
-          AccountPill(
-            key: const Key('stats.savings.mode.savings'),
-            label: l10n.statsSavingsModeSavings,
-            selected: mode == SavingsMode.savings,
-            onTap: () => onSelect(SavingsMode.savings),
-          ),
-        ],
       ),
     );
   }

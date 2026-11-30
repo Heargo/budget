@@ -1310,6 +1310,48 @@ abstract class AppLocalizations {
   /// **'Épargne'**
   String get statsTabSavings;
 
+  /// No description provided for @statsFilterAccountsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes affichés'**
+  String get statsFilterAccountsTitle;
+
+  /// No description provided for @statsFilterSavingsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épargne calculée sur'**
+  String get statsFilterSavingsTitle;
+
+  /// No description provided for @statsFilterAllSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les comptes réunis'**
+  String get statsFilterAllSub;
+
+  /// No description provided for @statsFilterSavingsAllSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenus − dépenses, quel que soit le compte'**
+  String get statsFilterSavingsAllSub;
+
+  /// No description provided for @statsFilterSavingsSavingsSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qui a vraiment été versé sur l\'épargne'**
+  String get statsFilterSavingsSavingsSub;
+
+  /// No description provided for @statsFilterBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde {amount}'**
+  String statsFilterBalance(String amount);
+
+  /// No description provided for @statsFilterSemantics.
+  ///
+  /// In fr, this message translates to:
+  /// **'{title} : {choice}. Changer'**
+  String statsFilterSemantics(String title, String choice);
+
   /// No description provided for @statsSavingsModeSavings.
   ///
   /// In fr, this message translates to:

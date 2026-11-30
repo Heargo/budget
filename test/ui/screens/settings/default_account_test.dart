@@ -145,7 +145,13 @@ void main() {
     );
     await tester.tap(find.byTooltip('Statistiques'));
     await tester.pumpAndSettle();
-    expect(find.text('Compte joint · nov. 2026'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('stats.filter')),
+        matching: find.text('Compte joint'),
+      ),
+      findsOneWidget,
+    );
 
     await tester.tap(find.byKey(const Key('stats.back')));
     await tester.pumpAndSettle();

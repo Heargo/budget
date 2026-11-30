@@ -38,7 +38,7 @@ void main() {
 
       await tester.tap(find.byTooltip('Statistiques'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Saison'));
+      await tester.tap(find.byKey(const Key('stats.tab.season')));
       await tester.pumpAndSettle();
 
       expect(find.textContaining('Black Friday'), findsOneWidget);

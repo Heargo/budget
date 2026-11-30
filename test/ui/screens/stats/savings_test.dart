@@ -8,9 +8,9 @@ import '../../../helpers/savings_fixtures.dart';
 
 // Contract of the Savings tab (third tab, after "Catégories"; StatsTab.savings,
 // index 2). Clock on 2026-11-27, history of test/helpers/savings_fixtures.dart.
-//  - mode pills: Key('stats.savings.mode.all') "Tous les comptes",
-//    Key('stats.savings.mode.savings') "Comptes d'épargne"; they replace the
-//    account chips (Key('stats.accountChip.*')) on this tab only.
+//  - mode: chosen in the sheet of Key('stats.filter'), rows
+//    Key('stats.filter.savings.all') "Tous les comptes" and
+//    Key('stats.filter.savings.savings') "Comptes d'épargne".
 //  - unit: Key('stats.savings.unit.month') "Par mois", '...unit.year'
 //    "Par année".
 //  - bars: Key('stats.savings.bar.<i>'), oldest first, a Semantics button
@@ -46,6 +46,11 @@ Future<void> _openSavings(WidgetTester tester, {bool en = false}) async {
   await tester.pumpAndSettle();
   await tester.tap(find.text(en ? 'Savings' : 'Épargne'));
   await tester.pumpAndSettle();
+}
+
+Future<void> _pickSavings(WidgetTester tester) async {
+  await _tap(tester, 'stats.filter');
+  await _tap(tester, 'stats.filter.savings.savings');
 }
 
 Future<void> _tap(WidgetTester tester, String key) async {
@@ -84,56 +89,20 @@ void main() {
       expect(x('Saison'), lessThan(x('Tendance')));
     });
 
-    testWidgets('only two pills: Tous les comptes and Comptes d\'épargne', (
+    testWidgets('the mode is chosen in the filter sheet, no pills', (
       tester,
     ) async {
       await _pump(tester);
       await _openSavings(tester);
 
-      expect(
-        find.descendant(
-          of: find.byKey(const Key('stats.savings.mode.all')),
-          matching: find.text('Tous les comptes'),
-        ),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(
-          of: find.byKey(const Key('stats.savings.mode.savings')),
-          matching: find.text('Comptes d\'épargne'),
-        ),
-        findsOneWidget,
-      );
-      for (final id in ['all', 'acc-current', 'acc-joint', 'acc-savings']) {
-        expect(
-          find.byKey(Key('stats.accountChip.$id')),
-          findsNothing,
-          reason: id,
-        );
-      }
-    });
-
-    testWidgets('back on Évolution the account chips and the filter are as '
-        'before', (tester) async {
-      await _pump(tester);
-      await tester.tap(find.byTooltip('Statistiques'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Évolution'));
-      await tester.pumpAndSettle();
-      await _tap(tester, 'stats.accountChip.acc-joint');
-      expect(find.text('Compte joint · nov. 2026'), findsOneWidget);
-
-      await tester.tap(find.text('Épargne'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Évolution'));
-      await tester.pumpAndSettle();
-
       expect(find.byKey(const Key('stats.savings.mode.all')), findsNothing);
+      expect(find.byKey(const Key('stats.accountChip.all')), findsNothing);
+      await _tap(tester, 'stats.filter');
+      expect(find.byKey(const Key('stats.filter.savings.all')), findsOneWidget);
       expect(
-        find.byKey(const Key('stats.accountChip.acc-joint')),
+        find.byKey(const Key('stats.filter.savings.savings')),
         findsOneWidget,
       );
-      expect(find.text('Compte joint · nov. 2026'), findsOneWidget);
     });
 
     testWidgets('choosing a mode does not change the shared account filter', (
@@ -141,9 +110,15 @@ void main() {
     ) async {
       await _pump(tester);
       await _openSavings(tester);
-      await _tap(tester, 'stats.savings.mode.savings');
+      await _pickSavings(tester);
 
-      expect(find.text('Tous les comptes · nov. 2026'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('stats.filter')),
+          matching: find.text('Comptes d\'épargne'),
+        ),
+        findsOneWidget,
+      );
     });
   });
 
@@ -274,7 +249,7 @@ void main() {
         'variation', (tester) async {
       await _pump(tester);
       await _openSavings(tester);
-      await _tap(tester, 'stats.savings.mode.savings');
+      await _pickSavings(tester);
 
       expect(find.text('Versé sur l\'épargne'), findsOneWidget);
       expect(
@@ -287,7 +262,7 @@ void main() {
     testWidgets('July: a 600 € withdrawal is a negative bar', (tester) async {
       await _pump(tester);
       await _openSavings(tester);
-      await _tap(tester, 'stats.savings.mode.savings');
+      await _pickSavings(tester);
       await tester.tap(_bar(7));
       await tester.pumpAndSettle();
 
@@ -301,7 +276,7 @@ void main() {
     testWidgets('December: the 142 € interest counts', (tester) async {
       await _pump(tester);
       await _openSavings(tester);
-      await _tap(tester, 'stats.savings.mode.savings');
+      await _pickSavings(tester);
       await tester.tap(_bar(0));
       await tester.pumpAndSettle();
 
@@ -317,7 +292,7 @@ void main() {
     ) async {
       await _pump(tester);
       await _openSavings(tester);
-      await _tap(tester, 'stats.savings.mode.savings');
+      await _pickSavings(tester);
 
       expect(_text(tester, 'stats.savings.tile.total'), 'Total 12 mois|+442 €');
       expect(
@@ -333,7 +308,7 @@ void main() {
     testWidgets('legend says "Retiré"', (tester) async {
       await _pump(tester);
       await _openSavings(tester);
-      await _tap(tester, 'stats.savings.mode.savings');
+      await _pickSavings(tester);
 
       final legend = _text(tester, 'chart.legend');
       expect(legend, contains('Retiré'));
@@ -346,7 +321,7 @@ void main() {
       await _openSavings(tester);
       await tester.tap(_bar(3));
       await tester.pumpAndSettle();
-      await _tap(tester, 'stats.savings.mode.savings');
+      await _pickSavings(tester);
 
       expect(
         _text(tester, 'stats.savings.detail'),
@@ -415,7 +390,7 @@ void main() {
       final handle = tester.ensureSemantics();
       await _pump(tester);
       await _openSavings(tester);
-      await _tap(tester, 'stats.savings.mode.savings');
+      await _pickSavings(tester);
       await _tap(tester, 'stats.savings.unit.year');
 
       String label(int i) => tester
@@ -448,7 +423,7 @@ void main() {
         'bars; Ouvrir Comptes opens the accounts', (tester) async {
       await _pump(tester, withSavings: false);
       await _openSavings(tester);
-      await _tap(tester, 'stats.savings.mode.savings');
+      await _pickSavings(tester);
 
       expect(find.byKey(const Key('stats.savings.empty')), findsOneWidget);
       expect(find.text('Aucun compte d\'épargne'), findsOneWidget);
@@ -472,7 +447,7 @@ void main() {
     testWidgets('with a savings account the card is not shown', (tester) async {
       await _pump(tester);
       await _openSavings(tester);
-      await _tap(tester, 'stats.savings.mode.savings');
+      await _pickSavings(tester);
 
       expect(find.byKey(const Key('stats.savings.empty')), findsNothing);
     });
@@ -487,7 +462,6 @@ void main() {
       await _openSavings(tester, en: true);
 
       expect(find.text('All accounts'), findsOneWidget);
-      expect(find.text('Savings accounts'), findsOneWidget);
       expect(find.text('By month'), findsOneWidget);
       expect(find.text('By year'), findsOneWidget);
       expect(find.text('Savings: income − expenses'), findsOneWidget);
@@ -519,7 +493,7 @@ void main() {
     testWidgets('savings mode and the empty card in English', (tester) async {
       await _pump(tester, locale: const Locale('en'), withSavings: false);
       await _openSavings(tester, en: true);
-      await _tap(tester, 'stats.savings.mode.savings');
+      await _pickSavings(tester);
 
       expect(find.text('No savings account'), findsOneWidget);
       expect(find.text('Open Accounts'), findsOneWidget);

@@ -1,9 +1,7 @@
-import 'package:budget/application/dashboard/account_filter.dart';
 import 'package:budget/data/db/database.dart';
 import 'package:budget/data/demo/history.dart';
 import 'package:budget/data/repositories/drift_category_repository.dart';
 import 'package:budget/data/repositories/drift_transaction_repository.dart';
-import 'package:budget/domain/forecast/account_filter.dart';
 import 'package:budget/domain/model/category.dart';
 import 'package:budget/domain/model/color_ref.dart';
 import 'package:budget/domain/model/transaction.dart';
@@ -12,17 +10,14 @@ import 'package:budget/domain/money.dart';
 import 'package:budget/ui/theme/palettes.dart';
 import 'package:budget/ui/widgets/category_icons.dart';
 import 'package:drift/native.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/pump_app.dart';
 
 // Contract of the Statistics conformity ticket (default Pastel palette):
-//  - account chips under the tabs, on the four tabs, an AccountPill each:
-//    Key('stats.accountChip.all') "Tous les comptes" and
-//    Key('stats.accountChip.<account id>') with the short name. Selected =
-//    the Material under it is `ink`, otherwise `card`. They drive
+//  - the account filter is chosen in the sheet of Key('stats.filter')
+//    (rows Key('stats.filter.account.<all|account id>')); it drives
 //    accountFilterProvider (shared with the home).
 //  - "vs" tiles (Key('stats.vsAverage'), Key('stats.vsLastYear')): their
 //    first DecoratedBox is `card` (white).
@@ -130,6 +125,13 @@ String _text(WidgetTester tester, String key) {
 }
 
 /// Fill colour of the keyed widget (itself or its first DecoratedBox).
+Future<void> _pickJoint(WidgetTester tester) async {
+  await tester.tap(find.byKey(const Key('stats.filter')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const Key('stats.filter.account.acc-joint')));
+  await tester.pumpAndSettle();
+}
+
 Color? _fill(WidgetTester tester, String key) {
   final f = find.byKey(Key(key));
   expect(f, findsOneWidget, reason: key);
@@ -142,78 +144,15 @@ Color? _fill(WidgetTester tester, String key) {
   return (box.decoration as BoxDecoration).color;
 }
 
-Color _materialColor(WidgetTester tester, String key) => tester
-    .widget<Material>(
-      find
-          .descendant(of: find.byKey(Key(key)), matching: find.byType(Material))
-          .first,
-    )
-    .color!;
-
 void main() {
-  group('account chips', () {
-    const chips = {
-      'all': 'Tous les comptes',
-      'acc-current': 'Courant',
-      'acc-joint': 'Joint',
-      'acc-savings': 'Livret',
-    };
-
-    for (final tab in ['Évolution', 'Catégories', 'Saison', 'Tendance']) {
-      testWidgets('the four chips are under the tabs: $tab', (tester) async {
-        _tall(tester);
-        await pumpApp(tester, database: await _historyDb(tester));
-        await _open(tester, tab);
-
-        chips.forEach((id, label) {
-          expect(
-            find.descendant(
-              of: find.byKey(Key('stats.accountChip.$id')),
-              matching: find.text(label),
-            ),
-            findsOneWidget,
-            reason: '$tab $id',
-          );
-        });
-        expect(
-          tester.getTopLeft(find.byKey(const Key('stats.accountChip.all'))).dy,
-          greaterThan(tester.getTopLeft(find.text(tab).first).dy),
-        );
-      });
-    }
-
-    testWidgets('"Tous les comptes" starts selected; Joint selects itself and '
-        'sets the filter shared with the home', (tester) async {
-      _tall(tester);
-      await pumpApp(tester, database: await _historyDb(tester));
-      await _open(tester, 'Évolution');
-
-      expect(_materialColor(tester, 'stats.accountChip.all'), _p.ink);
-      expect(_materialColor(tester, 'stats.accountChip.acc-joint'), _p.card);
-
-      await tester.tap(find.byKey(const Key('stats.accountChip.acc-joint')));
-      await tester.pumpAndSettle();
-
-      expect(_materialColor(tester, 'stats.accountChip.acc-joint'), _p.ink);
-      expect(_materialColor(tester, 'stats.accountChip.all'), _p.card);
-      final container = ProviderScope.containerOf(
-        tester.element(find.byType(MaterialApp)),
-      );
-      expect(
-        container.read(accountFilterProvider),
-        const AccountFilter.account('acc-joint'),
-      );
-      expect(find.text('Compte joint · nov. 2026'), findsOneWidget);
-    });
-
+  group('account filter', () {
     testWidgets('Joint filters the Evolution total (310 EUR)', (tester) async {
       _tall(tester);
       await pumpApp(tester, database: await _historyDb(tester));
       await _open(tester, 'Évolution');
       expect(_text(tester, 'chart.legend'), contains('Ce mois|2 043 €'));
 
-      await tester.tap(find.byKey(const Key('stats.accountChip.acc-joint')));
-      await tester.pumpAndSettle();
+      await _pickJoint(tester);
 
       expect(_text(tester, 'chart.legend'), contains('Ce mois|310 €'));
     });
@@ -224,13 +163,12 @@ void main() {
       await _open(tester, 'Catégories');
       expect(_text(tester, 'stats.categories.total'), contains('2 043 €'));
 
-      await tester.tap(find.byKey(const Key('stats.accountChip.acc-joint')));
-      await tester.pumpAndSettle();
+      await _pickJoint(tester);
 
       expect(_text(tester, 'stats.categories.total'), contains('310 €'));
     });
 
-    testWidgets('a filter chosen on the home is selected on arrival', (
+    testWidgets('a filter chosen on the home is shown on arrival', (
       tester,
     ) async {
       _tall(tester);
@@ -240,7 +178,13 @@ void main() {
 
       await _open(tester, 'Catégories');
 
-      expect(_materialColor(tester, 'stats.accountChip.acc-joint'), _p.ink);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('stats.filter')),
+          matching: find.text('Compte joint'),
+        ),
+        findsOneWidget,
+      );
     });
   });
 

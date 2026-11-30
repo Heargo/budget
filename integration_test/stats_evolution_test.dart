@@ -30,7 +30,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Statistiques'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Évolution'));
+    await tester.tap(find.byKey(const Key('stats.tab.evolution')));
     await tester.pumpAndSettle();
 
     expect(find.text('Cumul des dépenses'), findsOneWidget);

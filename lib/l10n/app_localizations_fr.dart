@@ -698,6 +698,33 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statsTabSavings => 'Épargne';
 
   @override
+  String get statsFilterAccountsTitle => 'Comptes affichés';
+
+  @override
+  String get statsFilterSavingsTitle => 'Épargne calculée sur';
+
+  @override
+  String get statsFilterAllSub => 'Tous les comptes réunis';
+
+  @override
+  String get statsFilterSavingsAllSub =>
+      'Revenus − dépenses, quel que soit le compte';
+
+  @override
+  String get statsFilterSavingsSavingsSub =>
+      'Ce qui a vraiment été versé sur l\'épargne';
+
+  @override
+  String statsFilterBalance(String amount) {
+    return 'Solde $amount';
+  }
+
+  @override
+  String statsFilterSemantics(String title, String choice) {
+    return '$title : $choice. Changer';
+  }
+
+  @override
   String get statsSavingsModeSavings => 'Comptes d\'épargne';
 
   @override

@@ -33,7 +33,13 @@ void main() {
 
     await tester.tap(find.byTooltip('Statistiques'));
     await tester.pumpAndSettle();
-    expect(find.text('Tous les comptes · nov. 2026'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('stats.filter')),
+        matching: find.text('Tous les comptes'),
+      ),
+      findsOneWidget,
+    );
 
     await tester.tap(find.byKey(const Key('stats.settings')));
     await tester.pumpAndSettle();

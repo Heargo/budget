@@ -709,6 +709,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsTabSavings => 'Savings';
 
   @override
+  String get statsFilterAccountsTitle => 'Accounts shown';
+
+  @override
+  String get statsFilterSavingsTitle => 'Savings based on';
+
+  @override
+  String get statsFilterAllSub => 'All accounts combined';
+
+  @override
+  String get statsFilterSavingsAllSub =>
+      'Income − expenses, whatever the account';
+
+  @override
+  String get statsFilterSavingsSavingsSub =>
+      'What was actually paid into savings';
+
+  @override
+  String statsFilterBalance(String amount) {
+    return 'Balance $amount';
+  }
+
+  @override
+  String statsFilterSemantics(String title, String choice) {
+    return '$title: $choice. Change';
+  }
+
+  @override
   String get statsSavingsModeSavings => 'Savings accounts';
 
   @override

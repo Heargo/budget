@@ -12,13 +12,19 @@ Future<void> _openStats(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('the header shows "Tous les comptes · nov. 2026"', (
+  testWidgets('the header filter button shows "Tous les comptes"', (
     tester,
   ) async {
     await pumpApp(tester);
     await _openStats(tester);
 
-    expect(find.text('Tous les comptes · nov. 2026'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('stats.filter')),
+        matching: find.text('Tous les comptes'),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('Statistiques'), findsWidgets);
   });
 
@@ -32,7 +38,13 @@ void main() {
         .select(const AccountFilter.account('acc-joint'));
     await _openStats(tester);
 
-    expect(find.text('Compte joint · nov. 2026'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('stats.filter')),
+        matching: find.text('Compte joint'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the back button returns to the home tab', (tester) async {

@@ -36,7 +36,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Statistiques'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Saison'));
+    await tester.tap(find.byKey(const Key('stats.tab.season')));
     await tester.pumpAndSettle();
 
     final sw = find.byKey(
@@ -80,7 +80,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Statistiques'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Saison'));
+    await tester.tap(find.byKey(const Key('stats.tab.season')));
     await tester.pumpAndSettle();
 
     // The five big habits of the demo, largest first.
