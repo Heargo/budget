@@ -1,6 +1,6 @@
 # Palettes plus vives et 16 couleurs de catégorie et de compte
 
-Status: ready-for-agent
+Status: claimed
 Type: task
 Blocked by: aucun
 UI: oui
@@ -46,7 +46,13 @@ Spec : `../spec.md` (Palettes, option A). Maquette : `docs/product/maquette/inde
 
 ## Baseline
 
+`flutter test` : ~1240 tests verts (après C06), plus les instables connus.
+
 ## Seams
+
+- **`Palettes` (`lib/ui/theme/palettes.dart`)** testées directement : valeurs exactes des quatre palettes, 16 `categoryColors`, teinte des 8 premières conservée, contraste `ink` ≥ 7:1 sur chaque couleur ; rate l'UI.
+- **Sélecteur de couleur en test widget** (`pumpApp`, `DemoData`, vue 390 dp) : feuille Nouvelle catégorie et feuille de compte, 16 pastilles + personnalisée visibles sans défilement horizontal, choisir la 12e enregistre `ColorRef.palette(11)` (lecture du dépôt) ; restauration d'une sauvegarde avec un index jusqu'à 15 ; rate le rendu exact.
+- **E2E `integration_test/new_category_test.dart`** (existant, complété) : créer une catégorie avec la 12e couleur.
 
 ## Red
 
