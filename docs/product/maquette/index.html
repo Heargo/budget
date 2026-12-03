@@ -26,7 +26,7 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <div class="meta">
   <h1>Budget · maquette interactive</h1>
-  Navigation par la barre du bas ; palette, sauvegarde et import dans Réglages (icône curseurs) ; <code>?screen=settings&amp;sheet=export|restore|import</code> ouvre une feuille ; <code>?screen=ops</code> (opérations) et <code>?screen=sched</code> (paiements programmés), <code>?screen=budget</code> (budget mensuel), <code>?screen=add</code> (saisie, avec libellé et suggestions), Statistiques › Épargne, Comptes › crayon (compte d'épargne). Données fictives, date figée au 27/11/2026.
+  Navigation par la barre du bas ; palette, sauvegarde et import dans Réglages (icône curseurs) ; <code>?screen=settings&amp;sheet=export|restore|import</code> ouvre une feuille ; <code>?screen=ops</code> (opérations) et <code>?screen=sched</code> (paiements programmés), <code>?screen=budget</code> (budget mensuel), <code>?screen=gap</code> (correction d'écart, aussi depuis la carte « Écart de solde » de Synchro), <code>?screen=add</code> (saisie, avec libellé et suggestions), Statistiques › Épargne, Comptes › crayon (compte d'épargne). Données fictives, date figée au 27/11/2026.
   Source : <code>docs/product/maquette/index.html</code> (généré depuis le canevas de design, logique d'origine conservée).
 </div>
 <div class="frame"><div id="app"></div></div>
@@ -858,6 +858,162 @@ button{font-family:inherit;cursor:pointer}
       </div>
     </sc-for>
   </div>
+</div>
+</sc-if>
+
+<!-- ================= CORRECTION D'ÉCART ================= -->
+<sc-if value="{{show.gap}}" hint-placeholder-val="{{false}}">
+<div class="hs" style="position: absolute; inset: 0; overflow-y: auto; padding: 22px 20px 112px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px;">
+  <div style="display: flex; align-items: center; justify-content: space-between;">
+    <button onClick="{{go.sync}}" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #141416;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </button>
+    <span style="height: 32px; padding: 0 12px; border-radius: 16px; background: {{gp.statusBg}}; font-size: 12px; font-weight: 600; display: flex; align-items: center;">{{gp.statusTxt}}</span>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 2px;">
+    <h1 style="margin: 0; font-size: 31px; line-height: 1.12; font-weight: 700; letter-spacing: -0.6px;">Correction d'écart</h1>
+    <span style="font-size: 12px; color: #66666E;">Compte courant · •• 4821 · pointage avec l'historique de la banque</span>
+  </div>
+
+  <div style="background: #FFFFFF; color: #141416; border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+      <div style="background: {{p.soft}}; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 10px; font-weight: 600; color: #55555D;">SOLDE APP</span>
+        <span style="font-size: 16px; font-weight: 600;">{{gp.appTxt}}</span>
+      </div>
+      <div style="background: {{p.bg}}; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 10px; font-weight: 600; color: #55555D;">SOLDE BANQUE</span>
+        <span style="font-size: 16px; font-weight: 600;">{{gp.bankTxt}}</span>
+      </div>
+    </div>
+    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px;">
+      <span style="font-size: 13px; font-weight: 600;">Écart</span>
+      <span style="font-size: 26px; font-weight: 700; letter-spacing: -0.4px;">{{gp.gapTxt}}</span>
+    </div>
+    <span style="font-size: 11px; color: #66666E; margin-top: -8px; text-align: right;">{{gp.gapSub}}</span>
+    <div style="display: flex; flex-direction: column; gap: 0; border-top: 1px solid #EFEFF2;">
+      <sc-for list="{{gp.parts}}" as="pt" hint-placeholder-count="4">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #EFEFF2;">
+          <span style="width: 10px; height: 10px; border-radius: 5px; background: {{pt.dot}}; flex: none;"></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 1px;">
+            <span style="font-size: 12px; font-weight: 500;">{{pt.label}}</span>
+            <span style="font-size: 10px; color: #66666E;">{{pt.sub}}</span>
+          </span>
+          <span style="font-size: 13px; font-weight: 600; text-decoration: {{pt.strike}};">{{pt.amt}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <div style="height: 8px; border-radius: 4px; background: #EFEFF2; overflow: hidden;">
+        <div style="height: 8px; width: {{gp.progW}}; background: {{p.a2}}; border-radius: 4px;"></div>
+      </div>
+      <span style="font-size: 11px; color: #66666E;">{{gp.progTxt}}</span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <span style="font-size: 11px; font-weight: 600; color: #45454D; width: 64px;">Période</span>
+      <div style="flex: 1; display: flex; background: #FFFFFF; border-radius: 20px; padding: 3px; gap: 3px;">
+        <sc-for list="{{gp.pers}}" as="o" hint-placeholder-count="2">
+          <button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex: 1; height: 36px; border-radius: 17px; border: none; font-size: 12px; font-weight: 500; background: {{o.bg}}; color: {{o.fg}};">{{o.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <span style="font-size: 11px; font-weight: 600; color: #45454D; width: 64px;">Décalage toléré</span>
+      <div style="flex: 1; display: flex; background: #FFFFFF; border-radius: 20px; padding: 3px; gap: 3px;">
+        <sc-for list="{{gp.tols}}" as="o" hint-placeholder-count="3">
+          <button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex: 1; height: 36px; border-radius: 17px; border: none; font-size: 12px; font-weight: 500; background: {{o.bg}}; color: {{o.fg}};">{{o.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{gp.picking}}" hint-placeholder-val="{{false}}">
+    <div style="background: {{p.a3}}; border-radius: 20px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; position: sticky; top: -22px; z-index: 2;">
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 12px; font-weight: 600;">{{gp.pickTitle}}</span>
+        <span style="font-size: 11px; color: #45454D;">{{gp.pickSub}}</span>
+      </span>
+      <button onClick="{{gp.cancelPick}}" style="height: 36px; padding: 0 12px; border-radius: 18px; border: none; background: #FFFFFF; font-size: 12px; font-weight: 600; color: #141416;">Annuler</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{gp.notPicking}}" hint-placeholder-val="{{true}}">
+    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+      <sc-for list="{{gp.filters}}" as="o" hint-placeholder-count="3">
+        <button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1.5px solid {{o.border}}; background: {{o.bg}}; font-size: 12px; font-weight: 600; color: #141416;">{{o.label}}</button>
+      </sc-for>
+      <sc-if value="{{gp.hasSugg}}" hint-placeholder-val="{{false}}">
+        <button onClick="{{gp.acceptAll}}" style="height: 36px; padding: 0 14px; border-radius: 18px; border: none; background: #141416; font-size: 12px; font-weight: 600; color: #FFFFFF; margin-left: auto;">{{gp.acceptAllTxt}}</button>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <div style="display: flex; flex-direction: column; gap: 8px;">
+    <sc-for list="{{gp.rows}}" as="r" hint-placeholder-count="5">
+      <sc-if value="{{r.hasHead}}" hint-placeholder-val="{{false}}">
+        <span style="font-size: 11px; font-weight: 600; color: #66666E; margin: 6px 4px 0;">{{r.head}}</span>
+      </sc-if>
+      <div style="background: #FFFFFF; border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 10px; border: 2px solid {{r.ring}};">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <span style="font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 10px; background: {{r.kindBg}};">{{r.kindLabel}}</span>
+          <sc-if value="{{r.hasShift}}" hint-placeholder-val="{{false}}">
+            <span style="font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 10px; background: #EFEFF2;">{{r.shift}}</span>
+          </sc-if>
+        </div>
+        <sc-if value="{{r.hasBank}}" hint-placeholder-val="{{true}}">
+          <div style="display: flex; align-items: center; gap: 10px; background: {{p.bg}}; border-radius: 14px; padding: 9px 12px;">
+            <span style="font-size: 10px; font-weight: 600; color: #55555D; width: 46px; flex: none;">BANQUE</span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;">
+              <span style="font-size: 12px; font-weight: 500; font-family: ui-monospace, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.bank}}</span>
+              <span style="font-size: 10px; color: #66666E;">{{r.bankDate}}</span>
+            </span>
+            <span style="font-size: 13px; font-weight: 600;">{{r.bankAmt}}</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{r.hasApp}}" hint-placeholder-val="{{true}}">
+          <div style="display: flex; align-items: center; gap: 10px; background: {{p.soft}}; border-radius: 14px; padding: 9px 12px;">
+            <span style="font-size: 10px; font-weight: 600; color: #55555D; width: 46px; flex: none;">SAISIE</span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;">
+              <span style="font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.app}}</span>
+              <span style="font-size: 10px; color: #66666E;">{{r.appDate}}</span>
+            </span>
+            <span style="font-size: 13px; font-weight: 600;">{{r.appAmt}}</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{r.hasHint}}" hint-placeholder-val="{{true}}">
+          <span style="font-size: 12px; color: #45454D; line-height: 1.45;">{{r.hint}}</span>
+        </sc-if>
+        <sc-if value="{{r.hasActions}}" hint-placeholder-val="{{true}}">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <sc-for list="{{r.actions}}" as="a" hint-placeholder-count="2">
+              <button onClick="{{a.run}}" style="flex: 1 1 auto; height: 44px; padding: 0 14px; border-radius: 22px; font-size: 12px; font-weight: 600; border: {{a.border}}; background: {{a.bg}}; color: {{a.fg}};">{{a.label}}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+    <sc-if value="{{gp.empty}}" hint-placeholder-val="{{false}}">
+      <div style="background: #FFFFFF; border-radius: 22px; padding: 18px; font-size: 12px; color: #66666E; text-align: center;">{{gp.emptyTxt}}</div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{gp.hasRest}}" hint-placeholder-val="{{false}}">
+    <div style="background: #FFFFFF; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+      <span style="font-size: 13px; font-weight: 600;">{{gp.restTitle}}</span>
+      <span style="font-size: 12px; color: #45454D; line-height: 1.45;">{{gp.restHint}}</span>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <sc-if value="{{gp.canWiden}}" hint-placeholder-val="{{true}}">
+          <button onClick="{{gp.widen}}" style="flex: 1 1 auto; height: 44px; padding: 0 14px; border-radius: 22px; border: none; background: #141416; color: #FFFFFF; font-size: 12px; font-weight: 600;">Remonter au 1er octobre</button>
+        </sc-if>
+        <button onClick="{{gp.adjust}}" style="flex: 1 1 auto; height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid #D5D5DB; background: #FFFFFF; color: #141416; font-size: 12px; font-weight: 600;">{{gp.adjustTxt}}</button>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{gp.solved}}" hint-placeholder-val="{{false}}">
+    <button onClick="{{gp.finish}}" style="height: 52px; border-radius: 26px; border: none; background: #141416; color: #FFFFFF; font-size: 14px; font-weight: 600;">Terminer · écart expliqué</button>
+  </sc-if>
 </div>
 </sc-if>
 
@@ -1944,6 +2100,44 @@ var ENDED = [
   { label: 'Assurance voyage', acct: 'cc', amt: -42, kind: 'Prélèvement', freq: 'chaque mois · 4 fois', last: 'dernière le 3 sept.' },
   { label: 'Remboursement prêt Léa', acct: 'joint', amt: 150, kind: 'Revenu', freq: 'chaque mois · 6 fois', last: 'dernière le 1er oct.' }
 ];
+// Correction d'écart (Compte courant) : saisies et historique bancaire de la période.
+// L'app affiche 84,60 € de plus que la banque : 3 dépenses oubliées en novembre,
+// une en octobre, une saisie sur le mauvais compte, deux saisies pas encore passées.
+var GAP_APP0 = 2148.62, GAP_BANK_BAL = 2064.02, GAP_PENDING_DAYS = 5;
+var GAP_PER = { nov: { from: -26, label: 'Depuis le 1er nov.' }, oct: { from: -57, label: 'Depuis le 1er oct.' } };
+var GAP_APP = [
+  { id: 'a1', label: 'Salaire', amt: 2650, d: -26, linked: 'b1' },
+  { id: 'a2', label: 'Loyer', amt: -890, d: -24, linked: 'b2' },
+  { id: 'a3', label: 'Navigo', amt: -86.4, d: -19, linked: 'b3' },
+  { id: 'a4', label: 'Amazon', amt: -34.99, d: -16 },
+  { id: 'a5', label: 'Kebab', amt: -9.5, d: -15 },
+  { id: 'a6', label: 'Pharmacie', amt: -18.9, d: -14 },
+  { id: 'a7', label: 'Carrefour', amt: -62.15, d: -10 },
+  { id: 'a8', label: 'Resto midi', amt: -14.5, d: -7 },
+  { id: 'a9', label: 'Courses Lidl', amt: -27.3, d: -2 },
+  { id: 'a10', label: 'Cinéma', amt: -12, d: -1 },
+  { id: 'a11', label: 'Salaire', amt: 2650, d: -57, linked: 'b12' },
+  { id: 'a12', label: 'Loyer', amt: -890, d: -55, linked: 'b13' }
+];
+var GAP_BANK = [
+  { id: 'b1', label: 'VIR SEPA SALAIRE ACME', amt: 2650, d: -26 },
+  { id: 'b2', label: 'PRLV SEPA LOYER SCI', amt: -890, d: -24 },
+  { id: 'b3', label: 'PRLV NAVIGO ANNUEL', amt: -86.4, d: -19 },
+  { id: 'b4', label: 'CB AMAZON PAYMENTS', amt: -34.99, d: -12 },
+  { id: 'b5', label: 'CB PHARMACIE DU PARC', amt: -18.9, d: -11 },
+  { id: 'b6', label: 'CB CARREFOUR CITY', amt: -62.15, d: -8 },
+  { id: 'b7', label: 'CB SUMUP *CHEZ PAUL', amt: -14.5, d: -6 },
+  { id: 'b8', label: 'CB BOULANGERIE MARIE', amt: -6.8, d: -9, cat: 'courses', nice: 'Boulangerie Marie' },
+  { id: 'b9', label: 'CB TOTAL ACCESS', amt: -58.4, d: -13, cat: 'transport', nice: 'Total Access' },
+  { id: 'b10', label: 'CB PICARD', amt: -23.2, d: -17, cat: 'courses', nice: 'Picard', ignored: true },
+  { id: 'b11', label: 'CB DECATHLON', amt: -45, d: -30, cat: 'loisirs', nice: 'Decathlon' },
+  { id: 'b12', label: 'VIR SEPA SALAIRE ACME', amt: 2650, d: -57 },
+  { id: 'b13', label: 'PRLV SEPA LOYER SCI', amt: -890, d: -55 }
+];
+function gapFold(s) { return s.toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function gapSimilar(app, bank) { var w = gapFold(app).split(' ')[0]; return w.length >= 4 && gapFold(bank).indexOf(w) >= 0; }
+function gapDate(d) { var x = dayDate(d); return x.day + ' ' + x.mon; }
+function gapNewState() { return { per: 'nov', tol: 7, filter: 'todo', pick: null, links: {}, rejected: {}, added: {}, removed: {}, fixed: {}, delta: 0, adjusted: 0 }; }
 var WD = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
 // graduations rondes : 1, 2 ou 5 × 10^n
 function niceStep(max, n) {
@@ -2038,9 +2232,10 @@ class Component extends DCLogic {
         { id: 's2', kind: 'diff', bank: 'CB SUMUP *LE PETIT BIS', manual: 'Le Petit Bistrot', date: '26 nov.', acct: 'cc', amt: -54, mamt: -45, hint: 'Même jour, même commerçant, montant différent (+9,00 €). Pourboire ?' },
         { id: 's3', kind: 'link', bank: 'PAYPAL *SPOTIFY 35314', manual: 'Spotify', date: '25 nov.', acct: 'cc', amt: -10.99, mamt: -10.99, hint: "Même montant, libellé différent. Lier et mémoriser pour que les prochaines synchros le fassent seules." },
         { id: 's4', kind: 'transfer', bank: 'VIR SEPA VERS LIVRET A', manual: '+300,00 € reçu sur Livret A', date: '24 nov.', acct: 'cc', amt: -300, mamt: 300, hint: 'Deux mouvements opposés le même jour entre vos comptes : virement interne, exclu des dépenses.' },
-        { id: 's5', kind: 'orphan', manual: 'Coiffeur', date: '22 nov.', acct: 'cc', mamt: -25, hint: 'Saisie manuelle sans transaction bancaire après 5 jours.' }
+        { id: 's5', kind: 'orphan', manual: 'Coiffeur', date: '22 nov.', acct: 'cc', mamt: -25, hint: 'Saisie manuelle sans transaction bancaire après 5 jours.' },
+        { id: 's6', kind: 'gap', bank: 'Solde banque', manual: 'Solde app', date: '27 nov.', acct: 'cc', amt: GAP_BANK_BAL, mamt: GAP_APP0, hint: "L'app affiche 84,60 € de plus que la banque, alors que les paiements en attente devraient faire l'inverse : des opérations manquent sans doute. Pointez les saisies avec l'historique de la banque pour les retrouver." }
       ],
-      done: {},
+      done: {}, gap: gapNewState(),
       season: { bf: true, anniv: true, noel: true, soldes: true, ski: true },
       habDel: { rentree: true }, habDelOpen: false,
       paused: {}, extraSched: [], slAcct: 'all', slEnded: false, fTip: null,
@@ -2271,7 +2466,182 @@ class Component extends DCLogic {
     }
   }
 
+  setGap(patch) { var g = clone(this.state.gap); for (var k in patch) g[k] = patch[k]; this.setState({ gap: g }); }
+  gapBal(delta, joint) {
+    var bal = clone(this.state.bal); bal.cc += delta; if (joint) bal.joint += joint;
+    return bal;
+  }
+  // Associe une saisie et une transaction bancaire ; un montant différent prend celui de la banque.
+  gapLink(appId, bankId) {
+    var st = this.state, g = clone(st.gap), a = GAP_APP.filter(function (x) { return x.id === appId; })[0], b = GAP_BANK.filter(function (x) { return x.id === bankId; })[0];
+    var amt = g.fixed[appId] !== undefined ? g.fixed[appId] : a.amt, diff = Math.round((b.amt - amt) * 100) / 100;
+    g.links[appId] = bankId; g.pick = null;
+    if (diff) { g.fixed[appId] = b.amt; g.delta += diff; }
+    this.setState({ gap: g, bal: this.gapBal(diff) });
+    this.toastMsg(diff ? '« ' + a.label + ' » pointée · montant corrigé à ' + fmt(b.amt) : '« ' + a.label + ' » pointée avec ' + b.label);
+  }
+  gapAdd(b) {
+    var g = clone(this.state.gap); g.added[b.id] = true; g.delta += b.amt;
+    this.setState({ gap: g, bal: this.gapBal(b.amt) });
+    this.toastMsg('« ' + b.nice + ' » ajoutée dans ' + catById(b.cat).name + ' et pointée');
+  }
+  gapRemove(a, how) {
+    var st = this.state, g = clone(st.gap), amt = g.fixed[a.id] !== undefined ? g.fixed[a.id] : a.amt;
+    g.removed[a.id] = how; g.delta -= amt;
+    this.setState({ gap: g, bal: this.gapBal(-amt, how === 'moved' ? amt : 0) });
+    this.toastMsg(how === 'moved' ? '« ' + a.label + ' » déplacée sur le Compte joint' : '« ' + a.label + ' » supprimée');
+  }
+
+  gapView(p, INK) {
+    var self = this, st = this.state, g = st.gap, from = GAP_PER[g.per].from;
+    var amtOf = function (a) { return g.fixed[a.id] !== undefined ? g.fixed[a.id] : a.amt; };
+    var apps = GAP_APP.filter(function (a) { return a.d >= from && !g.removed[a.id]; });
+    var banks = GAP_BANK.filter(function (b) { return b.d >= from; });
+    var pairOf = {}, bankUsed = {}, kindOf = {};
+    apps.forEach(function (a) {
+      var bid = a.linked || g.links[a.id];
+      if (bid) { pairOf[a.id] = bid; bankUsed[bid] = true; kindOf[a.id] = a.linked ? 'bank' : 'manual'; }
+    });
+    // Rapprochement : même montant, décalage ≤ tolérance ; libellé proche → pointée, sinon à confirmer.
+    banks.slice().sort(function (x, y) { return x.d - y.d; }).forEach(function (b) {
+      if (bankUsed[b.id] || g.added[b.id]) return;
+      var c = apps.filter(function (a) { return !pairOf[a.id] && amtOf(a) === b.amt && Math.abs(b.d - a.d) <= g.tol && !g.rejected[a.id + '|' + b.id]; });
+      if (!c.length) return;
+      c.sort(function (x, y) { return (gapSimilar(y.label, b.label) - gapSimilar(x.label, b.label)) || (Math.abs(b.d - x.d) - Math.abs(b.d - y.d)); });
+      var a = c[0];
+      pairOf[a.id] = b.id; bankUsed[b.id] = true; kindOf[a.id] = gapSimilar(a.label, b.label) ? 'auto' : 'sugg';
+    });
+    var bankById = {}; GAP_BANK.forEach(function (b) { bankById[b.id] = b; });
+    var appOnly = apps.filter(function (a) { return !pairOf[a.id]; });
+    var bankOnly = banks.filter(function (b) { return !bankUsed[b.id] && !g.added[b.id]; });
+    var pending = appOnly.filter(function (a) { return a.d >= -GAP_PENDING_DAYS; });
+    var absent = appOnly.filter(function (a) { return a.d < -GAP_PENDING_DAYS; });
+    var suggs = apps.filter(function (a) { return kindOf[a.id] === 'sugg'; });
+    var r2 = function (n) { return Math.round(n * 100) / 100; };
+    var tot = function (l, f) { return r2(l.reduce(function (s, x) { return s + f(x); }, 0)); };
+    var appBal = r2(GAP_APP0 + g.delta), gap = r2(appBal - GAP_BANK_BAL);
+    var cMissing = tot(bankOnly, function (b) { return -b.amt; }), cAbsent = tot(absent, amtOf), cPending = tot(pending, amtOf);
+    var rest = r2(gap - cMissing - cAbsent - cPending);
+    var todo = bankOnly.length + absent.length + suggs.length;
+    var solved = todo === 0 && rest === 0;
+    var nPaired = Object.keys(pairOf).filter(function (k) { return kindOf[k] !== 'sugg'; }).length + Object.keys(g.added).filter(function (k) { return bankById[k].d >= from; }).length;
+    var nAll = nPaired + appOnly.length + bankOnly.length + suggs.length;
+
+    var btn = function (label, run, main) { return { label: label, run: run, bg: main ? INK : '#FFFFFF', fg: main ? '#FFFFFF' : INK, border: main ? 'none' : '1px solid #D5D5DB' }; };
+    var shiftTxt = function (n) { return n === 0 ? '' : 'banque ' + (n > 0 ? '+' : '−') + Math.abs(n) + ' j'; };
+    var row = function (o) {
+      var r = { d: o.b ? o.b.d : o.a.d, kindLabel: o.kind, kindBg: o.kindBg, ring: o.ring || 'transparent',
+        hasBank: !!o.b, bank: o.b ? o.b.label : '', bankDate: o.b ? gapDate(o.b.d) + (o.b.ignored ? ' · ignorée à la synchro' : '') : '', bankAmt: o.b ? sgn(o.b.amt) : '',
+        hasApp: !!o.a, app: o.a ? o.a.label : '', appDate: o.a ? gapDate(o.a.d) : '', appAmt: o.a ? sgn(o.amtA !== undefined ? o.amtA : amtOf(o.a)) : '',
+        hasHint: !!o.hint, hint: o.hint || '', actions: o.actions || [], hasActions: !!(o.actions && o.actions.length) };
+      var sh = o.a && o.b ? o.b.d - o.a.d : 0;
+      r.hasShift = !!sh; r.shift = shiftTxt(sh);
+      return r;
+    };
+    var near = function (b) {
+      var o = apps.filter(function (a) { return !pairOf[a.id] && amtOf(a) === b.amt; })[0];
+      return o ? 'Une saisie de même montant existe à ' + Math.abs(b.d - o.d) + ' j (« ' + o.label + ' ») : élargissez le décalage ou associez-la.' : '';
+    };
+    var rows = [], pick = g.pick, picking = !!pick;
+    if (picking) {
+      var src = pick.side === 'bank' ? bankById[pick.id] : GAP_APP.filter(function (a) { return a.id === pick.id; })[0];
+      var srcAmt = pick.side === 'bank' ? src.amt : amtOf(src);
+      rows.push(row(pick.side === 'bank' ? { b: src, kind: 'À associer', kindBg: p.a3, ring: INK } : { a: src, kind: 'À associer', kindBg: p.a3, ring: INK }));
+      var others = pick.side === 'bank' ? appOnly : bankOnly;
+      others.slice().sort(function (x, y) {
+        var ax = pick.side === 'bank' ? amtOf(x) : x.amt, ay = pick.side === 'bank' ? amtOf(y) : y.amt;
+        return (Math.abs(ax - srcAmt) - Math.abs(ay - srcAmt)) || (Math.abs(x.d - src.d) - Math.abs(y.d - src.d));
+      }).forEach(function (o) {
+        var oAmt = pick.side === 'bank' ? amtOf(o) : o.amt, diff = r2(Math.abs(oAmt - srcAmt)), dd = Math.abs(o.d - src.d);
+        var a = pick.side === 'bank' ? o : src, b = pick.side === 'bank' ? src : o;
+        rows.push(row({ a: pick.side === 'bank' ? o : null, b: pick.side === 'bank' ? null : o, kind: diff ? 'Montant différent' : 'Même montant', kindBg: diff ? '#EFEFF2' : p.a2,
+          hint: (diff ? 'Écart de ' + fmt(diff) + ' : la saisie prendra le montant de la banque. ' : '') + (dd ? dd + ' j de décalage.' : 'Même jour.'),
+          actions: [btn('Associer ici', function () { self.gapLink(a.id, b.id); }, 1)] }));
+      });
+      rows.forEach(function (r) { r.hasHead = false; });
+    } else {
+      var sel = g.filter;
+      if (sel === 'todo') {
+        suggs.forEach(function (a) {
+          var b = bankById[pairOf[a.id]];
+          rows.push(row({ a: a, b: b, kind: 'À confirmer', kindBg: p.a3, hint: 'Même montant, ' + Math.abs(b.d - a.d) + ' j de décalage, libellé différent. Est-ce la même opération ?',
+            actions: [btn("C'est la même", function () { var l = clone(g.links); l[a.id] = b.id; self.setGap({ links: l }); }, 1),
+              btn('Pas la même', function () { var rj = clone(g.rejected); rj[a.id + '|' + b.id] = true; self.setGap({ rejected: rj }); })] }));
+        });
+        bankOnly.forEach(function (b) {
+          rows.push(row({ b: b, kind: "Manquante dans l'app", kindBg: p.a1,
+            hint: near(b) || (b.ignored ? 'Ignorée lors d\'une synchro, jamais saisie. ' : '') + 'Aucune saisie de ce montant à ±' + g.tol + ' j.',
+            actions: [btn('Ajouter · ' + catById(b.cat || 'divers').name, function () { self.gapAdd(b); }, 1), btn('Associer…', function () { self.setGap({ pick: { side: 'bank', id: b.id } }); })] }));
+        });
+        absent.forEach(function (a) {
+          rows.push(row({ a: a, kind: 'Absente de la banque', kindBg: '#F9D3CF',
+            hint: 'Aucune transaction bancaire de ce montant à ±' + g.tol + ' j. Saisie en double, sur le mauvais compte, ou montant faux ?',
+            actions: [btn('Associer…', function () { self.setGap({ pick: { side: 'app', id: a.id } }); }, 1), btn('Autre compte', function () { self.gapRemove(a, 'moved'); }), btn('Supprimer', function () { self.gapRemove(a, 'deleted'); })] }));
+        });
+      } else if (sel === 'wait') {
+        pending.forEach(function (a) {
+          rows.push(row({ a: a, kind: 'En attente à la banque', kindBg: '#EFEFF2', hint: 'Saisie de moins de ' + GAP_PENDING_DAYS + ' jours : la banque ne l\'a pas encore passée. Elle explique une part normale de l\'écart.',
+            actions: [btn('Associer…', function () { self.setGap({ pick: { side: 'app', id: a.id } }); })] }));
+        });
+      } else {
+        apps.forEach(function (a) {
+          var k = kindOf[a.id]; if (!k || k === 'sugg') return;
+          var b = bankById[pairOf[a.id]];
+          rows.push(row({ a: a, b: b, kind: k === 'bank' ? 'Validée par la banque' : 'Pointée', kindBg: p.a2,
+            actions: k === 'bank' ? [] : [btn('Délier', function () {
+              var l = clone(g.links), rj = clone(g.rejected); delete l[a.id]; rj[a.id + '|' + b.id] = true; self.setGap({ links: l, rejected: rj });
+            })] }));
+        });
+        Object.keys(g.added).forEach(function (id) {
+          var b = bankById[id]; if (b.d < from) return;
+          rows.push(row({ a: { id: 'n' + id, label: b.nice, d: b.d }, amtA: b.amt, b: b, kind: 'Ajoutée et pointée', kindBg: p.a2 }));
+        });
+      }
+      rows.sort(function (x, y) { return y.d - x.d; });
+      var last = null;
+      rows.forEach(function (r) { r.hasHead = r.d !== last; r.head = dayLabel(r.d); last = r.d; });
+    }
+    var seg = function (on) { return { bg: on ? INK : 'transparent', fg: on ? '#FFFFFF' : INK }; };
+    var chip = function (on) { return { bg: on ? p.a2 : '#FFFFFF', border: on ? INK : 'transparent' }; };
+    var parts = [
+      { label: "Manquantes dans l'app (" + bankOnly.length + ')', sub: "Opérations de la banque jamais saisies : l'app a trop", c: cMissing, dot: p.a1, show: bankOnly.length },
+      { label: 'Absentes de la banque (' + absent.length + ')', sub: 'Saisies sans transaction bancaire', c: cAbsent, dot: '#F9D3CF', show: absent.length },
+      { label: 'En attente à la banque (' + pending.length + ')', sub: 'Normal : la banque a quelques jours de retard', c: cPending, dot: '#D5D5DB', show: pending.length },
+      { label: 'Avant la période', sub: 'Pas trouvé dans l\'historique affiché', c: rest, dot: p.a3, show: rest !== 0 }
+    ].filter(function (x) { return x.show; }).map(function (x) { return { label: x.label, sub: x.sub, amt: sgn(x.c), dot: x.dot, strike: 'none' }; });
+    return {
+      appTxt: fmt(appBal), bankTxt: fmt(GAP_BANK_BAL), gapTxt: sgn(gap),
+      gapSub: gap > 0 ? "L'app affiche plus que la banque" : gap < 0 ? "La banque affiche plus que l'app" : 'Soldes identiques',
+      parts: parts, statusBg: solved ? p.a2 : p.a3, statusTxt: solved ? 'Écart expliqué' : plural(todo + (rest ? 1 : 0), 'point à traiter', 'points à traiter'),
+      progW: (nAll ? Math.round(nPaired / nAll * 100) : 100) + '%', progTxt: nPaired + ' / ' + plural(nAll, 'opération pointée', 'opérations pointées') + ' · ' + GAP_PER[g.per].label.toLowerCase(),
+      pers: ['nov', 'oct'].map(function (k) { var s = seg(g.per === k); return { label: GAP_PER[k].label, on: g.per === k, bg: s.bg, fg: s.fg, pick: function () { self.setGap({ per: k, pick: null }); } }; }),
+      tols: [3, 7, 15].map(function (t) { var s = seg(g.tol === t); return { label: '± ' + t + ' j', on: g.tol === t, bg: s.bg, fg: s.fg, pick: function () { self.setGap({ tol: t }); } }; }),
+      filters: [['todo', 'À traiter', todo], ['wait', 'En attente', pending.length], ['ok', 'Pointées', nPaired]].map(function (f) {
+        var c = chip(g.filter === f[0]); return { label: f[1] + ' · ' + f[2], on: g.filter === f[0], bg: c.bg, border: c.border, pick: function () { self.setGap({ filter: f[0] }); } };
+      }),
+      hasSugg: !picking && g.filter === 'todo' && suggs.length > 1, acceptAllTxt: 'Tout confirmer',
+      acceptAll: function () { var l = clone(g.links); suggs.forEach(function (a) { l[a.id] = pairOf[a.id]; }); self.setGap({ links: l }); },
+      picking: picking, notPicking: !picking,
+      pickTitle: picking ? (pick.side === 'bank' ? 'Associer cette transaction à une saisie' : 'Associer cette saisie à une transaction') : '',
+      pickSub: 'Les plus proches en montant puis en date d\'abord, sans limite de décalage.',
+      cancelPick: function () { self.setGap({ pick: null }); },
+      rows: rows, empty: !rows.length, emptyTxt: g.filter === 'todo' ? 'Rien à traiter sur la période.' : g.filter === 'wait' ? 'Aucune saisie en attente.' : 'Aucune opération pointée.',
+      hasRest: !picking && rest !== 0, canWiden: g.per === 'nov',
+      restTitle: fmt(Math.abs(rest)) + ' restent inexpliqués',
+      restHint: g.per === 'nov' ? 'La cause est avant le 1er novembre : remontez plus loin dans l\'historique de la banque. En dernier recours, ajustez le solde.' : 'Rien ne l\'explique dans l\'historique disponible. Vous pouvez ajuster le solde : une opération « Ajustement de solde », hors dépenses et statistiques.',
+      adjustTxt: 'Ajuster de ' + sgn(-rest),
+      adjust: function () { var gg = clone(g); gg.delta -= rest; gg.adjusted -= rest; self.setState({ gap: gg, bal: self.gapBal(-rest) }); self.toastMsg('Ajustement de solde de ' + sgn(-rest) + ' ajouté'); },
+      widen: function () { self.setGap({ per: 'oct' }); },
+      solved: solved && !picking,
+      finish: function () {
+        var dn = clone(st.done); dn.s6 = 'Écart expliqué' + (pending.length ? ' · ' + plural(pending.length, 'saisie en attente', 'saisies en attente') + ' à la banque' : '');
+        self.setState({ done: dn, screen: 'sync' }); self.toastMsg('Écart du Compte courant expliqué');
+      }
+    };
+  }
+
   resolve(item, how) {
+    if (how === 'gap') { this.go('gap'); return; }
     var st = this.state, done = clone(st.done), txs = clone(st.txs), spent = clone(st.spent), rules = clone(st.rules), msg = '';
     if (item.kind === 'missing' && how === 'add') {
       txs.unshift({ id: st.nextId, label: 'SNCF Connect', cat: 'transport', acct: 'cc', amt: -67, day: 0, src: 'bank' });
@@ -2902,14 +3272,15 @@ class Component extends DCLogic {
     // ---- sync items
     var KIND = {
       missing: ['Nouvelle transaction', 'a3'], diff: ['Écart de montant', 'a1'], link: ['Libellé à lier', 'a2'],
-      transfer: ['Virement interne', 'a2'], orphan: ['Saisie non trouvée', 'a1']
+      transfer: ['Virement interne', 'a2'], orphan: ['Saisie non trouvée', 'a1'], gap: ['Écart de solde', 'a3']
     };
     var ACT = {
       missing: [['Ajouter', 'add', 1], ['Ignorer', 'ignore', 0]],
       diff: [['Corriger à 54,00 €', 'fix', 1], ['Garder 45,00 €', 'keep', 0]],
       link: [['Lier + créer une règle', 'rule', 1], ['Lier', 'link', 0]],
       transfer: [['Lier en virement', 'transfer', 1], ['Séparer', 'split', 0]],
-      orphan: [['Payé en espèces', 'cash', 1], ['Supprimer', 'delete', 0]]
+      orphan: [['Payé en espèces', 'cash', 1], ['Supprimer', 'delete', 0]],
+      gap: [["Corriger l'écart", 'gap', 1]]
     };
     var syncItems = st.sync.map(function (it) {
       var dn = st.done[it.id];
@@ -2923,6 +3294,7 @@ class Component extends DCLogic {
         })
       };
     }).sort(function (a, b) { return (a.done ? 1 : 0) - (b.done ? 1 : 0); });
+    var gp = this.gapView(p, INK);
     var rules = st.rules.map(function (r, i, arr) { return { from: r.from, to: r.to, border: i === arr.length - 1 ? 'none' : '1px solid #EFEFF2' }; });
 
     // ---- saisonnalité
@@ -2997,7 +3369,7 @@ class Component extends DCLogic {
 
     // ---- nav
     var navDef = [['dash', 'Accueil', IC.home], ['stats', 'Statistiques', IC.stats], ['add', 'Ajouter une opération', IC.plus], ['accts', 'Comptes', IC.wallet], ['sync', 'Synchro', IC.sync]];
-    var navScreen = screen === 'ops' ? 'dash' : screen === 'sched' ? 'accts' : screen === 'budget' ? 'settings' : screen;
+    var navScreen = screen === 'ops' ? 'dash' : screen === 'sched' ? 'accts' : screen === 'budget' ? 'settings' : screen === 'gap' ? 'sync' : screen;
     var nav = navDef.map(function (n) {
       var on = navScreen === n[0], isAdd = n[0] === 'add';
       return {
@@ -3177,10 +3549,10 @@ class Component extends DCLogic {
       okBg: dl && dl.danger ? '#B42318' : INK, ok: dl ? dl.ok : function () {}, cancel: function () { self.setState({ dlg: null }); } };
 
     return {
-      p: p, ic: IC, go: go, ops: ops, sl: sl, hd: hd, dlg: dlg, per: per, bd: bd, defs: defs,
+      p: p, ic: IC, go: go, gp: gp, ops: ops, sl: sl, hd: hd, dlg: dlg, per: per, bd: bd, defs: defs,
       hasUndo: !!st.undo, undo: st.undo || function () {},
       upAssur: !st.paused.cc0 && FUTURE.cc.some(function (e) { return e.id === 'cc0'; }), noUpAssur: !(!st.paused.cc0 && FUTURE.cc.some(function (e) { return e.id === 'cc0'; })),
-      show: { dash: screen === 'dash', stats: screen === 'stats', accts: screen === 'accts', sync: screen === 'sync', settings: screen === 'settings', add: screen === 'add', ops: screen === 'ops', sched: screen === 'sched', budget: screen === 'budget' },
+      show: { dash: screen === 'dash', stats: screen === 'stats', accts: screen === 'accts', sync: screen === 'sync', settings: screen === 'settings', add: screen === 'add', ops: screen === 'ops', sched: screen === 'sched', budget: screen === 'budget', gap: screen === 'gap' },
       tab: { evo: st.statsTab === 'evo', cats: st.statsTab === 'cats', season: st.statsTab === 'season', trend: st.statsTab === 'trend', save: st.statsTab === 'save' },
       trendPredTxt: trendPredTxt, trendHasBudget: !!M.budget, seasonBars: seasonBars, seasonBaseY: seasonBaseY, annual: annual, decPredTxt: decPredTxt, decLyTxt: decLyTxt,
       cs: cs, catGroups: catGroups, newCat: function () { self.openCat(f.type === 'inc' ? 'inc' : 'exp'); },

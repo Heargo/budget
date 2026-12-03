@@ -2,7 +2,7 @@
 
 Status: proposed (2026-11-27)
 
-Tickets répartis en 22 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai), `legacy-backup/` (L, sauvegarde de l'ancienne app), `habits/` (H, habitudes sans double comptage), `icons/` (I, icônes de catégorie), `management/` (G, gérer opérations, paiements programmés et habitudes), `diagnostics/` (J, journal de l'application), `labels/` (K, libellés des opérations), `conformity/` (C, conformité à la maquette), `auto-backup/` (V, sauvegarde automatique), `savings/` (W, économies et comptes d'épargne). `S02` = `.scratch/entry/issues/02-*.md`.
+Tickets répartis en 23 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai), `legacy-backup/` (L, sauvegarde de l'ancienne app), `habits/` (H, habitudes sans double comptage), `icons/` (I, icônes de catégorie), `management/` (G, gérer opérations, paiements programmés et habitudes), `diagnostics/` (J, journal de l'application), `labels/` (K, libellés des opérations), `conformity/` (C, conformité à la maquette), `auto-backup/` (V, sauvegarde automatique), `savings/` (W, économies et comptes d'épargne), `balance-gap/` (Q, correction d'écart). `S02` = `.scratch/entry/issues/02-*.md`.
 
 L'ordre suit les lignes `Blocked by:`, et à l'intérieur :
 
@@ -178,3 +178,15 @@ Retours d'usage avec l'historique importé : retrouver, corriger et planifier se
 | ✓ | 47 | **W02** Statistiques : onglet Épargne | Voir ce qu'on met de côté, par mois ou par année. | W01, C05 |
 | ✓ | 48 | **T05** Statistiques : onglets défilants et filtre dans l'en-tête | Retour d'usage : cinq onglets serrés et une ligne de pastilles en plus. | aucun |
 | ✓ | 49 | **T06** Statistiques › Épargne : « Comptes d'épargne » par défaut s'il y en a, encadrés alignés | Retour d'usage : on vient voir son épargne ; montants décalés d'un encadré à l'autre. | T05 |
+
+## Phase 11 : correction d'écart
+
+Retour d'usage : le solde de l'app dépasse celui de la banque alors que le retard des paiements devrait faire l'inverse. Pointer les saisies avec l'historique de la banque pour trouver les oublis, avec plusieurs jours de décalage possibles.
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+|   | 50 | **Q01** Pointage d'un compte avec l'historique de la banque (domaine) | Le cœur de l'écran, testé sans UI. | aucun |
+|   | 51 | **Q02** Historique bancaire de la période et actions du pointage | | Q01 |
+|   | 52 | **Q03** Écran Correction d'écart : lecture et pointage | **Voir d'où vient l'écart.** | Q02 |
+|   | 53 | **Q04** Correction d'écart : ajouter, associer, déplacer, supprimer | | Q03 |
+|   | 54 | **Q05** Avant la période, ajustement de solde et fin | | Q04 |

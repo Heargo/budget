@@ -27,6 +27,8 @@ Le vocabulaire de budget. Les décisions qui le fondent sont dans `docs/adr/`.
 - **Transaction bancaire** : un mouvement tel que la banque le rapporte (libellé brut, montant, date, référence).
 - **Rapprochement** : lier une transaction bancaire à une saisie manuelle. Une opération rapprochée a la source **rapprochée**. Une opération de source banque ou rapprochée est **validée par la banque** : la modifier ou la supprimer demande une confirmation.
 - **Régularisation** : l'écran où l'utilisateur traite ce que le rapprochement automatique n'a pas su décider : nouvelle transaction, écart de montant, libellé à lier, virement interne, saisie non trouvée.
+- **Correction d'écart** : l'écran qui explique un écart entre le solde de l'app et celui de la banque en **pointant** les saisies d'un compte avec l'historique de la banque sur une période. Une saisie peut être **pointée** (même montant, décalage toléré), **à confirmer** (libellé différent), **absente de la banque**, **en attente à la banque** (moins de 5 jours) ; une transaction bancaire sans saisie est **manquante dans l'app**. L'écart est **expliqué** quand seules les saisies en attente le justifient.
+- **Ajustement de solde** : opération de dernier recours qui annule la part d'un écart que l'historique bancaire n'explique pas ; comptée dans le solde, exclue des dépenses, revenus, statistiques et prévisions.
 - **Règle apprise** : un motif de libellé bancaire (`PAYPAL *SPOTIFY*`) associé à une catégorie ou à une saisie récurrente, appliqué automatiquement aux synchros suivantes.
 - **Libellé** : le nom qu'on donne à une opération (« Pizza Nonna »). Facultatif à la saisie ; vide, c'est le nom de la catégorie. À distinguer du libellé brut de la transaction bancaire.
 
