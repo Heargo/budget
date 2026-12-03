@@ -7,8 +7,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'application/app_log.dart';
 import 'application/providers.dart';
-import 'data/banking/fake_bank_source.dart';
 import 'data/db/database.dart';
+import 'data/demo/demo_bank_source.dart';
 import 'data/demo/demo_data.dart';
 import 'domain/log_entry.dart';
 import 'ui/app.dart';
@@ -22,7 +22,7 @@ Future<void> main() async {
   final container = ProviderContainer(
     overrides: [
       databaseProvider.overrideWithValue(db),
-      if (_demo) bankSourceProvider.overrideWithValue(FakeBankSource()),
+      if (_demo) bankSourceProvider.overrideWithValue(DemoBankSource()),
     ],
   );
   final log = container.read(appLogProvider);

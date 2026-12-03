@@ -38,6 +38,11 @@ class GapReviewState {
   final Set<String> ignoredReferences;
 }
 
+/// App accounts the bank is linked to (those that can be pointed).
+final linkedAccountIdsProvider = FutureProvider.autoDispose<List<String>>(
+  (ref) => ref.watch(bankSourceProvider).linkedAccountIds(),
+);
+
 /// The review of the gap of one account: bank history of the period, pairing
 /// and the actions that fix the differences.
 final gapReviewProvider = AsyncNotifierProvider.autoDispose
@@ -133,6 +138,16 @@ class GapReviewNotifier extends AsyncNotifier<GapReviewState> {
 
   Future<void> confirm(Transaction entry, BankTransaction bank) =>
       link(entry, bank);
+
+  /// Links every pair still to confirm.
+  Future<void> confirmAll() async {
+    final pairs = state.value?.review.toConfirm ?? const [];
+    await _write(() async {
+      for (final pair in pairs) {
+        await _link(pair.entry, pair.bank);
+      }
+    });
+  }
 
   Future<void> reject(Transaction entry, BankTransaction bank) async {
     _rejected.add((entry.id, bank.reference));

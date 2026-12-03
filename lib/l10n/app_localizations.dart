@@ -3618,6 +3618,300 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'écriture impossible'**
   String get autoBackupReasonOther;
+
+  /// No description provided for @gapTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Correction d\'écart'**
+  String get gapTitle;
+
+  /// No description provided for @gapAppBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde app'**
+  String get gapAppBalance;
+
+  /// No description provided for @gapBankBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde banque'**
+  String get gapBankBalance;
+
+  /// No description provided for @gapGapLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écart'**
+  String get gapGapLabel;
+
+  /// No description provided for @gapAppHigher.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'app affiche plus que la banque'**
+  String get gapAppHigher;
+
+  /// No description provided for @gapBankHigher.
+  ///
+  /// In fr, this message translates to:
+  /// **'La banque affiche plus que l\'app'**
+  String get gapBankHigher;
+
+  /// No description provided for @gapStatusOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, one{{n} point à traiter} other{{n} points à traiter}}'**
+  String gapStatusOpen(int n);
+
+  /// No description provided for @gapStatusDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écart expliqué'**
+  String get gapStatusDone;
+
+  /// No description provided for @gapPartMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Manquantes dans l\'app · {n}'**
+  String gapPartMissing(int n);
+
+  /// No description provided for @gapPartMissingHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'La banque les a enregistrées, pas l\'app'**
+  String get gapPartMissingHint;
+
+  /// No description provided for @gapPartAbsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absentes de la banque · {n}'**
+  String gapPartAbsent(int n);
+
+  /// No description provided for @gapPartAbsentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisies sans trace à la banque'**
+  String get gapPartAbsentHint;
+
+  /// No description provided for @gapPartPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente à la banque · {n}'**
+  String gapPartPending(int n);
+
+  /// No description provided for @gapPartPendingHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récentes : la banque a du retard'**
+  String get gapPartPendingHint;
+
+  /// No description provided for @gapPartBefore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avant la période'**
+  String get gapPartBefore;
+
+  /// No description provided for @gapPartBeforeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Opérations plus anciennes, hors de la vue'**
+  String get gapPartBeforeHint;
+
+  /// No description provided for @gapProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{done} / {total} opérations pointées · depuis le {since}'**
+  String gapProgress(int done, int total, String since);
+
+  /// No description provided for @gapPeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Période'**
+  String get gapPeriod;
+
+  /// No description provided for @gapPeriodBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remonter d\'un mois'**
+  String get gapPeriodBack;
+
+  /// No description provided for @gapTolerance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décalage toléré'**
+  String get gapTolerance;
+
+  /// No description provided for @gapToleranceDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'± {n} j'**
+  String gapToleranceDays(int n);
+
+  /// No description provided for @gapFilterTodo.
+  ///
+  /// In fr, this message translates to:
+  /// **'À traiter'**
+  String get gapFilterTodo;
+
+  /// No description provided for @gapFilterPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get gapFilterPending;
+
+  /// No description provided for @gapFilterDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pointées'**
+  String get gapFilterDone;
+
+  /// No description provided for @gapEmptyTodo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien à traiter'**
+  String get gapEmptyTodo;
+
+  /// No description provided for @gapEmptyPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune opération en attente'**
+  String get gapEmptyPending;
+
+  /// No description provided for @gapEmptyDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune opération pointée'**
+  String get gapEmptyDone;
+
+  /// No description provided for @gapConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est la même'**
+  String get gapConfirm;
+
+  /// No description provided for @gapReject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas la même'**
+  String get gapReject;
+
+  /// No description provided for @gapConfirmAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout confirmer'**
+  String get gapConfirmAll;
+
+  /// No description provided for @gapUnlink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Délier'**
+  String get gapUnlink;
+
+  /// No description provided for @gapOffset.
+  ///
+  /// In fr, this message translates to:
+  /// **'banque {days} j'**
+  String gapOffset(String days);
+
+  /// No description provided for @gapIgnoredAtSync.
+  ///
+  /// In fr, this message translates to:
+  /// **'ignorée à la synchro'**
+  String get gapIgnoredAtSync;
+
+  /// No description provided for @gapSameAmountAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une saisie de même montant existe à {n} j'**
+  String gapSameAmountAt(int n);
+
+  /// No description provided for @gapKindToConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'À confirmer'**
+  String get gapKindToConfirm;
+
+  /// No description provided for @gapKindPointed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pointée'**
+  String get gapKindPointed;
+
+  /// No description provided for @gapKindConfirmed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validée par la banque'**
+  String get gapKindConfirmed;
+
+  /// No description provided for @gapKindMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Manquante dans l\'app'**
+  String get gapKindMissing;
+
+  /// No description provided for @gapKindAbsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absente de la banque'**
+  String get gapKindAbsent;
+
+  /// No description provided for @gapKindPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get gapKindPending;
+
+  /// No description provided for @gapExplainToConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Même montant, libellés différents : est-ce la même opération ?'**
+  String get gapExplainToConfirm;
+
+  /// No description provided for @gapExplainPointed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Même montant et libellé proche : pointée d\'office.'**
+  String get gapExplainPointed;
+
+  /// No description provided for @gapExplainConfirmed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà liée à la transaction de la banque.'**
+  String get gapExplainConfirmed;
+
+  /// No description provided for @gapExplainMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'La banque l\'a enregistrée, pas l\'app.'**
+  String get gapExplainMissing;
+
+  /// No description provided for @gapExplainAbsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisie sans trace à la banque.'**
+  String get gapExplainAbsent;
+
+  /// No description provided for @gapExplainPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récente : la banque a du retard.'**
+  String get gapExplainPending;
+
+  /// No description provided for @gapErrorHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renouvelle l\'accès pour pointer ce compte.'**
+  String get gapErrorHint;
+
+  /// No description provided for @syncActionFixGap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Corriger l\'écart'**
+  String get syncActionFixGap;
+
+  /// No description provided for @accountPointWithBank.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pointer avec la banque'**
+  String get accountPointWithBank;
 }
 
 class _AppLocalizationsDelegate

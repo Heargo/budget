@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../application/accounts.dart';
 import '../../../application/categories.dart';
+import '../../../application/gap_review.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/color_ref.dart';
 import '../../../domain/money.dart';
@@ -13,6 +14,7 @@ import '../../widgets/color_row.dart';
 import '../../widgets/custom_color_dialog.dart';
 import '../../widgets/field_decoration.dart';
 import '../../widgets/segmented_toggle.dart';
+import '../gap/gap_screen.dart';
 
 /// Opens the account form: empty to add, prefilled with [account] and its
 /// [balance] to edit.
@@ -239,6 +241,25 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
                 errorText: _budgetInvalid ? l10n.invalidAmount : null,
               ),
             ),
+            if (widget.account case final account?
+                when (ref.watch(linkedAccountIdsProvider).value ?? const [])
+                    .contains(account.id)) ...[
+              const SizedBox(height: 12),
+              TextButton(
+                key: const Key('account.pointWithBank'),
+                style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                onPressed: () {
+                  final navigator = Navigator.of(context);
+                  navigator.pop();
+                  navigator.push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => GapScreen(accountId: account.id),
+                    ),
+                  );
+                },
+                child: Text(l10n.accountPointWithBank),
+              ),
+            ],
             const SizedBox(height: 20),
             SizedBox(
               width: double.infinity,

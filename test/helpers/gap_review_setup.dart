@@ -27,10 +27,17 @@ class BalancedBankSource extends FakeBankSource {
     super.transactions,
     this.balances = const {},
     this.expired = false,
+    this.linked = const [],
   });
 
   final Map<String, Money> balances;
   bool expired;
+
+  /// The app accounts reported as linked to the bank.
+  final List<String> linked;
+
+  @override
+  Future<List<String>> linkedAccountIds() async => linked;
 
   @override
   Future<List<BankTransaction>> fetchTransactions(
@@ -125,12 +132,14 @@ Future<GapHarness> gapHarness({
   List<Transaction> extraEntries = const [],
   List<BankTransaction> extraBank = const [],
   bool expired = false,
+  List<String> linked = const [],
 }) async {
   final db = await demoDatabase();
   final source = BalancedBankSource(
     transactions: [...mockupBank, ...extraBank],
     balances: {gapAccount: mockBankBalance},
     expired: expired,
+    linked: linked,
   );
   final container = ProviderContainer(
     overrides: [

@@ -2116,4 +2116,175 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get autoBackupReasonOther => 'could not write';
+
+  @override
+  String get gapTitle => 'Balance gap review';
+
+  @override
+  String get gapAppBalance => 'App balance';
+
+  @override
+  String get gapBankBalance => 'Bank balance';
+
+  @override
+  String get gapGapLabel => 'Gap';
+
+  @override
+  String get gapAppHigher => 'The app shows more than the bank';
+
+  @override
+  String get gapBankHigher => 'The bank shows more than the app';
+
+  @override
+  String gapStatusOpen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n items to handle',
+      one: '$n item to handle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gapStatusDone => 'Gap explained';
+
+  @override
+  String gapPartMissing(int n) {
+    return 'Missing in the app · $n';
+  }
+
+  @override
+  String get gapPartMissingHint => 'The bank recorded them, the app did not';
+
+  @override
+  String gapPartAbsent(int n) {
+    return 'Absent from the bank · $n';
+  }
+
+  @override
+  String get gapPartAbsentHint => 'Entries with no trace at the bank';
+
+  @override
+  String gapPartPending(int n) {
+    return 'Pending at the bank · $n';
+  }
+
+  @override
+  String get gapPartPendingHint => 'Recent: the bank is lagging';
+
+  @override
+  String get gapPartBefore => 'Before the period';
+
+  @override
+  String get gapPartBeforeHint => 'Older operations, out of view';
+
+  @override
+  String gapProgress(int done, int total, String since) {
+    return '$done / $total operations pointed · since $since';
+  }
+
+  @override
+  String get gapPeriod => 'Period';
+
+  @override
+  String get gapPeriodBack => 'Go back one month';
+
+  @override
+  String get gapTolerance => 'Tolerated offset';
+
+  @override
+  String gapToleranceDays(int n) {
+    return '± $n d';
+  }
+
+  @override
+  String get gapFilterTodo => 'To handle';
+
+  @override
+  String get gapFilterPending => 'Pending';
+
+  @override
+  String get gapFilterDone => 'Pointed';
+
+  @override
+  String get gapEmptyTodo => 'Nothing to handle';
+
+  @override
+  String get gapEmptyPending => 'No pending operation';
+
+  @override
+  String get gapEmptyDone => 'No pointed operation';
+
+  @override
+  String get gapConfirm => 'Same one';
+
+  @override
+  String get gapReject => 'Not the same';
+
+  @override
+  String get gapConfirmAll => 'Confirm all';
+
+  @override
+  String get gapUnlink => 'Unlink';
+
+  @override
+  String gapOffset(String days) {
+    return 'bank $days d';
+  }
+
+  @override
+  String get gapIgnoredAtSync => 'ignored at sync';
+
+  @override
+  String gapSameAmountAt(int n) {
+    return 'An entry with the same amount exists $n d away';
+  }
+
+  @override
+  String get gapKindToConfirm => 'To confirm';
+
+  @override
+  String get gapKindPointed => 'Pointed';
+
+  @override
+  String get gapKindConfirmed => 'Confirmed by the bank';
+
+  @override
+  String get gapKindMissing => 'Missing in the app';
+
+  @override
+  String get gapKindAbsent => 'Absent from the bank';
+
+  @override
+  String get gapKindPending => 'Pending';
+
+  @override
+  String get gapExplainToConfirm =>
+      'Same amount, different labels: is it the same operation?';
+
+  @override
+  String get gapExplainPointed =>
+      'Same amount and close label: pointed automatically.';
+
+  @override
+  String get gapExplainConfirmed => 'Already linked to the bank transaction.';
+
+  @override
+  String get gapExplainMissing => 'The bank recorded it, the app did not.';
+
+  @override
+  String get gapExplainAbsent => 'Entry with no trace at the bank.';
+
+  @override
+  String get gapExplainPending => 'Recent: the bank is lagging.';
+
+  @override
+  String get gapErrorHint => 'Renew the access to review this account.';
+
+  @override
+  String get syncActionFixGap => 'Fix the gap';
+
+  @override
+  String get accountPointWithBank => 'Match with the bank';
 }

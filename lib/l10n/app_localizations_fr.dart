@@ -2111,4 +2111,175 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get autoBackupReasonOther => 'écriture impossible';
+
+  @override
+  String get gapTitle => 'Correction d\'écart';
+
+  @override
+  String get gapAppBalance => 'Solde app';
+
+  @override
+  String get gapBankBalance => 'Solde banque';
+
+  @override
+  String get gapGapLabel => 'Écart';
+
+  @override
+  String get gapAppHigher => 'L\'app affiche plus que la banque';
+
+  @override
+  String get gapBankHigher => 'La banque affiche plus que l\'app';
+
+  @override
+  String gapStatusOpen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points à traiter',
+      one: '$n point à traiter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gapStatusDone => 'Écart expliqué';
+
+  @override
+  String gapPartMissing(int n) {
+    return 'Manquantes dans l\'app · $n';
+  }
+
+  @override
+  String get gapPartMissingHint => 'La banque les a enregistrées, pas l\'app';
+
+  @override
+  String gapPartAbsent(int n) {
+    return 'Absentes de la banque · $n';
+  }
+
+  @override
+  String get gapPartAbsentHint => 'Saisies sans trace à la banque';
+
+  @override
+  String gapPartPending(int n) {
+    return 'En attente à la banque · $n';
+  }
+
+  @override
+  String get gapPartPendingHint => 'Récentes : la banque a du retard';
+
+  @override
+  String get gapPartBefore => 'Avant la période';
+
+  @override
+  String get gapPartBeforeHint => 'Opérations plus anciennes, hors de la vue';
+
+  @override
+  String gapProgress(int done, int total, String since) {
+    return '$done / $total opérations pointées · depuis le $since';
+  }
+
+  @override
+  String get gapPeriod => 'Période';
+
+  @override
+  String get gapPeriodBack => 'Remonter d\'un mois';
+
+  @override
+  String get gapTolerance => 'Décalage toléré';
+
+  @override
+  String gapToleranceDays(int n) {
+    return '± $n j';
+  }
+
+  @override
+  String get gapFilterTodo => 'À traiter';
+
+  @override
+  String get gapFilterPending => 'En attente';
+
+  @override
+  String get gapFilterDone => 'Pointées';
+
+  @override
+  String get gapEmptyTodo => 'Rien à traiter';
+
+  @override
+  String get gapEmptyPending => 'Aucune opération en attente';
+
+  @override
+  String get gapEmptyDone => 'Aucune opération pointée';
+
+  @override
+  String get gapConfirm => 'C\'est la même';
+
+  @override
+  String get gapReject => 'Pas la même';
+
+  @override
+  String get gapConfirmAll => 'Tout confirmer';
+
+  @override
+  String get gapUnlink => 'Délier';
+
+  @override
+  String gapOffset(String days) {
+    return 'banque $days j';
+  }
+
+  @override
+  String get gapIgnoredAtSync => 'ignorée à la synchro';
+
+  @override
+  String gapSameAmountAt(int n) {
+    return 'Une saisie de même montant existe à $n j';
+  }
+
+  @override
+  String get gapKindToConfirm => 'À confirmer';
+
+  @override
+  String get gapKindPointed => 'Pointée';
+
+  @override
+  String get gapKindConfirmed => 'Validée par la banque';
+
+  @override
+  String get gapKindMissing => 'Manquante dans l\'app';
+
+  @override
+  String get gapKindAbsent => 'Absente de la banque';
+
+  @override
+  String get gapKindPending => 'En attente';
+
+  @override
+  String get gapExplainToConfirm =>
+      'Même montant, libellés différents : est-ce la même opération ?';
+
+  @override
+  String get gapExplainPointed =>
+      'Même montant et libellé proche : pointée d\'office.';
+
+  @override
+  String get gapExplainConfirmed => 'Déjà liée à la transaction de la banque.';
+
+  @override
+  String get gapExplainMissing => 'La banque l\'a enregistrée, pas l\'app.';
+
+  @override
+  String get gapExplainAbsent => 'Saisie sans trace à la banque.';
+
+  @override
+  String get gapExplainPending => 'Récente : la banque a du retard.';
+
+  @override
+  String get gapErrorHint => 'Renouvelle l\'accès pour pointer ce compte.';
+
+  @override
+  String get syncActionFixGap => 'Corriger l\'écart';
+
+  @override
+  String get accountPointWithBank => 'Pointer avec la banque';
 }

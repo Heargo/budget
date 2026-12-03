@@ -22,6 +22,7 @@ import '../../theme/palettes.dart';
 import '../../widgets/app_toast.dart';
 import '../../widgets/pastel_card.dart';
 import '../../widgets/round_icon_button.dart';
+import '../gap/gap_screen.dart';
 
 /// Reconciliation: sync status, items awaiting a decision, learned rules.
 class SyncScreen extends ConsumerStatefulWidget {
@@ -516,14 +517,25 @@ class _ItemCard extends StatelessWidget {
 
     Widget action(
       String label,
-      ReconciliationDecision d, {
+      ReconciliationDecision? d, {
       bool primary = false,
+      Key? key,
+      // Replaces the decision: the button navigates instead of resolving.
+      VoidCallback? onTap,
     }) {
       final child = FittedBox(fit: BoxFit.scaleDown, child: Text(label));
       const size = Size(48, 44);
-      void onPressed() => onDecide(d);
+      void onPressed() {
+        if (onTap != null) {
+          onTap();
+        } else if (d != null) {
+          onDecide(d);
+        }
+      }
+
       return primary
           ? FilledButton(
+              key: key,
               style: FilledButton.styleFrom(
                 minimumSize: size,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -534,6 +546,7 @@ class _ItemCard extends StatelessWidget {
               child: child,
             )
           : OutlinedButton(
+              key: key,
               style: OutlinedButton.styleFrom(
                 minimumSize: size,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -618,9 +631,19 @@ class _ItemCard extends StatelessWidget {
         ],
         [
           action(
+            l10n.syncActionFixGap,
+            null,
+            primary: true,
+            key: Key('sync.gap.$accountId.open'),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => GapScreen(accountId: accountId),
+              ),
+            ),
+          ),
+          action(
             l10n.syncActionAcknowledge,
             ReconciliationDecision.acknowledge,
-            primary: true,
           ),
         ],
       ),
