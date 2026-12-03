@@ -2628,9 +2628,16 @@ class Component extends DCLogic {
       rows: rows, empty: !rows.length, emptyTxt: g.filter === 'todo' ? 'Rien à traiter sur la période.' : g.filter === 'wait' ? 'Aucune saisie en attente.' : 'Aucune opération pointée.',
       hasRest: !picking && rest !== 0, canWiden: g.per === 'nov',
       restTitle: fmt(Math.abs(rest)) + ' restent inexpliqués',
-      restHint: g.per === 'nov' ? 'La cause est avant le 1er novembre : remontez plus loin dans l\'historique de la banque. En dernier recours, ajustez le solde.' : 'Rien ne l\'explique dans l\'historique disponible. Vous pouvez ajuster le solde : une opération « Ajustement de solde », hors dépenses et statistiques.',
+      restHint: g.per === 'nov' ? 'La cause est avant le 1er novembre : remontez plus loin dans l\'historique de la banque. En dernier recours, ajustez le solde.' : 'Rien ne l\'explique dans l\'historique disponible. Vous pouvez ajuster le solde : une opération « Ajustement de solde » en Divers, comptée dans les dépenses comme les autres.',
       adjustTxt: 'Ajuster de ' + sgn(-rest),
-      adjust: function () { var gg = clone(g); gg.delta -= rest; gg.adjusted -= rest; self.setState({ gap: gg, bal: self.gapBal(-rest) }); self.toastMsg('Ajustement de solde de ' + sgn(-rest) + ' ajouté'); },
+      adjust: function () {
+        var gg = clone(g), txs = clone(st.txs), spent = clone(st.spent), inc = -rest > 0;
+        gg.delta -= rest; gg.adjusted -= rest;
+        txs.unshift({ id: st.nextId, label: 'Ajustement de solde', cat: inc ? 'autre' : 'divers', acct: 'cc', amt: -rest, day: 0, src: 'adjustment' });
+        if (!inc) spent.cc.divers = (spent.cc.divers || 0) + rest;
+        self.setState({ gap: gg, bal: self.gapBal(-rest), txs: txs, spent: spent, nextId: st.nextId + 1 });
+        self.toastMsg('Ajustement de solde de ' + sgn(-rest) + ' ajouté dans ' + (inc ? 'Autre revenu' : 'Divers'));
+      },
       widen: function () { self.setGap({ per: 'oct' }); },
       solved: solved && !picking,
       finish: function () {
@@ -3008,7 +3015,7 @@ class Component extends DCLogic {
     // ---- recent
     var inAcct = function (t) { return st.acct === 'all' || t.acct === st.acct || t.to === st.acct; };
     var recent = st.txs.filter(inAcct).filter(function (t) { return !PD.range || (t.day >= PD.range[0] && t.day <= PD.range[1]); }).slice(0, 6);
-    var SRC = { manual: ['Manuel', '#EDEDF0'], bank: ['Banque', p.a2], matched: ['Rapproché', p.a1], imported: ['Importé', p.a3] };
+    var SRC = { manual: ['Manuel', '#EDEDF0'], bank: ['Banque', p.a2], matched: ['Rapproché', p.a1], imported: ['Importé', p.a3], adjustment: ['Ajustement', '#EDEDF0'] };
     var txRow = function (t, i, arr, withDate) {
       var c = catById(t.cat), tr = t.cat === 'transfer';
       var where = tr ? acctById(t.acct).short + ' → ' + acctById(t.to).short : c.name + ' · ' + acctById(t.acct).short;
