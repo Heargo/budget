@@ -48,6 +48,7 @@ Future<GapHarness> pumpGapScreen(
   List<String> deleteEntries = const [],
   List<Transaction> extraEntries = const [],
   List<BankTransaction> extraBank = const [],
+  List<LearnedRule> rules = const [],
   BankSource? bank,
   Locale locale = const Locale('fr'),
 }) async {
@@ -66,6 +67,9 @@ Future<GapHarness> pumpGapScreen(
     final b10 = mockupBankTx('b10');
     await sync.importNew([b10]);
     await sync.settle(b10, ignored: true);
+    for (final rule in rules) {
+      await sync.addRule(rule);
+    }
     for (final id in deleteEntries) {
       await h.container.read(transactionRepositoryProvider).delete(id);
     }

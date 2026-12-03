@@ -13,7 +13,10 @@ import '../../theme/palettes.dart';
 import '../../widgets/app_toast.dart';
 import '../../widgets/pastel_card.dart';
 import '../../widgets/segmented_toggle.dart';
+import 'gap_actions.dart';
+import 'gap_line_card.dart';
 import 'gap_logic.dart';
+import 'gap_pick.dart';
 
 /// Balance gap review of one account: the bank history pointed against the
 /// entries, and the actions that settle the differences.
@@ -30,6 +33,9 @@ class _GapScreenState extends ConsumerState<GapScreen> {
   var _filter = GapFilter.todo;
   var _busy = false;
 
+  /// The line being matched with a free line of the other side, if any.
+  GapLine? _pick;
+
   /// Runs an action of the review, showing a progress indicator meanwhile.
   Future<void> _run(Future<void> Function() action) async {
     setState(() => _busy = true);
@@ -38,6 +44,32 @@ class _GapScreenState extends ConsumerState<GapScreen> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  void _toast(String message, {bool warning = false}) {
+    if (!mounted) return;
+    showAppToast(
+      context,
+      message,
+      kind: warning ? AppToastKind.warning : AppToastKind.success,
+    );
+  }
+
+  /// Matches the picked line with [candidate]; the entry takes the bank amount.
+  Future<void> _associate(GapLine picked, GapLine candidate) async {
+    final entry = picked.entry ?? candidate.entry;
+    final bank = picked.bank ?? candidate.bank;
+    if (entry == null || bank == null) return;
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    final corrected = entry.amount != bank.amount;
+    await _run(() => _notifier.link(entry, bank));
+    if (mounted) setState(() => _pick = null);
+    _toast(
+      corrected
+          ? l10n.gapToastCorrected(bank.amount.format(locale))
+          : l10n.gapToastLinked,
+    );
   }
 
   GapReviewNotifier get _notifier =>
@@ -64,6 +96,11 @@ class _GapScreenState extends ConsumerState<GapScreen> {
         onFilter: (f) => setState(() => _filter = f),
         notifier: _notifier,
         run: _run,
+        accountId: widget.accountId,
+        pick: _pick,
+        onPick: (line) => setState(() => _pick = line),
+        onAssociate: _associate,
+        toast: _toast,
       );
     } else if (async.hasError) {
       body = _ErrorBody(error: async.error!);
@@ -79,87 +116,98 @@ class _GapScreenState extends ConsumerState<GapScreen> {
       backgroundColor: p.bg,
       body: SafeArea(
         bottom: false,
-        child: ListView(
-          padding: EdgeInsets.fromLTRB(20, 12, 20, 24 + bottom),
+        child: Column(
           children: [
-            Row(
-              children: [
-                Tooltip(
-                  message: l10n.backTooltip,
-                  child: Semantics(
-                    button: true,
-                    label: l10n.backTooltip,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => Navigator.of(context).pop(),
-                      child: Container(
-                        width: 48,
-                        height: 48,
-                        alignment: Alignment.center,
-                        child: Container(
-                          width: 40,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: p.card,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            Icons.arrow_back_rounded,
-                            color: p.ink,
-                            size: 22,
+            if (_pick case final picked?)
+              GapPickBanner(
+                picked: picked,
+                onCancel: () => setState(() => _pick = null),
+              ),
+            Expanded(
+              child: ListView(
+                padding: EdgeInsets.fromLTRB(20, 12, 20, 24 + bottom),
+                children: [
+                  Row(
+                    children: [
+                      Tooltip(
+                        message: l10n.backTooltip,
+                        child: Semantics(
+                          button: true,
+                          label: l10n.backTooltip,
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () => Navigator.of(context).pop(),
+                            child: Container(
+                              width: 48,
+                              height: 48,
+                              alignment: Alignment.center,
+                              child: Container(
+                                width: 40,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                  color: p.card,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  Icons.arrow_back_rounded,
+                                  color: p.ink,
+                                  size: 22,
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ),
+                      const Spacer(),
+                      if (_busy && state != null) ...[
+                        const SizedBox.square(
+                          dimension: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                        const SizedBox(width: 12),
+                      ],
+                      if (state != null)
+                        Container(
+                          key: const Key('gap.status'),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 8,
+                          ),
+                          decoration: BoxDecoration(
+                            color: state.breakdown.isExplained ? p.a2 : p.a3,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            state.breakdown.isExplained
+                                ? l10n.gapStatusDone
+                                : l10n.gapStatusOpen(open!),
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              color: p.ink,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    l10n.gapTitle,
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w700,
+                      color: p.ink,
                     ),
                   ),
-                ),
-                const Spacer(),
-                if (_busy && state != null) ...[
-                  const SizedBox.square(
-                    dimension: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  ),
-                  const SizedBox(width: 12),
+                  if (account != null)
+                    Text(
+                      '${account.name} · ${account.number}',
+                      style: TextStyle(fontSize: 13, color: p.textSecondary),
+                    ),
+                  const SizedBox(height: 16),
+                  body,
                 ],
-                if (state != null)
-                  Container(
-                    key: const Key('gap.status'),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: state.breakdown.isExplained ? p.a2 : p.a3,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      state.breakdown.isExplained
-                          ? l10n.gapStatusDone
-                          : l10n.gapStatusOpen(open!),
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        color: p.ink,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Text(
-              l10n.gapTitle,
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.w700,
-                color: p.ink,
               ),
             ),
-            if (account != null)
-              Text(
-                '${account.name} · ${account.number}',
-                style: TextStyle(fontSize: 13, color: p.textSecondary),
-              ),
-            const SizedBox(height: 16),
-            body,
           ],
         ),
       ),
@@ -236,8 +284,18 @@ class _Content extends StatelessWidget {
     required this.onFilter,
     required this.notifier,
     required this.run,
+    required this.accountId,
+    required this.pick,
+    required this.onPick,
+    required this.onAssociate,
+    required this.toast,
   });
 
+  final String accountId;
+  final GapLine? pick;
+  final ValueChanged<GapLine> onPick;
+  final Future<void> Function(GapLine picked, GapLine candidate) onAssociate;
+  final GapToast toast;
   final GapReviewState state;
   final GapFilter filter;
   final String locale;
@@ -252,6 +310,30 @@ class _Content extends StatelessWidget {
     final review = state.review;
     final lines = gapLines(state, filter);
     final toConfirm = review.toConfirm.length;
+
+    if (pick case final picked?) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          GapLineCard(
+            line: picked,
+            locale: locale,
+            ignored: state.ignoredReferences,
+          ),
+          const SizedBox(height: 16),
+          for (final candidate in pickCandidates(review, picked)) ...[
+            GapCandidateCard(
+              picked: picked,
+              candidate: candidate,
+              locale: locale,
+              ignored: state.ignoredReferences,
+              onMatch: () => onAssociate(picked, candidate),
+            ),
+            const SizedBox(height: 10),
+          ],
+        ],
+      );
+    }
 
     final days = <DateTime, List<GapLine>>{};
     for (final line in lines) {
@@ -380,12 +462,19 @@ class _Content extends StatelessWidget {
             ),
           ),
           for (final line in entry.value) ...[
-            _LineCard(
+            GapLineCard(
               line: line,
               locale: locale,
               ignored: state.ignoredReferences,
-              notifier: notifier,
-              run: run,
+              actions: GapLineActions(
+                line: line,
+                accountId: accountId,
+                locale: locale,
+                notifier: notifier,
+                run: run,
+                toast: toast,
+                onPick: onPick,
+              ),
             ),
             const SizedBox(height: 10),
           ],
@@ -605,238 +694,6 @@ class _SummaryCard extends StatelessWidget {
             l10n.gapProgress(done, total, _sinceDate(state.from, locale)),
             style: TextStyle(fontSize: 11, color: p.textSecondary),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _LineCard extends StatelessWidget {
-  const _LineCard({
-    required this.line,
-    required this.locale,
-    required this.ignored,
-    required this.notifier,
-    required this.run,
-  });
-
-  final GapLine line;
-  final String locale;
-  final Set<String> ignored;
-  final GapReviewNotifier notifier;
-  final Future<void> Function(Future<void> Function()) run;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    final l10n = AppLocalizations.of(context);
-    final bank = line.bank;
-    final entry = line.entry;
-
-    final (kind, color, explanation) = switch (line.kind) {
-      GapLineKind.toConfirm => (
-        l10n.gapKindToConfirm,
-        p.a3,
-        l10n.gapExplainToConfirm,
-      ),
-      GapLineKind.pointed => (
-        l10n.gapKindPointed,
-        p.a2,
-        l10n.gapExplainPointed,
-      ),
-      GapLineKind.confirmed => (
-        l10n.gapKindConfirmed,
-        p.a2,
-        l10n.gapExplainConfirmed,
-      ),
-      GapLineKind.missing => (
-        l10n.gapKindMissing,
-        p.a1,
-        l10n.gapExplainMissing,
-      ),
-      GapLineKind.absent => (l10n.gapKindAbsent, p.a1, l10n.gapExplainAbsent),
-      GapLineKind.pending => (
-        l10n.gapKindPending,
-        p.a3,
-        l10n.gapExplainPending,
-      ),
-    };
-
-    Widget row(
-      String tag,
-      Color background,
-      String label,
-      DateTime date,
-      Money amount, {
-      bool mono = false,
-      String? note,
-    }) => Container(
-      margin: const EdgeInsets.only(top: 6),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 64,
-            child: Text(
-              tag,
-              style: TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.w700,
-                color: p.textSecondary,
-              ),
-            ),
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  overflow: TextOverflow.ellipsis,
-                  style: mono
-                      ? const TextStyle(fontFamily: 'monospace', fontSize: 12)
-                      : null,
-                ),
-                Text(
-                  DateFormat.MMMd(locale).format(date),
-                  style: TextStyle(fontSize: 11, color: p.textSecondary),
-                ),
-                if (note != null)
-                  Text(
-                    note,
-                    style: TextStyle(fontSize: 11, color: p.textSecondary),
-                  ),
-              ],
-            ),
-          ),
-          Text(
-            amount.format(locale),
-            style: const TextStyle(fontWeight: FontWeight.w600),
-          ),
-        ],
-      ),
-    );
-
-    Widget button(String label, VoidCallback onTap, {bool primary = false}) {
-      const size = Size(48, 48);
-      final child = FittedBox(fit: BoxFit.scaleDown, child: Text(label));
-      return Expanded(
-        child: primary
-            ? FilledButton(
-                style: FilledButton.styleFrom(
-                  minimumSize: size,
-                  backgroundColor: p.ink,
-                  foregroundColor: p.card,
-                ),
-                onPressed: onTap,
-                child: child,
-              )
-            : OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  minimumSize: size,
-                  foregroundColor: p.ink,
-                  side: BorderSide(color: p.outline),
-                ),
-                onPressed: onTap,
-                child: child,
-              ),
-      );
-    }
-
-    final buttons = switch (line.kind) {
-      GapLineKind.toConfirm when entry != null && bank != null => [
-        button(
-          l10n.gapConfirm,
-          () => run(() => notifier.confirm(entry, bank)),
-          primary: true,
-        ),
-        const SizedBox(width: 8),
-        button(l10n.gapReject, () => run(() => notifier.reject(entry, bank))),
-      ],
-      GapLineKind.pointed when entry != null && bank != null => [
-        button(l10n.gapUnlink, () => run(() => notifier.unlink(entry, bank))),
-      ],
-      _ => const <Widget>[],
-    };
-
-    return PastelCard(
-      key: Key('gap.row.${line.key}'),
-      color: p.card,
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: color,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
-                  kind,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              if (line.offsetDays != 0) ...[
-                const SizedBox(width: 8),
-                Text(
-                  l10n.gapOffset(
-                    line.offsetDays > 0
-                        ? '+${line.offsetDays}'
-                        : '−${line.offsetDays.abs()}',
-                  ),
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: p.textSecondary,
-                  ),
-                ),
-              ],
-            ],
-          ),
-          if (bank != null)
-            row(
-              l10n.syncBank,
-              p.bg,
-              bank.rawLabel,
-              bank.bookingDate,
-              bank.amount,
-              mono: true,
-              note: ignored.contains(bank.reference)
-                  ? l10n.gapIgnoredAtSync
-                  : null,
-            ),
-          if (entry != null)
-            row(l10n.syncEntry, p.soft, entry.label, entry.date, entry.amount),
-          const SizedBox(height: 10),
-          Text(
-            explanation,
-            style: TextStyle(fontSize: 13, color: p.textSecondary),
-          ),
-          if (line.nearestEntryDays case final days?)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text(
-                l10n.gapSameAmountAt(days),
-                style: TextStyle(fontSize: 13, color: p.textSecondary),
-              ),
-            ),
-          if (buttons.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Row(children: buttons),
-          ],
         ],
       ),
     );

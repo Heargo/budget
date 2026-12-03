@@ -3912,6 +3912,102 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Pointer avec la banque'**
   String get accountPointWithBank;
+
+  /// No description provided for @gapActionAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter · {category}'**
+  String gapActionAdd(String category);
+
+  /// No description provided for @gapActionAssociate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Associer…'**
+  String get gapActionAssociate;
+
+  /// No description provided for @gapActionOtherAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre compte'**
+  String get gapActionOtherAccount;
+
+  /// No description provided for @gapActionAssociateHere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Associer ici'**
+  String get gapActionAssociateHere;
+
+  /// No description provided for @gapPickBank.
+  ///
+  /// In fr, this message translates to:
+  /// **'Associer cette transaction à une saisie'**
+  String get gapPickBank;
+
+  /// No description provided for @gapPickEntry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Associer cette saisie à une transaction'**
+  String get gapPickEntry;
+
+  /// No description provided for @gapCategorySheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get gapCategorySheetTitle;
+
+  /// No description provided for @gapCompareSameDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Même montant · même jour'**
+  String get gapCompareSameDay;
+
+  /// No description provided for @gapCompareSameAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Même montant · {n} j de décalage'**
+  String gapCompareSameAmount(String n);
+
+  /// No description provided for @gapCompareGap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écart de {amount} · la saisie prendra le montant de la banque'**
+  String gapCompareGap(String amount);
+
+  /// No description provided for @gapToastAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'{label} ajoutée dans {category} et pointée'**
+  String gapToastAdded(String label, String category);
+
+  /// No description provided for @gapToastLinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Associée et pointée'**
+  String get gapToastLinked;
+
+  /// No description provided for @gapToastCorrected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant corrigé à {amount}'**
+  String gapToastCorrected(String amount);
+
+  /// No description provided for @gapToastMoved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déplacée vers {account}'**
+  String gapToastMoved(String account);
+
+  /// No description provided for @gapToastDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Opération supprimée'**
+  String get gapToastDeleted;
+
+  /// No description provided for @gapMoveConflict.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette opération est la moitié d\'un virement avec ce compte.'**
+  String get gapMoveConflict;
 }
 
 class _AppLocalizationsDelegate

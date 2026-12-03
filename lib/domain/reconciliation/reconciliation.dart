@@ -173,6 +173,15 @@ LearnedRule? _ruleFor(BankTransaction bank, List<LearnedRule> rules) {
   return null;
 }
 
+/// The category the learned rules file [bank] under, if any.
+/// A rule matches the label as the bank writes it or without its prefixes.
+String? learnedCategoryFor(BankTransaction bank, List<LearnedRule> rules) {
+  for (final rule in rules) {
+    if (rule.matches(bank.rawLabel)) return rule.categoryId;
+  }
+  return _ruleFor(bank, rules)?.categoryId;
+}
+
 bool sameLabel(
   BankTransaction bank,
   Transaction manual,

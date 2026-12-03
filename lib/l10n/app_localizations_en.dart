@@ -2287,4 +2287,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountPointWithBank => 'Match with the bank';
+
+  @override
+  String gapActionAdd(String category) {
+    return 'Add · $category';
+  }
+
+  @override
+  String get gapActionAssociate => 'Match…';
+
+  @override
+  String get gapActionOtherAccount => 'Other account';
+
+  @override
+  String get gapActionAssociateHere => 'Match here';
+
+  @override
+  String get gapPickBank => 'Match this transaction to an entry';
+
+  @override
+  String get gapPickEntry => 'Match this entry to a transaction';
+
+  @override
+  String get gapCategorySheetTitle => 'Category';
+
+  @override
+  String get gapCompareSameDay => 'Same amount · same day';
+
+  @override
+  String gapCompareSameAmount(String n) {
+    return 'Same amount · $n days apart';
+  }
+
+  @override
+  String gapCompareGap(String amount) {
+    return 'Gap of $amount · the entry will take the bank\'s amount';
+  }
+
+  @override
+  String gapToastAdded(String label, String category) {
+    return '$label added to $category and matched';
+  }
+
+  @override
+  String get gapToastLinked => 'Matched';
+
+  @override
+  String gapToastCorrected(String amount) {
+    return 'Amount corrected to $amount';
+  }
+
+  @override
+  String gapToastMoved(String account) {
+    return 'Moved to $account';
+  }
+
+  @override
+  String get gapToastDeleted => 'Entry deleted';
+
+  @override
+  String get gapMoveConflict =>
+      'This entry is one half of a transfer with that account.';
 }

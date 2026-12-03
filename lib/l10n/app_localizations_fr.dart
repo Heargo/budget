@@ -2282,4 +2282,65 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accountPointWithBank => 'Pointer avec la banque';
+
+  @override
+  String gapActionAdd(String category) {
+    return 'Ajouter · $category';
+  }
+
+  @override
+  String get gapActionAssociate => 'Associer…';
+
+  @override
+  String get gapActionOtherAccount => 'Autre compte';
+
+  @override
+  String get gapActionAssociateHere => 'Associer ici';
+
+  @override
+  String get gapPickBank => 'Associer cette transaction à une saisie';
+
+  @override
+  String get gapPickEntry => 'Associer cette saisie à une transaction';
+
+  @override
+  String get gapCategorySheetTitle => 'Catégorie';
+
+  @override
+  String get gapCompareSameDay => 'Même montant · même jour';
+
+  @override
+  String gapCompareSameAmount(String n) {
+    return 'Même montant · $n j de décalage';
+  }
+
+  @override
+  String gapCompareGap(String amount) {
+    return 'Écart de $amount · la saisie prendra le montant de la banque';
+  }
+
+  @override
+  String gapToastAdded(String label, String category) {
+    return '$label ajoutée dans $category et pointée';
+  }
+
+  @override
+  String get gapToastLinked => 'Associée et pointée';
+
+  @override
+  String gapToastCorrected(String amount) {
+    return 'Montant corrigé à $amount';
+  }
+
+  @override
+  String gapToastMoved(String account) {
+    return 'Déplacée vers $account';
+  }
+
+  @override
+  String get gapToastDeleted => 'Opération supprimée';
+
+  @override
+  String get gapMoveConflict =>
+      'Cette opération est la moitié d\'un virement avec ce compte.';
 }
