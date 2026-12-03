@@ -186,7 +186,7 @@ Retour d'usage : le solde de l'app dépasse celui de la banque alors que le reta
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
 | ✓ | 50 | **Q01** Pointage d'un compte avec l'historique de la banque (domaine) | Le cœur de l'écran, testé sans UI. | aucun |
-|   | 51 | **Q02** Historique bancaire de la période et actions du pointage | | Q01 |
+| ✓ | 51 | **Q02** Historique bancaire de la période et actions du pointage | | Q01 |
 |   | 52 | **Q03** Écran Correction d'écart : lecture et pointage | **Voir d'où vient l'écart.** | Q02 |
 |   | 53 | **Q04** Correction d'écart : ajouter, associer, déplacer, supprimer | | Q03 |
 |   | 54 | **Q05** Avant la période, ajustement de solde et fin | | Q04 |

@@ -17,6 +17,12 @@ abstract interface class BankSyncRepository {
   /// Marks [bank] as handled (or [ignored]); it is not proposed again.
   Future<void> settle(BankTransaction bank, {bool ignored = false});
 
+  /// Every stored bank transaction of [accountId], whatever its status.
+  Future<List<BankTransaction>> known(String accountId);
+
+  /// References of the transactions of [accountId] ignored at sync.
+  Future<Set<String>> ignoredReferences(String accountId);
+
   Future<List<LearnedRule>> rules();
 
   Future<void> addRule(LearnedRule rule);

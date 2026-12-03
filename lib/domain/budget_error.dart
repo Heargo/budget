@@ -53,6 +53,16 @@ final class CategoryNotFound extends BudgetError {
   String toString() => 'CategoryNotFound($id)';
 }
 
+/// A transfer leg cannot move to the account holding its other leg.
+final class TransferLegConflict extends BudgetError {
+  const TransferLegConflict(this.id);
+
+  final String id;
+
+  @override
+  String toString() => 'TransferLegConflict($id)';
+}
+
 /// What a backup reference points at.
 enum BackupEntity { account, category }
 

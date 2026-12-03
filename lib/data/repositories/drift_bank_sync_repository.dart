@@ -92,6 +92,24 @@ class DriftBankSyncRepository implements BankSyncRepository {
       );
 
   @override
+  Future<List<BankTransaction>> known(String accountId) async {
+    final rows = await (_db.select(
+      _db.bankTransactions,
+    )..where((b) => b.accountId.equals(accountId))).get();
+    return rows.map(_bank).toList();
+  }
+
+  @override
+  Future<Set<String>> ignoredReferences(String accountId) async {
+    final rows =
+        await (_db.select(_db.bankTransactions)..where(
+              (b) => b.accountId.equals(accountId) & b.status.equals('ignored'),
+            ))
+            .get();
+    return {for (final r in rows) r.reference};
+  }
+
+  @override
   Future<List<LearnedRule>> rules() async {
     final rows = await _db.select(_db.learnedRules).get();
     return [

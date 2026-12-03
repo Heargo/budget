@@ -39,6 +39,7 @@ enum ReconciliationDecision {
   paidInCash,
   deleteEntry,
   acknowledge,
+  explained,
 }
 
 /// Items waiting for a decision.
@@ -164,7 +165,7 @@ Future<SyncResult> _runSync(Ref ref, AppLog log, Stopwatch timer) async {
     );
     matched = result.autoMatches.length;
     for (final match in result.autoMatches) {
-      await _match(ref, match.manual, match.bank);
+      await matchEntryToBank(ref, match.manual, match.bank);
     }
     final gaps = <ReconciliationItem>[];
     for (final entry in bankBalances.entries) {
@@ -192,7 +193,9 @@ Future<SyncResult> _runSync(Ref ref, AppLog log, Stopwatch timer) async {
   return SyncResult(imported: imported);
 }
 
-Future<void> _match(
+/// Links [entry] to [bank] (taking its amount when [takeAmount]) and settles
+/// the bank transaction.
+Future<void> matchEntryToBank(
   Ref ref,
   Transaction entry,
   BankTransaction bank, {
@@ -217,7 +220,8 @@ Future<void> _match(
   await ref.read(bankSyncRepositoryProvider).settle(bank);
 }
 
-Transaction _fromBank(
+/// A new entry of source bank mirroring [bank].
+Transaction entryFromBank(
   BankTransaction bank, {
   String? categoryId,
   String? transferId,
@@ -253,7 +257,10 @@ final resolveItemProvider =
               ReconciliationDecision.add,
             ):
               await entries.add(
-                _fromBank(bank, categoryId: categoryId ?? suggestedCategoryId),
+                entryFromBank(
+                  bank,
+                  categoryId: categoryId ?? suggestedCategoryId,
+                ),
               );
               await sync.settle(bank);
             case (
@@ -265,19 +272,19 @@ final resolveItemProvider =
               AmountMismatchItem(:final bank, :final manual),
               ReconciliationDecision.correctToBank,
             ):
-              await _match(ref, manual, bank, takeAmount: true);
+              await matchEntryToBank(ref, manual, bank, takeAmount: true);
             case (
               AmountMismatchItem(:final bank, :final manual),
               ReconciliationDecision.keepEntry,
             ):
-              await _match(ref, manual, bank);
+              await matchEntryToBank(ref, manual, bank);
             case (
               LabelToLinkItem(:final bank, :final candidates),
               ReconciliationDecision.link ||
                   ReconciliationDecision.linkAndLearn,
             ):
               final entry = candidates.first;
-              await _match(ref, entry, bank);
+              await matchEntryToBank(ref, entry, bank);
               if (decision == ReconciliationDecision.linkAndLearn &&
                   entry.categoryId != null) {
                 await sync.addRule(
@@ -296,13 +303,21 @@ final resolveItemProvider =
                   decision == ReconciliationDecision.linkAsTransfer
                   ? _uuid.v4()
                   : null;
-              await entries.add(_fromBank(outgoing, transferId: transferId));
-              await entries.add(_fromBank(incoming, transferId: transferId));
+              await entries.add(
+                entryFromBank(outgoing, transferId: transferId),
+              );
+              await entries.add(
+                entryFromBank(incoming, transferId: transferId),
+              );
               await sync.settle(outgoing);
               await sync.settle(incoming);
             case (MissingEntryItem(), ReconciliationDecision.paidInCash):
               break;
-            case (BalanceGapItem(), ReconciliationDecision.acknowledge):
+            case (
+              BalanceGapItem(),
+              ReconciliationDecision.acknowledge ||
+                  ReconciliationDecision.explained,
+            ):
               break;
             case (
               MissingEntryItem(:final manual),

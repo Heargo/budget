@@ -406,7 +406,8 @@ String _doneText(AppLocalizations l10n, String locale, ResolvedItem r) {
     ReconciliationDecision.separate => l10n.syncDoneSeparate,
     ReconciliationDecision.paidInCash => l10n.syncDoneCash,
     ReconciliationDecision.deleteEntry => l10n.syncDoneDelete,
-    ReconciliationDecision.acknowledge => l10n.syncDoneAcknowledge,
+    ReconciliationDecision.acknowledge ||
+    ReconciliationDecision.explained => l10n.syncDoneAcknowledge,
   };
 }
 
