@@ -66,10 +66,13 @@ final rulesProvider = FutureProvider<List<LearnedRule>>(
 
 /// An item the user settled during this session, kept to be shown as done.
 class ResolvedItem {
-  const ResolvedItem(this.item, this.decision);
+  const ResolvedItem(this.item, this.decision, {this.pendingCount = 0});
 
   final ReconciliationItem item;
   final ReconciliationDecision decision;
+
+  /// Entries still waiting for the bank when a balance gap was explained.
+  final int pendingCount;
 }
 
 final resolvedItemsProvider =

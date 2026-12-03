@@ -1,4 +1,5 @@
 import '../model/transaction.dart';
+import '../model/transaction_source.dart';
 import '../money.dart';
 import 'reconciliation.dart';
 
@@ -114,8 +115,15 @@ GapReview pointAccount({
   bool inPeriod(DateTime d) =>
       daysBetween(d, from) >= 0 && daysBetween(today, d) >= 0;
 
+  // An adjustment waits for no bank transaction: it is never paired, pending
+  // or absent. It still counts in the app balance.
   final inEntries = entries
-      .where((e) => e.accountId == accountId && inPeriod(e.date))
+      .where(
+        (e) =>
+            e.accountId == accountId &&
+            e.source != TransactionSource.adjustment &&
+            inPeriod(e.date),
+      )
       .toList();
   final inBank = bank
       .where((b) => b.accountId == accountId && inPeriod(b.bookingDate))

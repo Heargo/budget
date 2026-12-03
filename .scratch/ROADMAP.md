@@ -189,4 +189,4 @@ Retour d'usage : le solde de l'app dépasse celui de la banque alors que le reta
 | ✓ | 51 | **Q02** Historique bancaire de la période et actions du pointage | | Q01 |
 | ✓ | 52 | **Q03** Écran Correction d'écart : lecture et pointage | **Voir d'où vient l'écart.** | Q02 |
 | ✓ | 53 | **Q04** Correction d'écart : ajouter, associer, déplacer, supprimer | | Q03 |
-|   | 54 | **Q05** Avant la période, ajustement de solde et fin | | Q04 |
+| ✓ | 54 | **Q05** Avant la période, ajustement de solde et fin | | Q04 |

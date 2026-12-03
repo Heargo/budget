@@ -14,6 +14,7 @@ import '../../widgets/app_toast.dart';
 import '../../widgets/pastel_card.dart';
 import '../../widgets/segmented_toggle.dart';
 import 'gap_actions.dart';
+import 'gap_before_card.dart';
 import 'gap_line_card.dart';
 import 'gap_logic.dart';
 import 'gap_pick.dart';
@@ -344,6 +345,31 @@ class _Content extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _SummaryCard(state: state, locale: locale),
+        if (state.breakdown.beforePeriod.cents != 0) ...[
+          const SizedBox(height: 12),
+          GapBeforeCard(
+            state: state,
+            locale: locale,
+            notifier: notifier,
+            run: run,
+          ),
+        ],
+        if (state.breakdown.isExplained) ...[
+          const SizedBox(height: 12),
+          FilledButton(
+            key: const Key('gap.finish'),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(48, 48),
+              backgroundColor: p.ink,
+              foregroundColor: p.card,
+            ),
+            onPressed: () async {
+              await run(notifier.finish);
+              if (context.mounted) Navigator.of(context).pop();
+            },
+            child: Text(l10n.gapFinish),
+          ),
+        ],
         const SizedBox(height: 16),
         Text(
           l10n.gapPeriod,

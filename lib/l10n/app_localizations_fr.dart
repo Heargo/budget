@@ -1197,6 +1197,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sourceImported => 'Importé';
 
   @override
+  String get sourceAdjustment => 'Ajustement';
+
+  @override
   String get importTitle => 'Importer depuis une autre app';
 
   @override
@@ -2173,6 +2176,55 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gapPartBeforeHint => 'Opérations plus anciennes, hors de la vue';
+
+  @override
+  String gapUnexplained(String amount) {
+    return '$amount restent inexpliqués';
+  }
+
+  @override
+  String get gapNoOlderHistory =>
+      'La banque ne fournit pas d\'historique plus ancien';
+
+  @override
+  String gapAdjustButton(String amount) {
+    return 'Ajuster de $amount';
+  }
+
+  @override
+  String get gapAdjustLabel => 'Ajustement de solde';
+
+  @override
+  String get gapAdjustTitle => 'Ajustement de solde';
+
+  @override
+  String gapAdjustBody(String amount) {
+    return 'Une opération de $amount datée d\'aujourd\'hui sera créée. Elle compte comme une opération ordinaire.';
+  }
+
+  @override
+  String get gapAdjustCategory => 'Catégorie';
+
+  @override
+  String get gapAdjustCancel => 'Annuler';
+
+  @override
+  String get gapAdjustConfirm => 'Ajuster';
+
+  @override
+  String get gapFinish => 'Terminer · écart expliqué';
+
+  @override
+  String syncDoneExplained(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Écart expliqué · $n saisies en attente à la banque',
+      one: 'Écart expliqué · $n saisie en attente à la banque',
+      zero: 'Écart expliqué',
+    );
+    return '$_temp0';
+  }
 
   @override
   String gapProgress(int done, int total, String since) {

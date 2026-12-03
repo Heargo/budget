@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
 
 import '../domain/budget_error.dart';
 import '../domain/model/transaction.dart';
+import '../domain/model/transaction_source.dart';
 import '../domain/money.dart';
 import '../domain/reconciliation/gap_review.dart';
 import '../domain/reconciliation/reconciliation.dart';
@@ -211,22 +213,47 @@ class GapReviewNotifier extends AsyncNotifier<GapReviewState> {
   /// Links the pointed pairs and closes the balance gap item of the account.
   Future<void> finish() async {
     final current = await future;
+    final item = BalanceGapItem(
+      accountId: accountId,
+      bankBalance: current.bankBalance,
+      appBalance: current.appBalance,
+    );
     await _write(() async {
       for (final pair in current.review.pointed) {
         await _link(pair.entry, pair.bank);
       }
       await ref
           .read(bankSyncRepositoryProvider)
-          .closeItem(
-            BalanceGapItem(
-              accountId: accountId,
-              bankBalance: current.bankBalance,
-              appBalance: current.appBalance,
-            ),
-            ReconciliationDecision.explained.name,
-          );
+          .closeItem(item, ReconciliationDecision.explained.name);
     });
+    ref
+        .read(resolvedItemsProvider.notifier)
+        .add(
+          ResolvedItem(
+            item,
+            ReconciliationDecision.explained,
+            pendingCount: current.review.pendingAtBank.length,
+          ),
+        );
   }
+
+  /// Creates the operation of today that cancels [amount], the part of the
+  /// gap that lies before the period.
+  Future<void> adjust(Money amount, String categoryId, String label) => _write(
+    () => ref
+        .read(transactionRepositoryProvider)
+        .add(
+          Transaction(
+            id: const Uuid().v4(),
+            accountId: accountId,
+            date: _today,
+            amount: amount,
+            categoryId: categoryId,
+            label: label,
+            source: TransactionSource.adjustment,
+          ),
+        ),
+  );
 
   Future<void> _link(Transaction entry, BankTransaction bank) async {
     await ref.read(bankSyncRepositoryProvider).importNew([bank]);

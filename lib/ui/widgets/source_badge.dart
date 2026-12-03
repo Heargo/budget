@@ -19,6 +19,7 @@ class SourceBadge extends StatelessWidget {
       TransactionSource.bank => (l10n.sourceBank, p.a2),
       TransactionSource.matched => (l10n.sourceMatched, p.a1),
       TransactionSource.imported => (l10n.sourceImported, p.a3),
+      TransactionSource.adjustment => (l10n.sourceAdjustment, p.soft),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),

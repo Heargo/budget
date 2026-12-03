@@ -2125,6 +2125,12 @@ abstract class AppLocalizations {
   /// **'Importé'**
   String get sourceImported;
 
+  /// No description provided for @sourceAdjustment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajustement'**
+  String get sourceAdjustment;
+
   /// No description provided for @importTitle.
   ///
   /// In fr, this message translates to:
@@ -3714,6 +3720,72 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Opérations plus anciennes, hors de la vue'**
   String get gapPartBeforeHint;
+
+  /// No description provided for @gapUnexplained.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} restent inexpliqués'**
+  String gapUnexplained(String amount);
+
+  /// No description provided for @gapNoOlderHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'La banque ne fournit pas d\'historique plus ancien'**
+  String get gapNoOlderHistory;
+
+  /// No description provided for @gapAdjustButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajuster de {amount}'**
+  String gapAdjustButton(String amount);
+
+  /// No description provided for @gapAdjustLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajustement de solde'**
+  String get gapAdjustLabel;
+
+  /// No description provided for @gapAdjustTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajustement de solde'**
+  String get gapAdjustTitle;
+
+  /// No description provided for @gapAdjustBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une opération de {amount} datée d\'aujourd\'hui sera créée. Elle compte comme une opération ordinaire.'**
+  String gapAdjustBody(String amount);
+
+  /// No description provided for @gapAdjustCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get gapAdjustCategory;
+
+  /// No description provided for @gapAdjustCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get gapAdjustCancel;
+
+  /// No description provided for @gapAdjustConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajuster'**
+  String get gapAdjustConfirm;
+
+  /// No description provided for @gapFinish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminer · écart expliqué'**
+  String get gapFinish;
+
+  /// No description provided for @syncDoneExplained.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, =0{Écart expliqué} one{Écart expliqué · {n} saisie en attente à la banque} other{Écart expliqué · {n} saisies en attente à la banque}}'**
+  String syncDoneExplained(int n);
 
   /// No description provided for @gapProgress.
   ///

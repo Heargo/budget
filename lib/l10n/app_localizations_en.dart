@@ -1204,6 +1204,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sourceImported => 'Imported';
 
   @override
+  String get sourceAdjustment => 'Adjustment';
+
+  @override
   String get importTitle => 'Import from another app';
 
   @override
@@ -2178,6 +2181,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gapPartBeforeHint => 'Older operations, out of view';
+
+  @override
+  String gapUnexplained(String amount) {
+    return '$amount left unexplained';
+  }
+
+  @override
+  String get gapNoOlderHistory => 'The bank provides no older history';
+
+  @override
+  String gapAdjustButton(String amount) {
+    return 'Adjust by $amount';
+  }
+
+  @override
+  String get gapAdjustLabel => 'Balance adjustment';
+
+  @override
+  String get gapAdjustTitle => 'Balance adjustment';
+
+  @override
+  String gapAdjustBody(String amount) {
+    return 'An operation of $amount dated today will be created. It counts as an ordinary operation.';
+  }
+
+  @override
+  String get gapAdjustCategory => 'Category';
+
+  @override
+  String get gapAdjustCancel => 'Cancel';
+
+  @override
+  String get gapAdjustConfirm => 'Adjust';
+
+  @override
+  String get gapFinish => 'Finish · gap explained';
+
+  @override
+  String syncDoneExplained(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Gap explained · $n entries pending at the bank',
+      one: 'Gap explained · $n entry pending at the bank',
+      zero: 'Gap explained',
+    );
+    return '$_temp0';
+  }
 
   @override
   String gapProgress(int done, int total, String since) {
