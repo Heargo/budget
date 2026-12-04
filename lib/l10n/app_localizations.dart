@@ -1034,6 +1034,12 @@ abstract class AppLocalizations {
   /// **'Solde prévu · {account}'**
   String balanceTitle(String account);
 
+  /// No description provided for @homeForecastDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'30 jours · détail'**
+  String get homeForecastDetail;
+
   /// No description provided for @balanceDays30.
   ///
   /// In fr, this message translates to:

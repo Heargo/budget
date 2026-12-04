@@ -532,6 +532,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get homeForecastDetail => '30 days · details';
+
+  @override
   String get balanceDays30 => '30 days';
 
   @override

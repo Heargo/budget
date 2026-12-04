@@ -17,6 +17,7 @@ import '../../widgets/account_pill.dart';
 import '../../widgets/period_sheet.dart';
 import '../../widgets/round_icon_button.dart';
 import '../../widgets/section_header.dart';
+import 'forecast_card.dart';
 import 'home_carousel.dart';
 import 'month_card.dart';
 import 'summary_sections.dart';
@@ -172,6 +173,7 @@ class HomeScreen extends ConsumerWidget {
                             .select(MainTab.stats);
                       },
                     ),
+                    const HomeForecastCard(),
                   ],
                 ),
                 const SizedBox(height: 26),

@@ -290,6 +290,7 @@
       }
     }
   },
+  "homeForecastDetail": "30 days · details",
   "balanceDays30": "30 days",
   "balanceLegendBalance": "Forecast balance",
   "balanceLegendIncome": "Income",

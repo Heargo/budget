@@ -5,7 +5,7 @@ Type: task
 Blocked by: D01
 UI: oui
 
-Spec : `../spec.md`. Maquette : accueil, carte principale puis glisser vers Par catégorie.
+Spec : `../spec-balance-first.md`. Maquette : accueil, carte principale puis glisser vers Par catégorie.
 
 ## À faire
 

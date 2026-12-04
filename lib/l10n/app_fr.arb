@@ -290,6 +290,7 @@
       }
     }
   },
+  "homeForecastDetail": "30 jours · détail",
   "balanceDays30": "30 jours",
   "balanceLegendBalance": "Solde prévu",
   "balanceLegendIncome": "Rentrée",

@@ -195,9 +195,9 @@ Retour d'usage : le solde de l'app dépasse celui de la banque alors que le reta
 
 ## Phase 12 : accueil, le solde d'abord
 
-Retour d'usage : à l'ouverture, on veut savoir ce qui reste sur le compte. Spec : `.scratch/dashboard/spec.md`.
+Retour d'usage : à l'ouverture, on veut savoir ce qui reste sur le compte. Spec : `.scratch/archived/dashboard/spec-balance-first.md`.
 
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
 | ✓ | 57 | **D02** Accueil : solde en gros, carrousel Par catégorie, À venir en bas | **Le solde visible dès l'ouverture.** | D01 |
-|   | 58 | **D03** Accueil : carte Solde prévu dans le carrousel | | D02 |
+| ✓ | 58 | **D03** Accueil : carte Solde prévu dans le carrousel | | D02 |
