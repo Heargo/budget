@@ -2,8 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/dashboard/month_summary.dart';
 import '../../domain/forecast/account_filter.dart';
+import '../../domain/model/account.dart';
+import '../../domain/money.dart';
 import '../entry.dart';
-import '../forecast.dart';
 import '../providers.dart';
 import 'shown_period.dart';
 
@@ -18,8 +19,7 @@ final monthSummaryProvider = FutureProvider.family<MonthSummary, AccountFilter>(
     final scheduledNow = ref.watch(scheduledPaymentsProvider);
     final categoriesNow = ref.watch(categoriesProvider);
     final accountsNow = ref.watch(accountsProvider);
-    final (forecast, transactions, scheduled, categories, accounts) = await (
-      ref.watch(monthForecastProvider(filter).future),
+    final (transactions, scheduled, categories, accounts) = await (
       valueOrFirst(
         transactionsNow,
         ref.read(transactionRepositoryProvider).watchAll,
@@ -34,6 +34,7 @@ final monthSummaryProvider = FutureProvider.family<MonthSummary, AccountFilter>(
       ),
       valueOrFirst(accountsNow, ref.read(accountRepositoryProvider).watchAll),
     ).wait;
+    final balance = await _balanceOf(ref, filter, accounts);
     return summarizeMonth(
       today: today,
       filter: filter,
@@ -41,8 +42,23 @@ final monthSummaryProvider = FutureProvider.family<MonthSummary, AccountFilter>(
       scheduled: scheduled,
       categories: categories,
       accounts: accounts,
-      forecast: forecast,
+      balance: balance,
       period: period,
     );
   },
 );
+
+Future<Money> _balanceOf(
+  Ref ref,
+  AccountFilter filter,
+  List<Account> accounts,
+) async {
+  final ids = [
+    for (final a in accounts)
+      if (filter.matches(a.id)) a.id,
+  ];
+  final balances = await Future.wait([
+    for (final id in ids) ref.watch(accountBalanceProvider(id).future),
+  ]);
+  return balances.fold<Money>(const Money(0), (sum, b) => sum + b);
+}

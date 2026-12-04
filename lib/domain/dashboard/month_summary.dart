@@ -1,14 +1,11 @@
 import '../budget/budget_allocation.dart';
 import '../forecast/account_filter.dart';
-import '../forecast/month_forecast.dart';
 import '../model/account.dart';
 import '../model/category.dart';
 import '../model/scheduled_payment.dart';
 import '../model/transaction.dart';
 import '../money.dart';
 import 'period.dart';
-
-enum ForecastStatus { onTrack, tight, overrun }
 
 class CategorySpend {
   const CategorySpend({
@@ -45,35 +42,25 @@ class MonthSummary {
     required this.spent,
     required this.budget,
     required this.budgetPercent,
-    required this.forecast,
-    required this.forecastStatus,
+    required this.balance,
     required this.topCategories,
     required this.upcoming,
     required this.recent,
-    this.hasForecast = true,
     this.isCurrent = true,
   });
 
   final Money spent;
   final Money budget;
   final int budgetPercent;
-  final Money forecast;
-  final ForecastStatus forecastStatus;
+
+  /// Balance of the accounts the filter selects (savings included).
+  final Money balance;
   final List<CategorySpend> topCategories;
   final List<UpcomingPayment> upcoming;
   final List<Transaction> recent;
 
-  /// True only for the current month; other periods show real figures only.
-  final bool hasForecast;
-
   /// True when the period holds today: the remaining budget makes sense.
   final bool isCurrent;
-}
-
-ForecastStatus forecastStatusOf(Money forecast, Money budget) {
-  if (forecast.cents * 100 <= budget.cents * 95) return ForecastStatus.onTrack;
-  if (forecast.cents <= budget.cents) return ForecastStatus.tight;
-  return ForecastStatus.overrun;
 }
 
 /// [transactions] must be newest first (ties: most recently added first), as
@@ -85,7 +72,7 @@ MonthSummary summarizeMonth({
   required List<ScheduledPayment> scheduled,
   required List<Category> categories,
   List<Account> accounts = const [],
-  required MonthForecast forecast,
+  required Money balance,
   Period? period,
 }) {
   final day = DateTime(today.year, today.month, today.day);
@@ -158,16 +145,11 @@ MonthSummary summarizeMonth({
       : matching.where((t) => shown.contains(t.date));
 
   return MonthSummary(
-    hasForecast: showsForecast,
     isCurrent: isCurrent,
     spent: Money(spent),
     budget: budget,
     budgetPercent: percent(spent, budget.cents) ?? 0,
-    forecast: showsForecast ? forecast.total : Money(spent),
-    forecastStatus: forecastStatusOf(
-      showsForecast ? forecast.total : Money(spent),
-      budget,
-    ),
+    balance: balance,
     topCategories: top.take(4).toList(),
     upcoming: upcoming,
     recent: recent.take(6).toList(),

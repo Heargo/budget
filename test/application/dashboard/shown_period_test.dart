@@ -54,19 +54,17 @@ void main() {
     );
   });
 
-  test('by default: the current month, with its forecast', () async {
+  test('by default: the current month', () async {
     final s = await summary();
     expect(s.spent, const Money(204257));
     expect(s.budget, const Money(930000));
-    expect(s.hasForecast, isTrue);
   });
 
-  test('October: real total and operations, no forecast', () async {
+  test('October: real total and operations', () async {
     select(PeriodUnit.month, DateTime(2026, 10));
     final s = await summary();
 
     expect(s.spent, const Money(96000));
-    expect(s.hasForecast, isFalse);
     expect(s.upcoming, isEmpty);
     expect(s.recent.map((t) => t.label), [
       'Dépenses 2026-10 #3',
@@ -83,7 +81,6 @@ void main() {
     expect(container.read(shownPeriodProvider).start, DateTime(2026, 11, 23));
     expect(s.spent, const Money(2760));
     expect(s.budget, const Money(217000));
-    expect(s.hasForecast, isFalse);
     expect(s.recent.map((t) => t.label), ['Boulangerie', 'Carrefour City']);
   });
 
@@ -94,7 +91,6 @@ void main() {
     expect(s.spent, const Money(24000));
     // 7 x 9 300,00 / 31.
     expect(s.budget, const Money(210000));
-    expect(s.hasForecast, isFalse);
     expect(s.recent.map((t) => t.label), ['Dépenses 2026-10 #3']);
   });
 
@@ -104,7 +100,6 @@ void main() {
 
     expect(s.spent, const Money(420));
     expect(s.budget, const Money(31000));
-    expect(s.hasForecast, isFalse);
     expect(s.recent.map((t) => t.label), ['Boulangerie']);
   });
 
@@ -124,23 +119,8 @@ void main() {
 
       expect(s.spent, const Money(1280257));
       expect(s.budget, const Money(11160000));
-      expect(s.hasForecast, isFalse);
     },
   );
-
-  test('the forecast is only for the current month', () async {
-    for (final (unit, date) in [
-      (PeriodUnit.day, DateTime(2026, 11, 27)),
-      (PeriodUnit.week, DateTime(2026, 11, 27)),
-      (PeriodUnit.year, DateTime(2026, 11, 27)),
-      (PeriodUnit.month, DateTime(2026, 10)),
-    ]) {
-      select(unit, date);
-      expect((await summary()).hasForecast, isFalse, reason: '$unit $date');
-    }
-    select(PeriodUnit.month, DateTime(2026, 11));
-    expect((await summary()).hasForecast, isTrue);
-  });
 
   test('the account filter applies to the chosen period', () async {
     select(PeriodUnit.week, DateTime(2026, 11, 23));
@@ -155,15 +135,5 @@ void main() {
       const AccountFilter.account(DemoData.currentAccountId),
     );
     expect(current.spent, const Money(2760));
-  });
-
-  test('choosing the current month again brings the forecast back', () async {
-    select(PeriodUnit.week, DateTime(2026, 11, 23));
-    expect((await summary()).hasForecast, isFalse);
-
-    select(PeriodUnit.month, DateTime(2026, 11));
-    final s = await summary();
-    expect(s.spent, const Money(204257));
-    expect(s.hasForecast, isTrue);
   });
 }

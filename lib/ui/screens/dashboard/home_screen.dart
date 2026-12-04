@@ -2,10 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../application/accounts.dart';
 import '../../../application/bank_connection.dart';
 import '../../../application/dashboard/account_filter.dart';
-import '../../../application/dashboard/balance_visibility.dart';
 import '../../../application/dashboard/month_summary.dart';
 import '../../../application/dashboard/shown_period.dart';
 import '../../../application/entry.dart';
@@ -19,6 +17,7 @@ import '../../widgets/account_pill.dart';
 import '../../widgets/period_sheet.dart';
 import '../../widgets/round_icon_button.dart';
 import '../../widgets/section_header.dart';
+import 'home_carousel.dart';
 import 'month_card.dart';
 import 'summary_sections.dart';
 
@@ -58,12 +57,9 @@ class HomeScreen extends ConsumerWidget {
       PeriodUnit.year => l10n.yearSpendingTitle,
     };
     final filterId = filter.accountId;
-    final balance = filterId == null
-        ? ref.watch(accountsTotalProvider)
-        : ref.watch(accountBalanceProvider(filterId)).value;
     final balanceLabel = filterId == null
-        ? l10n.balanceTile
-        : l10n.balanceTileAccount(
+        ? l10n.remainingOnAccounts
+        : l10n.remainingOnAccount(
             accounts.where((a) => a.id == filterId).firstOrNull?.name ?? '',
           );
     final accountNames = {for (final a in accounts) a.id: a.shortName};
@@ -157,38 +153,27 @@ class HomeScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 18),
               if (summary != null) ...[
-                MonthCard(
-                  summary: summary,
-                  unit: period.unit,
-                  monthName: monthName,
-                  balanceLabel: balanceLabel,
-                  balance: balance,
-                  balanceShown: ref.watch(balanceShownProvider),
-                  onToggleBalance: () =>
-                      ref.read(balanceShownProvider.notifier).toggle(),
+                HomeCarousel(
+                  pages: [
+                    MonthCard(
+                      summary: summary,
+                      unit: period.unit,
+                      monthName: monthName,
+                      balanceLabel: balanceLabel,
+                    ),
+                    CategoriesCard(
+                      items: summary.topCategories,
+                      onSeeAll: () {
+                        ref
+                            .read(statsTabProvider.notifier)
+                            .select(StatsTab.categories);
+                        ref
+                            .read(mainTabProvider.notifier)
+                            .select(MainTab.stats);
+                      },
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 26),
-                SectionHeader(
-                  title: l10n.byCategoryTitle,
-                  actionLabel: l10n.seeAll,
-                  onAction: () {
-                    ref
-                        .read(statsTabProvider.notifier)
-                        .select(StatsTab.categories);
-                    ref.read(mainTabProvider.notifier).select(MainTab.stats);
-                  },
-                ),
-                const SizedBox(height: 8),
-                CategoryGrid(items: summary.topCategories),
-                if (summary.upcoming.isNotEmpty) ...[
-                  const SizedBox(height: 26),
-                  SectionHeader(title: l10n.upcomingTitle),
-                  const SizedBox(height: 8),
-                  UpcomingList(
-                    items: summary.upcoming,
-                    accountNames: accountNames,
-                  ),
-                ],
                 const SizedBox(height: 26),
                 SectionHeader(
                   title: l10n.latestOperationsTitle,
@@ -202,6 +187,15 @@ class HomeScreen extends ConsumerWidget {
                   categories: categories,
                   accountNames: accountNames,
                 ),
+                if (summary.upcoming.isNotEmpty) ...[
+                  const SizedBox(height: 26),
+                  SectionHeader(title: l10n.upcomingTitle),
+                  const SizedBox(height: 8),
+                  UpcomingList(
+                    items: summary.upcoming,
+                    accountNames: accountNames,
+                  ),
+                ],
               ],
             ],
           ),

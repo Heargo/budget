@@ -4,14 +4,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../application/dashboard/month_summary.dart';
 import '../../../domain/dashboard/period.dart';
-import '../../../domain/money.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 
 const _mutedColor = Color(0xFF66666E);
 const _lineColor = Color(0xFFEFEFF2);
 
-/// The white card: spent, budget ring, forecast and the balance tile.
+/// The main white card: the balance in big, then spent and the budget ring.
 class MonthCard extends StatelessWidget {
   const MonthCard({
     super.key,
@@ -19,9 +18,6 @@ class MonthCard extends StatelessWidget {
     required this.unit,
     required this.monthName,
     required this.balanceLabel,
-    required this.balance,
-    required this.balanceShown,
-    required this.onToggleBalance,
   });
 
   final MonthSummary summary;
@@ -29,21 +25,11 @@ class MonthCard extends StatelessWidget {
   final String monthName;
   final String balanceLabel;
 
-  /// Null while the balance loads.
-  final Money? balance;
-  final bool balanceShown;
-  final VoidCallback onToggleBalance;
-
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
-    final (statusLabel, statusColor) = switch (summary.forecastStatus) {
-      ForecastStatus.onTrack => (l10n.statusOnTrack, p.a2),
-      ForecastStatus.tight => (l10n.statusTight, p.a3),
-      ForecastStatus.overrun => (l10n.statusOverrun, p.a1),
-    };
     const muted = _mutedColor;
     return Container(
       padding: const EdgeInsets.all(22),
@@ -56,32 +42,55 @@ class MonthCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Column(
+              key: const Key('home.remaining'),
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _OneLine(
+                  balanceLabel,
+                  style: const TextStyle(fontSize: 12, color: muted),
+                ),
+                const SizedBox(height: 4),
+                _OneLine(
+                  summary.balance.format(locale),
+                  style: const TextStyle(
+                    fontSize: 38,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -1.2,
+                  ),
+                ),
+              ],
+            ),
+            const Spacer(),
+            const Divider(height: 1, color: _lineColor),
+            const SizedBox(height: 16),
             Row(
               children: [
                 Expanded(
                   child: Column(
+                    key: const Key('home.spent'),
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(switch (unit) {
+                      _OneLine(switch (unit) {
                         PeriodUnit.day => l10n.spentInDay,
                         PeriodUnit.week => l10n.spentInWeek,
                         PeriodUnit.month => l10n.spentInMonth(monthName),
                         PeriodUnit.year => l10n.spentInYear,
-                      }, style: const TextStyle(fontSize: 13, color: muted)),
+                      }, style: const TextStyle(fontSize: 12, color: muted)),
                       const SizedBox(height: 4),
-                      Text(
+                      _OneLine(
                         summary.spent.format(locale),
                         style: const TextStyle(
-                          fontSize: 32,
-                          fontWeight: FontWeight.w700,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 2),
-                      Text(
+                      _OneLine(
                         l10n.ofBudget(
                           summary.budget.format(locale, dropZeroCents: true),
                         ),
-                        style: const TextStyle(fontSize: 13, color: muted),
+                        style: const TextStyle(fontSize: 12, color: muted),
                       ),
                     ],
                   ),
@@ -89,134 +98,7 @@ class MonthCard extends StatelessWidget {
                 _Ring(percent: summary.budgetPercent, arc: p.accent),
               ],
             ),
-            if (summary.hasForecast) ...[
-              const SizedBox(height: 18),
-              const Divider(height: 1, color: _lineColor),
-              const SizedBox(height: 18),
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.forecastTitle,
-                          style: const TextStyle(fontSize: 13, color: muted),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          summary.forecast.format(locale),
-                          style: const TextStyle(
-                            fontSize: 21,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: statusColor,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Text(
-                      statusLabel,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: p.ink,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-            const SizedBox(height: 18),
-            _BalanceTile(
-              label: balanceLabel,
-              balance: balance,
-              shown: balanceShown,
-              onToggle: onToggleBalance,
-            ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _BalanceTile extends StatelessWidget {
-  const _BalanceTile({
-    required this.label,
-    required this.balance,
-    required this.shown,
-    required this.onToggle,
-  });
-
-  final String label;
-  final Money? balance;
-  final bool shown;
-  final VoidCallback onToggle;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    final l10n = AppLocalizations.of(context);
-    final locale = Localizations.localeOf(context).languageCode;
-    final amount = shown && balance != null
-        ? balance!.format(locale)
-        : '•••• €';
-    return Semantics(
-      key: const Key('home.balance'),
-      button: true,
-      label: shown ? l10n.hideBalance : l10n.showBalance,
-      excludeSemantics: true,
-      onTap: onToggle,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onToggle,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 48),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          decoration: BoxDecoration(
-            color: p.soft,
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      label,
-                      style: const TextStyle(fontSize: 12, color: _mutedColor),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      amount,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: p.ink,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(
-                shown
-                    ? Icons.visibility_outlined
-                    : Icons.visibility_off_outlined,
-                size: 22,
-                color: _mutedColor,
-              ),
-            ],
-          ),
         ),
       ),
     );
@@ -232,14 +114,14 @@ class _Ring extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 88,
-      height: 88,
+      width: 68,
+      height: 68,
       child: CustomPaint(
         painter: _RingPainter(percent / 100, arc),
         child: Center(
           child: Text(
             '$percent %',
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
           ),
         ),
       ),
@@ -255,7 +137,7 @@ class _RingPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const stroke = 9.0;
+    final stroke = 10 * size.width / 88;
     final rect = Offset.zero & size;
     final area = rect.deflate(stroke / 2);
     final paint = Paint()
@@ -275,4 +157,19 @@ class _RingPainter extends CustomPainter {
   @override
   bool shouldRepaint(_RingPainter old) =>
       old.fraction != fraction || old.arc != arc;
+}
+
+/// A text kept on one line: scaled down when the card is narrow.
+class _OneLine extends StatelessWidget {
+  const _OneLine(this.text, {required this.style});
+
+  final String text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: Alignment.centerLeft,
+    child: Text(text, style: style, maxLines: 1),
+  );
 }

@@ -367,18 +367,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get forecastTitle => 'Prévision fin de mois';
-
-  @override
-  String get statusOnTrack => 'Dans le budget';
-
-  @override
-  String get statusTight => 'Serré';
-
-  @override
-  String get statusOverrun => 'Dépassement prévu';
-
-  @override
   String get byCategoryTitle => 'Par catégorie';
 
   @override
@@ -1795,18 +1783,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get yearSpendingTitle => 'Dépenses de l\'année';
 
   @override
-  String get balanceTile => 'Solde des comptes';
+  String get remainingOnAccounts => 'Reste sur les comptes';
 
   @override
-  String balanceTileAccount(String name) {
-    return 'Solde · $name';
+  String remainingOnAccount(String name) {
+    return 'Reste sur le $name';
   }
-
-  @override
-  String get showBalance => 'Afficher le solde';
-
-  @override
-  String get hideBalance => 'Masquer le solde';
 
   @override
   String get spentInDay => 'Dépensé ce jour';

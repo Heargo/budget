@@ -764,30 +764,6 @@ abstract class AppLocalizations {
   /// **'sur {amount} de budget'**
   String ofBudget(String amount);
 
-  /// No description provided for @forecastTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Prévision fin de mois'**
-  String get forecastTitle;
-
-  /// No description provided for @statusOnTrack.
-  ///
-  /// In fr, this message translates to:
-  /// **'Dans le budget'**
-  String get statusOnTrack;
-
-  /// No description provided for @statusTight.
-  ///
-  /// In fr, this message translates to:
-  /// **'Serré'**
-  String get statusTight;
-
-  /// No description provided for @statusOverrun.
-  ///
-  /// In fr, this message translates to:
-  /// **'Dépassement prévu'**
-  String get statusOverrun;
-
   /// No description provided for @byCategoryTitle.
   ///
   /// In fr, this message translates to:
@@ -3043,29 +3019,17 @@ abstract class AppLocalizations {
   /// **'Dépenses de l\'année'**
   String get yearSpendingTitle;
 
-  /// No description provided for @balanceTile.
+  /// No description provided for @remainingOnAccounts.
   ///
   /// In fr, this message translates to:
-  /// **'Solde des comptes'**
-  String get balanceTile;
+  /// **'Reste sur les comptes'**
+  String get remainingOnAccounts;
 
-  /// No description provided for @balanceTileAccount.
+  /// No description provided for @remainingOnAccount.
   ///
   /// In fr, this message translates to:
-  /// **'Solde · {name}'**
-  String balanceTileAccount(String name);
-
-  /// No description provided for @showBalance.
-  ///
-  /// In fr, this message translates to:
-  /// **'Afficher le solde'**
-  String get showBalance;
-
-  /// No description provided for @hideBalance.
-  ///
-  /// In fr, this message translates to:
-  /// **'Masquer le solde'**
-  String get hideBalance;
+  /// **'Reste sur le {name}'**
+  String remainingOnAccount(String name);
 
   /// No description provided for @spentInDay.
   ///

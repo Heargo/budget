@@ -379,18 +379,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get forecastTitle => 'End-of-month forecast';
-
-  @override
-  String get statusOnTrack => 'On budget';
-
-  @override
-  String get statusTight => 'Tight';
-
-  @override
-  String get statusOverrun => 'Overrun expected';
-
-  @override
   String get byCategoryTitle => 'By category';
 
   @override
@@ -1803,18 +1791,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yearSpendingTitle => 'Yearly spending';
 
   @override
-  String get balanceTile => 'Account balance';
+  String get remainingOnAccounts => 'Left across accounts';
 
   @override
-  String balanceTileAccount(String name) {
-    return 'Balance · $name';
+  String remainingOnAccount(String name) {
+    return 'Left on $name';
   }
-
-  @override
-  String get showBalance => 'Show balance';
-
-  @override
-  String get hideBalance => 'Hide balance';
 
   @override
   String get spentInDay => 'Spent this day';

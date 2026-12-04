@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../application/auto_backup.dart';
 import '../application/categories.dart' show useCaseRefProvider;
 import '../application/entry.dart';
+import '../application/forecast.dart' show annualHabitsProvider;
 import '../application/launch_sync.dart';
 import '../application/navigation.dart';
 import '../application/settings.dart';
@@ -81,6 +82,9 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
     // Warm the entry screen's data so it opens already filled.
     ref.watch(accountsProvider);
     ref.watch(categoriesProvider);
+    // The Comptes tab lists the yearly habits: load them now, or its content
+    // grows (and shifts) once they arrive.
+    ref.watch(annualHabitsProvider);
     // Same for the settings screen's switches.
     ref.watch(syncOnLaunchProvider);
     ref.watch(biometricLockProvider);

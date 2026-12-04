@@ -2,10 +2,12 @@ import 'dart:ui' show Tristate;
 
 import 'package:budget/data/db/database.dart';
 import 'package:budget/data/demo/history.dart';
+import 'package:budget/domain/money.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../helpers/forecast_total.dart';
 import '../../../helpers/habit_fixtures.dart';
 import '../../../helpers/pump_app.dart';
 
@@ -111,12 +113,10 @@ void main() {
     );
   });
 
-  testWidgets('disabling Black Friday lowers the home forecast in the same '
+  testWidgets('disabling Black Friday lowers the month forecast in the same '
       'session', (tester) async {
     await _pump(tester);
-    await tester.tap(find.byTooltip('Accueil'));
-    await _settle(tester);
-    expect(find.text('2\u202f320,88\u00a0€'), findsOneWidget);
+    expect(await forecastTotal(tester), const Money(232088));
 
     await _openSeason(tester);
     final sw = find.byKey(const Key('stats.season.habit.$_blackFriday.switch'));
@@ -125,10 +125,7 @@ void main() {
     await _settle(tester);
     expect(tester.widget<Switch>(sw).value, isFalse);
 
-    await tester.tap(find.byTooltip('Accueil'));
-    await _settle(tester);
-    expect(find.text('2\u202f212,98\u00a0€'), findsOneWidget);
-    expect(find.text('2\u202f320,88\u00a0€'), findsNothing);
+    expect(await forecastTotal(tester), const Money(221298));
   });
 
   testWidgets('the demo habits are sorted by estimated amount, largest first', (
@@ -226,13 +223,11 @@ void main() {
     );
   });
 
-  testWidgets('a folded habit that is enabled still counts in the home '
+  testWidgets('a folded habit that is enabled still counts in the month '
       'forecast, and switching it off removes it', (tester) async {
     await _pump(tester, smallHabits: true, november: true);
-    await tester.tap(find.byTooltip('Accueil'));
-    await _settle(tester);
     // 2 320,88 EUR + 40 EUR for Chocolats (folded in the Season tab).
-    expect(find.text('2\u202f360,88\u00a0€'), findsOneWidget);
+    expect(await forecastTotal(tester), const Money(236088));
 
     await _openSeason(tester);
     expect(find.text('Chocolats'), findsNothing);
@@ -251,13 +246,10 @@ void main() {
     await tester.tap(sw);
     await _settle(tester);
 
-    await tester.tap(find.byTooltip('Accueil'));
-    await _settle(tester);
     // Habits part back to 120 EUR, and the Chocolats operations of 2024 and
     // 2025 (35 and 45 EUR) are variable again: the November coefficient goes
     // from 0,9616 to 0,9992 and the variable part from 10 411 to 10 817:
     // 204 257 + 10 817 + 5 420 + 12 000 = 232 494.
-    expect(find.text('2\u202f324,94\u00a0€'), findsOneWidget);
-    expect(find.text('2\u202f360,88\u00a0€'), findsNothing);
+    expect(await forecastTotal(tester), const Money(232494));
   });
 }

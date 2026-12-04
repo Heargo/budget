@@ -199,5 +199,5 @@ Retour d'usage : à l'ouverture, on veut savoir ce qui reste sur le compte. Spec
 
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
-|   | 57 | **D02** Accueil : solde en gros, carrousel Par catégorie, À venir en bas | **Le solde visible dès l'ouverture.** | D01 |
+| ✓ | 57 | **D02** Accueil : solde en gros, carrousel Par catégorie, À venir en bas | **Le solde visible dès l'ouverture.** | D01 |
 |   | 58 | **D03** Accueil : carte Solde prévu dans le carrousel | | D02 |

@@ -8,98 +8,108 @@ import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/category_icons.dart';
 import '../../widgets/icon_circle.dart';
-import '../../widgets/pastel_card.dart';
+import '../../widgets/section_header.dart';
 import '../../widgets/source_badge.dart';
 import '../add/add_screen.dart';
 
-/// Pastel cards, two per row, for the most spent categories.
-class CategoryGrid extends StatelessWidget {
-  const CategoryGrid({super.key, required this.items});
+const _barTrack = Color(0xFFEFEFF2);
+
+/// The Par catégorie card of the carousel: the most spent categories in
+/// compact rows.
+class CategoriesCard extends StatelessWidget {
+  const CategoriesCard({
+    super.key,
+    required this.items,
+    required this.onSeeAll,
+  });
 
   final List<CategorySpend> items;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        for (var i = 0; i < items.length; i += 2) ...[
-          if (i > 0) const SizedBox(height: 12),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: _CategoryCard(item: items[i])),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: i + 1 < items.length
-                      ? _CategoryCard(item: items[i + 1])
-                      : const SizedBox.shrink(),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-}
-
-class _CategoryCard extends StatelessWidget {
-  const _CategoryCard({required this.item});
-
-  final CategorySpend item;
+  final VoidCallback onSeeAll;
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
-    final percent = item.budgetPercent;
-    return PastelCard(
-      color: p.resolve(item.category.colorRef),
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              IconCircle(
-                icon: categoryIcon(item.category.iconId),
-                color: p.card,
-                size: 36,
-              ),
-              const Spacer(),
-              if (percent != null)
-                Flexible(
-                  child: Text(
-                    l10n.percentOfBudget(percent),
-                    style: TextStyle(fontSize: 11, color: p.textSecondary),
-                    overflow: TextOverflow.ellipsis,
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 18),
+      decoration: BoxDecoration(
+        color: p.card,
+        borderRadius: BorderRadius.circular(28),
+      ),
+      child: DefaultTextStyle.merge(
+        style: TextStyle(color: p.ink),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SectionHeader(
+              title: l10n.byCategoryTitle,
+              actionLabel: l10n.seeAll,
+              onAction: onSeeAll,
+            ),
+            for (final item in items)
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: Row(
+                    children: [
+                      IconCircle(
+                        icon: categoryIcon(item.category.iconId),
+                        color: p.resolve(item.category.colorRef),
+                        size: 32,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    item.category.name,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Text(
+                                  item.spent.format(locale),
+                                  maxLines: 1,
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(2),
+                              child: LinearProgressIndicator(
+                                value: ((item.budgetPercent ?? 0) / 100).clamp(
+                                  0,
+                                  1,
+                                ),
+                                minHeight: 4,
+                                color: p.ink,
+                                backgroundColor: _barTrack,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Text(
-            item.category.name,
-            style: TextStyle(fontSize: 13, color: p.textSecondary),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            item.spent.format(locale),
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 10),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(3),
-            child: LinearProgressIndicator(
-              value: ((percent ?? 0) / 100).clamp(0, 1),
-              minHeight: 6,
-              color: p.ink,
-              backgroundColor: p.card,
-            ),
-          ),
-        ],
+              ),
+          ],
+        ),
       ),
     );
   }
