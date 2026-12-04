@@ -190,3 +190,14 @@ Retour d'usage : le solde de l'app dépasse celui de la banque alors que le reta
 | ✓ | 52 | **Q03** Écran Correction d'écart : lecture et pointage | **Voir d'où vient l'écart.** | Q02 |
 | ✓ | 53 | **Q04** Correction d'écart : ajouter, associer, déplacer, supprimer | | Q03 |
 | ✓ | 54 | **Q05** Avant la période, ajustement de solde et fin | | Q04 |
+|   | 55 | **Q06** Associer à n'importe quelle opération | Retour d'usage : la saisie à associer est souvent déjà appariée ou hors période. | Q04 |
+|   | 56 | **Q07** Voir la transaction bancaire liée, badge certifié | Retour d'usage. | Q06 |
+
+## Phase 12 : accueil, le solde d'abord
+
+Retour d'usage : à l'ouverture, on veut savoir ce qui reste sur le compte. Spec : `.scratch/dashboard/spec.md`.
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+|   | 57 | **D02** Accueil : solde en gros, carrousel Par catégorie, À venir en bas | **Le solde visible dès l'ouverture.** | D01 |
+|   | 58 | **D03** Accueil : carte Solde prévu dans le carrousel | | D02 |
