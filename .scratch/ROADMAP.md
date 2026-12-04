@@ -2,7 +2,7 @@
 
 Status: proposed (2026-11-27)
 
-Tickets répartis en 23 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai), `legacy-backup/` (L, sauvegarde de l'ancienne app), `habits/` (H, habitudes sans double comptage), `icons/` (I, icônes de catégorie), `management/` (G, gérer opérations, paiements programmés et habitudes), `diagnostics/` (J, journal de l'application), `labels/` (K, libellés des opérations), `conformity/` (C, conformité à la maquette), `auto-backup/` (V, sauvegarde automatique), `savings/` (W, économies et comptes d'épargne), `balance-gap/` (Q, correction d'écart). `S02` = `.scratch/entry/issues/02-*.md`.
+Tickets répartis en 24 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai), `legacy-backup/` (L, sauvegarde de l'ancienne app), `habits/` (H, habitudes sans double comptage), `icons/` (I, icônes de catégorie), `management/` (G, gérer opérations, paiements programmés et habitudes), `diagnostics/` (J, journal de l'application), `labels/` (K, libellés des opérations), `conformity/` (C, conformité à la maquette), `auto-backup/` (V, sauvegarde automatique), `savings/` (W, économies et comptes d'épargne), `balance-gap/` (Q, correction d'écart), `bank-links/` (N, associations bancaires). `S02` = `.scratch/entry/issues/02-*.md`.
 
 L'ordre suit les lignes `Blocked by:`, et à l'intérieur :
 
@@ -201,3 +201,17 @@ Retour d'usage : à l'ouverture, on veut savoir ce qui reste sur le compte. Spec
 | - | - | --- | --- | --- |
 | ✓ | 57 | **D02** Accueil : solde en gros, carrousel Par catégorie, À venir en bas | **Le solde visible dès l'ouverture.** | D01 |
 | ✓ | 58 | **D03** Accueil : carte Solde prévu dans le carrousel | | D02 |
+
+## Phase 13 : associations bancaires
+
+Retour d'usage : associer une opération à la banque n'est pas assez ergonomique. On part de l'historique de la banque, conservé localement (aucune synchro à l'ouverture). Les listes montrent le statut bancaire de chaque opération. L'écran Correction d'écart et les cartes de Régularisation disparaissent, sans laisser de code mort. Spec : `.scratch/bank-links/spec.md`, maquette `?screen=assoc`.
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+|  | 59 | **N01** Statut bancaire d'une opération et liaison automatique (domaine) | Les règles, testées sans UI. | aucun |
+|  | 60 | **N02** Historique bancaire local et cas d'usage : lier, délier, ajouter | | N01 |
+|  | 61 | **N03** Écran Associations : historique de la banque | **Voir la banque comme ses opérations.** | N02 |
+|  | 62 | **N04** Drawer d'association : lier automatiquement, choisir, ajouter | **Associer en deux gestes.** | N03 |
+|  | 63 | **N05** Icônes de statut bancaire dans les listes d'opérations | | N01 |
+|  | 64 | **N06** Synchro : carte Écart de solde avec compteurs et ajustement, fin des cartes de Régularisation | | N02, N05 |
+|  | 65 | **N07** Retrait de l'écran Correction d'écart | Plus de code mort. | N04, N06 |
