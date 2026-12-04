@@ -96,7 +96,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteConfirmTitle => 'Supprimer cette opération ?';
 
   @override
-  String get fixedByBankHint => 'Montant et date fixés par la banque';
+  String get fixedByBankHint => 'Montant fixé par la banque';
 
   @override
   String get transferNeedsTwoAccounts =>
@@ -1547,6 +1547,42 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bankValidatedBanner => 'Validée par la banque';
 
   @override
+  String get bankCardSubtitleBank => 'Créée depuis le relevé bancaire';
+
+  @override
+  String get bankCardSubtitleMatched =>
+      'Votre saisie est liée à cette transaction';
+
+  @override
+  String get bankCardBlock => 'Banque';
+
+  @override
+  String bankCardBooked(String date) {
+    return 'Passée à la banque $date';
+  }
+
+  @override
+  String bankCardDelay(String days) {
+    return '($days j)';
+  }
+
+  @override
+  String bankCardRef(String reference) {
+    return 'Réf. $reference';
+  }
+
+  @override
+  String get bankCardNote =>
+      'Le montant vient du relevé : la banque fait foi. La date reste la vôtre, la banque passe souvent les opérations avec retard.';
+
+  @override
+  String get sealBankLabel => 'Validée par la banque · créée depuis le relevé';
+
+  @override
+  String get sealMatchedLabel =>
+      'Validée par la banque · liée à une transaction';
+
+  @override
   String get editAnywayButton => 'Modifier quand même';
 
   @override
@@ -1554,7 +1590,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get editAnywayBody =>
-      'Cette opération figure sur votre relevé bancaire. Si vous changez le montant ou la date, le solde du compte sera décalé par rapport à la banque.';
+      'Cette opération figure sur votre relevé bancaire. Si vous changez le montant, le solde du compte sera décalé par rapport à la banque.';
 
   @override
   String get operationsSeeAll => 'Voir tout';

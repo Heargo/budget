@@ -269,7 +269,7 @@ abstract class AppLocalizations {
   /// No description provided for @fixedByBankHint.
   ///
   /// In fr, this message translates to:
-  /// **'Montant et date fixés par la banque'**
+  /// **'Montant fixé par la banque'**
   String get fixedByBankHint;
 
   /// No description provided for @transferNeedsTwoAccounts.
@@ -2665,6 +2665,60 @@ abstract class AppLocalizations {
   /// **'Validée par la banque'**
   String get bankValidatedBanner;
 
+  /// No description provided for @bankCardSubtitleBank.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créée depuis le relevé bancaire'**
+  String get bankCardSubtitleBank;
+
+  /// No description provided for @bankCardSubtitleMatched.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre saisie est liée à cette transaction'**
+  String get bankCardSubtitleMatched;
+
+  /// No description provided for @bankCardBlock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Banque'**
+  String get bankCardBlock;
+
+  /// No description provided for @bankCardBooked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passée à la banque {date}'**
+  String bankCardBooked(String date);
+
+  /// No description provided for @bankCardDelay.
+  ///
+  /// In fr, this message translates to:
+  /// **'({days} j)'**
+  String bankCardDelay(String days);
+
+  /// No description provided for @bankCardRef.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réf. {reference}'**
+  String bankCardRef(String reference);
+
+  /// No description provided for @bankCardNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le montant vient du relevé : la banque fait foi. La date reste la vôtre, la banque passe souvent les opérations avec retard.'**
+  String get bankCardNote;
+
+  /// No description provided for @sealBankLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validée par la banque · créée depuis le relevé'**
+  String get sealBankLabel;
+
+  /// No description provided for @sealMatchedLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validée par la banque · liée à une transaction'**
+  String get sealMatchedLabel;
+
   /// No description provided for @editAnywayButton.
   ///
   /// In fr, this message translates to:
@@ -2680,7 +2734,7 @@ abstract class AppLocalizations {
   /// No description provided for @editAnywayBody.
   ///
   /// In fr, this message translates to:
-  /// **'Cette opération figure sur votre relevé bancaire. Si vous changez le montant ou la date, le solde du compte sera décalé par rapport à la banque.'**
+  /// **'Cette opération figure sur votre relevé bancaire. Si vous changez le montant, le solde du compte sera décalé par rapport à la banque.'**
   String get editAnywayBody;
 
   /// No description provided for @operationsSeeAll.

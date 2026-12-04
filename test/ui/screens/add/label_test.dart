@@ -623,7 +623,7 @@ void main() {
         'amount stays the bank\'s', (tester) async {
       final db = await pumpHome(tester);
       await openRow(tester, 'tx-09');
-      expect(find.text('Montant et date fixés par la banque'), findsWidgets);
+      expect(find.text('Montant fixé par la banque'), findsWidgets);
       expect(_labelText(tester), 'Carrefour City');
 
       await _enterLabel(tester, 'Carrefour Express');

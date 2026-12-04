@@ -96,7 +96,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteConfirmTitle => 'Delete this transaction?';
 
   @override
-  String get fixedByBankHint => 'Amount and date are set by the bank';
+  String get fixedByBankHint => 'Amount is set by the bank';
 
   @override
   String get transferNeedsTwoAccounts =>
@@ -1554,6 +1554,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankValidatedBanner => 'Validated by the bank';
 
   @override
+  String get bankCardSubtitleBank => 'Created from the bank statement';
+
+  @override
+  String get bankCardSubtitleMatched =>
+      'Your entry is linked to this transaction';
+
+  @override
+  String get bankCardBlock => 'Bank';
+
+  @override
+  String bankCardBooked(String date) {
+    return 'Booked by the bank $date';
+  }
+
+  @override
+  String bankCardDelay(String days) {
+    return '($days d)';
+  }
+
+  @override
+  String bankCardRef(String reference) {
+    return 'Ref. $reference';
+  }
+
+  @override
+  String get bankCardNote =>
+      'The amount comes from the statement: the bank is right. The date stays yours, the bank often books operations late.';
+
+  @override
+  String get sealBankLabel =>
+      'Validated by the bank · created from the statement';
+
+  @override
+  String get sealMatchedLabel =>
+      'Validated by the bank · linked to a transaction';
+
+  @override
   String get editAnywayButton => 'Edit anyway';
 
   @override
@@ -1561,7 +1598,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editAnywayBody =>
-      'This operation is on your bank statement. If you change the amount or the date, the account balance will no longer match the bank.';
+      'This operation is on your bank statement. If you change the amount, the account balance will no longer match the bank.';
 
   @override
   String get operationsSeeAll => 'View all';

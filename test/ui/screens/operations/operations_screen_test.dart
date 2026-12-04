@@ -103,7 +103,15 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.descendant(of: row, matching: find.text('Rapproché')),
+      find.descendant(
+        of: row,
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w is Semantics &&
+              w.properties.label ==
+                  'Validée par la banque · liée à une transaction',
+        ),
+      ),
       findsOneWidget,
     );
     expect(
@@ -115,8 +123,20 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.descendant(of: _row('tx-03'), matching: find.text('Banque')),
+      find.descendant(
+        of: _row('tx-03'),
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w is Semantics &&
+              w.properties.label ==
+                  'Validée par la banque · créée depuis le relevé',
+        ),
+      ),
       findsOneWidget,
+    );
+    expect(
+      find.descendant(of: _row('tx-03'), matching: find.text('Banque')),
+      findsNothing,
     );
   });
 
@@ -381,7 +401,13 @@ void main() {
     await tester.tap(find.text('Supprimer'));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('relevé bancaire'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.textContaining('relevé bancaire'),
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Supprimer').last);
     await _settle(tester);
 

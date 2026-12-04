@@ -9,6 +9,7 @@ import '../domain/model/scheduled_payment.dart';
 import '../domain/model/transaction.dart';
 import '../domain/model/transaction_source.dart';
 import '../domain/money.dart';
+import '../domain/reconciliation/reconciliation.dart';
 import '../domain/recurrence/recurrence.dart';
 import '../domain/scheduled_payment_repository.dart';
 import '../domain/transaction_repository.dart';
@@ -101,10 +102,10 @@ Future<void> addTransfer({
   label: label,
 );
 
-/// Replaces the transaction having [transaction]'s id. Amount and date of a
-/// `bank` or `matched` entry are fixed by the bank ([FixedByBank]). On a
+/// Replaces the transaction having [transaction]'s id. The amount of a
+/// `bank` or `matched` entry is fixed by the bank ([FixedByBank]). On a
 /// transfer, the other movement follows (opposite amount, same date, label).
-/// [overrideBank] lets the user change them anyway.
+/// [overrideBank] lets the user change it anyway.
 Future<void> updateTransaction({
   required TransactionRepository repository,
   required Transaction transaction,
@@ -115,8 +116,7 @@ Future<void> updateTransaction({
   if (!overrideBank &&
       existing.source != TransactionSource.manual &&
       existing.source != TransactionSource.imported &&
-      (existing.amount != transaction.amount ||
-          existing.date != transaction.date)) {
+      existing.amount != transaction.amount) {
     throw FixedByBank(existing.id);
   }
   await repository.update(transaction);
@@ -225,3 +225,19 @@ Future<void> scheduleEntry({
     toAccountId: toAccountId,
   ),
 );
+
+/// The bank transaction behind an entry, by account and `bankReference`;
+/// null when the history no longer has it.
+final linkedBankTransactionProvider = FutureProvider.autoDispose
+    .family<BankTransaction?, ({String accountId, String reference})>((
+      ref,
+      key,
+    ) async {
+      final known = await ref
+          .watch(bankSyncRepositoryProvider)
+          .known(key.accountId);
+      for (final b in known) {
+        if (b.reference == key.reference) return b;
+      }
+      return null;
+    });

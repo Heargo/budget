@@ -14,6 +14,20 @@ class SourceBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
+    if (source == TransactionSource.bank ||
+        source == TransactionSource.matched) {
+      return Semantics(
+        label: source == TransactionSource.bank
+            ? l10n.sealBankLabel
+            : l10n.sealMatchedLabel,
+        excludeSemantics: true,
+        child: const Icon(
+          Icons.verified_outlined,
+          size: 14,
+          color: Color(0xFF8A8A92),
+        ),
+      );
+    }
     final (label, color) = switch (source) {
       TransactionSource.manual => (l10n.sourceManual, p.bg),
       TransactionSource.bank => (l10n.sourceBank, p.a2),

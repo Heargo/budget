@@ -135,8 +135,8 @@ void main() {
     expect(find.text('Dernières opérations'), findsOneWidget);
     expect(find.text('Boulangerie'), findsOneWidget);
     expect(find.text('Manuel'), findsOneWidget);
-    expect(find.text('Rapproché'), findsOneWidget);
-    expect(find.text('Banque'), findsNWidgets(4));
+    expect(find.text('Rapproché'), findsNothing);
+    expect(find.text('Banque'), findsNothing);
   });
 
   testWidgets('an expense added from the Add screen tops the latest '

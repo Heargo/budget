@@ -125,26 +125,23 @@ void main() {
     expect((await byLabel('Carrefour City')).amount, const Money(-2340));
   });
 
-  test('updateTransaction refuses a new date on a bank entry', () async {
+  test('updateTransaction accepts a new date on a bank entry', () async {
     final rent = await byLabel('Loyer');
 
-    await expectLater(
-      updateTransaction(
-        repository: repository,
-        transaction: Transaction(
-          id: rent.id,
-          accountId: rent.accountId,
-          date: DateTime(2026, 11, 10),
-          amount: rent.amount,
-          categoryId: rent.categoryId,
-          label: rent.label,
-          source: rent.source,
-        ),
+    await updateTransaction(
+      repository: repository,
+      transaction: Transaction(
+        id: rent.id,
+        accountId: rent.accountId,
+        date: DateTime(2026, 11, 10),
+        amount: rent.amount,
+        categoryId: rent.categoryId,
+        label: rent.label,
+        source: rent.source,
       ),
-      throwsA(isA<BudgetError>()),
     );
 
-    expect((await byLabel('Loyer')).date, DateTime(2026, 11, 3));
+    expect((await byLabel('Loyer')).date, DateTime(2026, 11, 10));
   });
 
   test('updateTransaction on a matched entry still changes category and '

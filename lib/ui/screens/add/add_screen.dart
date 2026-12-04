@@ -23,6 +23,7 @@ import '../../widgets/account_picker_sheet.dart';
 import '../../widgets/app_toast.dart';
 import '../../widgets/new_category_sheet.dart';
 import '../../widgets/operation_dialogs.dart';
+import 'bank_card.dart';
 import 'category_grid.dart';
 import 'repeat_sheet.dart';
 import 'repeat_summary_logic.dart';
@@ -92,7 +93,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   late String? _toAccountId = widget.editingScheduled?.toAccountId;
   bool _saving = false;
 
-  /// Amount and date of a bank-sourced entry cannot be changed.
+  /// The amount of a bank-sourced entry cannot be changed.
   bool get _fixedByBank =>
       !_unlocked &&
       widget.editing != null &&
@@ -398,7 +399,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         transaction: Transaction(
           id: editing.id,
           accountId: editing.accountId,
-          date: _fixedByBank ? editing.date : _date,
+          date: _date,
           amount: _fixedByBank ? editing.amount : Money(signed),
           categoryId: editing.transferId != null ? null : categoryId,
           label: label,
@@ -509,7 +510,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       editing: editing != null || scheduledEdit != null,
       showRepeat: editing == null,
       fixedByBank: _fixedByBank,
-      bankBanner: editing != null && isBankValidated(editing),
+      bankEntry: editing != null && isBankValidated(editing) ? editing : null,
       unlocked: _unlocked,
       onUnlock: _unlock,
       onDelete: _delete,
@@ -530,7 +531,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       today: _date,
       date: scheduledEdit?.nextDue ?? _date,
       todayDate: _today,
-      onDate: _fixedByBank || scheduledEdit != null ? null : _chooseDate,
+      onDate: scheduledEdit != null ? null : _chooseDate,
       onRepeat: _chooseRepeat,
       onType: (t) => setState(() => _type = t),
       onCategory: (c) => setState(() => _categoryId = c.id),
@@ -661,7 +662,7 @@ class _TopContent extends StatelessWidget {
     required this.editing,
     required this.showRepeat,
     required this.fixedByBank,
-    required this.bankBanner,
+    required this.bankEntry,
     required this.unlocked,
     required this.onUnlock,
     required this.onDelete,
@@ -696,7 +697,7 @@ class _TopContent extends StatelessWidget {
   /// Whether the Répétition row shows (new entry or scheduled payment edit).
   final bool showRepeat;
   final bool fixedByBank;
-  final bool bankBanner;
+  final Transaction? bankEntry;
   final bool unlocked;
   final VoidCallback onUnlock;
   final VoidCallback onDelete;
@@ -755,40 +756,8 @@ class _TopContent extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (bankBanner)
-            Container(
-              key: const Key('edit.bankBanner'),
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: p.a2,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Row(
-                children: [
-                  Icon(Icons.account_balance_rounded, size: 18, color: p.ink),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      l10n.bankValidatedBanner,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: p.ink,
-                      ),
-                    ),
-                  ),
-                  if (!unlocked)
-                    TextButton(
-                      key: const Key('edit.unlock'),
-                      onPressed: onUnlock,
-                      child: Text(
-                        l10n.editAnywayButton,
-                        style: TextStyle(color: p.ink),
-                      ),
-                    ),
-                ],
-              ),
-            ),
+          if (bankEntry != null)
+            BankCard(entry: bankEntry!, unlocked: unlocked, onUnlock: onUnlock),
           if (!editing)
             _Segment(
               labels: [
