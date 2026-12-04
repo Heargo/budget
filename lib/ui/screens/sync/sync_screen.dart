@@ -22,14 +22,16 @@ import '../../theme/palettes.dart';
 import '../../widgets/app_toast.dart';
 import '../../widgets/pastel_card.dart';
 import '../../widgets/round_icon_button.dart';
-import '../gap/gap_screen.dart';
 
 /// Reconciliation: sync status, items awaiting a decision, learned rules.
 class SyncScreen extends ConsumerStatefulWidget {
-  const SyncScreen({super.key, this.onOpenSettings});
+  const SyncScreen({super.key, this.onOpenSettings, this.onOpenGap});
 
   /// Opens the settings screen (navigation is the shell's job).
   final VoidCallback? onOpenSettings;
+
+  /// Opens the Correction d'écart screen of an account.
+  final ValueChanged<String>? onOpenGap;
 
   @override
   ConsumerState<SyncScreen> createState() => _SyncScreenState();
@@ -296,6 +298,7 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
               accounts: accounts,
               locale: locale,
               onDecide: (d) => _resolve(item, d),
+              onOpenGap: widget.onOpenGap,
             ),
             const SizedBox(height: 12),
           ],
@@ -418,12 +421,14 @@ class _ItemCard extends StatelessWidget {
     required this.accounts,
     required this.locale,
     required this.onDecide,
+    this.onOpenGap,
   });
 
   final ReconciliationItem item;
   final Map<String, Account> accounts;
   final String locale;
   final ValueChanged<ReconciliationDecision> onDecide;
+  final ValueChanged<String>? onOpenGap;
 
   @override
   Widget build(BuildContext context) {
@@ -635,11 +640,7 @@ class _ItemCard extends StatelessWidget {
             null,
             primary: true,
             key: Key('sync.gap.$accountId.open'),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => GapScreen(accountId: accountId),
-              ),
-            ),
+            onTap: () => onOpenGap?.call(accountId),
           ),
           action(
             l10n.syncActionAcknowledge,

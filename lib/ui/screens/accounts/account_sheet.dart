@@ -14,7 +14,6 @@ import '../../widgets/color_row.dart';
 import '../../widgets/custom_color_dialog.dart';
 import '../../widgets/field_decoration.dart';
 import '../../widgets/segmented_toggle.dart';
-import '../gap/gap_screen.dart';
 
 /// Opens the account form: empty to add, prefilled with [account] and its
 /// [balance] to edit.
@@ -22,18 +21,23 @@ Future<void> showAccountSheet(
   BuildContext context, {
   Account? account,
   Money? balance,
+  ValueChanged<String>? onOpenGap,
 }) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
   backgroundColor: Colors.transparent,
-  builder: (_) => _AccountSheet(account: account, balance: balance),
+  builder: (_) =>
+      _AccountSheet(account: account, balance: balance, onOpenGap: onOpenGap),
 );
 
 class _AccountSheet extends ConsumerStatefulWidget {
-  const _AccountSheet({this.account, this.balance});
+  const _AccountSheet({this.account, this.balance, this.onOpenGap});
 
   final Account? account;
   final Money? balance;
+
+  /// Opens the Correction d'écart screen of the account.
+  final ValueChanged<String>? onOpenGap;
 
   @override
   ConsumerState<_AccountSheet> createState() => _AccountSheetState();
@@ -249,13 +253,8 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
                 key: const Key('account.pointWithBank'),
                 style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
                 onPressed: () {
-                  final navigator = Navigator.of(context);
-                  navigator.pop();
-                  navigator.push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => GapScreen(accountId: account.id),
-                    ),
-                  );
+                  Navigator.of(context).pop();
+                  widget.onOpenGap?.call(account.id);
                 },
                 child: Text(l10n.accountPointWithBank),
               ),

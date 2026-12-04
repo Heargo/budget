@@ -19,13 +19,21 @@ import 'scheduled_section.dart';
 
 /// The Comptes tab: total, one card per account, add button.
 class AccountsScreen extends ConsumerStatefulWidget {
-  const AccountsScreen({super.key, this.onOpenScheduled, this.onOpenBudget});
+  const AccountsScreen({
+    super.key,
+    this.onOpenScheduled,
+    this.onOpenBudget,
+    this.onOpenGap,
+  });
 
   /// Opens the scheduled payments list (navigation is the shell's job).
   final VoidCallback? onOpenScheduled;
 
   /// Opens the budget allocation screen (navigation is the shell's job).
   final VoidCallback? onOpenBudget;
+
+  /// Opens the Correction d'écart screen of an account (the shell's job).
+  final ValueChanged<String>? onOpenGap;
 
   @override
   ConsumerState<AccountsScreen> createState() => _AccountsScreenState();
@@ -190,6 +198,7 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
                 _AccountCard(
                   account: account,
                   selected: account.id == selected,
+                  onOpenGap: widget.onOpenGap,
                 ),
                 const SizedBox(height: 10),
               ],
@@ -273,10 +282,12 @@ class _AccountCard extends ConsumerWidget {
     required this.account,
     required this.selected,
     this.editable = true,
+    this.onOpenGap,
   });
 
   final Account account;
   final bool selected;
+  final ValueChanged<String>? onOpenGap;
 
   /// False while reordering: no tap, long press or edit button.
   final bool editable;
@@ -292,7 +303,12 @@ class _AccountCard extends ConsumerWidget {
           ? () => ref.read(selectedAccountProvider.notifier).select(account.id)
           : null,
       onLongPress: editable
-          ? () => showAccountSheet(context, account: account, balance: balance)
+          ? () => showAccountSheet(
+              context,
+              account: account,
+              balance: balance,
+              onOpenGap: onOpenGap,
+            )
           : null,
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 13, 8, 13),
@@ -370,6 +386,7 @@ class _AccountCard extends ConsumerWidget {
                       context,
                       account: account,
                       balance: balance,
+                      onOpenGap: onOpenGap,
                     ),
                     child: SizedBox(
                       width: 48,

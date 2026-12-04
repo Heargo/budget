@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../domain/model/category.dart';
-import '../../theme/palettes.dart';
-import '../../widgets/category_icons.dart';
+import '../../domain/model/category.dart';
+import '../theme/palettes.dart';
+import 'category_icons.dart';
 
 class CategoryGrid extends StatefulWidget {
   const CategoryGrid({

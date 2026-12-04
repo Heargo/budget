@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../domain/model/category.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../widgets/bottom_sheet_scaffold.dart';
-import '../add/category_grid.dart';
+import '../../widgets/category_grid.dart';
 
 /// Opens the category sheet; resolves to the chosen category, if any.
 Future<Category?> showGapCategorySheet(

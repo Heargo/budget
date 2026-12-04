@@ -21,10 +21,10 @@ import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/account_picker_sheet.dart';
 import '../../widgets/app_toast.dart';
+import '../../widgets/category_grid.dart';
 import '../../widgets/new_category_sheet.dart';
 import '../../widgets/operation_dialogs.dart';
 import 'bank_card.dart';
-import 'category_grid.dart';
 import 'repeat_sheet.dart';
 import 'repeat_summary_logic.dart';
 

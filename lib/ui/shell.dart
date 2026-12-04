@@ -15,6 +15,7 @@ import 'screens/accounts/accounts_screen.dart';
 import 'screens/add/add_screen.dart';
 import 'screens/budget/budget_screen.dart';
 import 'screens/dashboard/home_screen.dart';
+import 'screens/gap/gap_screen.dart';
 import 'screens/operations/operations_screen.dart';
 import 'screens/scheduled/scheduled_screen.dart';
 import 'screens/settings/auto_backup_text.dart';
@@ -93,6 +94,9 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
     final openCount = ref.watch(openItemsProvider).value?.length ?? 0;
     void openBudget() => Navigator.of(context)
         .push(MaterialPageRoute<void>(builder: (_) => const BudgetScreen()));
+    void openGap(String accountId) => Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => GapScreen(accountId: accountId)),
+    );
     final body = switch (tab) {
       MainTab.home => HomeScreen(
         onOpenSync: () =>
@@ -126,8 +130,10 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
           MaterialPageRoute<void>(builder: (_) => const ScheduledScreen()),
         ),
         onOpenBudget: openBudget,
+        onOpenGap: openGap,
       ),
       MainTab.sync => SyncScreen(
+        onOpenGap: openGap,
         onOpenSettings: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => SettingsScreen(onOpenBudget: openBudget),

@@ -37,6 +37,12 @@ Future<void> _addBank(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// The end of the consent [delay] after the test clock, as the bank stores it
+/// (UTC). Built from [testNow], which is local time, so that the 7-day window
+/// holds in every time zone.
+String _validUntilIn(Duration delay) =>
+    testNow.toUtc().add(delay).toIso8601String();
+
 void main() {
   testWidgets('add a bank: search, consent, link two accounts', (tester) async {
     final server = FakeBankServer();
@@ -200,7 +206,7 @@ void main() {
         browser: FakeAuthBrowser(server),
         store: _configuredStore({
           SecretKeys.sessionId: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee',
-          SecretKeys.sessionValidUntil: '2026-12-04T10:00:00Z',
+          SecretKeys.sessionValidUntil: _validUntilIn(const Duration(days: 7)),
         }),
       ),
     );
@@ -219,7 +225,7 @@ void main() {
         browser: FakeAuthBrowser(server),
         store: _configuredStore({
           SecretKeys.sessionId: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee',
-          SecretKeys.sessionValidUntil: '2026-12-05T10:00:00Z',
+          SecretKeys.sessionValidUntil: _validUntilIn(const Duration(days: 8)),
         }),
       ),
     );
