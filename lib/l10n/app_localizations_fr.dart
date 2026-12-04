@@ -2377,6 +2377,42 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get gapPickHint =>
+      'Toutes les opérations du compte, les plus proches en montant puis en date d\'abord. Une opération déjà liée perd son lien.';
+
+  @override
+  String gapPickMore(int n) {
+    return 'Voir $n autres opérations';
+  }
+
+  @override
+  String get gapBadgeLinked => 'Déjà liée';
+
+  @override
+  String get gapBadgeOutOfPeriod => 'Hors période';
+
+  @override
+  String gapLinkedToBank(String label, String date) {
+    return 'Liée à $label du $date : ce lien sera défait, la transaction redeviendra manquante.';
+  }
+
+  @override
+  String gapLinkedToEntry(String label, String date) {
+    return 'Liée à la saisie « $label » du $date : ce lien sera défait, la saisie redeviendra absente ou en attente.';
+  }
+
+  @override
+  String get gapActionAssociateOther => 'Associer à une autre…';
+
+  @override
+  String get gapToastRelinked => 'Associée et pointée · ancien lien défait';
+
+  @override
+  String gapToastRelinkedCorrected(String amount) {
+    return 'Montant corrigé à $amount et pointée · ancien lien défait';
+  }
+
+  @override
   String get gapToastLinked => 'Associée et pointée';
 
   @override

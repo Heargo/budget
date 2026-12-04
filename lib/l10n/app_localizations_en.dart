@@ -2381,6 +2381,42 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get gapPickHint =>
+      'Every operation of the account, closest in amount then in date first. A linked operation loses its link.';
+
+  @override
+  String gapPickMore(int n) {
+    return 'See $n more operations';
+  }
+
+  @override
+  String get gapBadgeLinked => 'Already linked';
+
+  @override
+  String get gapBadgeOutOfPeriod => 'Out of period';
+
+  @override
+  String gapLinkedToBank(String label, String date) {
+    return 'Linked to $label of $date: this link will be undone, the transaction will be missing again.';
+  }
+
+  @override
+  String gapLinkedToEntry(String label, String date) {
+    return 'Linked to the entry “$label” of $date: this link will be undone, the entry will be absent or pending again.';
+  }
+
+  @override
+  String get gapActionAssociateOther => 'Match to another…';
+
+  @override
+  String get gapToastRelinked => 'Matched · previous link undone';
+
+  @override
+  String gapToastRelinkedCorrected(String amount) {
+    return 'Amount corrected to $amount and matched · previous link undone';
+  }
+
+  @override
   String get gapToastLinked => 'Matched';
 
   @override

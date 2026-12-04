@@ -1,8 +1,10 @@
 import '../../../application/gap_review.dart';
+import '../../../domain/dashboard/period.dart';
 import '../../../domain/model/category.dart';
 import '../../../domain/model/transaction.dart';
 import '../../../domain/reconciliation/gap_review.dart';
 import '../../../domain/reconciliation/reconciliation.dart';
+import '../../../l10n/app_localizations.dart';
 
 enum GapFilter { todo, pending, done }
 
@@ -120,42 +122,118 @@ String bankDisplayName(String rawLabel) {
       .join(' ');
 }
 
-/// The free lines on the other side of [picked], closest amount first, then
-/// closest date. Pairs awaiting confirmation are not free.
-List<GapLine> pickCandidates(GapReview review, GapLine picked) {
-  final lines = picked.bank != null
-      ? [
-          for (final e in review.absentFromBank)
-            GapLine(
-              kind: GapLineKind.absent,
-              key: e.id,
-              day: _day(e.date),
-              entry: e,
-            ),
-          for (final e in review.pendingAtBank)
-            GapLine(
-              kind: GapLineKind.pending,
-              key: e.id,
-              day: _day(e.date),
-              entry: e,
-            ),
-        ]
-      : [
-          for (final m in review.missingInApp)
-            GapLine(
-              kind: GapLineKind.missing,
-              key: m.bank.reference,
-              day: _day(m.bank.bookingDate),
-              bank: m.bank,
-            ),
-        ];
+/// Every operation of the account on the other side of [picked], closest
+/// amount first, then free lines before linked ones, then closest date.
+List<GapLine> pickCandidates(GapReviewState state, GapLine picked) {
+  final review = state.review;
+  final pairs = <GapPair, GapLineKind>{
+    for (final p in review.toConfirm) p: GapLineKind.toConfirm,
+    for (final p in review.pointed) p: GapLineKind.pointed,
+    for (final p in review.confirmed) p: GapLineKind.confirmed,
+  };
+  final ownReference = picked.entry?.bankReference;
+  final ownEntryId = picked.entry?.id;
+  final lines = <GapLine>[];
+
+  if (picked.bank != null) {
+    final pending = {for (final e in review.pendingAtBank) e.id};
+    for (final e in state.entries) {
+      final pair = pairs.entries
+          .where((p) => p.key.entry.id == e.id)
+          .firstOrNull;
+      final ref = e.bankReference;
+      final bank = pair?.key.bank ?? _bankOf(state, ref);
+      lines.add(
+        GapLine(
+          kind:
+              pair?.value ??
+              (bank != null
+                  ? GapLineKind.confirmed
+                  : pending.contains(e.id)
+                  ? GapLineKind.pending
+                  : GapLineKind.absent),
+          key: e.id,
+          day: _day(e.date),
+          entry: e,
+          bank: bank,
+        ),
+      );
+    }
+  } else {
+    for (final b in state.bank) {
+      if (b.reference == ownReference) continue;
+      final pair = pairs.entries
+          .where((p) => p.key.bank.reference == b.reference)
+          .firstOrNull;
+      if (pair != null && pair.key.entry.id == ownEntryId) continue;
+      final entry =
+          pair?.key.entry ??
+          state.entries
+              .where((e) => e.bankReference == b.reference)
+              .firstOrNull;
+      lines.add(
+        GapLine(
+          kind:
+              pair?.value ??
+              (entry != null ? GapLineKind.confirmed : GapLineKind.missing),
+          key: b.reference,
+          day: _day(b.bookingDate),
+          entry: entry,
+          bank: b,
+        ),
+      );
+    }
+  }
   final keyed =
-      [for (final l in lines) (l, pickGap(picked, l), pickDays(picked, l))]
-        ..sort((a, b) {
-          final byAmount = a.$2.compareTo(b.$2);
-          return byAmount != 0 ? byAmount : a.$3.compareTo(b.$3);
-        });
+      [
+        for (final l in lines)
+          (
+            l,
+            pickGap(picked, l),
+            l.entry != null && l.bank != null,
+            pickDays(picked, l),
+          ),
+      ]..sort((a, b) {
+        final byAmount = a.$2.compareTo(b.$2);
+        if (byAmount != 0) return byAmount;
+        if (a.$3 != b.$3) return a.$3 ? 1 : -1;
+        return a.$4.compareTo(b.$4);
+      });
   return [for (final k in keyed) k.$1];
+}
+
+BankTransaction? _bankOf(GapReviewState state, String? reference) =>
+    reference == null
+    ? null
+    : state.bank.where((b) => b.reference == reference).firstOrNull;
+
+/// What sets a candidate apart in the list.
+enum GapPickBadge { none, linked, outOfPeriod }
+
+/// « Déjà liée » for a candidate linked to something, « Hors période » for a
+/// free one before the start of the review.
+GapPickBadge pickBadge(GapReviewState state, GapLine candidate) {
+  if (candidate.entry != null && candidate.bank != null) {
+    return GapPickBadge.linked;
+  }
+  return candidate.day.isBefore(_day(state.from))
+      ? GapPickBadge.outOfPeriod
+      : GapPickBadge.none;
+}
+
+/// What associating to [candidate] undoes, null when it is free.
+String? pickLinkedNote(
+  AppLocalizations l10n,
+  String locale,
+  GapLine candidate,
+) {
+  final entry = candidate.entry;
+  final bank = candidate.bank;
+  if (entry == null || bank == null) return null;
+  String day(DateTime d) => Period(PeriodUnit.day, d).label(locale);
+  return candidate.key == entry.id
+      ? l10n.gapLinkedToBank(bank.rawLabel, day(bank.bookingDate))
+      : l10n.gapLinkedToEntry(entry.label, day(entry.date));
 }
 
 /// Cents between the amounts of [picked] and [candidate].

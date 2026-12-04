@@ -181,6 +181,19 @@ class _GapLineActionsState extends ConsumerState<GapLineActions> {
     Widget associate() =>
         gapButton(context, l10n.gapActionAssociate, () => widget.onPick(line));
 
+    Widget associateOther() => gapButton(
+      context,
+      l10n.gapActionAssociateOther,
+      () => widget.onPick(
+        GapLine(
+          kind: line.kind,
+          key: entry!.id,
+          day: DateTime(entry.date.year, entry.date.month, entry.date.day),
+          entry: entry,
+        ),
+      ),
+    );
+
     final buttons = switch (line.kind) {
       GapLineKind.toConfirm when entry != null && bank != null => [
         gapButton(
@@ -202,7 +215,10 @@ class _GapLineActionsState extends ConsumerState<GapLineActions> {
           l10n.gapUnlink,
           () => widget.run(() => widget.notifier.unlink(entry, bank)),
         ),
+        gap,
+        associateOther(),
       ],
+      GapLineKind.confirmed when entry != null => [associateOther()],
       GapLineKind.missing => [
         gapButton(
           context,

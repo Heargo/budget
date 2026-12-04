@@ -141,9 +141,10 @@ void main() {
         find.text('Associer cette transaction à une saisie'),
         findsOneWidget,
       );
-      // b8 is 6,80: Kebab 9,50, Cinéma 12,00 then Courses Lidl 27,30.
-      expect(_rowOrder(tester), ['b8', 'a5', 'a10', 'a9']);
-      expect(find.text('Associer ici'), findsNWidgets(3));
+      // b8 is 6,80: Kebab 9,50, Cinéma 12,00, Resto midi 14,50, Pharmacie
+      // 18,90, Courses Lidl 27,30, Amazon 34,99: the six closest in amount.
+      expect(_rowOrder(tester), ['b8', 'a5', 'a10', 'a8', 'a6', 'a9', 'a4']);
+      expect(find.text('Associer ici'), findsNWidgets(6));
     });
 
     testWidgets('Amazon comes first at ±3 days, 4 days apart, and Associer '

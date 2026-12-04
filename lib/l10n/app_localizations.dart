@@ -4051,6 +4051,60 @@ abstract class AppLocalizations {
   /// **'{label} ajoutée dans {category} et pointée'**
   String gapToastAdded(String label, String category);
 
+  /// No description provided for @gapPickHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les opérations du compte, les plus proches en montant puis en date d\'abord. Une opération déjà liée perd son lien.'**
+  String get gapPickHint;
+
+  /// No description provided for @gapPickMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir {n} autres opérations'**
+  String gapPickMore(int n);
+
+  /// No description provided for @gapBadgeLinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà liée'**
+  String get gapBadgeLinked;
+
+  /// No description provided for @gapBadgeOutOfPeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hors période'**
+  String get gapBadgeOutOfPeriod;
+
+  /// No description provided for @gapLinkedToBank.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liée à {label} du {date} : ce lien sera défait, la transaction redeviendra manquante.'**
+  String gapLinkedToBank(String label, String date);
+
+  /// No description provided for @gapLinkedToEntry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liée à la saisie « {label} » du {date} : ce lien sera défait, la saisie redeviendra absente ou en attente.'**
+  String gapLinkedToEntry(String label, String date);
+
+  /// No description provided for @gapActionAssociateOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Associer à une autre…'**
+  String get gapActionAssociateOther;
+
+  /// No description provided for @gapToastRelinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Associée et pointée · ancien lien défait'**
+  String get gapToastRelinked;
+
+  /// No description provided for @gapToastRelinkedCorrected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant corrigé à {amount} et pointée · ancien lien défait'**
+  String gapToastRelinkedCorrected(String amount);
+
   /// No description provided for @gapToastLinked.
   ///
   /// In fr, this message translates to:

@@ -24,6 +24,8 @@ class GapReviewState {
     required this.toleranceDays,
     required this.canGoBack,
     required this.ignoredReferences,
+    required this.entries,
+    required this.bank,
   });
 
   final GapReview review;
@@ -38,6 +40,12 @@ class GapReviewState {
 
   /// References of the bank transactions ignored at sync.
   final Set<String> ignoredReferences;
+
+  /// Every entry of the account, adjustments apart, whatever its date.
+  final List<Transaction> entries;
+
+  /// Every bank transaction known or fetched for the account.
+  final List<BankTransaction> bank;
 }
 
 /// App accounts the bank is linked to (those that can be pointed).
@@ -115,6 +123,25 @@ class GapReviewNotifier extends AsyncNotifier<GapReviewState> {
       toleranceDays: _tolerance,
       canGoBack: _canGoBack,
       ignoredReferences: await sync.ignoredReferences(accountId),
+      entries: [
+        for (final e in entries)
+          if (e.source != TransactionSource.adjustment) e,
+      ],
+      bank: [
+        ...byReference.values,
+        // A validated entry before the period: its bank transaction is not
+        // fetched, the entry keeps what it said of it.
+        for (final e in entries)
+          if (e.bankReference case final ref?
+              when !byReference.containsKey(ref))
+            BankTransaction(
+              reference: ref,
+              accountId: accountId,
+              bookingDate: e.date,
+              amount: e.amount,
+              rawLabel: e.label,
+            ),
+      ],
     );
   }
 
@@ -159,11 +186,49 @@ class GapReviewNotifier extends AsyncNotifier<GapReviewState> {
   Future<void> unlink(Transaction entry, BankTransaction bank) =>
       reject(entry, bank);
 
-  /// Links [entry] to [bank]; the entry takes the amount of the bank.
+  /// Links [entry] to [bank]; the entry takes the amount of the bank. Any link
+  /// either of them already had is undone.
   Future<void> link(Transaction entry, BankTransaction bank) async {
     await _write(() async {
+      await _undoLinks(entry, bank);
       await _link(entry, bank);
     });
+  }
+
+  /// Frees what [entry] and [bank] were linked to, so that no two entries
+  /// share a bank reference and the old pairs are not made again.
+  Future<void> _undoLinks(Transaction entry, BankTransaction bank) async {
+    final repository = ref.read(transactionRepositoryProvider);
+    for (final other in await repository.watchAll(accountId: accountId).first) {
+      if (other.id == entry.id || other.bankReference != bank.reference) {
+        continue;
+      }
+      await repository.update(
+        Transaction(
+          id: other.id,
+          accountId: other.accountId,
+          date: other.date,
+          amount: other.amount,
+          categoryId: other.categoryId,
+          label: other.label,
+          source: TransactionSource.manual,
+          transferId: other.transferId,
+          scheduledPaymentId: other.scheduledPaymentId,
+        ),
+      );
+      _rejected.add((other.id, bank.reference));
+    }
+    final oldReference = entry.bankReference;
+    if (oldReference != null && oldReference != bank.reference) {
+      _rejected.add((entry.id, oldReference));
+    }
+    final review = state.value?.review;
+    for (final pair in [...?review?.pointed, ...?review?.toConfirm]) {
+      if ((pair.entry.id == entry.id) !=
+          (pair.bank.reference == bank.reference)) {
+        _rejected.add((pair.entry.id, pair.bank.reference));
+      }
+    }
   }
 
   Future<void> addFromBank(BankTransaction bank, String categoryId) async {

@@ -64,12 +64,16 @@ class _GapScreenState extends ConsumerState<GapScreen> {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
     final corrected = entry.amount != bank.amount;
+    final undone = candidate.entry != null && candidate.bank != null;
     await _run(() => _notifier.link(entry, bank));
     if (mounted) setState(() => _pick = null);
+    final amount = bank.amount.format(locale);
     _toast(
-      corrected
-          ? l10n.gapToastCorrected(bank.amount.format(locale))
-          : l10n.gapToastLinked,
+      undone
+          ? (corrected
+                ? l10n.gapToastRelinkedCorrected(amount)
+                : l10n.gapToastRelinked)
+          : (corrected ? l10n.gapToastCorrected(amount) : l10n.gapToastLinked),
     );
   }
 
@@ -313,26 +317,12 @@ class _Content extends StatelessWidget {
     final toConfirm = review.toConfirm.length;
 
     if (pick case final picked?) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          GapLineCard(
-            line: picked,
-            locale: locale,
-            ignored: state.ignoredReferences,
-          ),
-          const SizedBox(height: 16),
-          for (final candidate in pickCandidates(review, picked)) ...[
-            GapCandidateCard(
-              picked: picked,
-              candidate: candidate,
-              locale: locale,
-              ignored: state.ignoredReferences,
-              onMatch: () => onAssociate(picked, candidate),
-            ),
-            const SizedBox(height: 10),
-          ],
-        ],
+      return GapPickList(
+        key: ValueKey(picked.key),
+        state: state,
+        picked: picked,
+        locale: locale,
+        onAssociate: onAssociate,
       );
     }
 

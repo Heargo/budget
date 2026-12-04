@@ -17,6 +17,8 @@ class GapLineCard extends StatelessWidget {
     required this.ignored,
     this.actions,
     this.comparison,
+    this.badge,
+    this.note,
   });
 
   final GapLine line;
@@ -26,6 +28,12 @@ class GapLineCard extends StatelessWidget {
 
   /// How this candidate compares to the picked line, in selection mode.
   final String? comparison;
+
+  /// Pill on the right of the header, in selection mode.
+  final String? badge;
+
+  /// What associating to this candidate undoes.
+  final String? note;
 
   @override
   Widget build(BuildContext context) {
@@ -163,6 +171,26 @@ class GapLineCard extends StatelessWidget {
                   ),
                 ),
               ],
+              if (badge != null) ...[
+                const Spacer(),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: p.bg,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    badge!,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
           if (bank != null)
@@ -202,6 +230,14 @@ class GapLineCard extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                   color: p.ink,
                 ),
+              ),
+            ),
+          if (note != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                note!,
+                style: TextStyle(fontSize: 13, color: p.textSecondary),
               ),
             ),
           if (actions != null) ...[const SizedBox(height: 12), actions!],
