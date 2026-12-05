@@ -67,6 +67,7 @@ void main() {
     expect(s.spent, const Money(96000));
     expect(s.upcoming, isEmpty);
     expect(s.recent.map((t) => t.label), [
+      'Salle de sport',
       'Dépenses 2026-10 #3',
       'Dépenses 2026-10 #2',
       'Dépenses 2026-10 #1',
@@ -79,9 +80,16 @@ void main() {
     final s = await summary();
 
     expect(container.read(shownPeriodProvider).start, DateTime(2026, 11, 23));
-    expect(s.spent, const Money(2760));
+    expect(s.spent, const Money(11739));
     expect(s.budget, const Money(217000));
-    expect(s.recent.map((t) => t.label), ['Boulangerie', 'Carrefour City']);
+    expect(s.recent.map((t) => t.label), [
+      'Boulangerie',
+      'Le Petit Bistrot',
+      'Carrefour City',
+      'Pharmacie du Marché',
+      'Remboursement santé',
+      'Spotify',
+    ]);
   });
 
   test('a past week: its own operations and budget', () async {
@@ -107,8 +115,11 @@ void main() {
     select(PeriodUnit.day, DateTime(2026, 11, 26));
     final s = await summary();
 
-    expect(s.spent, const Money(2340));
-    expect(s.recent.map((t) => t.label), ['Carrefour City']);
+    expect(s.spent, const Money(6840));
+    expect(s.recent.map((t) => t.label), [
+      'Le Petit Bistrot',
+      'Carrefour City',
+    ]);
   });
 
   test(
@@ -128,12 +139,12 @@ void main() {
     final joint = await summary(
       const AccountFilter.account(DemoData.jointAccountId),
     );
-    expect(joint.spent, const Money(0));
-    expect(joint.recent, isEmpty);
+    expect(joint.spent, const Money(3380));
+    expect(joint.recent.map((t) => t.label), ['Pharmacie du Marché', 'Cinéma']);
 
     final current = await summary(
       const AccountFilter.account(DemoData.currentAccountId),
     );
-    expect(current.spent, const Money(2760));
+    expect(current.spent, const Money(8359));
   });
 }

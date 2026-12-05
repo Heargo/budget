@@ -1,3 +1,4 @@
+import '../model/category.dart';
 import '../model/transaction.dart';
 import '../model/transaction_source.dart';
 import '../money.dart';
@@ -180,6 +181,30 @@ String? learnedCategoryFor(BankTransaction bank, List<LearnedRule> rules) {
     if (rule.matches(bank.rawLabel)) return rule.categoryId;
   }
   return _ruleFor(bank, rules)?.categoryId;
+}
+
+/// The category proposed to file [bank] under: the learned one, else the
+/// miscellaneous one, else the first of its type.
+Category? proposedCategory(
+  BankTransaction bank,
+  List<LearnedRule> rules,
+  List<Category> categories,
+) {
+  final type = bank.amount.cents < 0
+      ? CategoryType.expense
+      : CategoryType.income;
+  final usable = categories
+      .where((c) => c.type == type && !c.archived)
+      .toList();
+  final learned = learnedCategoryFor(bank, rules);
+  for (final c in usable) {
+    if (c.id == learned) return c;
+  }
+  const misc = {'DIVERS', 'OTHER', 'MISC', 'AUTRE REVENU', 'OTHER INCOME'};
+  for (final c in usable) {
+    if (misc.contains(foldName(c.name))) return c;
+  }
+  return usable.firstOrNull;
 }
 
 bool sameLabel(

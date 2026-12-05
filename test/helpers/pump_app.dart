@@ -19,6 +19,14 @@ Future<AppDatabase> demoDatabase() async {
   return db;
 }
 
+/// The demo without its only operation before November (Salle de sport on
+/// 31 Oct): no month of history, for the tests that need none.
+Future<AppDatabase> demoDatabaseWithoutHistory() async {
+  final db = await demoDatabase();
+  await (db.delete(db.transactions)..where((t) => t.id.equals('tx-19'))).go();
+  return db;
+}
+
 /// Mounts the whole app for a widget test.
 ///
 /// By default: in-memory database with [DemoData], clock fixed at [testNow],

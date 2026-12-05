@@ -29,7 +29,8 @@ void main() {
     await db.close();
   });
 
-  // The demo only holds November 2026: no history, so the daily average is 0.
+  // The only history before November is Salle de sport on 31 Oct (29,90 €):
+  // a daily average of 0,33 €.
   test(
     'current account: November spending plus the 30th insurance bill',
     () async {
@@ -40,10 +41,10 @@ void main() {
       );
       // Expenses of tx-02..tx-10: 89000+28480+14860+18430+9600+5897+4200+2340+420.
       expect(f.spent, const Money(173227));
-      expect(f.variableDailyAverage, const Money(0));
+      expect(f.variableDailyAverage, const Money(33));
       expect(f.remainingDays, 3);
       expect(f.remainingScheduled, const Money(5420));
-      expect(f.total, const Money(178647));
+      expect(f.total, const Money(178745));
     },
   );
 
@@ -62,6 +63,6 @@ void main() {
     final f = await container.read(
       monthForecastProvider(const AccountFilter.all()).future,
     );
-    expect(f.total, const Money(209677));
+    expect(f.total, const Money(209775));
   });
 }

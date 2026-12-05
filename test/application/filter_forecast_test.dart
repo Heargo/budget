@@ -131,7 +131,7 @@ void main() {
     final f = await _read(container, filter);
 
     expect(f.forecast.points.first.balance, const Money(214862));
-    expect(f.forecast.points.last.balance, const Money(302295));
+    expect(f.forecast.points.last.balance, const Money(301305));
     final own = await container.read(
       balanceForecastProvider(DemoData.currentAccountId).future,
     );

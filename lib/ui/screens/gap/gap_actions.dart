@@ -7,6 +7,7 @@ import '../../../application/sync.dart';
 import '../../../domain/budget_error.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/category.dart';
+import '../../../domain/reconciliation/reconciliation.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/account_picker_sheet.dart';

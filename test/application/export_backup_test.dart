@@ -57,8 +57,8 @@ void main() {
       json,
       contains('\n  "accounts": [\n    {\n      "id": "acc-current"'),
     );
-    expect(json, contains('"openingBalanceCents": 148089'));
-    expect(json, contains('"amountCents": -28480'));
+    expect(json, contains('"openingBalanceCents": 154229'));
+    expect(json, contains('"amountCents": -24605'));
     expect(json, contains('"date": "2026-11-05"'));
     expect(json, contains('"kind": "savings"'));
     expect(json, contains('"source": "matched"'));

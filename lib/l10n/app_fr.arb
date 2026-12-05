@@ -1055,7 +1055,6 @@
   "gapUnlink": "Délier",
   "gapOffset": "banque {days} j",
   "@gapOffset": {"placeholders": {"days": {"type": "String"}}},
-  "gapIgnoredAtSync": "ignorée à la synchro",
   "gapSameAmountAt": "Une saisie de même montant existe à {n} j",
   "@gapSameAmountAt": {"placeholders": {"n": {"type": "int"}}},
   "gapKindToConfirm": "À confirmer",

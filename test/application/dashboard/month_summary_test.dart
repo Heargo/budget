@@ -82,11 +82,11 @@ void main() {
     final s = await summary(const AccountFilter.all());
     expect(s.recent.map((t) => t.id), [
       'tx-10',
+      'tx-15',
       'tx-09',
       'tx-14',
-      'tx-08',
-      'tx-13',
-      'tx-07',
+      'tx-17',
+      'tx-16',
     ]);
   });
 
@@ -108,15 +108,15 @@ void main() {
     expect(s.upcoming.map((u) => u.label), ['Assurance auto']);
     expect(s.recent.map((t) => t.id), [
       'tx-10',
+      'tx-15',
       'tx-09',
-      'tx-08',
-      'tx-07',
-      'tx-06',
-      'tx-05',
+      'tx-17',
+      'tx-16',
+      'tx-21',
     ]);
   });
 
-  test('Compte joint: nothing to come, only its four operations', () async {
+  test('Compte joint: nothing to come, only its five operations', () async {
     final s = await summary(
       const AccountFilter.account(DemoData.jointAccountId),
     );
@@ -125,6 +125,12 @@ void main() {
     expect(s.budgetPercent, 13);
     expect(s.balance, const Money(96410));
     expect(s.upcoming, isEmpty);
-    expect(s.recent.map((t) => t.id), ['tx-14', 'tx-13', 'tx-12', 'tx-11']);
+    expect(s.recent.map((t) => t.id), [
+      'tx-14',
+      'tx-13',
+      'tx-20',
+      'tx-12',
+      'tx-11',
+    ]);
   });
 }

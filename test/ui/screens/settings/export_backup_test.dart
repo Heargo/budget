@@ -62,7 +62,7 @@ void main() {
     expect(find.text('budget-2026-11-27.json'), findsOneWidget);
     expect(_count('accounts', '3'), findsOneWidget);
     expect(_count('categories', '11'), findsOneWidget);
-    expect(_count('transactions', '14'), findsOneWidget);
+    expect(_count('transactions', '23'), findsOneWidget);
     expect(_count('scheduledPayments', '12'), findsOneWidget);
     expect(_count('rules', '0'), findsOneWidget);
     expect(find.textContaining('"format": "budget-backup"'), findsOneWidget);

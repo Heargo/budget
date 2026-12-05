@@ -2,6 +2,7 @@ import 'package:budget/application/providers.dart';
 import 'package:budget/application/stats.dart';
 import 'package:budget/data/db/database.dart';
 import 'package:budget/data/demo/history.dart';
+import 'package:budget/data/repositories/drift_transaction_repository.dart';
 import 'package:budget/domain/clock.dart';
 import 'package:budget/domain/forecast/account_filter.dart';
 import 'package:drift/native.dart';
@@ -51,9 +52,9 @@ void main() {
       expect(avg.first.day, 1);
       expect(avg.last.day, 30);
       expect(avg[0].amount.cents, 0);
-      expect(avg[3].amount.cents, 27667); // day 4
-      expect(avg[10].amount.cents, 55333); // day 11
-      expect(avg[29].amount.cents, 110667); // day 30
+      expect(avg[3].amount.cents, 26670); // day 4
+      expect(avg[10].amount.cents, 54337); // day 11
+      expect(avg[29].amount.cents, 109670); // day 30
     });
 
     test('the same month last year has one cumulative point per day', () {
@@ -77,6 +78,8 @@ void main() {
   test('without history the average and last year series are absent', () async {
     final db = await demoDatabase();
     addTearDown(db.close);
+    // Salle de sport on 31 Oct is the demo's only operation before November.
+    await DriftTransactionRepository(db).delete('tx-19');
     final data = await load(db);
 
     expect(data.series.average, isNull);

@@ -481,7 +481,6 @@ class _Content extends StatelessWidget {
             GapLineCard(
               line: line,
               locale: locale,
-              ignored: state.ignoredReferences,
               actions: GapLineActions(
                 line: line,
                 accountId: accountId,

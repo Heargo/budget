@@ -1055,7 +1055,6 @@
   "gapUnlink": "Unlink",
   "gapOffset": "bank {days} d",
   "@gapOffset": {"placeholders": {"days": {"type": "String"}}},
-  "gapIgnoredAtSync": "ignored at sync",
   "gapSameAmountAt": "An entry with the same amount exists {n} d away",
   "@gapSameAmountAt": {"placeholders": {"n": {"type": "int"}}},
   "gapKindToConfirm": "To confirm",

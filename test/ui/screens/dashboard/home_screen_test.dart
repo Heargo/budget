@@ -72,13 +72,14 @@ void main() {
     tester,
   ) async {
     await _pumpHome(tester);
-    expect(find.text('Pharmacie'), findsNWidgets(2));
+    // The joint account's pharmacy is among the latest operations.
+    expect(find.text('Pharmacie du Marché'), findsOneWidget);
 
     await _tapPill(tester, 'Courant');
 
     expect(find.text(spentCurrent), findsOneWidget);
     expect(find.text(spentAll), findsNothing);
-    expect(find.text('Pharmacie'), findsOneWidget);
+    expect(find.text('Pharmacie du Marché'), findsNothing);
     expect(find.text('Loisirs'), findsNothing);
   });
 
@@ -137,7 +138,7 @@ void main() {
 
     expect(find.text('Dernières opérations'), findsOneWidget);
     expect(find.text('Boulangerie'), findsOneWidget);
-    expect(find.text('Manuel'), findsOneWidget);
+    expect(find.text('Manuel'), findsNWidgets(3));
     expect(find.text('Rapproché'), findsNothing);
     expect(find.text('Banque'), findsNothing);
   });

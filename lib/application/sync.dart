@@ -9,6 +9,7 @@ import '../domain/money.dart';
 import '../domain/reconciliation/reconciliation.dart';
 import 'app_log.dart';
 import 'bank_connection.dart';
+import 'bank_links.dart';
 import 'providers.dart';
 
 const _uuid = Uuid();
@@ -168,7 +169,12 @@ Future<SyncResult> _runSync(Ref ref, AppLog log, Stopwatch timer) async {
     );
     matched = result.autoMatches.length;
     for (final match in result.autoMatches) {
-      await matchEntryToBank(ref, match.manual, match.bank);
+      await linkBankTransaction(
+        ref,
+        match.bank.reference,
+        match.manual.id,
+        allowMismatch: true,
+      );
     }
     final gaps = <ReconciliationItem>[];
     for (final entry in bankBalances.entries) {
@@ -194,33 +200,6 @@ Future<SyncResult> _runSync(Ref ref, AppLog log, Stopwatch timer) async {
     'in ${timer.elapsedMilliseconds} ms',
   );
   return SyncResult(imported: imported);
-}
-
-/// Links [entry] to [bank] (taking its amount when [takeAmount]) and settles
-/// the bank transaction.
-Future<void> matchEntryToBank(
-  Ref ref,
-  Transaction entry,
-  BankTransaction bank, {
-  bool takeAmount = false,
-}) async {
-  await ref
-      .read(transactionRepositoryProvider)
-      .update(
-        Transaction(
-          id: entry.id,
-          accountId: entry.accountId,
-          date: entry.date,
-          amount: takeAmount ? bank.amount : entry.amount,
-          categoryId: entry.categoryId,
-          label: entry.label,
-          source: TransactionSource.matched,
-          transferId: entry.transferId,
-          scheduledPaymentId: entry.scheduledPaymentId,
-          bankReference: bank.reference,
-        ),
-      );
-  await ref.read(bankSyncRepositoryProvider).settle(bank);
 }
 
 /// A new entry of source bank mirroring [bank].
@@ -270,24 +249,39 @@ final resolveItemProvider =
               NewTransactionItem(:final bank),
               ReconciliationDecision.ignore,
             ):
-              await sync.settle(bank, ignored: true);
+              await sync.settle(bank);
             case (
               AmountMismatchItem(:final bank, :final manual),
               ReconciliationDecision.correctToBank,
             ):
-              await matchEntryToBank(ref, manual, bank, takeAmount: true);
+              await linkBankTransaction(
+                ref,
+                bank.reference,
+                manual.id,
+                correctAmount: true,
+              );
             case (
               AmountMismatchItem(:final bank, :final manual),
               ReconciliationDecision.keepEntry,
             ):
-              await matchEntryToBank(ref, manual, bank);
+              await linkBankTransaction(
+                ref,
+                bank.reference,
+                manual.id,
+                allowMismatch: true,
+              );
             case (
               LabelToLinkItem(:final bank, :final candidates),
               ReconciliationDecision.link ||
                   ReconciliationDecision.linkAndLearn,
             ):
               final entry = candidates.first;
-              await matchEntryToBank(ref, entry, bank);
+              await linkBankTransaction(
+                ref,
+                bank.reference,
+                entry.id,
+                allowMismatch: true,
+              );
               if (decision == ReconciliationDecision.linkAndLearn &&
                   entry.categoryId != null) {
                 await sync.addRule(

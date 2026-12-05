@@ -86,11 +86,12 @@ void main() {
 
       // 10 habit operations (5 habits x 2 years), the November Loyer
       // (a scheduled occurrence), 136 uncategorized "Dépenses ..." of the 34
-      // months of history and the 12 other November expenses: 159 in all.
-      expect(classes, hasLength(159));
+      // months of history, the 17 other November expenses and Salle de sport
+      // of 31 October: 165 in all.
+      expect(classes, hasLength(165));
       expect(count(SpendingClass.habit), 10);
       expect(count(SpendingClass.scheduled), 1);
-      expect(count(SpendingClass.variable), 148);
+      expect(count(SpendingClass.variable), 154);
       expect(classes['tx-02'], SpendingClass.scheduled);
       expect(classes['hist-2024-12-v0'], SpendingClass.variable);
       // Income is not classified.

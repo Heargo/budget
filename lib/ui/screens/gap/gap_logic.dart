@@ -1,6 +1,5 @@
 import '../../../application/gap_review.dart';
 import '../../../domain/dashboard/period.dart';
-import '../../../domain/model/category.dart';
 import '../../../domain/model/transaction.dart';
 import '../../../domain/reconciliation/gap_review.dart';
 import '../../../domain/reconciliation/reconciliation.dart';
@@ -85,30 +84,6 @@ List<GapLine> gapLines(GapReviewState state, GapFilter filter) {
     ],
   };
   return lines..sort((a, b) => b.day.compareTo(a.day));
-}
-
-/// The category proposed to file [bank] under: the learned one, else the
-/// miscellaneous one, else the first of its type.
-Category? proposedCategory(
-  BankTransaction bank,
-  List<LearnedRule> rules,
-  List<Category> categories,
-) {
-  final type = bank.amount.cents < 0
-      ? CategoryType.expense
-      : CategoryType.income;
-  final usable = categories
-      .where((c) => c.type == type && !c.archived)
-      .toList();
-  final learned = learnedCategoryFor(bank, rules);
-  for (final c in usable) {
-    if (c.id == learned) return c;
-  }
-  const misc = {'DIVERS', 'OTHER', 'MISC', 'AUTRE REVENU', 'OTHER INCOME'};
-  for (final c in usable) {
-    if (misc.contains(foldName(c.name))) return c;
-  }
-  return usable.firstOrNull;
 }
 
 /// A bank transaction name for a sentence: `CB BOULANGERIE MARIE 12/11` reads

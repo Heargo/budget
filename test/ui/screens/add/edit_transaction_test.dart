@@ -115,7 +115,8 @@ void main() {
     await _openEdit(tester, 'Carrefour City');
 
     expect(find.text("Modifier l'opération"), findsOneWidget);
-    expect(_inAdd('−23,40 €'), findsOneWidget);
+    // The field and the card of the bank transaction linked to it.
+    expect(_inAdd('−23,40 €'), findsNWidgets(2));
     expect(_inAdd('Montant fixé par la banque'), findsOneWidget);
     final field = tester.widget<TextField>(find.byKey(const Key('add.amount')));
     expect(field.readOnly, isTrue);

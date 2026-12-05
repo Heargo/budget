@@ -14,7 +14,6 @@ class GapLineCard extends StatelessWidget {
     super.key,
     required this.line,
     required this.locale,
-    required this.ignored,
     this.actions,
     this.comparison,
     this.badge,
@@ -23,7 +22,6 @@ class GapLineCard extends StatelessWidget {
 
   final GapLine line;
   final String locale;
-  final Set<String> ignored;
   final Widget? actions;
 
   /// How this candidate compares to the picked line, in selection mode.
@@ -201,9 +199,6 @@ class GapLineCard extends StatelessWidget {
               bank.bookingDate,
               bank.amount,
               mono: true,
-              note: ignored.contains(bank.reference)
-                  ? l10n.gapIgnoredAtSync
-                  : null,
             ),
           if (entry != null)
             row(l10n.syncEntry, p.soft, entry.label, entry.date, entry.amount),

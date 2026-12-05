@@ -2307,9 +2307,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get gapIgnoredAtSync => 'ignored at sync';
-
-  @override
   String gapSameAmountAt(int n) {
     return 'An entry with the same amount exists $n d away';
   }

@@ -40,7 +40,7 @@ Future<void> settleGap(WidgetTester tester) async {
 }
 
 /// Mounts [GapScreen] on the current account, over the mockup history:
-/// the bank transaction b10 (Picard) was ignored at sync.
+/// the bank transaction b10 (Picard) was settled at sync.
 Future<GapHarness> pumpGapScreen(
   WidgetTester tester, {
   bool expired = false,
@@ -66,7 +66,7 @@ Future<GapHarness> pumpGapScreen(
     final sync = h.container.read(bankSyncRepositoryProvider);
     final b10 = mockupBankTx('b10');
     await sync.importNew([b10]);
-    await sync.settle(b10, ignored: true);
+    await sync.settle(b10);
     for (final rule in rules) {
       await sync.addRule(rule);
     }

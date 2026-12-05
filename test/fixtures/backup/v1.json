@@ -13,7 +13,7 @@
       "color": {
         "palette": 0
       },
-      "openingBalanceCents": 148089,
+      "openingBalanceCents": 154229,
       "bankAccountUid": null
     },
     {
@@ -37,7 +37,7 @@
       "color": {
         "palette": 2
       },
-      "openingBalanceCents": 842000,
+      "openingBalanceCents": 812000,
       "bankAccountUid": null
     }
   ],
@@ -168,14 +168,14 @@
     {
       "id": "tx-01",
       "accountId": "acc-current",
-      "date": "2026-11-02",
-      "amountCents": 240000,
+      "date": "2026-11-01",
+      "amountCents": 265000,
       "categoryId": "cat-salary",
       "label": "Salaire",
       "source": "bank",
       "transferId": null,
       "scheduledPaymentId": null,
-      "bankReference": null
+      "bankReference": "demo-k14"
     },
     {
       "id": "tx-02",
@@ -187,13 +187,13 @@
       "source": "bank",
       "transferId": null,
       "scheduledPaymentId": null,
-      "bankReference": null
+      "bankReference": "demo-k12"
     },
     {
       "id": "tx-03",
       "accountId": "acc-current",
       "date": "2026-11-05",
-      "amountCents": -28480,
+      "amountCents": -24605,
       "categoryId": "cat-groceries",
       "label": "Auchan",
       "source": "bank",
@@ -205,9 +205,21 @@
       "id": "tx-04",
       "accountId": "acc-current",
       "date": "2026-11-08",
-      "amountCents": -14860,
+      "amountCents": -8640,
       "categoryId": "cat-transport",
       "label": "Navigo",
+      "source": "bank",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": "demo-k11"
+    },
+    {
+      "id": "tx-04b",
+      "accountId": "acc-current",
+      "date": "2026-11-10",
+      "amountCents": -6220,
+      "categoryId": "cat-transport",
+      "label": "Essence",
       "source": "bank",
       "transferId": null,
       "scheduledPaymentId": null,
@@ -217,7 +229,7 @@
       "id": "tx-05",
       "accountId": "acc-current",
       "date": "2026-11-12",
-      "amountCents": -18430,
+      "amountCents": -13930,
       "categoryId": "cat-restaurants",
       "label": "Restaurants",
       "source": "bank",
@@ -241,7 +253,7 @@
       "id": "tx-07",
       "accountId": "acc-current",
       "date": "2026-11-17",
-      "amountCents": -5897,
+      "amountCents": -4798,
       "categoryId": "cat-subscriptions",
       "label": "Abonnements",
       "source": "bank",
@@ -271,7 +283,7 @@
       "source": "matched",
       "transferId": null,
       "scheduledPaymentId": null,
-      "bankReference": null
+      "bankReference": "demo-k3"
     },
     {
       "id": "tx-10",
@@ -289,7 +301,7 @@
       "id": "tx-11",
       "accountId": "acc-joint",
       "date": "2026-11-06",
-      "amountCents": -21450,
+      "amountCents": -15320,
       "categoryId": "cat-groceries",
       "label": "Courses du mois",
       "source": "bank",
@@ -312,24 +324,120 @@
     {
       "id": "tx-13",
       "accountId": "acc-joint",
-      "date": "2026-11-18",
+      "date": "2026-11-23",
       "amountCents": -2100,
       "categoryId": "cat-leisure",
-      "label": "Loisirs",
+      "label": "Cinéma",
+      "source": "matched",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": "demo-k7"
+    },
+    {
+      "id": "tx-14",
+      "accountId": "acc-joint",
+      "date": "2026-11-25",
+      "amountCents": -1280,
+      "categoryId": "cat-health",
+      "label": "Pharmacie du Marché",
       "source": "bank",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": "demo-k5"
+    },
+    {
+      "id": "tx-15",
+      "accountId": "acc-current",
+      "date": "2026-11-26",
+      "amountCents": -4500,
+      "categoryId": "cat-restaurants",
+      "label": "Le Petit Bistrot",
+      "source": "manual",
       "transferId": null,
       "scheduledPaymentId": null,
       "bankReference": null
     },
     {
-      "id": "tx-14",
-      "accountId": "acc-joint",
-      "date": "2026-11-22",
-      "amountCents": -1280,
-      "categoryId": "cat-health",
-      "label": "Pharmacie",
+      "id": "tx-16",
+      "accountId": "acc-current",
+      "date": "2026-11-25",
+      "amountCents": -1099,
+      "categoryId": "cat-subscriptions",
+      "label": "Spotify",
+      "source": "manual",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": null
+    },
+    {
+      "id": "tx-17",
+      "accountId": "acc-current",
+      "date": "2026-11-25",
+      "amountCents": 1850,
+      "categoryId": "cat-refund",
+      "label": "Remboursement santé",
       "source": "bank",
       "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": "demo-k6"
+    },
+    {
+      "id": "tx-18",
+      "accountId": "acc-current",
+      "date": "2026-11-21",
+      "amountCents": -3875,
+      "categoryId": "cat-groceries",
+      "label": "Monoprix",
+      "source": "imported",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": null
+    },
+    {
+      "id": "tx-19",
+      "accountId": "acc-current",
+      "date": "2026-10-31",
+      "amountCents": -2990,
+      "categoryId": "cat-leisure",
+      "label": "Salle de sport",
+      "source": "manual",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": null
+    },
+    {
+      "id": "tx-20",
+      "accountId": "acc-joint",
+      "date": "2026-11-17",
+      "amountCents": -6130,
+      "categoryId": "cat-groceries",
+      "label": "Courses drive",
+      "source": "manual",
+      "transferId": null,
+      "scheduledPaymentId": null,
+      "bankReference": null
+    },
+    {
+      "id": "tx-21",
+      "accountId": "acc-current",
+      "date": "2026-11-23",
+      "amountCents": -30000,
+      "categoryId": null,
+      "label": "Virement → Livret A",
+      "source": "bank",
+      "transferId": "tr-01",
+      "scheduledPaymentId": null,
+      "bankReference": "demo-k8"
+    },
+    {
+      "id": "tx-21b",
+      "accountId": "acc-savings",
+      "date": "2026-11-23",
+      "amountCents": 30000,
+      "categoryId": null,
+      "label": "Virement → Livret A",
+      "source": "manual",
+      "transferId": "tr-01",
       "scheduledPaymentId": null,
       "bankReference": null
     }
@@ -568,7 +676,134 @@
   "annualHabits": [],
   "settings": {},
   "learnedRules": [],
-  "bankTransactions": [],
+  "bankTransactions": [
+    {
+      "id": "acc-current|demo-k1",
+      "accountId": "acc-current",
+      "reference": "demo-k1",
+      "bookingDate": "2026-11-27",
+      "amountCents": -6700,
+      "rawLabel": "CB SNCF CONNECT PARIS",
+      "status": "done"
+    },
+    {
+      "id": "acc-current|demo-k11",
+      "accountId": "acc-current",
+      "reference": "demo-k11",
+      "bookingDate": "2026-11-08",
+      "amountCents": -8640,
+      "rawLabel": "PRLV NAVIGO ANNUEL",
+      "status": "done"
+    },
+    {
+      "id": "acc-current|demo-k12",
+      "accountId": "acc-current",
+      "reference": "demo-k12",
+      "bookingDate": "2026-11-03",
+      "amountCents": -89000,
+      "rawLabel": "PRLV SEPA LOYER SCI",
+      "status": "done"
+    },
+    {
+      "id": "acc-current|demo-k13",
+      "accountId": "acc-current",
+      "reference": "demo-k13",
+      "bookingDate": "2026-11-02",
+      "amountCents": -2990,
+      "rawLabel": "PRLV BASIC FIT FRANCE",
+      "status": "done"
+    },
+    {
+      "id": "acc-current|demo-k14",
+      "accountId": "acc-current",
+      "reference": "demo-k14",
+      "bookingDate": "2026-11-01",
+      "amountCents": 265000,
+      "rawLabel": "VIR SEPA SALAIRE ACME",
+      "status": "done"
+    },
+    {
+      "id": "acc-current|demo-k2",
+      "accountId": "acc-current",
+      "reference": "demo-k2",
+      "bookingDate": "2026-11-27",
+      "amountCents": -1099,
+      "rawLabel": "PAYPAL *SPOTIFY 35314",
+      "status": "done"
+    },
+    {
+      "id": "acc-current|demo-k3",
+      "accountId": "acc-current",
+      "reference": "demo-k3",
+      "bookingDate": "2026-11-26",
+      "amountCents": -2340,
+      "rawLabel": "CB CARREFOUR CITY 25/11",
+      "status": "done"
+    },
+    {
+      "id": "acc-current|demo-k4",
+      "accountId": "acc-current",
+      "reference": "demo-k4",
+      "bookingDate": "2026-11-26",
+      "amountCents": -5400,
+      "rawLabel": "CB SUMUP *LE PETIT BIS",
+      "status": "done"
+    },
+    {
+      "id": "acc-current|demo-k6",
+      "accountId": "acc-current",
+      "reference": "demo-k6",
+      "bookingDate": "2026-11-25",
+      "amountCents": 1850,
+      "rawLabel": "VIR CPAM PARIS REMB SOINS",
+      "status": "done"
+    },
+    {
+      "id": "acc-current|demo-k8",
+      "accountId": "acc-current",
+      "reference": "demo-k8",
+      "bookingDate": "2026-11-23",
+      "amountCents": -30000,
+      "rawLabel": "VIR SEPA LIVRET A",
+      "status": "done"
+    },
+    {
+      "id": "acc-current|demo-k9",
+      "accountId": "acc-current",
+      "reference": "demo-k9",
+      "bookingDate": "2026-11-23",
+      "amountCents": -3875,
+      "rawLabel": "CB MONOPRIX 0412",
+      "status": "done"
+    },
+    {
+      "id": "acc-joint|demo-k10",
+      "accountId": "acc-joint",
+      "reference": "demo-k10",
+      "bookingDate": "2026-11-22",
+      "amountCents": -6130,
+      "rawLabel": "CB LECLERC DRIVE",
+      "status": "done"
+    },
+    {
+      "id": "acc-joint|demo-k5",
+      "accountId": "acc-joint",
+      "reference": "demo-k5",
+      "bookingDate": "2026-11-25",
+      "amountCents": -1280,
+      "rawLabel": "CB PHARMACIE DU MARCHE",
+      "status": "done"
+    },
+    {
+      "id": "acc-joint|demo-k7",
+      "accountId": "acc-joint",
+      "reference": "demo-k7",
+      "bookingDate": "2026-11-24",
+      "amountCents": -2100,
+      "rawLabel": "CB PATHE BEAUGRENELLE",
+      "status": "done"
+    }
+  ],
   "reconciliationItems": [],
   "syncState": {}
 }

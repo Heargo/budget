@@ -24,8 +24,8 @@ import '../helpers/pump_app.dart';
 //   2027-12-31, disabled, +120,00, account "Livret Test", category "Paie".
 //   Due 2026-12-01, 2027-03-01 ... 2027-12-01, nothing after.
 // - r3 is a simple reminder and r4 a removed payment: never imported.
-// - the demo has 19 operations and the import adds 7 (the L02 count): 23.
-const _operationsAfterImport = 14 + 5 + 4;
+// - the demo has 23 operations and the import adds 9: 32.
+const _operationsAfterImport = 23 + 5 + 4;
 
 void main() {
   late AppDatabase db;

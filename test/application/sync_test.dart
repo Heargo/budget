@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/bank_fixtures.dart';
 import '../helpers/pump_app.dart';
+import '../helpers/sync_setup.dart';
 
 class _MutableClock implements Clock {
   _MutableClock(this.current);
@@ -30,7 +31,7 @@ void main() {
   late _MutableClock clock;
 
   setUp(() async {
-    db = await demoDatabase();
+    db = await syncDemoDatabase();
     clock = _MutableClock(testNow);
     source = FakeBankSource(transactions: loadBankFixture('five_cases'));
     container = ProviderContainer(

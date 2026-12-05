@@ -47,7 +47,9 @@ void main() {
       amount: const Money(30000),
       label: 'Virement test',
     );
-    return (await all()).where((t) => t.transferId != null).toList();
+    return (await all())
+        .where((t) => t.transferId != null && t.transferId != 'tr-01')
+        .toList();
   }
 
   test('updateTransaction on the manual Boulangerie: 4,20 becomes 5,00 and '
@@ -217,7 +219,10 @@ void main() {
 
       final after = await all();
       expect(after, hasLength(before - 2));
-      expect(after.any((t) => t.transferId != null), isFalse);
+      expect(
+        after.any((t) => t.transferId != null && t.transferId != 'tr-01'),
+        isFalse,
+      );
     },
   );
 }

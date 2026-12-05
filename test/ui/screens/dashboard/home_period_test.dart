@@ -9,7 +9,7 @@ import '../../../helpers/budget_fixtures.dart';
 import '../../../helpers/pump_app.dart';
 
 // Literal amounts: U+202F groups thousands, U+00A0 precedes the euro sign.
-const _spentWeek = '27,60 €';
+const _spentWeek = '117,39 €';
 const _spentDay = '4,20 €';
 const _spentYear = '12 802,57 €';
 

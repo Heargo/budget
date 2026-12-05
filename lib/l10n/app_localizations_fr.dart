@@ -2302,9 +2302,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get gapIgnoredAtSync => 'ignorée à la synchro';
-
-  @override
   String gapSameAmountAt(int n) {
     return 'Une saisie de même montant existe à $n j';
   }

@@ -112,8 +112,8 @@ class AnnualHabits extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
-/// Transactions fetched from the bank; [status] is `pending`, `done` or
-/// `ignored`. The reference is unique per account.
+/// Transactions fetched from the bank; [status] is `pending` or `done`.
+/// The reference is unique per account.
 @DataClassName('BankTransactionRow')
 class BankTransactions extends Table {
   TextColumn get id => text()();
@@ -202,7 +202,7 @@ class AppDatabase extends _$AppDatabase {
     : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
-  int get schemaVersion => 10;
+  int get schemaVersion => 11;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -272,6 +272,13 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 10 && to >= 10) {
         await m.createTable(logEntries);
+      }
+      if (from < 11 && to >= 11) {
+        // The `ignored` status is gone: those lines wait again.
+        await customStatement(
+          "UPDATE bank_transactions SET status = 'pending' "
+          "WHERE status = 'ignored'",
+        );
       }
     },
   );

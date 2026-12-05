@@ -81,7 +81,6 @@ void main() {
       expect(find.textContaining('BOULANGERIE'), findsOneWidget);
       expect(find.textContaining('TOTAL ACCESS'), findsOneWidget);
       expect(find.textContaining('PICARD'), findsOneWidget);
-      expect(find.text('ignorée à la synchro'), findsOneWidget);
       // Absent from the bank.
       expect(find.text('Kebab'), findsOneWidget);
       // Not here.

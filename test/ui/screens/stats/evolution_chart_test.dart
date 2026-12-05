@@ -26,9 +26,9 @@ import '../../../helpers/pump_app.dart';
 //   (ink Container, radius 12, live region), `stats.evolution.tip.date`,
 //   `stats.evolution.tip.row.<id>` (Texts: name, value) and
 //   `stats.evolution.tip.row.<id>.dot` (coloured dot). Help text under legend.
-// Clock 2026-11-27. DemoData cumuls, all accounts: 16 Nov 1 880,20 EUR,
+// Clock 2026-11-27. DemoData cumuls, all accounts: 16 Nov 1 735,15 EUR,
 // 27 Nov 2 042,57 EUR, forecast 2 320,88 EUR on the 30th (linear in between:
-// 29 Nov 2 228,11 EUR). History: average 16 Nov 553,33 EUR, 29 Nov
+// 29 Nov 2 228,11 EUR). History: average 16 Nov 543,33 EUR, 29 Nov
 // 1 106,67 EUR; Nov 2025 16th 467,50 EUR (parts of the 4th and 11th), 29th 1 060 EUR.
 
 const _orange = Color(0xFFD9731F);
@@ -47,6 +47,7 @@ Future<void> _pump(WidgetTester tester, {bool history = true}) async {
       return d;
     }))!;
   }
+  db ??= await tester.runAsync(demoDatabaseWithoutHistory);
   await pumpApp(tester, database: db);
   await tester.tap(find.byTooltip('Statistiques'));
   await tester.pumpAndSettle();
@@ -243,8 +244,8 @@ void main() {
 
     expect(find.byKey(_tip), findsOneWidget);
     expect(_texts(tester, const Key('stats.evolution.tip.date')), '16 nov.');
-    expect(_row(tester, 'thisMonth'), 'Ce mois|1 880 €');
-    expect(_row(tester, 'average'), 'Moy. 3 mois|553 €');
+    expect(_row(tester, 'thisMonth'), 'Ce mois|1 735 €');
+    expect(_row(tester, 'average'), 'Moy. 3 mois|543 €');
     expect(_row(tester, 'lastYear'), 'Nov. 2025|468 €');
     expect(
       find.byKey(const Key('stats.evolution.tip.row.projection')),
@@ -272,7 +273,7 @@ void main() {
       '29 nov. · prévu',
     );
     expect(_row(tester, 'projection'), 'Projection|2 228 €');
-    expect(_row(tester, 'average'), 'Moy. 3 mois|1 107 €');
+    expect(_row(tester, 'average'), 'Moy. 3 mois|1 097 €');
     expect(_row(tester, 'lastYear'), 'Nov. 2025|1 060 €');
     expect(
       find.byKey(const Key('stats.evolution.tip.row.thisMonth')),
@@ -353,7 +354,7 @@ void main() {
 
     await _tapDay(tester, 16);
 
-    expect(_row(tester, 'thisMonth'), 'Ce mois|1 880 €');
+    expect(_row(tester, 'thisMonth'), 'Ce mois|1 735 €');
     for (final id in ['average', 'lastYear']) {
       expect(
         find.byKey(Key('stats.evolution.tip.row.$id')),
@@ -372,7 +373,7 @@ void main() {
     expect(label, contains('Cumul des dépenses de novembre'));
     expect(label, contains('2 043 € au 27'));
     expect(label, contains('2 321 € prévus'));
-    expect(label, contains('moyenne 3 mois 1 107 €'));
+    expect(label, contains('moyenne 3 mois 1 097 €'));
     expect(label, contains('novembre 2025 1 060 €'));
 
     await _tapDay(tester, 16);

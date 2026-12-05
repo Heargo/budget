@@ -195,7 +195,7 @@ void main() {
     final p = _palette(tester);
 
     for (final (label, value) in [
-      ('Rapprochées auto', '2'),
+      ('Rapprochées auto', '3'),
       ('À vérifier', '5'),
       ('Règles', '0'),
     ]) {

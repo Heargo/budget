@@ -37,10 +37,12 @@ void main() {
     await tester.tap(find.byKey(const Key('period.item.2026-11-23')));
     await _settle(tester);
 
-    // Only the 26th (Carrefour City) and the 27th (Boulangerie).
+    // The 26th (Carrefour City) and the 27th (Boulangerie), among others of
+    // 23-29 Nov; nothing of the first half of the month.
     expect(_row('tx-09'), findsOneWidget);
     expect(_row('tx-10'), findsOneWidget);
-    for (final id in ['tx-01', 'tx-02', 'tx-08', 'tx-14']) {
+    expect(_row('tx-14'), findsOneWidget);
+    for (final id in ['tx-01', 'tx-02', 'tx-08']) {
       expect(_row(id), findsNothing, reason: id);
     }
     expect(

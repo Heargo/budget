@@ -46,14 +46,14 @@ void main() {
     expect(_inRow('tx-10', _seal(_matchedLabel)), findsNothing);
   });
 
-  testWidgets('Accueil: the latest operations show 4 bank seals and 1 matched '
+  testWidgets('Accueil: the latest operations show 2 bank seals and 1 matched '
       'seal; only Manuel keeps a text pill', (tester) async {
     await _pump(tester);
 
-    expect(_seal(_bankLabel), findsNWidgets(4));
+    expect(_seal(_bankLabel), findsNWidgets(2));
     expect(_seal(_matchedLabel), findsOneWidget);
     expect(find.text('Banque'), findsNothing);
     expect(find.text('Rapproché'), findsNothing);
-    expect(find.text('Manuel'), findsOneWidget);
+    expect(find.text('Manuel'), findsNWidgets(3));
   });
 }

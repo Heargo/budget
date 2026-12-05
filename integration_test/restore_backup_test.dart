@@ -41,6 +41,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Boulangerie'), findsOneWidget);
+    expect(find.text('Pharmacie du Marché'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Réglages'));
     await tester.pumpAndSettle();
@@ -49,7 +50,7 @@ void main() {
     await tester.tap(find.byKey(const Key('settings.data.restore')));
     await tester.pumpAndSettle();
     expect(
-      find.text('Remplace les données actuelles (14 opérations)'),
+      find.text('Remplace les données actuelles (23 opérations)'),
       findsOneWidget,
     );
     await tester.tap(find.text('Restaurer'));
@@ -59,6 +60,6 @@ void main() {
     expect(find.text('Auchan'), findsOneWidget);
     expect(find.text('Navigo'), findsOneWidget);
     expect(find.text('Boulangerie'), findsNothing);
-    expect(find.text('Pharmacie'), findsNothing);
+    expect(find.text('Pharmacie du Marché'), findsNothing);
   });
 }

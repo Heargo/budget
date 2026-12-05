@@ -3907,12 +3907,6 @@ abstract class AppLocalizations {
   /// **'banque {days} j'**
   String gapOffset(String days);
 
-  /// No description provided for @gapIgnoredAtSync.
-  ///
-  /// In fr, this message translates to:
-  /// **'ignorée à la synchro'**
-  String get gapIgnoredAtSync;
-
   /// No description provided for @gapSameAmountAt.
   ///
   /// In fr, this message translates to:

@@ -116,11 +116,14 @@ Future<void> seedDemoWithHistory(AppDatabase db) async {
       }
       // Uncategorized, uniquely labelled: spreads the month's total without
       // forming a habit of its own.
+      // October 2026 already holds the mockup's Salle de sport (29,90 €).
+      final seeded = year == 2026 && month == 10 ? 2990 : 0;
       final rest =
           (_baseMonthCents * _coefficients[month - 1]).round() - habitCents;
       const parts = 4;
       for (var i = 0; i < parts; i++) {
-        final share = rest ~/ parts + (i == 0 ? rest % parts : 0);
+        // The first share absorbs what the month already holds.
+        final share = rest ~/ parts + (i == 0 ? rest % parts - seeded : 0);
         await add(
           'hist-$year-$month-v$i',
           DemoData.currentAccountId,

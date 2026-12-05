@@ -7,6 +7,7 @@ import '../domain/model/transaction_source.dart';
 import '../domain/money.dart';
 import '../domain/reconciliation/gap_review.dart';
 import '../domain/reconciliation/reconciliation.dart';
+import 'bank_links.dart';
 import 'providers.dart';
 import 'sync.dart';
 
@@ -23,7 +24,6 @@ class GapReviewState {
     required this.from,
     required this.toleranceDays,
     required this.canGoBack,
-    required this.ignoredReferences,
     required this.entries,
     required this.bank,
   });
@@ -37,9 +37,6 @@ class GapReviewState {
 
   /// False once the bank returned nothing earlier than the last month added.
   final bool canGoBack;
-
-  /// References of the bank transactions ignored at sync.
-  final Set<String> ignoredReferences;
 
   /// Every entry of the account, adjustments apart, whatever its date.
   final List<Transaction> entries;
@@ -122,7 +119,6 @@ class GapReviewNotifier extends AsyncNotifier<GapReviewState> {
       from: _from,
       toleranceDays: _tolerance,
       canGoBack: _canGoBack,
-      ignoredReferences: await sync.ignoredReferences(accountId),
       entries: [
         for (final e in entries)
           if (e.source != TransactionSource.adjustment) e,
@@ -322,7 +318,12 @@ class GapReviewNotifier extends AsyncNotifier<GapReviewState> {
 
   Future<void> _link(Transaction entry, BankTransaction bank) async {
     await ref.read(bankSyncRepositoryProvider).importNew([bank]);
-    await matchEntryToBank(ref, entry, bank, takeAmount: true);
+    await linkBankTransaction(
+      ref,
+      bank.reference,
+      entry.id,
+      correctAmount: true,
+    );
     await _closeOpenItems(bank, ReconciliationDecision.link);
   }
 

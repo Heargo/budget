@@ -67,13 +67,13 @@ void main() {
     });
 
     test(
-      'a bank transaction ignored at sync is one missing line, marked ignored',
+      'a bank transaction settled without entry is one missing line',
       () async {
         final h = await gapHarness();
         final sync = h.container.read(bankSyncRepositoryProvider);
         final b9 = mockupBankTx('b9');
         await sync.importNew([b9]);
-        await sync.settle(b9, ignored: true);
+        await sync.settle(b9);
 
         final state = await open(h);
 
@@ -81,9 +81,8 @@ void main() {
           state.review.missingInApp.where((m) => m.bank.reference == 'b9'),
           hasLength(1),
         );
-        expect(state.ignoredReferences, {'b9'});
         expect(state.breakdown.missing, const Money(8840));
-        expect(await bankStatus(h.db, 'b9'), 'ignored');
+        expect(await bankStatus(h.db, 'b9'), 'done');
       },
     );
 

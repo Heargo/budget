@@ -20,9 +20,9 @@ const _jul = '1 220 €';
 const _jun = '1 020 €';
 const _year2026 = '12 803 €'; // 12 802,57 EUR
 const _year2025 = '13 160 €';
-const _week = '28 €'; // 27,60 EUR, 23-29 Nov.
+const _week = '117 €'; // 117,39 EUR, 23-29 Nov.
 const _day27 = '4 €'; // 4,20 EUR
-const _day26 = '23 €'; // 23,40 EUR
+const _day26 = '68 €'; // 68,40 EUR
 
 Future<void> _settle(WidgetTester tester) async {
   await tester.runAsync(

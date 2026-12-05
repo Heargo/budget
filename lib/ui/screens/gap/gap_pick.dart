@@ -97,11 +97,7 @@ class _GapPickListState extends State<GapPickList> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        GapLineCard(
-          line: widget.picked,
-          locale: widget.locale,
-          ignored: widget.state.ignoredReferences,
-        ),
+        GapLineCard(line: widget.picked, locale: widget.locale),
         const SizedBox(height: 12),
         Text(
           l10n.gapPickHint,
@@ -113,7 +109,6 @@ class _GapPickListState extends State<GapPickList> {
             picked: widget.picked,
             candidate: candidate,
             locale: widget.locale,
-            ignored: widget.state.ignoredReferences,
             badge: pickBadge(widget.state, candidate),
             onMatch: () => widget.onAssociate(widget.picked, candidate),
           ),
@@ -145,7 +140,6 @@ class GapCandidateCard extends StatelessWidget {
     required this.candidate,
     required this.badge,
     required this.locale,
-    required this.ignored,
     required this.onMatch,
   });
 
@@ -153,7 +147,6 @@ class GapCandidateCard extends StatelessWidget {
   final GapLine candidate;
   final GapPickBadge badge;
   final String locale;
-  final Set<String> ignored;
   final VoidCallback onMatch;
 
   @override
@@ -162,7 +155,6 @@ class GapCandidateCard extends StatelessWidget {
     return GapLineCard(
       line: candidate,
       locale: locale,
-      ignored: ignored,
       comparison: pickComparison(l10n, locale, picked, candidate),
       badge: switch (badge) {
         GapPickBadge.none => null,

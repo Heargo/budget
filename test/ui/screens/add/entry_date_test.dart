@@ -155,9 +155,10 @@ void main() {
     await _tapText(tester, 'Enregistrer');
     await _settle(tester);
 
-    final added = (await tester.runAsync(
-      () => db.select(db.transactions).get(),
-    ))!.where((t) => t.amount.abs() == 30000).toList();
+    final added =
+        (await tester.runAsync(() => db.select(db.transactions).get()))!
+            .where((t) => t.amount.abs() == 30000 && t.transferId != 'tr-01')
+            .toList();
     expect(added, hasLength(2));
     expect(added.map((t) => t.date), [
       DateTime(2026, 11, 26),

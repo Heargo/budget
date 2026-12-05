@@ -156,6 +156,18 @@ Future<GapHarness> gapHarness({
   for (var i = 1; i <= 10; i++) {
     await repo.delete('tx-${i.toString().padLeft(2, '0')}');
   }
+  // What the mockup history adds to the current account, and the stored
+  // bank history: the review starts from the mockup entries only.
+  for (final id in ['tx-04b', 'tx-15', 'tx-16', 'tx-17', 'tx-18', 'tx-19']) {
+    await repo.delete(id);
+  }
+  await repo.delete('tx-21');
+  await repo.delete('tx-21b');
+  await db.delete(db.bankTransactions).go();
+  await db.customStatement(
+    'UPDATE accounts SET opening_balance = 148089 WHERE id = ?',
+    [gapAccount],
+  );
   for (final e in [
     ...mockupEntries,
     gapEntry('e-before', DateTime(2026, 9, 1), -258653, 'Ancien'),

@@ -67,7 +67,7 @@ void main() {
 
     expect(find.text('vs moyenne 3 mois'), findsOneWidget);
     expect(find.text('vs novembre 2025'), findsOneWidget);
-    expect(_text(tester, 'stats.vsAverage'), matches(RegExp(r'\+85\s?%')));
+    expect(_text(tester, 'stats.vsAverage'), matches(RegExp(r'\+86\s?%')));
     expect(_text(tester, 'stats.vsLastYear'), matches(RegExp(r'\+118\s?%')));
   });
 
@@ -85,13 +85,13 @@ void main() {
       tester
           .getSemantics(find.byKey(const Key('stats.dayBar.2026-11-26')))
           .label,
-      contains('23,40 €'),
+      contains('68,40 €'),
     );
     expect(
       tester
-          .getSemantics(find.byKey(const Key('stats.dayBar.2026-11-22')))
+          .getSemantics(find.byKey(const Key('stats.dayBar.2026-11-25')))
           .label,
-      contains('12,80 €'),
+      contains('23,79 €'),
     );
   });
 
@@ -107,7 +107,7 @@ void main() {
 
     expect(_legend(tester), contains('Ce mois|1 732 €'));
     expect(_legend(tester), isNot(contains('2 043 €')));
-    expect(_text(tester, 'stats.vsAverage'), matches(RegExp(r'\+57\s?%')));
+    expect(_text(tester, 'stats.vsAverage'), matches(RegExp(r'\+58\s?%')));
     expect(_text(tester, 'stats.vsLastYear'), matches(RegExp(r'\+85\s?%')));
   });
 }

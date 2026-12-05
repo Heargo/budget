@@ -19,6 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../helpers/backup_fixtures.dart';
 import '../helpers/bank_fixtures.dart';
 import '../helpers/pump_app.dart';
+import '../helpers/sync_setup.dart';
 
 final _exportClock = FixedClock(DateTime.utc(2026, 11, 27, 10));
 
@@ -66,7 +67,7 @@ void main() {
 
       expect(data.accounts, hasLength(3));
       expect(data.categories, hasLength(11));
-      expect(data.transactions, hasLength(14));
+      expect(data.transactions, hasLength(23));
       expect(data.scheduledPayments, hasLength(12));
       expect(data.exportedAt, '2026-11-27T10:00:00+00:00');
     });
@@ -202,6 +203,7 @@ void main() {
     setUp(() async {
       db = AppDatabase(NativeDatabase.memory());
       await seedDemoWithHistory(db);
+      await dropMockupHistoryEntries(db);
       final source = FakeBankSource(
         transactions: loadBankFixture('five_cases'),
       );
@@ -337,6 +339,9 @@ void main() {
         j['transactions'] = (j['transactions'] as List<dynamic>)
             .take(2)
             .toList();
+        // The demo's bank history is in the file too: the replaced database
+        // must lose it only because the file holds none.
+        j['bankTransactions'] = <dynamic>[];
       });
 
       await restore(container, json);

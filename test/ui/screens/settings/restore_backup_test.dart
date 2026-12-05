@@ -51,7 +51,7 @@ void main() {
     );
     expect(_count('accounts', '3'), findsOneWidget);
     expect(_count('categories', '11'), findsOneWidget);
-    expect(_count('transactions', '14'), findsOneWidget);
+    expect(_count('transactions', '23'), findsOneWidget);
     expect(_count('scheduledPayments', '12'), findsOneWidget);
     expect(_count('rules', '0'), findsOneWidget);
   });
@@ -62,7 +62,7 @@ void main() {
     await _openSheet(tester, twoOperationBackupJson());
 
     expect(
-      find.text('Remplace les données actuelles (14 opérations)'),
+      find.text('Remplace les données actuelles (23 opérations)'),
       findsOneWidget,
     );
     expect(_count('transactions', '2'), findsOneWidget);
@@ -98,7 +98,7 @@ void main() {
     );
     expect(find.text('Sauvegarde restaurée'), findsNothing);
     expect(
-      find.text('Remplace les données actuelles (14 opérations)'),
+      find.text('Remplace les données actuelles (23 opérations)'),
       findsNothing,
     );
   });

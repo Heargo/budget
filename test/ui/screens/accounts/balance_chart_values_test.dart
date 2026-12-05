@@ -14,11 +14,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../../helpers/pump_app.dart';
 
 // Demo data (no history), clock on 2026-11-27, current account: balance
-// 2 148,62 € today, low 2 094,42 € on 30 Nov, high 4 344,42 € on 1 Dec (the
-// salary), 3 454,42 € on 2 Dec (the rent leaves), 3 076,42 € on 9 Dec,
-// 3 022,95 € in 30 days. A past expense of 2 500 € moves the whole curve
-// down: low -405,58 €, high 1 844,42 €, so 0 is inside the interval.
-// With two years of history: low -34 318,43 € on 27 Dec, high -31 691,46 €
+// 2 148,62 € today, low 2 093,43 € on 30 Nov, high 4 344,42 € on 1 Dec (the
+// salary), 3 452,77 € on 2 Dec (the rent leaves), 3 072,46 € on 9 Dec,
+// 3 013,05 € in 30 days. A past expense of 2 500 € moves the whole curve
+// down: low -406,57 €, high 1 844,42 €, so 0 is inside the interval.
+// With two years of history: low -34 288,53 € on 27 Dec, high -31 691,46 €
 // (variable spending included); low -33 805,58 €, high -31 555,58 € without.
 
 const _nbsp = ' ';
@@ -119,11 +119,11 @@ void main() {
     expect(find.text('2${_thin}094$_nbsp€'), findsNothing);
     expect(
       _joined(tester, const Key('balance.low')),
-      'Point bas · 30 nov.|2${_thin}094,42$_nbsp€',
+      'Point bas · 30 nov.|2${_thin}093,43$_nbsp€',
     );
     expect(
       _joined(tester, const Key('balance.in30')),
-      'Dans 30 jours|3${_thin}022,95$_nbsp€',
+      'Dans 30 jours|3${_thin}013,05$_nbsp€',
     );
   });
 
@@ -135,7 +135,7 @@ void main() {
     final tooltip = await _touchUntil(tester, 'Loyer');
 
     expect(tooltip, contains('2 déc.'));
-    expect(tooltip, contains('3${_thin}454,42$_nbsp€'));
+    expect(tooltip, contains('3${_thin}452,77$_nbsp€'));
     expect(tooltip, contains('Loyer'));
   });
 
@@ -147,7 +147,7 @@ void main() {
     final tooltip = await _touchUntil(tester, '9 déc.');
 
     expect(tooltip, contains('9 déc.'));
-    expect(tooltip, contains('3${_thin}076,42$_nbsp€'));
+    expect(tooltip, contains('3${_thin}072,46$_nbsp€'));
     expect(tooltip, isNot(contains('Loyer')));
   });
 
@@ -167,7 +167,7 @@ void main() {
       expect(find.text('−406$_nbsp€'), findsNothing);
       expect(
         _joined(tester, const Key('balance.low')),
-        'Point bas · 30 nov.|−405,58$_nbsp€',
+        'Point bas · 30 nov.|−406,57$_nbsp€',
       );
     },
   );
@@ -182,7 +182,7 @@ void main() {
 
     expect(
       _joined(tester, const Key('balance.low')),
-      'Point bas · 27 déc.|−34${_thin}318,43$_nbsp€',
+      'Point bas · 27 déc.|−34${_thin}288,53$_nbsp€',
     );
     for (final t in ['−34', '−33', '−32']) {
       expect(find.text('$t${_thin}000$_nbsp€'), findsOneWidget, reason: t);
@@ -194,7 +194,7 @@ void main() {
 
     expect(
       _joined(tester, const Key('balance.low')),
-      'Point bas · 30 nov.|−33${_thin}805,58$_nbsp€',
+      'Point bas · 30 nov.|−33${_thin}775,68$_nbsp€',
     );
     expect(find.text('−34${_thin}000$_nbsp€'), findsNothing);
     expect(find.text('−33${_thin}000$_nbsp€'), findsOneWidget);

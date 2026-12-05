@@ -93,7 +93,7 @@ void main() {
       final legend = _text(tester, 'chart.legend');
       expect(legend, contains('Ce mois|2 043 €'));
       expect(legend, contains('Projection|2 321 €'));
-      expect(legend, contains('Moy. 3 mois|1 107 €'));
+      expect(legend, contains('Moy. 3 mois|1 097 €'));
       expect(legend, contains('Nov. 2025|1 060 €'));
       expect(legend, contains('Budget|2 450 €'));
     });
@@ -134,7 +134,7 @@ void main() {
       await _open(tester, StatsTab.evolution, locale: const Locale('en'));
 
       final legend = _text(tester, 'chart.legend');
-      for (final v in ['€2,043', '€2,321', '€1,107', '€1,060', '€2,450']) {
+      for (final v in ['€2,043', '€2,321', '€1,097', '€1,060', '€2,450']) {
         expect(legend, contains(v), reason: v);
       }
       expect(legend, isNot(contains('Ce mois')));
@@ -148,10 +148,10 @@ void main() {
       await _pump(tester);
       await _open(tester, StatsTab.evolution);
 
-      expect(_text(tester, 'stats.dayBar.2026-11-22.value'), '13 €');
-      expect(_text(tester, 'stats.dayBar.2026-11-26.value'), '23 €');
+      expect(_text(tester, 'stats.dayBar.2026-11-21.value'), '39 €');
+      expect(_text(tester, 'stats.dayBar.2026-11-26.value'), '68 €');
       expect(_text(tester, 'stats.dayBar.2026-11-27.value'), '4 €');
-      for (final d in [21, 23, 24, 25]) {
+      for (final d in [22, 24]) {
         expect(
           find.byKey(Key('stats.dayBar.2026-11-$d.value')),
           findsNothing,
@@ -172,8 +172,8 @@ void main() {
       await _pump(tester, locale: const Locale('en'));
       await _open(tester, StatsTab.evolution, locale: const Locale('en'));
 
-      expect(_text(tester, 'stats.dayBar.2026-11-22.value'), '€13');
-      expect(_text(tester, 'stats.dayBar.2026-11-26.value'), '€23');
+      expect(_text(tester, 'stats.dayBar.2026-11-21.value'), '€39');
+      expect(_text(tester, 'stats.dayBar.2026-11-26.value'), '€68');
     });
   });
 

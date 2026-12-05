@@ -83,13 +83,45 @@ class DriftBankSyncRepository implements BankSyncRepository {
     return rows.map(_bank).toList();
   }
 
+  Future<void> _setStatus(BankTransaction bank, String status) =>
+      (_db.update(_db.bankTransactions)
+            ..where((b) => b.id.equals(_bankId(bank))))
+          .write(BankTransactionsCompanion(status: Value(status)));
+
   @override
-  Future<void> settle(BankTransaction bank, {bool ignored = false}) =>
-      (_db.update(
-        _db.bankTransactions,
-      )..where((b) => b.id.equals(_bankId(bank)))).write(
-        BankTransactionsCompanion(status: Value(ignored ? 'ignored' : 'done')),
-      );
+  Future<void> settle(BankTransaction bank) => _setStatus(bank, 'done');
+
+  @override
+  Future<void> reopen(BankTransaction bank) => _setStatus(bank, 'pending');
+
+  @override
+  Future<bool> isSettled(BankTransaction bank) async {
+    final row = await (_db.select(
+      _db.bankTransactions,
+    )..where((b) => b.id.equals(_bankId(bank)))).getSingleOrNull();
+    return row?.status == 'done';
+  }
+
+  @override
+  Future<BankTransaction?> find(String reference, {String? accountId}) async {
+    final rows =
+        await (_db.select(_db.bankTransactions)..where(
+              (b) =>
+                  b.reference.equals(reference) &
+                  (accountId == null
+                      ? const Constant(true)
+                      : b.accountId.equals(accountId)),
+            ))
+            .get();
+    return rows.isEmpty ? null : _bank(rows.first);
+  }
+
+  @override
+  Stream<List<BankTransaction>> watchAll() =>
+      (_db.select(_db.bankTransactions)
+            ..orderBy([(b) => OrderingTerm.desc(b.bookingDate)]))
+          .watch()
+          .map((rows) => rows.map(_bank).toList());
 
   @override
   Future<List<BankTransaction>> known(String accountId) async {
@@ -97,16 +129,6 @@ class DriftBankSyncRepository implements BankSyncRepository {
       _db.bankTransactions,
     )..where((b) => b.accountId.equals(accountId))).get();
     return rows.map(_bank).toList();
-  }
-
-  @override
-  Future<Set<String>> ignoredReferences(String accountId) async {
-    final rows =
-        await (_db.select(_db.bankTransactions)..where(
-              (b) => b.accountId.equals(accountId) & b.status.equals('ignored'),
-            ))
-            .get();
-    return {for (final r in rows) r.reference};
   }
 
   @override

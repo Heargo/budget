@@ -4,14 +4,17 @@ import 'package:material_ui/material_ui.dart';
 import '../../../helpers/black_card.dart';
 import '../../../helpers/pump_app.dart';
 
-// DemoData has no history (clock on 2026-11-27): spent 2 042,57 €, budget
+// The demo without its Salle de sport of 31 Oct has no history (clock on 2026-11-27): spent 2 042,57 €, budget
 // 2 450 €; no 3-month average and no November 2025.
 
 Future<void> _openEvolution(WidgetTester tester) async {
   tester.view.physicalSize = const Size(800, 4000);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  await pumpApp(tester);
+  await pumpApp(
+    tester,
+    database: await tester.runAsync(demoDatabaseWithoutHistory),
+  );
   await tester.tap(find.byTooltip('Statistiques'));
   await tester.pumpAndSettle();
   await tester.tap(find.text('Évolution'));
@@ -61,7 +64,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.byKey(const Key('stats.dayBar.2026-11-25.value')),
+        find.byKey(const Key('stats.dayBar.2026-11-24.value')),
         findsNothing,
       );
     },

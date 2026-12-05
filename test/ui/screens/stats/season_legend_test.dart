@@ -28,7 +28,10 @@ Future<void> _pump(WidgetTester tester, {bool history = true}) async {
     }))!;
     await pumpApp(tester, database: db);
   } else {
-    await pumpApp(tester);
+    await pumpApp(
+      tester,
+      database: await tester.runAsync(demoDatabaseWithoutHistory),
+    );
   }
   await tester.tap(find.byTooltip('Statistiques'));
   await tester.pumpAndSettle();

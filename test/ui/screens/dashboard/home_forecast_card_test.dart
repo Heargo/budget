@@ -8,10 +8,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../../helpers/pump_app.dart';
 
 // Literal amounts: U+202F groups thousands, U+00A0 precedes the euro sign.
-// Demo data on 2026-11-27, Compte courant: low 2 094,42 € on 30 Nov, 3 022,95 €
+// Demo data on 2026-11-27, Compte courant: low 2 093,43 € on 30 Nov, 3 013,05 €
 // in 30 days (same figures as the Comptes screen).
-const _in30Current = 'Dans 30 jours|3 022,95 €';
-const _lowCurrent = 'Point bas · 30 nov.|2 094,42 €';
+const _in30Current = 'Dans 30 jours|3 013,05 €';
+const _lowCurrent = 'Point bas · 30 nov.|2 093,43 €';
 
 Future<void> _settle(WidgetTester tester) async {
   await tester.runAsync(
@@ -122,7 +122,7 @@ void main() {
     }
 
     expect(home, 'Dans 30 jours|${_format(sum)}');
-    expect(sum, isNot(_cents('3 022,95 €')));
+    expect(sum, isNot(_cents('3 013,05 €')));
   });
 
   testWidgets('touching the curve on 30 Nov shows the balance and "Assurance '
@@ -145,7 +145,7 @@ void main() {
 
     expect(insurance, findsOneWidget);
     expect(find.text('30 nov.'), findsOneWidget);
-    expect(find.text('2 094,42 €'), findsWidgets);
+    expect(find.text('2 093,43 €'), findsWidgets);
     await gesture.up();
   });
 
