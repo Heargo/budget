@@ -4284,6 +4284,232 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Transaction bancaire'**
   String get associationsDrawerTitle;
+
+  /// No description provided for @drawerBankTag.
+  ///
+  /// In fr, this message translates to:
+  /// **'BANQUE'**
+  String get drawerBankTag;
+
+  /// No description provided for @drawerLinkedTag.
+  ///
+  /// In fr, this message translates to:
+  /// **'LIÉE'**
+  String get drawerLinkedTag;
+
+  /// No description provided for @drawerBankMeta.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} · {account} · Réf. {reference}'**
+  String drawerBankMeta(String date, String account, String reference);
+
+  /// No description provided for @drawerLinkedMeta.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} ({shift}) · {account} · {amount}'**
+  String drawerLinkedMeta(
+    String date,
+    String shift,
+    String account,
+    String amount,
+  );
+
+  /// No description provided for @drawerShiftSame.
+  ///
+  /// In fr, this message translates to:
+  /// **'même jour'**
+  String get drawerShiftSame;
+
+  /// No description provided for @drawerShiftDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'{value} j'**
+  String drawerShiftDays(String value);
+
+  /// No description provided for @drawerUnlink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Délier'**
+  String get drawerUnlink;
+
+  /// No description provided for @drawerAuto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lier automatiquement'**
+  String get drawerAuto;
+
+  /// No description provided for @drawerAutoSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {label} » · {date} ({shift}) · {amount}'**
+  String drawerAutoSub(String label, String date, String shift, String amount);
+
+  /// No description provided for @drawerAutoElsewhere.
+  ///
+  /// In fr, this message translates to:
+  /// **' · déjà liée ailleurs : l\'ancien lien sera défait'**
+  String get drawerAutoElsewhere;
+
+  /// No description provided for @drawerAutoNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune opération du même montant à 3 jours près : choisissez-la dans la liste'**
+  String get drawerAutoNone;
+
+  /// No description provided for @drawerAutoDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà liée à l\'opération la plus probable'**
+  String get drawerAutoDone;
+
+  /// No description provided for @drawerChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir une opération'**
+  String get drawerChoose;
+
+  /// No description provided for @drawerChooseSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les opérations de l\'app, même celles déjà liées'**
+  String get drawerChooseSub;
+
+  /// No description provided for @drawerAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter comme nouvelle opération'**
+  String get drawerAdd;
+
+  /// No description provided for @drawerAddSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{category} ({origin}) · {amount} · {date}, modifiable ensuite'**
+  String drawerAddSub(
+    String category,
+    String origin,
+    String amount,
+    String date,
+  );
+
+  /// No description provided for @drawerOriginRule.
+  ///
+  /// In fr, this message translates to:
+  /// **'règle {pattern}'**
+  String drawerOriginRule(String pattern);
+
+  /// No description provided for @drawerOriginFallback.
+  ///
+  /// In fr, this message translates to:
+  /// **'par défaut'**
+  String get drawerOriginFallback;
+
+  /// No description provided for @drawerAddLinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà liée : déliez-la pour en faire une nouvelle opération'**
+  String get drawerAddLinked;
+
+  /// No description provided for @drawerNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Automatique : même montant, au plus 3 jours d\'écart avant ou après, même sur le mois précédent ; la plus proche en date l\'emporte.'**
+  String get drawerNote;
+
+  /// No description provided for @drawerBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour aux options'**
+  String get drawerBack;
+
+  /// No description provided for @drawerSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une opération'**
+  String get drawerSearchHint;
+
+  /// No description provided for @drawerPickNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une opération déjà liée perd son ancien lien. Si le montant diffère, vous confirmez la correction avant de lier.'**
+  String get drawerPickNote;
+
+  /// No description provided for @drawerPickEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune opération'**
+  String get drawerPickEmpty;
+
+  /// No description provided for @drawerSameAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'même montant'**
+  String get drawerSameAmount;
+
+  /// No description provided for @drawerLinkedToBank.
+  ///
+  /// In fr, this message translates to:
+  /// **'liée à {label}'**
+  String drawerLinkedToBank(String label);
+
+  /// No description provided for @drawerLinkedHere.
+  ///
+  /// In fr, this message translates to:
+  /// **'liée à cette transaction'**
+  String get drawerLinkedHere;
+
+  /// No description provided for @drawerMismatchTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montants différents'**
+  String get drawerMismatchTitle;
+
+  /// No description provided for @drawerMismatchBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {label} » vaut {app} dans l\'app et {bank} à la banque (écart {gap}). En liant, l\'opération de l\'app sera corrigée à {bank}.'**
+  String drawerMismatchBody(String label, String app, String bank, String gap);
+
+  /// No description provided for @drawerMismatchConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lier et corriger'**
+  String get drawerMismatchConfirm;
+
+  /// No description provided for @drawerToastLinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {label} » liée'**
+  String drawerToastLinked(String label);
+
+  /// No description provided for @drawerToastCorrected.
+  ///
+  /// In fr, this message translates to:
+  /// **' · montant corrigé à {amount}'**
+  String drawerToastCorrected(String amount);
+
+  /// No description provided for @drawerToastReplaced.
+  ///
+  /// In fr, this message translates to:
+  /// **' · ancien lien défait'**
+  String get drawerToastReplaced;
+
+  /// No description provided for @drawerToastUnlinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {label} » déliée de la banque'**
+  String drawerToastUnlinked(String label);
+
+  /// No description provided for @drawerToastAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {label} » ajoutée dans {category} et liée'**
+  String drawerToastAdded(String label, String category);
+
+  /// No description provided for @drawerUndo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get drawerUndo;
 }
 
 class _AppLocalizationsDelegate

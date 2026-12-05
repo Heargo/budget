@@ -2549,4 +2549,152 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get associationsDrawerTitle => 'Bank transaction';
+
+  @override
+  String get drawerBankTag => 'BANK';
+
+  @override
+  String get drawerLinkedTag => 'LINKED';
+
+  @override
+  String drawerBankMeta(String date, String account, String reference) {
+    return '$date · $account · Ref. $reference';
+  }
+
+  @override
+  String drawerLinkedMeta(
+    String date,
+    String shift,
+    String account,
+    String amount,
+  ) {
+    return '$date ($shift) · $account · $amount';
+  }
+
+  @override
+  String get drawerShiftSame => 'same day';
+
+  @override
+  String drawerShiftDays(String value) {
+    return '$value d';
+  }
+
+  @override
+  String get drawerUnlink => 'Unlink';
+
+  @override
+  String get drawerAuto => 'Link automatically';
+
+  @override
+  String drawerAutoSub(String label, String date, String shift, String amount) {
+    return '“$label” · $date ($shift) · $amount';
+  }
+
+  @override
+  String get drawerAutoElsewhere =>
+      ' · already linked elsewhere: the old link will be undone';
+
+  @override
+  String get drawerAutoNone =>
+      'No operation of the same amount within 3 days: pick it from the list';
+
+  @override
+  String get drawerAutoDone => 'Already linked to the most likely operation';
+
+  @override
+  String get drawerChoose => 'Choose an operation';
+
+  @override
+  String get drawerChooseSub =>
+      'Every operation of the app, even those already linked';
+
+  @override
+  String get drawerAdd => 'Add as a new operation';
+
+  @override
+  String drawerAddSub(
+    String category,
+    String origin,
+    String amount,
+    String date,
+  ) {
+    return '$category ($origin) · $amount · $date, editable afterwards';
+  }
+
+  @override
+  String drawerOriginRule(String pattern) {
+    return 'rule $pattern';
+  }
+
+  @override
+  String get drawerOriginFallback => 'default';
+
+  @override
+  String get drawerAddLinked =>
+      'Already linked: unlink it to make a new operation';
+
+  @override
+  String get drawerNote =>
+      'Automatic: same amount, at most 3 days before or after, even in the previous month; the closest in date wins.';
+
+  @override
+  String get drawerBack => 'Back to options';
+
+  @override
+  String get drawerSearchHint => 'Search an operation';
+
+  @override
+  String get drawerPickNote =>
+      'A linked operation loses its old link. If the amount differs, you confirm the correction before linking.';
+
+  @override
+  String get drawerPickEmpty => 'No operation';
+
+  @override
+  String get drawerSameAmount => 'same amount';
+
+  @override
+  String drawerLinkedToBank(String label) {
+    return 'linked to $label';
+  }
+
+  @override
+  String get drawerLinkedHere => 'linked to this transaction';
+
+  @override
+  String get drawerMismatchTitle => 'Different amounts';
+
+  @override
+  String drawerMismatchBody(String label, String app, String bank, String gap) {
+    return '“$label” is $app in the app and $bank at the bank (gap $gap). Linking will correct the app operation to $bank.';
+  }
+
+  @override
+  String get drawerMismatchConfirm => 'Link and correct';
+
+  @override
+  String drawerToastLinked(String label) {
+    return '“$label” linked';
+  }
+
+  @override
+  String drawerToastCorrected(String amount) {
+    return ' · amount corrected to $amount';
+  }
+
+  @override
+  String get drawerToastReplaced => ' · old link undone';
+
+  @override
+  String drawerToastUnlinked(String label) {
+    return '“$label” unlinked from the bank';
+  }
+
+  @override
+  String drawerToastAdded(String label, String category) {
+    return '“$label” added to $category and linked';
+  }
+
+  @override
+  String get drawerUndo => 'Undo';
 }

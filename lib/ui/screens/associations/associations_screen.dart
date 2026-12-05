@@ -12,10 +12,10 @@ import '../../../l10n/app_localizations.dart';
 import '../../shell.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/account_pill.dart';
-import '../../widgets/bottom_sheet_scaffold.dart';
 import '../../widgets/category_icons.dart';
 import '../../widgets/round_icon_button.dart';
 import '../../widgets/segmented_toggle.dart';
+import 'associate_drawer.dart';
 
 /// The bank history: every stored bank transaction, linked or not to an
 /// operation of the app. Lives in the Synchro tab.
@@ -39,20 +39,6 @@ class _AssociationsScreenState extends ConsumerState<AssociationsScreen> {
 
   // Kept while a new filter loads, so the list does not blink.
   AssociationsView? _last;
-
-  void _openDrawer() {
-    final l10n = AppLocalizations.of(context);
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => BottomSheetScaffold(
-        key: const Key('associations.drawer'),
-        title: l10n.associationsDrawerTitle,
-        child: const SizedBox(height: 120),
-      ),
-    );
-  }
 
   String _lastSyncText(
     AppLocalizations l10n,
@@ -261,7 +247,7 @@ class _AssociationsScreenState extends ConsumerState<AssociationsScreen> {
                         accountName:
                             accountNames[day.rows[i].bank.accountId] ?? '',
                         category: categories[day.rows[i].entry?.categoryId],
-                        onTap: _openDrawer,
+                        onTap: () => showAssociateDrawer(context, day.rows[i]),
                       ),
                   ],
                 ),

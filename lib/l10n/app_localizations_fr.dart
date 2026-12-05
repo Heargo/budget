@@ -2552,4 +2552,152 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get associationsDrawerTitle => 'Transaction bancaire';
+
+  @override
+  String get drawerBankTag => 'BANQUE';
+
+  @override
+  String get drawerLinkedTag => 'LIÉE';
+
+  @override
+  String drawerBankMeta(String date, String account, String reference) {
+    return '$date · $account · Réf. $reference';
+  }
+
+  @override
+  String drawerLinkedMeta(
+    String date,
+    String shift,
+    String account,
+    String amount,
+  ) {
+    return '$date ($shift) · $account · $amount';
+  }
+
+  @override
+  String get drawerShiftSame => 'même jour';
+
+  @override
+  String drawerShiftDays(String value) {
+    return '$value j';
+  }
+
+  @override
+  String get drawerUnlink => 'Délier';
+
+  @override
+  String get drawerAuto => 'Lier automatiquement';
+
+  @override
+  String drawerAutoSub(String label, String date, String shift, String amount) {
+    return '« $label » · $date ($shift) · $amount';
+  }
+
+  @override
+  String get drawerAutoElsewhere =>
+      ' · déjà liée ailleurs : l\'ancien lien sera défait';
+
+  @override
+  String get drawerAutoNone =>
+      'Aucune opération du même montant à 3 jours près : choisissez-la dans la liste';
+
+  @override
+  String get drawerAutoDone => 'Déjà liée à l\'opération la plus probable';
+
+  @override
+  String get drawerChoose => 'Choisir une opération';
+
+  @override
+  String get drawerChooseSub =>
+      'Toutes les opérations de l\'app, même celles déjà liées';
+
+  @override
+  String get drawerAdd => 'Ajouter comme nouvelle opération';
+
+  @override
+  String drawerAddSub(
+    String category,
+    String origin,
+    String amount,
+    String date,
+  ) {
+    return '$category ($origin) · $amount · $date, modifiable ensuite';
+  }
+
+  @override
+  String drawerOriginRule(String pattern) {
+    return 'règle $pattern';
+  }
+
+  @override
+  String get drawerOriginFallback => 'par défaut';
+
+  @override
+  String get drawerAddLinked =>
+      'Déjà liée : déliez-la pour en faire une nouvelle opération';
+
+  @override
+  String get drawerNote =>
+      'Automatique : même montant, au plus 3 jours d\'écart avant ou après, même sur le mois précédent ; la plus proche en date l\'emporte.';
+
+  @override
+  String get drawerBack => 'Retour aux options';
+
+  @override
+  String get drawerSearchHint => 'Rechercher une opération';
+
+  @override
+  String get drawerPickNote =>
+      'Une opération déjà liée perd son ancien lien. Si le montant diffère, vous confirmez la correction avant de lier.';
+
+  @override
+  String get drawerPickEmpty => 'Aucune opération';
+
+  @override
+  String get drawerSameAmount => 'même montant';
+
+  @override
+  String drawerLinkedToBank(String label) {
+    return 'liée à $label';
+  }
+
+  @override
+  String get drawerLinkedHere => 'liée à cette transaction';
+
+  @override
+  String get drawerMismatchTitle => 'Montants différents';
+
+  @override
+  String drawerMismatchBody(String label, String app, String bank, String gap) {
+    return '« $label » vaut $app dans l\'app et $bank à la banque (écart $gap). En liant, l\'opération de l\'app sera corrigée à $bank.';
+  }
+
+  @override
+  String get drawerMismatchConfirm => 'Lier et corriger';
+
+  @override
+  String drawerToastLinked(String label) {
+    return '« $label » liée';
+  }
+
+  @override
+  String drawerToastCorrected(String amount) {
+    return ' · montant corrigé à $amount';
+  }
+
+  @override
+  String get drawerToastReplaced => ' · ancien lien défait';
+
+  @override
+  String drawerToastUnlinked(String label) {
+    return '« $label » déliée de la banque';
+  }
+
+  @override
+  String drawerToastAdded(String label, String category) {
+    return '« $label » ajoutée dans $category et liée';
+  }
+
+  @override
+  String get drawerUndo => 'Annuler';
 }
