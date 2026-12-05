@@ -390,12 +390,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sourceManual => 'Manuel';
 
   @override
-  String get sourceBank => 'Banque';
-
-  @override
-  String get sourceMatched => 'Rapproché';
-
-  @override
   String get backTooltip => 'Retour';
 
   @override
@@ -1535,7 +1529,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette opération figure sur votre relevé bancaire. Elle ne sera pas recréée par la synchro et le solde du compte sera décalé.';
 
   @override
-  String get bankValidatedBanner => 'Validée par la banque';
+  String get bankLinkedTitle => 'Liée à la banque';
+
+  @override
+  String get bankStatusPending => 'En attente de la banque';
+
+  @override
+  String get bankStatusAbsent => 'Introuvable à la banque';
+
+  @override
+  String get operationsLegend =>
+      'Touchez une opération pour la modifier, balayez-la vers la gauche pour la supprimer. À droite : chaîne = liée à la banque, horloge = en attente de la banque (5 jours ou moins), chaîne brisée rouge = introuvable à la banque.';
 
   @override
   String get bankCardSubtitleBank => 'Créée depuis le relevé bancaire';
@@ -1565,13 +1569,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bankCardNote =>
       'Le montant vient du relevé : la banque fait foi. La date reste la vôtre, la banque passe souvent les opérations avec retard.';
-
-  @override
-  String get sealBankLabel => 'Validée par la banque · créée depuis le relevé';
-
-  @override
-  String get sealMatchedLabel =>
-      'Validée par la banque · liée à une transaction';
 
   @override
   String get editAnywayButton => 'Modifier quand même';

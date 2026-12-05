@@ -402,12 +402,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sourceManual => 'Manual';
 
   @override
-  String get sourceBank => 'Bank';
-
-  @override
-  String get sourceMatched => 'Matched';
-
-  @override
   String get backTooltip => 'Back';
 
   @override
@@ -1542,7 +1536,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'This operation is on your bank statement. The sync will not recreate it and the account balance will be off.';
 
   @override
-  String get bankValidatedBanner => 'Validated by the bank';
+  String get bankLinkedTitle => 'Linked to the bank';
+
+  @override
+  String get bankStatusPending => 'Waiting for the bank';
+
+  @override
+  String get bankStatusAbsent => 'Not found at the bank';
+
+  @override
+  String get operationsLegend =>
+      'Tap an operation to edit it, swipe it left to delete it. On the right: chain = linked to the bank, clock = waiting for the bank (5 days or less), red broken chain = not found at the bank.';
 
   @override
   String get bankCardSubtitleBank => 'Created from the bank statement';
@@ -1572,14 +1576,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bankCardNote =>
       'The amount comes from the statement: the bank is right. The date stays yours, the bank often books operations late.';
-
-  @override
-  String get sealBankLabel =>
-      'Validated by the bank · created from the statement';
-
-  @override
-  String get sealMatchedLabel =>
-      'Validated by the bank · linked to a transaction';
 
   @override
   String get editAnywayButton => 'Edit anyway';

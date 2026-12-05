@@ -806,18 +806,6 @@ abstract class AppLocalizations {
   /// **'Manuel'**
   String get sourceManual;
 
-  /// No description provided for @sourceBank.
-  ///
-  /// In fr, this message translates to:
-  /// **'Banque'**
-  String get sourceBank;
-
-  /// No description provided for @sourceMatched.
-  ///
-  /// In fr, this message translates to:
-  /// **'Rapproché'**
-  String get sourceMatched;
-
   /// No description provided for @backTooltip.
   ///
   /// In fr, this message translates to:
@@ -2641,11 +2629,29 @@ abstract class AppLocalizations {
   /// **'Cette opération figure sur votre relevé bancaire. Elle ne sera pas recréée par la synchro et le solde du compte sera décalé.'**
   String get deleteBankWarning;
 
-  /// No description provided for @bankValidatedBanner.
+  /// No description provided for @bankLinkedTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Validée par la banque'**
-  String get bankValidatedBanner;
+  /// **'Liée à la banque'**
+  String get bankLinkedTitle;
+
+  /// No description provided for @bankStatusPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente de la banque'**
+  String get bankStatusPending;
+
+  /// No description provided for @bankStatusAbsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Introuvable à la banque'**
+  String get bankStatusAbsent;
+
+  /// No description provided for @operationsLegend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez une opération pour la modifier, balayez-la vers la gauche pour la supprimer. À droite : chaîne = liée à la banque, horloge = en attente de la banque (5 jours ou moins), chaîne brisée rouge = introuvable à la banque.'**
+  String get operationsLegend;
 
   /// No description provided for @bankCardSubtitleBank.
   ///
@@ -2688,18 +2694,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Le montant vient du relevé : la banque fait foi. La date reste la vôtre, la banque passe souvent les opérations avec retard.'**
   String get bankCardNote;
-
-  /// No description provided for @sealBankLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Validée par la banque · créée depuis le relevé'**
-  String get sealBankLabel;
-
-  /// No description provided for @sealMatchedLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Validée par la banque · liée à une transaction'**
-  String get sealMatchedLabel;
 
   /// No description provided for @editAnywayButton.
   ///

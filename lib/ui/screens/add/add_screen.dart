@@ -510,7 +510,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       editing: editing != null || scheduledEdit != null,
       showRepeat: editing == null,
       fixedByBank: _fixedByBank,
-      bankEntry: editing != null && isBankValidated(editing) ? editing : null,
+      bankEntry: editing?.bankReference != null ? editing : null,
       unlocked: _unlocked,
       onUnlock: _unlock,
       onDelete: _delete,

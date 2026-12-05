@@ -138,7 +138,7 @@ void main() {
 
     expect(find.text('Dernières opérations'), findsOneWidget);
     expect(find.text('Boulangerie'), findsOneWidget);
-    expect(find.text('Manuel'), findsNWidgets(3));
+    expect(find.text('Manuel'), findsNothing);
     expect(find.text('Rapproché'), findsNothing);
     expect(find.text('Banque'), findsNothing);
   });

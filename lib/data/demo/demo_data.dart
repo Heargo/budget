@@ -137,7 +137,6 @@ abstract final class DemoData {
     const m = TransactionSource.manual;
     const b = TransactionSource.bank;
     const x = TransactionSource.matched;
-    const i = TransactionSource.imported;
     final rows =
         <
           (
@@ -298,7 +297,7 @@ abstract final class DemoData {
             -3875,
             'groceries',
             'Monoprix',
-            i,
+            m,
             null,
           ),
           (

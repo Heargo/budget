@@ -25,7 +25,7 @@ void main() {
     await tester.tap(find.text('Carrefour City'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Validée par la banque'), findsOneWidget);
+    expect(find.text('Liée à la banque'), findsOneWidget);
     expect(find.text(carrefourRawLabel), findsOneWidget);
     expect(find.textContaining('Réf. $carrefourRef'), findsOneWidget);
     expect(find.textContaining('(+2 j)'), findsOneWidget);

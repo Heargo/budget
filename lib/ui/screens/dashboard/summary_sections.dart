@@ -1,6 +1,8 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../application/bank_links.dart';
 import '../../../application/dashboard/month_summary.dart';
 import '../../../domain/model/category.dart';
 import '../../../domain/model/transaction.dart';
@@ -263,7 +265,12 @@ class RecentOperations extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 2),
-                          SourceBadge(source: t.source),
+                          Consumer(
+                            builder: (context, ref, _) => SourceBadge(
+                              source: t.source,
+                              status: ref.watch(bankStatusLookupProvider)(t),
+                            ),
+                          ),
                         ],
                       ),
                     ],

@@ -388,7 +388,7 @@
       "amountCents": -3875,
       "categoryId": "cat-groceries",
       "label": "Monoprix",
-      "source": "imported",
+      "source": "manual",
       "transferId": null,
       "scheduledPaymentId": null,
       "bankReference": null

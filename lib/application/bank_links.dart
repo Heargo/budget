@@ -6,10 +6,12 @@ import '../domain/model/transaction.dart';
 import '../domain/model/transaction_source.dart';
 import '../domain/money.dart';
 import '../domain/reconciliation/associations.dart';
+import '../domain/reconciliation/bank_status.dart';
 import '../domain/reconciliation/reconciliation.dart';
 import 'providers.dart';
 
 export '../domain/reconciliation/associations.dart' show BankHistoryItem;
+export '../domain/reconciliation/bank_status.dart' show BankStatus;
 
 const _uuid = Uuid();
 
@@ -37,6 +39,44 @@ final bankHistoryProvider = StreamProvider<List<BankHistoryItem>>((ref) async* {
     for (final b in bank) BankHistoryItem(bank: b, entry: carrier[b.reference]),
   ];
 });
+
+/// The bank status of an entry and, once linked, the raw label of its bank
+/// transaction.
+typedef BankStatusInfo = ({BankStatus status, String? bankLabel});
+
+/// Looks up the bank status of an entry; null when it has none. An account
+/// with no stored bank transaction is not linked. The coverage, shared by the
+/// whole connection, starts at the oldest stored bank transaction.
+final bankStatusLookupProvider =
+    Provider<BankStatusInfo? Function(Transaction)>((ref) {
+      final history = ref.watch(bankHistoryProvider).value ?? const [];
+      final now = ref.watch(clockProvider).now();
+      final today = DateTime(now.year, now.month, now.day);
+      DateTime? coverage;
+      final linkedAccounts = <String>{};
+      final labels = <String, String>{};
+      for (final item in history) {
+        final b = item.bank;
+        labels['${b.accountId}/${b.reference}'] = b.rawLabel;
+        linkedAccounts.add(b.accountId);
+        if (coverage == null || b.bookingDate.isBefore(coverage)) {
+          coverage = b.bookingDate;
+        }
+      }
+      return (entry) {
+        final status = bankStatus(
+          entry,
+          accountLinked: linkedAccounts.contains(entry.accountId),
+          coverageStart: coverage,
+          today: today,
+        );
+        if (status == null) return null;
+        return (
+          status: status,
+          bankLabel: labels['${entry.accountId}/${entry.bankReference}'],
+        );
+      };
+    });
 
 Transaction _with(
   Transaction t, {

@@ -41,8 +41,8 @@ Une opération **sans statut** garde sa pastille de source (« Manuel », « Imp
 
 - elle est un ajustement de solde ;
 - elle est datée dans le futur ;
-- son compte n'est pas lié à la banque ;
-- elle est antérieure à la plus ancienne transaction bancaire connue de son compte (historique hors de portée de la banque) ;
+- son compte n'est pas lié à la banque (aucune transaction bancaire stockée pour ce compte) ;
+- elle est antérieure à la plus ancienne transaction bancaire connue, tous comptes liés confondus (historique hors de portée de la banque : la fenêtre est celle de la connexion, pas du compte ; décidé en N05) ;
 - elle est importée et non liée (règle existante : une importée n'est jamais « non trouvée »).
 
 Ces exclusions évitent que des années d'historique importé s'affichent « Introuvable ».

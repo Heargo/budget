@@ -7,8 +7,9 @@ import '../../../domain/model/transaction.dart';
 import '../../../domain/model/transaction_source.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
+import '../../widgets/category_icons.dart';
 
-/// The "Validated by the bank" card of an edited `bank` / `matched` entry,
+/// The "Linked to the bank" card of an edited entry carrying a `bankReference`,
 /// with the linked bank transaction when the history still has it.
 class BankCard extends ConsumerWidget {
   const BankCard({
@@ -77,7 +78,11 @@ class BankCard extends ConsumerWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(color: p.ink, shape: BoxShape.circle),
-                child: Icon(Icons.verified_outlined, size: 24, color: p.bg),
+                child: const Icon(
+                  bankLinkedIcon,
+                  size: 24,
+                  color: Colors.white,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -85,7 +90,7 @@ class BankCard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      l10n.bankValidatedBanner,
+                      l10n.bankLinkedTitle,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,

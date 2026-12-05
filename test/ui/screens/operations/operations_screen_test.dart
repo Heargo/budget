@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../helpers/bank_status_finders.dart';
 import '../../../helpers/pump_app.dart';
 
 // Literal amounts: U+2212 minus, U+202F groups thousands, U+00A0 before €.
@@ -105,12 +106,7 @@ void main() {
     expect(
       find.descendant(
         of: row,
-        matching: find.byWidgetPredicate(
-          (w) =>
-              w is Semantics &&
-              w.properties.label ==
-                  'Validée par la banque · liée à une transaction',
-        ),
+        matching: semanticsLabel('Liée à la banque · CB CARREFOUR CITY 25/11'),
       ),
       findsOneWidget,
     );
@@ -120,23 +116,14 @@ void main() {
     );
     expect(
       find.descendant(of: _row('tx-10'), matching: find.text('Manuel')),
-      findsOneWidget,
+      findsNothing,
     );
     expect(
       find.descendant(
-        of: _row('tx-03'),
-        matching: find.byWidgetPredicate(
-          (w) =>
-              w is Semantics &&
-              w.properties.label ==
-                  'Validée par la banque · créée depuis le relevé',
-        ),
+        of: _row('tx-10'),
+        matching: semanticsLabel('En attente de la banque'),
       ),
       findsOneWidget,
-    );
-    expect(
-      find.descendant(of: _row('tx-03'), matching: find.text('Banque')),
-      findsNothing,
     );
   });
 
@@ -381,7 +368,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('edit.bankBanner')), findsOneWidget);
-    expect(find.text('Validée par la banque'), findsOneWidget);
+    expect(find.text('Liée à la banque'), findsOneWidget);
     expect(
       tester.widget<TextField>(find.byKey(const Key('add.amount'))).readOnly,
       isTrue,

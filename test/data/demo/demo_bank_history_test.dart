@@ -122,7 +122,7 @@ void main() {
         _cc,
         DateTime(2026, 11, 21),
         -3875,
-        TransactionSource.imported,
+        TransactionSource.manual,
       ),
       (
         'Courses drive',

@@ -54,7 +54,7 @@ void main() {
       'booking delay, the reference and the bank amount', (tester) async {
     await _pumpEdit(tester, 'Carrefour City');
 
-    expect(_inAdd('Validée par la banque'), findsOneWidget);
+    expect(_inAdd('Liée à la banque'), findsOneWidget);
     expect(_inAdd('Votre saisie est liée à cette transaction'), findsOneWidget);
     expect(_inAdd(carrefourRawLabel), findsOneWidget);
     expect(_inAdd('Passée à la banque', partial: true), findsOneWidget);
@@ -75,7 +75,7 @@ void main() {
       'statement', (tester) async {
     await _pumpEdit(tester, 'Navigo', viaOperations: true);
 
-    expect(_inAdd('Validée par la banque'), findsOneWidget);
+    expect(_inAdd('Liée à la banque'), findsOneWidget);
     expect(_inAdd('Créée depuis le relevé bancaire'), findsOneWidget);
     expect(_inAdd(navigoRawLabel), findsOneWidget);
     expect(_inAdd('Réf. $navigoRef', partial: true), findsOneWidget);
@@ -84,15 +84,42 @@ void main() {
   testWidgets('a manual entry shows no bank card', (tester) async {
     await _pumpEdit(tester, 'Boulangerie');
 
-    expect(_inAdd('Validée par la banque'), findsNothing);
+    expect(_inAdd('Liée à la banque'), findsNothing);
     expect(_inAdd('Modifier quand même'), findsNothing);
+  });
+
+  testWidgets('a bank-source entry without bankReference shows no card: the '
+      'card follows the reference, not the source', (tester) async {
+    tester.view.physicalSize = const Size(800, 3200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpApp(tester);
+    await _settle(tester);
+    await tester.tap(find.byKey(const Key('home.operations.all')));
+    await _settle(tester);
+    await tester.tap(find.text('Auchan').first);
+    await tester.pumpAndSettle();
+
+    expect(_inAdd("Modifier l'opération"), findsOneWidget);
+    expect(find.byKey(const Key('edit.bankBanner')), findsNothing);
+    expect(_inAdd('Liée à la banque'), findsNothing);
+  });
+
+  testWidgets('the card shows the chain, never the certified seal', (
+    tester,
+  ) async {
+    await _pumpEdit(tester, 'Carrefour City');
+
+    expect(find.byKey(const Key('edit.bankBanner')), findsOneWidget);
+    expect(find.byIcon(Icons.verified_outlined), findsNothing);
+    expect(_inAdd('Validée par la banque'), findsNothing);
   });
 
   testWidgets('bank transaction not found: the card keeps the title and the '
       'reference only', (tester) async {
     await _pumpEdit(tester, 'Carrefour City', withBankRows: false);
 
-    expect(_inAdd('Validée par la banque'), findsOneWidget);
+    expect(_inAdd('Liée à la banque'), findsOneWidget);
     expect(_inAdd('Réf. $carrefourRef', partial: true), findsOneWidget);
     expect(_inAdd(carrefourRawLabel), findsNothing);
     expect(_inAdd('Passée à la banque', partial: true), findsNothing);
@@ -111,7 +138,7 @@ void main() {
     await tester.tap(find.text('Carrefour City').first);
     await tester.pumpAndSettle();
 
-    expect(_inAdd('Validated by the bank'), findsOneWidget);
+    expect(_inAdd('Validated by the bank'), findsNothing);
     expect(_inAdd('Your entry is linked to this transaction'), findsOneWidget);
     expect(_inAdd('Edit anyway'), findsOneWidget);
   });
