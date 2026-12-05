@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../application/accounts.dart';
 import '../../../application/categories.dart';
-import '../../../application/gap_review.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/color_ref.dart';
 import '../../../domain/money.dart';
@@ -21,23 +20,18 @@ Future<void> showAccountSheet(
   BuildContext context, {
   Account? account,
   Money? balance,
-  ValueChanged<String>? onOpenGap,
 }) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
   backgroundColor: Colors.transparent,
-  builder: (_) =>
-      _AccountSheet(account: account, balance: balance, onOpenGap: onOpenGap),
+  builder: (_) => _AccountSheet(account: account, balance: balance),
 );
 
 class _AccountSheet extends ConsumerStatefulWidget {
-  const _AccountSheet({this.account, this.balance, this.onOpenGap});
+  const _AccountSheet({this.account, this.balance});
 
   final Account? account;
   final Money? balance;
-
-  /// Opens the Correction d'écart screen of the account.
-  final ValueChanged<String>? onOpenGap;
 
   @override
   ConsumerState<_AccountSheet> createState() => _AccountSheetState();
@@ -245,20 +239,6 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
                 errorText: _budgetInvalid ? l10n.invalidAmount : null,
               ),
             ),
-            if (widget.account case final account?
-                when (ref.watch(linkedAccountIdsProvider).value ?? const [])
-                    .contains(account.id)) ...[
-              const SizedBox(height: 12),
-              TextButton(
-                key: const Key('account.pointWithBank'),
-                style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  widget.onOpenGap?.call(account.id);
-                },
-                child: Text(l10n.accountPointWithBank),
-              ),
-            ],
             const SizedBox(height: 20),
             SizedBox(
               width: double.infinity,

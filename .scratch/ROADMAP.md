@@ -204,7 +204,7 @@ Retour d'usage : à l'ouverture, on veut savoir ce qui reste sur le compte. Spec
 
 ## Phase 13 : associations bancaires
 
-Retour d'usage : associer une opération à la banque n'est pas assez ergonomique. On part de l'historique de la banque, conservé localement (aucune synchro à l'ouverture). Les listes montrent le statut bancaire de chaque opération. L'écran Correction d'écart et les cartes de Régularisation disparaissent, sans laisser de code mort. Spec : `.scratch/bank-links/spec.md`, maquette `?screen=assoc`.
+Retour d'usage : associer une opération à la banque n'est pas assez ergonomique. On part de l'historique de la banque, conservé localement (aucune synchro à l'ouverture). Les listes montrent le statut bancaire de chaque opération. L'écran Correction d'écart et les cartes de Régularisation disparaissent, sans laisser de code mort. Spec : `.scratch/archived/bank-links/spec.md`, maquette `?screen=assoc`.
 
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
@@ -214,4 +214,4 @@ Retour d'usage : associer une opération à la banque n'est pas assez ergonomiqu
 | ✓ | 62 | **N04** Drawer d'association : lier automatiquement, choisir, ajouter | **Associer en deux gestes.** | N03 |
 | ✓ | 63 | **N05** Icônes de statut bancaire dans les listes d'opérations | | N01 |
 | ✓ | 64 | **N06** Synchro : carte Écart de solde avec compteurs et ajustement, fin des cartes de Régularisation | | N02, N05 |
-|  | 65 | **N07** Retrait de l'écran Correction d'écart | Plus de code mort. | N04, N06 |
+| ✓ | 65 | **N07** Retrait de l'écran Correction d'écart | Plus de code mort. | N04, N06 |

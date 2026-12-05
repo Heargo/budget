@@ -1,12 +1,13 @@
 import 'package:budget/application/backup.dart';
+import 'package:budget/application/balance_gap.dart';
 import 'package:budget/application/categories.dart';
 import 'package:budget/application/dashboard/month_summary.dart';
-import 'package:budget/application/gap_review.dart';
 import 'package:budget/application/providers.dart';
 import 'package:budget/application/stats.dart';
 import 'package:budget/application/sync.dart';
 import 'package:budget/data/banking/fake_bank_source.dart';
 import 'package:budget/data/db/database.dart';
+import 'package:budget/data/demo/demo_bank_source.dart';
 import 'package:budget/data/demo/demo_data.dart';
 import 'package:budget/domain/backup/backup_codec.dart';
 import 'package:budget/domain/clock.dart';
@@ -20,7 +21,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/bank_fixtures.dart';
-import '../helpers/gap_review_setup.dart';
+import '../helpers/bank_links_setup.dart';
 import '../helpers/pump_app.dart';
 
 Transaction _adjustment(
@@ -93,26 +94,31 @@ void main() {
     });
   });
 
-  group('review of the gap', () {
-    test('an adjustment dated today is not pending and cancels the part '
-        'before the period', () async {
-      final h = await gapHarness(
-        extraEntries: [_adjustment('adj', DateTime(2026, 11, 27), -4500)],
-      );
-      h.container.listen(gapReviewProvider(gapAccount), (_, _) {});
-      final state = await h.container.read(
-        gapReviewProvider(gapAccount).future,
+  group('card of the balance gap', () {
+    test('an adjustment dated today is not pending: the card keeps the '
+        'counters 3 / 2 / 5 of the demo', () async {
+      final db = await demoDatabase();
+      final container = bankLinksContainer(db, DemoBankSource());
+      addTearDown(() async {
+        container.dispose();
+        await db.close();
+      });
+      await container
+          .read(transactionRepositoryProvider)
+          .add(_adjustment('adj', DateTime(2026, 11, 27), -4500));
+      await container.read(runSyncProvider)();
+      container.listen(balanceGapCardsProvider, (_, _) {});
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      final cards = await container.read(balanceGapCardsProvider.future);
+      final card = cards.singleWhere(
+        (c) => c.accountId == DemoData.currentAccountId,
       );
 
-      expect(state.appBalance, const Money(210362));
-      expect(state.breakdown.gap, const Money(3960));
-      expect(state.breakdown.pending, const Money(-3930));
-      expect(state.breakdown.absent, const Money(-950));
-      expect(state.breakdown.beforePeriod, const Money(0));
-      expect(
-        state.review.pendingAtBank.map((e) => e.id),
-        isNot(contains('adj')),
-      );
+      expect(card.pending, 3);
+      expect(card.absent, 2);
+      expect(card.unentered, 5);
+      expect(card.appBalance, const Money(210362));
+      expect(card.gap, const Money(3960));
     });
   });
 
