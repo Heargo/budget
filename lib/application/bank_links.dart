@@ -10,7 +10,8 @@ import '../domain/reconciliation/bank_status.dart';
 import '../domain/reconciliation/reconciliation.dart';
 import 'providers.dart';
 
-export '../domain/reconciliation/associations.dart' show BankHistoryItem;
+export '../domain/reconciliation/associations.dart'
+    show BankHistoryItem, BankPeriodSelection, selectBankPeriod;
 export '../domain/reconciliation/bank_status.dart' show BankStatus;
 
 const _uuid = Uuid();
@@ -109,12 +110,14 @@ class _Backup {
   final entries = <Transaction>[];
   final deleted = <String>[];
   final bank = <(BankTransaction, bool)>[];
+  final removed = <BankTransaction>[];
 }
 
 Undo _undoer(Ref ref, _Backup backup) => () async {
   final entries = ref.read(transactionRepositoryProvider);
   final sync = ref.read(bankSyncRepositoryProvider);
   await entries.inTransaction(() async {
+    await sync.importNew(backup.removed);
     for (final id in backup.deleted) {
       await entries.delete(id);
     }
@@ -278,3 +281,31 @@ final addFromBankProvider = Provider<Future<Undo> Function(String)>(
     return _undoer(ref, backup);
   },
 );
+
+/// Removes the bank transactions [references] from the local history. The
+/// operations carrying them are kept and unlinked. Returns the undo.
+final deleteBankTransactionsProvider =
+    Provider<Future<Undo> Function(List<String>)>(
+      (ref) => (references) async {
+        final entries = ref.read(transactionRepositoryProvider);
+        final sync = ref.read(bankSyncRepositoryProvider);
+        final backup = _Backup();
+        await entries.inTransaction(() async {
+          final stored = await entries.watchAll().first;
+          for (final reference in references) {
+            for (final e in stored.where((t) => t.bankReference == reference)) {
+              backup.entries.add(e);
+              await entries.update(
+                _with(e, source: _released(e.source), bankReference: null),
+              );
+            }
+            final bank = await sync.find(reference);
+            if (bank == null) continue;
+            backup.removed.add(bank);
+            backup.bank.add((bank, await sync.isSettled(bank)));
+          }
+          await sync.delete(backup.removed);
+        });
+        return _undoer(ref, backup);
+      },
+    );

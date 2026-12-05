@@ -215,3 +215,4 @@ Retour d'usage : associer une opération à la banque n'est pas assez ergonomiqu
 | ✓ | 63 | **N05** Icônes de statut bancaire dans les listes d'opérations | | N01 |
 | ✓ | 64 | **N06** Synchro : carte Écart de solde avec compteurs et ajustement, fin des cartes de Régularisation | | N02, N05 |
 | ✓ | 65 | **N07** Retrait de l'écran Correction d'écart | Plus de code mort. | N04, N06 |
+| ✓ | 66 | **N08** Supprimer des transactions de l'historique de la banque | Retour d'usage : un doublon de la banque (ancienne transaction en attente) empêche de lier. | N07 |

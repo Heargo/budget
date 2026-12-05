@@ -3928,6 +3928,144 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Écart de montant'**
   String get drawerMismatchBadge;
+
+  /// No description provided for @bankDeleteButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer de l\'historique'**
+  String get bankDeleteButton;
+
+  /// No description provided for @bankDeleteBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique de la banque'**
+  String get bankDeleteBadge;
+
+  /// No description provided for @bankDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer de l\'historique ?'**
+  String get bankDeleteTitle;
+
+  /// No description provided for @bankDeleteConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get bankDeleteConfirm;
+
+  /// No description provided for @bankDeleteMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'La transaction disparaît de l\'historique de l\'app, pas de la banque. Une prochaine synchro peut la remettre si la banque la renvoie encore.'**
+  String get bankDeleteMessage;
+
+  /// No description provided for @bankDeleteMessageLinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'La transaction disparaît de l\'historique de l\'app, pas de la banque. « {label} » est conservée et déliée. Une prochaine synchro peut la remettre si la banque la renvoie encore.'**
+  String bankDeleteMessageLinked(String label);
+
+  /// No description provided for @bankDeleteToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transaction supprimée de l\'historique'**
+  String get bankDeleteToast;
+
+  /// No description provided for @bankPurgeTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer l\'historique sur une période'**
+  String get bankPurgeTooltip;
+
+  /// No description provided for @bankPurgeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer l\'historique'**
+  String get bankPurgeTitle;
+
+  /// No description provided for @bankPurgeSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transactions bancaires conservées dans l\'app · {account}'**
+  String bankPurgeSubtitle(String account);
+
+  /// No description provided for @bankPurgeAllAccounts.
+  ///
+  /// In fr, this message translates to:
+  /// **'tous les comptes'**
+  String get bankPurgeAllAccounts;
+
+  /// No description provided for @bankPurgeFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du'**
+  String get bankPurgeFrom;
+
+  /// No description provided for @bankPurgeTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au'**
+  String get bankPurgeTo;
+
+  /// No description provided for @bankPurgeCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} transaction bancaire} other{{count} transactions bancaires}}'**
+  String bankPurgeCount(int count);
+
+  /// No description provided for @bankPurgeNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune transaction sur cette période'**
+  String get bankPurgeNone;
+
+  /// No description provided for @bankPurgeNoneHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changez les dates ou le compte'**
+  String get bankPurgeNoneHint;
+
+  /// No description provided for @bankPurgeBreakdown.
+  ///
+  /// In fr, this message translates to:
+  /// **'{linked, plural, =0{aucune liée} one{{linked} liée} other{{linked} liées}} · {unentered, plural, one{{unentered} non saisie} other{{unentered} non saisies}}'**
+  String bankPurgeBreakdown(int linked, int unentered);
+
+  /// No description provided for @bankPurgeNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les opérations de l\'app ne sont jamais supprimées : celles liées à ces transactions sont seulement déliées.'**
+  String get bankPurgeNote;
+
+  /// No description provided for @bankPurgeButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer {count, plural, one{{count} transaction} other{{count} transactions}}'**
+  String bankPurgeButton(int count);
+
+  /// No description provided for @bankPurgeAskTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer {count, plural, one{{count} transaction bancaire} other{{count} transactions bancaires}} ?'**
+  String bankPurgeAskTitle(int count);
+
+  /// No description provided for @bankPurgeAskMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'{period}. Elles disparaissent de l\'historique de l\'app, pas de la banque{linked, plural, =0{} one{ ; {linked} opération liée est conservée et déliée} other{ ; {linked} opérations liées sont conservées et déliées}}. Une prochaine synchro peut remettre celles que la banque renvoie encore.'**
+  String bankPurgeAskMessage(String period, int linked);
+
+  /// No description provided for @bankPurgePeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du {from} au {to} · {account}'**
+  String bankPurgePeriod(String from, String to, String account);
+
+  /// No description provided for @bankPurgeToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} transaction supprimée} other{{count} transactions supprimées}} de l\'historique'**
+  String bankPurgeToast(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -86,6 +86,8 @@ Future<bool> confirmWithBadge(
   required String title,
   required String message,
   required String confirmLabel,
+  Widget? summary,
+  bool danger = false,
 }) async {
   final l10n = AppLocalizations.of(context);
   final p = context.palette;
@@ -114,7 +116,13 @@ Future<bool> confirmWithBadge(
           Text(title),
         ],
       ),
-      content: Text(message),
+      content: summary == null
+          ? Text(message)
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [summary, const SizedBox(height: 12), Text(message)],
+            ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
@@ -122,6 +130,9 @@ Future<bool> confirmWithBadge(
         ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(true),
+          style: danger
+              ? TextButton.styleFrom(foregroundColor: p.danger)
+              : null,
           child: Text(confirmLabel),
         ),
       ],

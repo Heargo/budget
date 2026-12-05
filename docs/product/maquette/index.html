@@ -924,7 +924,12 @@ button{font-family:inherit;cursor:pointer}
     <button onClick="{{go.sync}}" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #141416;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
     </button>
-    <span style="height: 32px; padding: 0 12px; border-radius: 16px; background: {{as.statusBg}}; font-size: 12px; font-weight: 600; display: flex; align-items: center;">{{as.statusTxt}}</span>
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <span style="height: 32px; padding: 0 12px; border-radius: 16px; background: {{as.statusBg}}; font-size: 12px; font-weight: 600; display: flex; align-items: center;">{{as.statusTxt}}</span>
+      <button onClick="{{as.purgeOpen}}" aria-label="Supprimer l'historique sur une période" title="Supprimer l'historique sur une période" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #141416;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.trash}}"></path></svg>
+      </button>
+    </div>
   </div>
   <div style="display: flex; flex-direction: column; gap: 2px;">
     <h1 style="margin: 0; font-size: 31px; line-height: 1.12; font-weight: 700; letter-spacing: -0.6px;">Associations</h1>
@@ -1485,6 +1490,10 @@ button{font-family:inherit;cursor:pointer}
           </span>
         </button>
         <span style="font-size: 11px; color: #55555D; line-height: 1.45;">Automatique : même montant, au plus 3 jours d'écart avant ou après, même sur le mois précédent ; la plus proche en date l'emporte.</span>
+        <button onClick="{{as.del}}" style="min-height: 48px; border-radius: 24px; border: none; background: transparent; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 600; color: #B42318;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.trash}}"></path></svg>
+          Supprimer de l'historique
+        </button>
       </sc-if>
 
       <sc-if value="{{as.picking}}" hint-placeholder-val="{{false}}">
@@ -1528,6 +1537,41 @@ button{font-family:inherit;cursor:pointer}
         </div>
         <span style="flex: none; font-size: 11px; color: #55555D; line-height: 1.45;">Une opération déjà liée perd son ancien lien. Si le montant diffère, vous confirmez la correction avant de lier.</span>
       </sc-if>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ================= FEUILLE : SUPPRIMER L'HISTORIQUE SUR UNE PÉRIODE ================= -->
+<sc-if value="{{as.purge}}" hint-placeholder-val="{{false}}">
+  <div style="position: absolute; inset: 0; background: rgba(20,20,22,0.45); display: flex; flex-direction: column; justify-content: flex-end; z-index: 2;">
+    <button onClick="{{as.purgeClose}}" aria-label="Fermer" style="flex: 1; min-height: 40px; border: none; background: transparent;"></button>
+    <div role="dialog" aria-label="Supprimer l'historique" style="background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box;">
+      <div style="width: 40px; height: 4px; border-radius: 2px; background: #CFCFD5; align-self: center; flex: none;"></div>
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 18px; font-weight: 600;">Supprimer l'historique</span>
+        <span style="font-size: 12px; color: #66666E;">Transactions bancaires conservées dans l'app · {{as.purgeAcct}}</span>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <label style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; background: {{p.bg}}; border-radius: 16px; padding: 8px 12px;">
+          <span style="font-size: 10px; font-weight: 600; color: #55555D;">DU</span>
+          <input type="date" value="{{as.purgeFrom}}" onChange="{{as.onPurgeFrom}}" aria-label="Du" style="border: none; background: transparent; font-family: inherit; font-size: 14px; font-weight: 500; color: #141416; outline: none; min-width: 0;">
+        </label>
+        <label style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; background: {{p.bg}}; border-radius: 16px; padding: 8px 12px;">
+          <span style="font-size: 10px; font-weight: 600; color: #55555D;">AU</span>
+          <input type="date" value="{{as.purgeTo}}" onChange="{{as.onPurgeTo}}" aria-label="Au" style="border: none; background: transparent; font-family: inherit; font-size: 14px; font-weight: 500; color: #141416; outline: none; min-width: 0;">
+        </label>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; background: {{p.bg}}; border-radius: 18px; padding: 12px 14px;">
+        <span style="width: 38px; height: 38px; border-radius: 19px; background: #EDEDF0; flex: none; display: flex; align-items: center; justify-content: center;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.bank}}"></path></svg>
+        </span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 14px; font-weight: 600;">{{as.purgeCountTxt}}</span>
+          <span style="font-size: 11px; color: #66666E;">{{as.purgeSub}}</span>
+        </span>
+      </div>
+      <span style="font-size: 11px; color: #55555D; line-height: 1.45;">Les opérations de l'app ne sont jamais supprimées : celles liées à ces transactions sont seulement déliées.</span>
+      <button onClick="{{as.purgeAsk}}" aria-disabled="{{as.purgeOff}}" style="height: 52px; border-radius: 26px; border: none; background: #B42318; color: #FFFFFF; font-size: 14px; font-weight: 600; opacity: {{as.purgeOp}};">{{as.purgeBtn}}</button>
     </div>
   </div>
 </sc-if>
@@ -2364,7 +2408,7 @@ class Component extends DCLogic {
       sync: [
         { id: 's6', kind: 'gap', bank: 'Solde banque', manual: 'Solde app', date: '27 nov.', acct: 'cc' }
       ],
-      done: {}, assoc: { q: '', filter: 'all', open: null, mode: 'menu', pq: '' },
+      done: {}, assoc: { q: '', filter: 'all', open: null, mode: 'menu', pq: '', purge: null }, bankDel: {},
       season: { bf: true, anniv: true, noel: true, soldes: true, ski: true },
       habDel: { rentree: true }, habDelOpen: false,
       paused: {}, extraSched: [], slAcct: 'all', slEnded: false, fTip: null,
@@ -2650,6 +2694,37 @@ class Component extends DCLogic {
     this.toastMsg('« ' + lbl + ' » déliée de la banque', function () { self.setState({ txs: snap, toast: null, undo: null }); });
   }
 
+  // Historique local de la banque, sans les transactions supprimées.
+  liveBank() { var del = this.state.bankDel; return BANK_HIST.filter(function (b) { return !del[b.id]; }); }
+  // Supprime des transactions de l'historique local : les opérations liées sont déliées, jamais supprimées.
+  bankDelete(ids, msg) {
+    var st = this.state, self = this, snap = { txs: clone(st.txs), bankDel: clone(st.bankDel) }, set = {};
+    ids.forEach(function (id) { set[id] = true; });
+    var del = clone(st.bankDel); ids.forEach(function (id) { del[id] = true; });
+    var txs = st.txs.map(function (t) {
+      if (!t.bank || !set[t.bank]) return t;
+      var o = clone(t); delete o.bank; if (o.src === 'matched') o.src = 'manual'; return o;
+    });
+    var a = clone(st.assoc); a.open = null; a.mode = 'menu'; a.purge = null;
+    this.setState({ dlg: null, txs: txs, bankDel: del, assoc: a });
+    this.toastMsg(msg, function () { self.setState({ txs: snap.txs, bankDel: snap.bankDel, toast: null, undo: null }); });
+  }
+  askBankDelete(bankId) {
+    var st = this.state, self = this, b = bankById(bankId), t = st.txs.filter(function (x) { return x.bank === bankId; })[0];
+    this.setState({ dlg: { title: "Supprimer de l'historique ?", badge: 'Historique de la banque', okLbl: 'Supprimer', danger: true,
+      tx: { label: b.label, sub: dayLabel(b.day) + ' · ' + acctById(b.acct).short, amtTxt: sgn(b.amt), icon: IC.bank, tone: '#EDEDF0', color: b.amt > 0 ? '#1F7A55' : '#141416' },
+      msg: "La transaction disparaît de l'historique de l'app, pas de la banque." + (t ? ' « ' + t.label + ' » est conservée et déliée.' : '') +
+        ' Une prochaine synchro peut la remettre si la banque la renvoie encore.',
+      ok: function () { self.bankDelete([bankId], 'Transaction supprimée de l\'historique'); } } });
+  }
+  askBankPurge(ids, n, linked, period) {
+    var self = this;
+    this.setState({ dlg: { title: 'Supprimer ' + plural(n, 'transaction bancaire', 'transactions bancaires') + ' ?', badge: 'Historique de la banque', okLbl: 'Supprimer', danger: true,
+      msg: period + ". Elles disparaissent de l'historique de l'app, pas de la banque" + (linked ? ' ; ' + plural(linked, 'opération liée est conservée et déliée', 'opérations liées sont conservées et déliées') : '') +
+        '. Une prochaine synchro peut remettre celles que la banque renvoie encore.',
+      ok: function () { self.bankDelete(ids, plural(n, 'transaction supprimée', 'transactions supprimées') + " de l'historique"); } } });
+  }
+
   // Écart du Compte courant, et ce qui l'explique : transactions bancaires sans opération (manquantes),
   // opérations sans transaction bancaire (absentes, ou en attente si récentes).
   gapCc() {
@@ -2658,7 +2733,7 @@ class Component extends DCLogic {
     var free = st.txs.filter(function (t) { return t.acct === 'cc' && !t.bank && t.src !== 'adjustment' && t.day <= 0; });
     return {
       app: st.bal.cc, bank: BANK_BAL_CC, gap: Math.round((st.bal.cc - BANK_BAL_CC) * 100) / 100,
-      missing: BANK_HIST.filter(function (b) { return b.acct === 'cc' && !linked[b.id]; }).length,
+      missing: this.liveBank().filter(function (b) { return b.acct === 'cc' && !linked[b.id]; }).length,
       absent: free.filter(function (t) { return t.day < -PENDING_DAYS; }).length,
       pending: free.filter(function (t) { return t.day >= -PENDING_DAYS; }).length
     };
@@ -3400,9 +3475,10 @@ class Component extends DCLogic {
       list.forEach(function (x) { var g = gs[gs.length - 1]; if (!g || g.day !== x.day) { g = { day: x.day, items: [] }; gs.push(g); } g.items.push(x); });
       return gs;
     };
-    var bAll = BANK_HIST.filter(function (b) { return st.acct === 'all' || b.acct === st.acct; });
+    var bLive = this.liveBank();
+    var bAll = bLive.filter(function (b) { return st.acct === 'all' || b.acct === st.acct; });
     var bFree = bAll.filter(function (b) { return !txByBank[b.id]; }).length;
-    var bFreeAll = BANK_HIST.filter(function (b) { return !txByBank[b.id]; }).length;
+    var bFreeAll = bLive.filter(function (b) { return !txByBank[b.id]; }).length;
     var bList = bAll.filter(function (b) {
       var lk = txByBank[b.id];
       if (A.filter === 'free' && lk) return false;
@@ -3482,6 +3558,27 @@ class Component extends DCLogic {
         }) };
       })
     };
+
+    // ---- suppression de l'historique sur une période (jours relatifs au 27/11/2026)
+    var isoOf = function (d) { var x = new Date(2026, 10, 27 + d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+    var dayOf = function (iso) { var q = iso.split('-'); return Math.round((new Date(+q[0], +q[1] - 1, +q[2]) - new Date(2026, 10, 27)) / 86400000); };
+    var PG = A.purge, pIn = PG ? bAll.filter(function (b) { return b.day >= PG.from && b.day <= PG.to; }) : [];
+    var pLinked = pIn.filter(function (b) { return txByBank[b.id]; }).length;
+    var pAcct = st.acct === 'all' ? 'tous les comptes' : acctById(st.acct).name;
+    var pPeriod = PG ? 'Du ' + dayLabel(PG.from).toLowerCase() + ' au ' + dayLabel(PG.to).toLowerCase() + ' · ' + pAcct : '';
+    asv.purge = !!PG;
+    asv.purgeOpen = function () { self.setAssoc({ purge: { from: -26, to: 0 } }); };
+    asv.purgeClose = function () { self.setAssoc({ purge: null }); };
+    asv.purgeAcct = pAcct;
+    asv.purgeFrom = PG ? isoOf(PG.from) : ''; asv.purgeTo = PG ? isoOf(PG.to) : '';
+    asv.onPurgeFrom = function (e) { if (e.target.value) self.setAssoc({ purge: { from: dayOf(e.target.value), to: PG.to } }); };
+    asv.onPurgeTo = function (e) { if (e.target.value) self.setAssoc({ purge: { from: PG.from, to: dayOf(e.target.value) } }); };
+    asv.purgeCountTxt = pIn.length ? plural(pIn.length, 'transaction bancaire', 'transactions bancaires') : 'Aucune transaction sur cette période';
+    asv.purgeSub = !pIn.length ? 'Changez les dates ou le compte' : (pLinked ? plural(pLinked, 'liée', 'liées') + ' · ' : 'aucune liée · ') + plural(pIn.length - pLinked, 'non saisie', 'non saisies');
+    asv.purgeOff = pIn.length ? 'false' : 'true'; asv.purgeOp = pIn.length ? '1' : '0.45';
+    asv.purgeBtn = pIn.length ? 'Supprimer ' + plural(pIn.length, 'transaction', 'transactions') : 'Supprimer';
+    asv.purgeAsk = function () { if (pIn.length) self.askBankPurge(pIn.map(function (b) { return b.id; }), pIn.length, pLinked, pPeriod); };
+    asv.del = function () { if (ob) self.askBankDelete(ob.id); };
 
     var toCheck = pending + bFreeAll;
     // ---- nav

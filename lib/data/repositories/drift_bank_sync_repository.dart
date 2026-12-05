@@ -110,6 +110,16 @@ class DriftBankSyncRepository implements BankSyncRepository {
   }
 
   @override
+  Future<void> delete(List<BankTransaction> transactions) =>
+      _db.transaction(() async {
+        for (final b in transactions) {
+          await (_db.delete(
+            _db.bankTransactions,
+          )..where((r) => r.id.equals(_bankId(b)))).go();
+        }
+      });
+
+  @override
   Stream<List<BankTransaction>> watchAll() =>
       (_db.select(_db.bankTransactions)
             ..orderBy([(b) => OrderingTerm.desc(b.bookingDate)]))

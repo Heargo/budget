@@ -16,6 +16,7 @@ import '../../widgets/category_icons.dart';
 import '../../widgets/round_icon_button.dart';
 import '../../widgets/segmented_toggle.dart';
 import 'associate_drawer.dart';
+import 'purge_sheet.dart';
 
 /// The bank history: every stored bank transaction, linked or not to an
 /// operation of the app. Lives in the Synchro tab.
@@ -101,7 +102,7 @@ class _AssociationsScreenState extends ConsumerState<AssociationsScreen> {
                 onTap: ref.read(associationsOpenProvider.notifier).close,
               ),
               const Spacer(),
-              if (view != null)
+              if (view != null) ...[
                 Container(
                   key: const Key('associations.status'),
                   height: 32,
@@ -122,6 +123,15 @@ class _AssociationsScreenState extends ConsumerState<AssociationsScreen> {
                     ),
                   ),
                 ),
+              ],
+              const SizedBox(width: 8),
+              RoundIconButton(
+                key: const Key('associations.purge'),
+                icon: Icons.delete_outline_rounded,
+                color: p.card,
+                tooltip: l10n.bankPurgeTooltip,
+                onTap: () => showPurgeSheet(context, account: _account),
+              ),
             ],
           ),
           const SizedBox(height: 14),

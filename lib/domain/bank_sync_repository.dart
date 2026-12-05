@@ -27,6 +27,10 @@ abstract interface class BankSyncRepository {
   /// known: a reference is only unique per account.
   Future<BankTransaction?> find(String reference, {String? accountId});
 
+  /// Removes [transactions] from the local history. Nothing is sent to the
+  /// bank; a later sync imports again those it still returns.
+  Future<void> delete(List<BankTransaction> transactions);
+
   /// Every stored bank transaction, all accounts and statuses, newest first.
   Stream<List<BankTransaction>> watchAll();
 

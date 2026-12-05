@@ -2376,4 +2376,137 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get drawerMismatchBadge => 'Écart de montant';
+
+  @override
+  String get bankDeleteButton => 'Supprimer de l\'historique';
+
+  @override
+  String get bankDeleteBadge => 'Historique de la banque';
+
+  @override
+  String get bankDeleteTitle => 'Supprimer de l\'historique ?';
+
+  @override
+  String get bankDeleteConfirm => 'Supprimer';
+
+  @override
+  String get bankDeleteMessage =>
+      'La transaction disparaît de l\'historique de l\'app, pas de la banque. Une prochaine synchro peut la remettre si la banque la renvoie encore.';
+
+  @override
+  String bankDeleteMessageLinked(String label) {
+    return 'La transaction disparaît de l\'historique de l\'app, pas de la banque. « $label » est conservée et déliée. Une prochaine synchro peut la remettre si la banque la renvoie encore.';
+  }
+
+  @override
+  String get bankDeleteToast => 'Transaction supprimée de l\'historique';
+
+  @override
+  String get bankPurgeTooltip => 'Supprimer l\'historique sur une période';
+
+  @override
+  String get bankPurgeTitle => 'Supprimer l\'historique';
+
+  @override
+  String bankPurgeSubtitle(String account) {
+    return 'Transactions bancaires conservées dans l\'app · $account';
+  }
+
+  @override
+  String get bankPurgeAllAccounts => 'tous les comptes';
+
+  @override
+  String get bankPurgeFrom => 'Du';
+
+  @override
+  String get bankPurgeTo => 'Au';
+
+  @override
+  String bankPurgeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions bancaires',
+      one: '$count transaction bancaire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankPurgeNone => 'Aucune transaction sur cette période';
+
+  @override
+  String get bankPurgeNoneHint => 'Changez les dates ou le compte';
+
+  @override
+  String bankPurgeBreakdown(int linked, int unentered) {
+    String _temp0 = intl.Intl.pluralLogic(
+      linked,
+      locale: localeName,
+      other: '$linked liées',
+      one: '$linked liée',
+      zero: 'aucune liée',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      unentered,
+      locale: localeName,
+      other: '$unentered non saisies',
+      one: '$unentered non saisie',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get bankPurgeNote =>
+      'Les opérations de l\'app ne sont jamais supprimées : celles liées à ces transactions sont seulement déliées.';
+
+  @override
+  String bankPurgeButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '$count transaction',
+    );
+    return 'Supprimer $_temp0';
+  }
+
+  @override
+  String bankPurgeAskTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions bancaires',
+      one: '$count transaction bancaire',
+    );
+    return 'Supprimer $_temp0 ?';
+  }
+
+  @override
+  String bankPurgeAskMessage(String period, int linked) {
+    String _temp0 = intl.Intl.pluralLogic(
+      linked,
+      locale: localeName,
+      other: ' ; $linked opérations liées sont conservées et déliées',
+      one: ' ; $linked opération liée est conservée et déliée',
+      zero: '',
+    );
+    return '$period. Elles disparaissent de l\'historique de l\'app, pas de la banque$_temp0. Une prochaine synchro peut remettre celles que la banque renvoie encore.';
+  }
+
+  @override
+  String bankPurgePeriod(String from, String to, String account) {
+    return 'Du $from au $to · $account';
+  }
+
+  @override
+  String bankPurgeToast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions supprimées',
+      one: '$count transaction supprimée',
+    );
+    return '$_temp0 de l\'historique';
+  }
 }

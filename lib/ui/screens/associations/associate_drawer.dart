@@ -138,6 +138,76 @@ class _AssociateDrawerState extends ConsumerState<AssociateDrawer> {
     await _close(l10n.drawerToastUnlinked(entry.label), undo);
   }
 
+  Future<void> _delete() async {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    final locale = _locale();
+    final linked = widget.item.entry;
+    final accounts = ref.read(accountsProvider).value ?? const <Account>[];
+    final account = accounts.where((a) => a.id == _bank.accountId);
+    final ok = await confirmWithBadge(
+      context,
+      badge: l10n.bankDeleteBadge,
+      title: l10n.bankDeleteTitle,
+      summary: Row(
+        children: [
+          Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              color: p.unenteredCircle,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(Icons.account_balance_rounded, size: 17, color: p.ink),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _bank.rawLabel,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontFamily: 'monospace',
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                Text(
+                  '${_dayText(_bank.bookingDate)} · '
+                  '${account.firstOrNull?.shortName ?? ''}',
+                  style: TextStyle(fontSize: 11, color: p.textSecondary),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(
+            _bank.amount.format(locale, signed: true),
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: _bank.amount.cents > 0 ? p.positive : p.ink,
+            ),
+          ),
+        ],
+      ),
+      message: linked == null
+          ? l10n.bankDeleteMessage
+          : l10n.bankDeleteMessageLinked(linked.label),
+      confirmLabel: l10n.bankDeleteConfirm,
+      danger: true,
+    );
+    if (!ok || !mounted) return;
+    final undo = await ref.read(deleteBankTransactionsProvider)([
+      _bank.reference,
+    ]);
+    if (!mounted) return;
+    await _close(l10n.bankDeleteToast, undo);
+  }
+
   Future<void> _add(ProposedCategory proposed) async {
     final l10n = AppLocalizations.of(context);
     final undo = await ref.read(addFromBankProvider)(_bank.reference);
@@ -478,6 +548,19 @@ class _AssociateDrawerState extends ConsumerState<AssociateDrawer> {
           Text(
             l10n.drawerNote,
             style: TextStyle(fontSize: 11, height: 1.45, color: p.textMuted),
+          ),
+          TextButton.icon(
+            key: const Key('associations.drawer.delete'),
+            onPressed: _delete,
+            style: TextButton.styleFrom(
+              minimumSize: const Size(0, 48),
+              foregroundColor: p.danger,
+            ),
+            icon: const Icon(Icons.delete_outline_rounded, size: 16),
+            label: Text(
+              l10n.bankDeleteButton,
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+            ),
           ),
         ],
       ),

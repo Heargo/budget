@@ -12,6 +12,46 @@ class BankHistoryItem {
   final Transaction? entry;
 }
 
+/// The bank transactions of a period, and how many are linked or not.
+class BankPeriodSelection {
+  const BankPeriodSelection({
+    required this.transactions,
+    required this.linked,
+    required this.unentered,
+  });
+
+  final List<BankHistoryItem> transactions;
+  final int linked;
+  final int unentered;
+}
+
+/// The transactions of [history] booked from [from] to [to] (days included)
+/// on [account]. [from] after [to] selects nothing.
+BankPeriodSelection selectBankPeriod(
+  List<BankHistoryItem> history, {
+  required DateTime from,
+  required DateTime to,
+  required AccountFilter account,
+}) {
+  final first = DateTime(from.year, from.month, from.day);
+  final last = DateTime(to.year, to.month, to.day);
+  final picked = [
+    for (final i in history)
+      if (account.matches(i.bank.accountId) &&
+          !_day(i.bank.bookingDate).isBefore(first) &&
+          !_day(i.bank.bookingDate).isAfter(last))
+        i,
+  ];
+  final linked = picked.where((i) => i.entry != null).length;
+  return BankPeriodSelection(
+    transactions: picked,
+    linked: linked,
+    unentered: picked.length - linked,
+  );
+}
+
+DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
+
 /// Which bank transactions the Associations screen lists.
 enum AssociationStatus { all, unentered, linked }
 
