@@ -1693,12 +1693,6 @@ abstract class AppLocalizations {
   /// **'Rapprochées auto'**
   String get syncCounterAuto;
 
-  /// No description provided for @syncCounterReview.
-  ///
-  /// In fr, this message translates to:
-  /// **'À vérifier'**
-  String get syncCounterReview;
-
   /// No description provided for @syncCounterRules.
   ///
   /// In fr, this message translates to:
@@ -1717,36 +1711,6 @@ abstract class AppLocalizations {
   /// **'Synchronisation…'**
   String get syncRunning;
 
-  /// No description provided for @syncKindNew.
-  ///
-  /// In fr, this message translates to:
-  /// **'Nouvelle transaction'**
-  String get syncKindNew;
-
-  /// No description provided for @syncKindMismatch.
-  ///
-  /// In fr, this message translates to:
-  /// **'Écart de montant'**
-  String get syncKindMismatch;
-
-  /// No description provided for @syncKindLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Libellé à lier'**
-  String get syncKindLabel;
-
-  /// No description provided for @syncKindTransfer.
-  ///
-  /// In fr, this message translates to:
-  /// **'Virement interne'**
-  String get syncKindTransfer;
-
-  /// No description provided for @syncKindMissing.
-  ///
-  /// In fr, this message translates to:
-  /// **'Saisie non trouvée'**
-  String get syncKindMissing;
-
   /// No description provided for @syncBank.
   ///
   /// In fr, this message translates to:
@@ -1758,156 +1722,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'SAISIE'**
   String get syncEntry;
-
-  /// No description provided for @syncExplainNew.
-  ///
-  /// In fr, this message translates to:
-  /// **'Cette opération bancaire n\'est pas dans ton budget.'**
-  String get syncExplainNew;
-
-  /// No description provided for @syncExplainMismatch.
-  ///
-  /// In fr, this message translates to:
-  /// **'Même opération, mais le montant saisi diffère de celui de la banque.'**
-  String get syncExplainMismatch;
-
-  /// No description provided for @syncExplainLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le libellé bancaire ressemble peu à ta saisie : c\'est peut-être la même opération.'**
-  String get syncExplainLabel;
-
-  /// No description provided for @syncExplainTransfer.
-  ///
-  /// In fr, this message translates to:
-  /// **'Deux mouvements opposés le même jour entre tes comptes.'**
-  String get syncExplainTransfer;
-
-  /// No description provided for @syncExplainMissing.
-  ///
-  /// In fr, this message translates to:
-  /// **'Cette saisie n\'apparaît pas à la banque.'**
-  String get syncExplainMissing;
-
-  /// No description provided for @syncActionAdd.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ajouter'**
-  String get syncActionAdd;
-
-  /// No description provided for @syncActionIgnore.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ignorer'**
-  String get syncActionIgnore;
-
-  /// No description provided for @syncActionCorrect.
-  ///
-  /// In fr, this message translates to:
-  /// **'Corriger à {amount}'**
-  String syncActionCorrect(String amount);
-
-  /// No description provided for @syncActionKeep.
-  ///
-  /// In fr, this message translates to:
-  /// **'Garder ma saisie'**
-  String get syncActionKeep;
-
-  /// No description provided for @syncActionLink.
-  ///
-  /// In fr, this message translates to:
-  /// **'Lier'**
-  String get syncActionLink;
-
-  /// No description provided for @syncActionLinkRule.
-  ///
-  /// In fr, this message translates to:
-  /// **'Lier + créer une règle'**
-  String get syncActionLinkRule;
-
-  /// No description provided for @syncActionLinkTransfer.
-  ///
-  /// In fr, this message translates to:
-  /// **'Lier en virement'**
-  String get syncActionLinkTransfer;
-
-  /// No description provided for @syncActionSeparate.
-  ///
-  /// In fr, this message translates to:
-  /// **'Garder séparés'**
-  String get syncActionSeparate;
-
-  /// No description provided for @syncActionCash.
-  ///
-  /// In fr, this message translates to:
-  /// **'Payé en espèces'**
-  String get syncActionCash;
-
-  /// No description provided for @syncActionDelete.
-  ///
-  /// In fr, this message translates to:
-  /// **'Supprimer la saisie'**
-  String get syncActionDelete;
-
-  /// No description provided for @syncDoneAdd.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ajoutée à ton budget'**
-  String get syncDoneAdd;
-
-  /// No description provided for @syncDoneIgnore.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ignorée'**
-  String get syncDoneIgnore;
-
-  /// No description provided for @syncDoneCorrect.
-  ///
-  /// In fr, this message translates to:
-  /// **'Montant corrigé à {amount} et lié'**
-  String syncDoneCorrect(String amount);
-
-  /// No description provided for @syncDoneKeep.
-  ///
-  /// In fr, this message translates to:
-  /// **'Saisie conservée et liée'**
-  String get syncDoneKeep;
-
-  /// No description provided for @syncDoneLink.
-  ///
-  /// In fr, this message translates to:
-  /// **'Lié'**
-  String get syncDoneLink;
-
-  /// No description provided for @syncDoneLinkRule.
-  ///
-  /// In fr, this message translates to:
-  /// **'Lié · règle créée pour les prochaines synchros'**
-  String get syncDoneLinkRule;
-
-  /// No description provided for @syncDoneTransfer.
-  ///
-  /// In fr, this message translates to:
-  /// **'Virement interne créé'**
-  String get syncDoneTransfer;
-
-  /// No description provided for @syncDoneSeparate.
-  ///
-  /// In fr, this message translates to:
-  /// **'Gardés séparés'**
-  String get syncDoneSeparate;
-
-  /// No description provided for @syncDoneCash.
-  ///
-  /// In fr, this message translates to:
-  /// **'Marquée payée en espèces'**
-  String get syncDoneCash;
-
-  /// No description provided for @syncDoneDelete.
-  ///
-  /// In fr, this message translates to:
-  /// **'Saisie supprimée'**
-  String get syncDoneDelete;
 
   /// No description provided for @syncRulesTitle.
   ///
@@ -3385,29 +3199,11 @@ abstract class AppLocalizations {
   /// **'Écart de solde'**
   String get syncKindGap;
 
-  /// No description provided for @syncExplainGap.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le solde de la banque diffère de celui de l\'app. Vérifie tes saisies : rien n\'est corrigé automatiquement.'**
-  String get syncExplainGap;
-
   /// No description provided for @syncGapApp.
   ///
   /// In fr, this message translates to:
-  /// **'APP'**
+  /// **'Solde app'**
   String get syncGapApp;
-
-  /// No description provided for @syncActionAcknowledge.
-  ///
-  /// In fr, this message translates to:
-  /// **'Compris'**
-  String get syncActionAcknowledge;
-
-  /// No description provided for @syncDoneAcknowledge.
-  ///
-  /// In fr, this message translates to:
-  /// **'Écart de solde noté'**
-  String get syncDoneAcknowledge;
 
   /// No description provided for @settingsBankExpired.
   ///
@@ -3798,12 +3594,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Terminer · écart expliqué'**
   String get gapFinish;
-
-  /// No description provided for @syncDoneExplained.
-  ///
-  /// In fr, this message translates to:
-  /// **'{n, plural, =0{Écart expliqué} one{Écart expliqué · {n} saisie en attente à la banque} other{Écart expliqué · {n} saisies en attente à la banque}}'**
-  String syncDoneExplained(int n);
 
   /// No description provided for @gapProgress.
   ///
@@ -4504,6 +4294,126 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Annuler'**
   String get drawerUndo;
+
+  /// No description provided for @syncCounterUnentered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non saisies'**
+  String get syncCounterUnentered;
+
+  /// No description provided for @syncGapBankLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde banque'**
+  String get syncGapBankLabel;
+
+  /// No description provided for @syncGapPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get syncGapPending;
+
+  /// No description provided for @syncGapAbsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Introuvables'**
+  String get syncGapAbsent;
+
+  /// No description provided for @syncGapUnentered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non saisies'**
+  String get syncGapUnentered;
+
+  /// No description provided for @syncGapPendingHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, one{{n} saisie attend sa transaction à la banque} other{{n} saisies attendent leur transaction à la banque}}'**
+  String syncGapPendingHint(int n);
+
+  /// No description provided for @syncGapAbsentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, one{{n} saisie introuvable à la banque} other{{n} saisies introuvables à la banque}}'**
+  String syncGapAbsentHint(int n);
+
+  /// No description provided for @syncGapUnenteredHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, one{{n} transaction bancaire non saisie} other{{n} transactions bancaires non saisies}}'**
+  String syncGapUnenteredHint(int n);
+
+  /// No description provided for @syncGapMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'app affiche {amount} de plus que la banque. Associez les transactions pour l\'expliquer, ou corrigez l\'écart.'**
+  String syncGapMore(String amount);
+
+  /// No description provided for @syncGapLess.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'app affiche {amount} de moins que la banque. Associez les transactions pour l\'expliquer, ou corrigez l\'écart.'**
+  String syncGapLess(String amount);
+
+  /// No description provided for @syncGapEqual.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les soldes de l\'app et de la banque sont identiques.'**
+  String get syncGapEqual;
+
+  /// No description provided for @syncGapFixed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écart corrigé · ajustement de {amount}'**
+  String syncGapFixed(String amount);
+
+  /// No description provided for @syncAdjustPill.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajustement de solde'**
+  String get syncAdjustPill;
+
+  /// No description provided for @syncAdjustTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Corriger l\'écart ?'**
+  String get syncAdjustTitle;
+
+  /// No description provided for @syncAdjustSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{category} · {account} · aujourd\'hui'**
+  String syncAdjustSub(String category, String account);
+
+  /// No description provided for @syncAdjustBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette opération sera créée pour aligner le {account} sur la banque ({balance}).'**
+  String syncAdjustBody(String account, String balance);
+
+  /// No description provided for @syncAdjustRemaining.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il reste {unentered} non saisies, {absent} introuvables, {pending} en attente : associez-les d\'abord si elles expliquent l\'écart.'**
+  String syncAdjustRemaining(int unentered, int absent, int pending);
+
+  /// No description provided for @syncAdjustConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer l\'ajustement'**
+  String get syncAdjustConfirm;
+
+  /// No description provided for @syncAdjustToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajustement de {amount} ajouté dans {category}'**
+  String syncAdjustToast(String amount, String category);
+
+  /// No description provided for @drawerMismatchBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écart de montant'**
+  String get drawerMismatchBadge;
 }
 
 class _AppLocalizationsDelegate

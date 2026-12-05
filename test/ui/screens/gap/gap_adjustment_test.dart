@@ -3,7 +3,6 @@ import 'package:budget/data/demo/demo_data.dart';
 import 'package:budget/domain/model/transaction.dart';
 import 'package:budget/domain/model/transaction_source.dart';
 import 'package:budget/domain/money.dart';
-import 'package:budget/domain/reconciliation/reconciliation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -169,79 +168,6 @@ void main() {
       )).singleWhere((t) => t.source == TransactionSource.adjustment);
       expect(adjustment.amount, const Money(5500));
       expect(adjustment.categoryId, 'cat-other-income');
-    });
-  });
-
-  group('Terminer', () {
-    testWidgets('Terminer · écart expliqué appears once the gap is explained '
-        'and brings back Régularisation with the card treated', (tester) async {
-      tester.view.physicalSize = const Size(800, 4000);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      final h = (await tester.runAsync(
-        () => gapHarness(linked: [gapAccount]),
-      ))!;
-      await tester.runAsync(
-        () => h.container.read(bankSyncRepositoryProvider).replaceOpenItems([
-          const BalanceGapItem(
-            accountId: gapAccount,
-            bankBalance: mockBankBalance,
-            appBalance: mockAppBalance,
-          ),
-        ]),
-      );
-      await pumpApp(
-        tester,
-        database: h.db,
-        overrides: [bankSourceProvider.overrideWithValue(h.source)],
-      );
-      await settleGap(tester);
-      await tester.tap(find.byTooltip('Synchro').last);
-      await settleGap(tester);
-      await tapKey(tester, 'sync.gap.$gapAccount.open');
-      expect(find.byKey(const Key('gap.finish')), findsNothing);
-
-      await tapKey(tester, 'gap.period.back');
-      for (final ref in ['b8', 'b9', 'b10', 'b11']) {
-        await _tap(tester, inRow(ref, find.textContaining('Ajouter ·')));
-      }
-      await _tap(tester, inRow('a5', find.text('Supprimer')));
-      await _tap(
-        tester,
-        find.descendant(
-          of: find.byType(AlertDialog),
-          matching: find.text('Supprimer'),
-        ),
-      );
-      await _tap(tester, find.text('C\'est la même'));
-
-      expect(textOf(tester, 'gap.status'), 'Écart expliqué');
-      expect(find.byKey(const Key('gap.finish')), findsOneWidget);
-      expect(find.text('Terminer · écart expliqué'), findsOneWidget);
-
-      await tapKey(tester, 'gap.finish');
-
-      expect(find.text('Correction d\'écart'), findsNothing);
-      expect(
-        find.text('Écart expliqué · 2 saisies en attente à la banque'),
-        findsOneWidget,
-      );
-      final repo = h.container.read(transactionRepositoryProvider);
-      for (final (id, ref) in [
-        ('a4', 'b4'),
-        ('a6', 'b5'),
-        ('a7', 'b6'),
-        ('a8', 'b7'),
-      ]) {
-        final entry = await tester.runAsync(() => repo.getById(id));
-        expect(entry?.source, TransactionSource.matched, reason: id);
-        expect(entry?.bankReference, ref, reason: id);
-        expect(
-          await tester.runAsync(() => bankStatus(h.db, ref)),
-          'done',
-          reason: ref,
-        );
-      }
     });
   });
 

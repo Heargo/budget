@@ -949,9 +949,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get syncCounterAuto => 'Rapprochées auto';
 
   @override
-  String get syncCounterReview => 'À vérifier';
-
-  @override
   String get syncCounterRules => 'Règles';
 
   @override
@@ -961,109 +958,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get syncRunning => 'Synchronisation…';
 
   @override
-  String get syncKindNew => 'Nouvelle transaction';
-
-  @override
-  String get syncKindMismatch => 'Écart de montant';
-
-  @override
-  String get syncKindLabel => 'Libellé à lier';
-
-  @override
-  String get syncKindTransfer => 'Virement interne';
-
-  @override
-  String get syncKindMissing => 'Saisie non trouvée';
-
-  @override
   String get syncBank => 'BANQUE';
 
   @override
   String get syncEntry => 'SAISIE';
-
-  @override
-  String get syncExplainNew =>
-      'Cette opération bancaire n\'est pas dans ton budget.';
-
-  @override
-  String get syncExplainMismatch =>
-      'Même opération, mais le montant saisi diffère de celui de la banque.';
-
-  @override
-  String get syncExplainLabel =>
-      'Le libellé bancaire ressemble peu à ta saisie : c\'est peut-être la même opération.';
-
-  @override
-  String get syncExplainTransfer =>
-      'Deux mouvements opposés le même jour entre tes comptes.';
-
-  @override
-  String get syncExplainMissing => 'Cette saisie n\'apparaît pas à la banque.';
-
-  @override
-  String get syncActionAdd => 'Ajouter';
-
-  @override
-  String get syncActionIgnore => 'Ignorer';
-
-  @override
-  String syncActionCorrect(String amount) {
-    return 'Corriger à $amount';
-  }
-
-  @override
-  String get syncActionKeep => 'Garder ma saisie';
-
-  @override
-  String get syncActionLink => 'Lier';
-
-  @override
-  String get syncActionLinkRule => 'Lier + créer une règle';
-
-  @override
-  String get syncActionLinkTransfer => 'Lier en virement';
-
-  @override
-  String get syncActionSeparate => 'Garder séparés';
-
-  @override
-  String get syncActionCash => 'Payé en espèces';
-
-  @override
-  String get syncActionDelete => 'Supprimer la saisie';
-
-  @override
-  String get syncDoneAdd => 'Ajoutée à ton budget';
-
-  @override
-  String get syncDoneIgnore => 'Ignorée';
-
-  @override
-  String syncDoneCorrect(String amount) {
-    return 'Montant corrigé à $amount et lié';
-  }
-
-  @override
-  String get syncDoneKeep => 'Saisie conservée et liée';
-
-  @override
-  String get syncDoneLink => 'Lié';
-
-  @override
-  String get syncDoneLinkRule =>
-      'Lié · règle créée pour les prochaines synchros';
-
-  @override
-  String get syncDoneTransfer => 'Virement interne créé';
-
-  @override
-  String get syncDoneSeparate => 'Gardés séparés';
-
-  @override
-  String get syncDoneCash => 'Marquée payée en espèces';
-
-  @override
-  String get syncDoneDelete => 'Saisie supprimée';
 
   @override
   String get syncRulesTitle => 'Règles apprises';
@@ -1984,17 +1882,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get syncKindGap => 'Écart de solde';
 
   @override
-  String get syncExplainGap =>
-      'Le solde de la banque diffère de celui de l\'app. Vérifie tes saisies : rien n\'est corrigé automatiquement.';
-
-  @override
-  String get syncGapApp => 'APP';
-
-  @override
-  String get syncActionAcknowledge => 'Compris';
-
-  @override
-  String get syncDoneAcknowledge => 'Écart de solde noté';
+  String get syncGapApp => 'Solde app';
 
   @override
   String get settingsBankExpired => 'Accès expiré';
@@ -2231,18 +2119,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gapFinish => 'Terminer · écart expliqué';
-
-  @override
-  String syncDoneExplained(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: 'Écart expliqué · $n saisies en attente à la banque',
-      one: 'Écart expliqué · $n saisie en attente à la banque',
-      zero: 'Écart expliqué',
-    );
-    return '$_temp0';
-  }
 
   @override
   String gapProgress(int done, int total, String since) {
@@ -2697,4 +2573,103 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get drawerUndo => 'Annuler';
+
+  @override
+  String get syncCounterUnentered => 'Non saisies';
+
+  @override
+  String get syncGapBankLabel => 'Solde banque';
+
+  @override
+  String get syncGapPending => 'En attente';
+
+  @override
+  String get syncGapAbsent => 'Introuvables';
+
+  @override
+  String get syncGapUnentered => 'Non saisies';
+
+  @override
+  String syncGapPendingHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n saisies attendent leur transaction à la banque',
+      one: '$n saisie attend sa transaction à la banque',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncGapAbsentHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n saisies introuvables à la banque',
+      one: '$n saisie introuvable à la banque',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncGapUnenteredHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n transactions bancaires non saisies',
+      one: '$n transaction bancaire non saisie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncGapMore(String amount) {
+    return 'L\'app affiche $amount de plus que la banque. Associez les transactions pour l\'expliquer, ou corrigez l\'écart.';
+  }
+
+  @override
+  String syncGapLess(String amount) {
+    return 'L\'app affiche $amount de moins que la banque. Associez les transactions pour l\'expliquer, ou corrigez l\'écart.';
+  }
+
+  @override
+  String get syncGapEqual =>
+      'Les soldes de l\'app et de la banque sont identiques.';
+
+  @override
+  String syncGapFixed(String amount) {
+    return 'Écart corrigé · ajustement de $amount';
+  }
+
+  @override
+  String get syncAdjustPill => 'Ajustement de solde';
+
+  @override
+  String get syncAdjustTitle => 'Corriger l\'écart ?';
+
+  @override
+  String syncAdjustSub(String category, String account) {
+    return '$category · $account · aujourd\'hui';
+  }
+
+  @override
+  String syncAdjustBody(String account, String balance) {
+    return 'Cette opération sera créée pour aligner le $account sur la banque ($balance).';
+  }
+
+  @override
+  String syncAdjustRemaining(int unentered, int absent, int pending) {
+    return 'Il reste $unentered non saisies, $absent introuvables, $pending en attente : associez-les d\'abord si elles expliquent l\'écart.';
+  }
+
+  @override
+  String get syncAdjustConfirm => 'Créer l\'ajustement';
+
+  @override
+  String syncAdjustToast(String amount, String category) {
+    return 'Ajustement de $amount ajouté dans $category';
+  }
+
+  @override
+  String get drawerMismatchBadge => 'Écart de montant';
 }

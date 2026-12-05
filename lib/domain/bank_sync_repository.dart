@@ -35,8 +35,6 @@ abstract interface class BankSyncRepository {
 
   Future<List<LearnedRule>> rules();
 
-  Future<void> addRule(LearnedRule rule);
-
   /// Replaces the open items by [items].
   Future<void> replaceOpenItems(List<ReconciliationItem> items);
 
@@ -44,7 +42,4 @@ abstract interface class BankSyncRepository {
 
   /// Resolves [item] with the [decision] name.
   Future<void> closeItem(ReconciliationItem item, String decision);
-
-  /// Ids of the entries the user declared paid in cash.
-  Future<Set<String>> paidInCashEntryIds();
 }

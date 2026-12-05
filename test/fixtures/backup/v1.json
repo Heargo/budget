@@ -199,7 +199,7 @@
       "source": "bank",
       "transferId": null,
       "scheduledPaymentId": null,
-      "bankReference": null
+      "bankReference": "demo-k15"
     },
     {
       "id": "tx-04",
@@ -223,7 +223,7 @@
       "source": "bank",
       "transferId": null,
       "scheduledPaymentId": null,
-      "bankReference": null
+      "bankReference": "demo-k16"
     },
     {
       "id": "tx-05",
@@ -235,7 +235,7 @@
       "source": "bank",
       "transferId": null,
       "scheduledPaymentId": null,
-      "bankReference": null
+      "bankReference": "demo-k17"
     },
     {
       "id": "tx-06",
@@ -247,7 +247,7 @@
       "source": "bank",
       "transferId": null,
       "scheduledPaymentId": null,
-      "bankReference": null
+      "bankReference": "demo-k18"
     },
     {
       "id": "tx-07",
@@ -259,7 +259,7 @@
       "source": "bank",
       "transferId": null,
       "scheduledPaymentId": null,
-      "bankReference": null
+      "bankReference": "demo-k19"
     },
     {
       "id": "tx-08",
@@ -271,7 +271,7 @@
       "source": "bank",
       "transferId": null,
       "scheduledPaymentId": null,
-      "bankReference": null
+      "bankReference": "demo-k20"
     },
     {
       "id": "tx-09",
@@ -307,7 +307,7 @@
       "source": "bank",
       "transferId": null,
       "scheduledPaymentId": null,
-      "bankReference": null
+      "bankReference": "demo-k21"
     },
     {
       "id": "tx-12",
@@ -319,7 +319,7 @@
       "source": "bank",
       "transferId": null,
       "scheduledPaymentId": null,
-      "bankReference": null
+      "bankReference": "demo-k22"
     },
     {
       "id": "tx-13",
@@ -723,12 +723,66 @@
       "status": "done"
     },
     {
+      "id": "acc-current|demo-k15",
+      "accountId": "acc-current",
+      "reference": "demo-k15",
+      "bookingDate": "2026-10-30",
+      "amountCents": -24605,
+      "rawLabel": "CB AUCHAN",
+      "status": "done"
+    },
+    {
+      "id": "acc-current|demo-k16",
+      "accountId": "acc-current",
+      "reference": "demo-k16",
+      "bookingDate": "2026-11-10",
+      "amountCents": -6220,
+      "rawLabel": "CB TOTAL ENERGIES",
+      "status": "done"
+    },
+    {
+      "id": "acc-current|demo-k17",
+      "accountId": "acc-current",
+      "reference": "demo-k17",
+      "bookingDate": "2026-11-12",
+      "amountCents": -13930,
+      "rawLabel": "CB RESTAURANTS",
+      "status": "done"
+    },
+    {
+      "id": "acc-current|demo-k18",
+      "accountId": "acc-current",
+      "reference": "demo-k18",
+      "bookingDate": "2026-11-15",
+      "amountCents": -9600,
+      "rawLabel": "CB CINEMA CONCERT",
+      "status": "done"
+    },
+    {
+      "id": "acc-current|demo-k19",
+      "accountId": "acc-current",
+      "reference": "demo-k19",
+      "bookingDate": "2026-11-17",
+      "amountCents": -4798,
+      "rawLabel": "PRLV ABONNEMENTS",
+      "status": "done"
+    },
+    {
       "id": "acc-current|demo-k2",
       "accountId": "acc-current",
       "reference": "demo-k2",
       "bookingDate": "2026-11-27",
       "amountCents": -1099,
       "rawLabel": "PAYPAL *SPOTIFY 35314",
+      "status": "done"
+    },
+    {
+      "id": "acc-current|demo-k20",
+      "accountId": "acc-current",
+      "reference": "demo-k20",
+      "bookingDate": "2026-11-20",
+      "amountCents": -4200,
+      "rawLabel": "CB PHARMACIE",
       "status": "done"
     },
     {
@@ -783,6 +837,24 @@
       "bookingDate": "2026-11-22",
       "amountCents": -6130,
       "rawLabel": "CB LECLERC DRIVE",
+      "status": "done"
+    },
+    {
+      "id": "acc-joint|demo-k21",
+      "accountId": "acc-joint",
+      "reference": "demo-k21",
+      "bookingDate": "2026-11-06",
+      "amountCents": -15320,
+      "rawLabel": "CB COURSES DU MOIS",
+      "status": "done"
+    },
+    {
+      "id": "acc-joint|demo-k22",
+      "accountId": "acc-joint",
+      "reference": "demo-k22",
+      "bookingDate": "2026-11-14",
+      "amountCents": -6200,
+      "rawLabel": "CB RESTAURANT",
       "status": "done"
     },
     {

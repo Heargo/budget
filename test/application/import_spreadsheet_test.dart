@@ -14,7 +14,6 @@ import 'package:budget/domain/model/category.dart';
 import 'package:budget/domain/model/transaction.dart';
 import 'package:budget/domain/model/transaction_source.dart';
 import 'package:budget/domain/money.dart';
-import 'package:budget/domain/reconciliation/reconciliation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -344,23 +343,21 @@ void main() {
     expect(imported.accountId, isNot(DemoData.currentAccountId));
   });
 
-  test('after an import, a sync creates no "Saisie non trouvée" for the '
-      'imported operations', () async {
-    containerWith(
-      source: FakeBankSource(transactions: loadBankFixture('five_cases')),
-    );
-    await dropMockupHistoryEntries(db);
-    await apply(await preview());
+  test(
+    'after an import, a sync touches none of the imported operations',
+    () async {
+      containerWith(
+        source: FakeBankSource(transactions: loadBankFixture('five_cases')),
+      );
+      await dropMockupHistoryEntries(db);
+      await apply(await preview());
 
-    await container.read(runSyncProvider)();
+      await container.read(runSyncProvider)();
 
-    final sub = container.listen(openItemsProvider, (_, _) {});
-    addTearDown(sub.close);
-    final items = await container.read(openItemsProvider.future);
-    expect(items.whereType<MissingEntryItem>(), isEmpty);
-    final imported = (await all()).where(
-      (t) => t.source == TransactionSource.imported,
-    );
-    expect(imported, hasLength(17));
-  });
+      final imported = (await all()).where(
+        (t) => t.source == TransactionSource.imported,
+      );
+      expect(imported, hasLength(17));
+    },
+  );
 }

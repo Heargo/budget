@@ -10,6 +10,7 @@ import 'package:budget/data/demo/history.dart';
 import 'package:budget/domain/backup/backup_codec.dart';
 import 'package:budget/domain/budget_error.dart';
 import 'package:budget/domain/clock.dart';
+import 'package:budget/domain/money.dart';
 import 'package:budget/domain/reconciliation/reconciliation.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
@@ -18,6 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/backup_fixtures.dart';
 import '../helpers/bank_fixtures.dart';
+import '../helpers/learned_rules.dart';
 import '../helpers/pump_app.dart';
 import '../helpers/sync_setup.dart';
 
@@ -230,16 +232,25 @@ void main() {
         );
       }
       await container.read(runSyncProvider)();
-      // One resolved item and one learned rule.
-      container.listen(openItemsProvider, (_, _) {});
-      final items = await container.read(openItemsProvider.future);
-      await container.read(resolveItemProvider)(
-        items.whereType<NewTransactionItem>().single,
-        ReconciliationDecision.ignore,
-      );
-      await container.read(resolveItemProvider)(
-        items.whereType<LabelToLinkItem>().single,
-        ReconciliationDecision.linkAndLearn,
+      // Two balance gap items and one learned rule.
+      await container.read(bankSyncRepositoryProvider).replaceOpenItems(const [
+        BalanceGapItem(
+          accountId: 'acc-current',
+          bankBalance: Money(206402),
+          appBalance: Money(214862),
+        ),
+        BalanceGapItem(
+          accountId: 'acc-joint',
+          bankBalance: Money(10000),
+          appBalance: Money(12000),
+        ),
+      ]);
+      await insertRule(
+        db,
+        const LearnedRule(
+          pattern: 'PAYPAL *SPOTIFY*',
+          categoryId: 'cat-subscriptions',
+        ),
       );
       // A disabled habit, a materialized scheduled payment, an empty
       // candidate list, a bank account uid and a custom colour.
@@ -259,8 +270,7 @@ void main() {
           .set('syncOnLaunch', 'false');
       await db.customStatement(
         "UPDATE reconciliation_items SET candidate_ids = '' WHERE key = "
-        '(SELECT min(key) FROM reconciliation_items '
-        'WHERE candidate_ids IS NULL)',
+        "'gap:acc-joint'",
       );
       await db.customStatement(
         "UPDATE accounts SET bank_account_uid = 'uid-1' WHERE id = 'acc-joint'",

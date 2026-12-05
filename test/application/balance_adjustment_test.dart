@@ -14,7 +14,6 @@ import 'package:budget/domain/forecast/account_filter.dart';
 import 'package:budget/domain/model/transaction.dart';
 import 'package:budget/domain/model/transaction_source.dart';
 import 'package:budget/domain/money.dart';
-import 'package:budget/domain/reconciliation/reconciliation.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -78,17 +77,19 @@ void main() {
       await db.close();
     });
 
-    test('an adjustment older than 7 days is never a missing entry', () async {
+    test('an adjustment is never linked by the sync, even with the amount '
+        'and the date of a bank line', () async {
+      await container
+          .read(transactionRepositoryProvider)
+          .add(_adjustment('adj-sncf', DateTime(2026, 11, 26), -6700));
+
       await container.read(runSyncProvider)();
 
-      final sub = container.listen(openItemsProvider, (_, _) {});
-      addTearDown(sub.close);
-      final items = await container.read(openItemsProvider.future);
-      final missing = items.whereType<MissingEntryItem>().map(
-        (i) => i.manual.id,
-      );
-      expect(missing, contains('man-old'));
-      expect(missing, isNot(contains('adj-old')));
+      final adjustment = await container
+          .read(transactionRepositoryProvider)
+          .getById('adj-sncf');
+      expect(adjustment?.source, TransactionSource.adjustment);
+      expect(adjustment?.bankReference, isNull);
     });
   });
 

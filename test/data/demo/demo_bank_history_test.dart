@@ -29,9 +29,18 @@ void main() {
     ('PRLV SEPA LOYER SCI', _cc, 3, -89000, 'Loyer'),
     ('PRLV BASIC FIT FRANCE', _cc, 2, -2990, null),
     ('VIR SEPA SALAIRE ACME', _cc, 1, 265000, 'Salaire'),
+    // The older operations of source bank, each carried by its line.
+    ('CB AUCHAN', _cc, -1, -24605, 'Auchan'),
+    ('CB TOTAL ENERGIES', _cc, 10, -6220, 'Essence'),
+    ('CB RESTAURANTS', _cc, 12, -13930, 'Restaurants'),
+    ('CB CINEMA CONCERT', _cc, 15, -9600, 'Cinéma et concert'),
+    ('PRLV ABONNEMENTS', _cc, 17, -4798, 'Abonnements'),
+    ('CB PHARMACIE', _cc, 20, -4200, 'Pharmacie'),
+    ('CB COURSES DU MOIS', _joint, 6, -15320, 'Courses du mois'),
+    ('CB RESTAURANT', _joint, 14, -6200, 'Restaurant'),
   ];
 
-  test('the demo database holds the 14 bank transactions of the mockup, each '
+  test('the demo database holds the 22 bank transactions, each '
       'with the entry carrying it, without calling the bank', () async {
     final db = await demoDatabase();
     final forbidden = ForbiddenBankSource();
@@ -44,7 +53,7 @@ void main() {
 
     final items = await container.read(bankHistoryProvider.future);
 
-    expect(items, hasLength(14));
+    expect(items, hasLength(22));
     for (final (label, account, day, cents, entryLabel) in history) {
       final item = items.singleWhere((i) => i.bank.rawLabel == label);
       expect(item.bank.accountId, account, reason: label);

@@ -192,16 +192,16 @@ void main() {
         _fill(tester, const Key('associations.status')),
         tester.element(find.text('Associations')).palette.a2,
       );
-      expect(find.text('8 transactions · banque'), findsOneWidget);
-      expect(find.text('8 / 8 liées'), findsOneWidget);
+      expect(find.text('16 transactions · banque'), findsOneWidget);
+      expect(find.text('16 / 16 liées'), findsOneWidget);
     });
 
-    testWidgets('démo : 14 transactions, 8 / 14 liées, CB SNCF en tête', (
+    testWidgets('démo : 22 transactions, 16 / 22 liées, CB SNCF en tête', (
       tester,
     ) async {
       await _openAssociations(tester);
-      expect(find.text('14 transactions · banque'), findsOneWidget);
-      expect(find.text('8 / 14 liées'), findsOneWidget);
+      expect(find.text('22 transactions · banque'), findsOneWidget);
+      expect(find.text('16 / 22 liées'), findsOneWidget);
       expect(find.text('Rechercher un libellé bancaire'), findsOneWidget);
       expect(find.text('Toutes'), findsOneWidget);
       expect(find.text('Non saisies'), findsOneWidget);
@@ -275,28 +275,30 @@ void main() {
       expect(find.text('CB CARREFOUR CITY 25/11'), findsNothing);
       expect(_rows, findsNWidgets(6));
       // The counter of the account line does not follow the segment.
-      expect(find.text('8 / 14 liées'), findsOneWidget);
+      expect(find.text('16 / 22 liées'), findsOneWidget);
     });
 
-    testWidgets('Liées : 8 lignes, sans la ligne SNCF', (tester) async {
+    testWidgets('Liées : 16 lignes, sans la ligne SNCF', (tester) async {
       await _openAssociations(tester);
       await tester.tap(find.text('Liées'));
       await _settle(tester);
-      expect(find.text('8 transactions · banque'), findsOneWidget);
+      expect(find.text('16 transactions · banque'), findsOneWidget);
       expect(find.text('CB SNCF CONNECT PARIS'), findsNothing);
       expect(find.text('VIR SEPA SALAIRE ACME'), findsOneWidget);
-      expect(_rows, findsNWidgets(8));
+      expect(_rows, findsNWidgets(16));
     });
 
     testWidgets('pastille Joint : seulement le Compte joint', (tester) async {
       await _openAssociations(tester);
       await tester.tap(find.text('Joint'));
       await _settle(tester);
-      expect(find.text('3 transactions · banque'), findsOneWidget);
-      expect(find.text('2 / 3 liées'), findsOneWidget);
+      expect(find.text('5 transactions · banque'), findsOneWidget);
+      expect(find.text('4 / 5 liées'), findsOneWidget);
       expect(find.text('CB PHARMACIE DU MARCHE'), findsOneWidget);
       expect(find.text('CB PATHE BEAUGRENELLE'), findsOneWidget);
       expect(find.text('CB LECLERC DRIVE'), findsOneWidget);
+      expect(find.text('CB COURSES DU MOIS'), findsOneWidget);
+      expect(find.text('CB RESTAURANT'), findsOneWidget);
       expect(find.text('CB SNCF CONNECT PARIS'), findsNothing);
       expect(find.text('1 non saisie'), findsOneWidget);
     });
@@ -387,8 +389,8 @@ void main() {
       expect(find.text('All'), findsOneWidget);
       expect(find.text('Unentered'), findsOneWidget);
       expect(find.text('Linked'), findsOneWidget);
-      expect(find.text('14 transactions · bank'), findsOneWidget);
-      expect(find.text('8 / 14 linked'), findsOneWidget);
+      expect(find.text('22 transactions · bank'), findsOneWidget);
+      expect(find.text('16 / 22 linked'), findsOneWidget);
       expect(find.text('Today'), findsOneWidget);
       expect(find.text('−€67.00'), findsOneWidget);
       expect(find.text('Courant · not entered in the app'), findsWidgets);

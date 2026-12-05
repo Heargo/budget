@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'gap_review_setup.dart';
+import 'learned_rules.dart';
 
 /// Lets Drift's real-time work finish (a write in a transaction takes a few
 /// hundred ms), then settles the frames: waits until no loading indicator is
@@ -68,7 +69,7 @@ Future<GapHarness> pumpGapScreen(
     await sync.importNew([b10]);
     await sync.settle(b10);
     for (final rule in rules) {
-      await sync.addRule(rule);
+      await insertRule(h.db, rule);
     }
     for (final id in deleteEntries) {
       await h.container.read(transactionRepositoryProvider).delete(id);

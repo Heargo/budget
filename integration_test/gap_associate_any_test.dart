@@ -42,9 +42,12 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('Synchro').last);
+    await tester.tap(find.byTooltip('Comptes'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('sync.gap.$gapAccount.open')));
+    await tester.tap(find.byKey(const Key('account.edit.$gapAccount')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Pointer avec la banque'));
+    await tester.tap(find.text('Pointer avec la banque'));
     await tester.pumpAndSettle();
 
     Finder inRow(String key, Finder f) =>

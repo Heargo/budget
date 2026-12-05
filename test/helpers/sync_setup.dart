@@ -19,8 +19,8 @@ FakeBankSource fiveCasesSource() =>
 
 /// The demo database plus the three manual entries of the five cases
 /// (Le Petit Bis 45,00, Musique 10,99, Coiffeur 25,00), already synced once
-/// at [syncedAt] (default: the test day, 10:00) against [source]: five open
-/// items, the Boulangerie matched automatically.
+/// at [syncedAt] (default: the test day, 10:00) against [source]: the
+/// Boulangerie matched automatically, nothing else decided for the user.
 Future<AppDatabase> syncedDemoDatabase({
   required FakeBankSource source,
   DateTime? syncedAt,

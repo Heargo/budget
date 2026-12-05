@@ -1,6 +1,5 @@
 import '../model/category.dart';
 import '../model/transaction.dart';
-import '../model/transaction_source.dart';
 import '../money.dart';
 
 /// A transaction as booked by the bank, not yet in the ledger.
@@ -89,40 +88,6 @@ sealed class ReconciliationItem {
   const ReconciliationItem();
 }
 
-class NewTransactionItem extends ReconciliationItem {
-  const NewTransactionItem({required this.bank, this.suggestedCategoryId});
-
-  final BankTransaction bank;
-  final String? suggestedCategoryId;
-}
-
-class AmountMismatchItem extends ReconciliationItem {
-  const AmountMismatchItem({required this.bank, required this.manual});
-
-  final BankTransaction bank;
-  final Transaction manual;
-}
-
-class LabelToLinkItem extends ReconciliationItem {
-  const LabelToLinkItem({required this.bank, required this.candidates});
-
-  final BankTransaction bank;
-  final List<Transaction> candidates;
-}
-
-class InternalTransferItem extends ReconciliationItem {
-  const InternalTransferItem({required this.outgoing, required this.incoming});
-
-  final BankTransaction outgoing;
-  final BankTransaction incoming;
-}
-
-class MissingEntryItem extends ReconciliationItem {
-  const MissingEntryItem({required this.manual});
-
-  final Transaction manual;
-}
-
 /// The bank balance of an account differs from the app balance.
 class BalanceGapItem extends ReconciliationItem {
   const BalanceGapItem({
@@ -137,10 +102,9 @@ class BalanceGapItem extends ReconciliationItem {
 }
 
 class ReconciliationResult {
-  const ReconciliationResult({required this.autoMatches, required this.items});
+  const ReconciliationResult({required this.autoMatches});
 
   final List<AutoMatch> autoMatches;
-  final List<ReconciliationItem> items;
 }
 
 /// How many days the bank date may precede the manual entry's date.
@@ -148,12 +112,6 @@ const bankDateDaysBefore = 2;
 
 /// How many days the bank date may follow the manual entry's date.
 const bankDateDaysAfter = 5;
-
-/// Max days between the two legs of an internal transfer.
-const transferLegToleranceDays = 3;
-
-/// Days after which a manual entry with no bank counterpart is reported.
-const missingAfterDays = 7;
 
 /// Whether [bankDate] falls in [manualDate] - 2 days .. + 5 days.
 bool _inWindow(DateTime bankDate, DateTime manualDate) {
@@ -189,14 +147,24 @@ Category? proposedCategory(
   BankTransaction bank,
   List<LearnedRule> rules,
   List<Category> categories,
-) {
-  final type = bank.amount.cents < 0
-      ? CategoryType.expense
-      : CategoryType.income;
+) => fallbackCategory(
+  bank.amount,
+  categories,
+  learned: learnedCategoryFor(bank, rules),
+);
+
+/// The category an operation of [amount] is filed under: [learned] if usable,
+/// else the miscellaneous one (Divers / Autre revenu), else the first of its
+/// type.
+Category? fallbackCategory(
+  Money amount,
+  List<Category> categories, {
+  String? learned,
+}) {
+  final type = amount.cents < 0 ? CategoryType.expense : CategoryType.income;
   final usable = categories
       .where((c) => c.type == type && !c.archived)
       .toList();
-  final learned = learnedCategoryFor(bank, rules);
   for (final c in usable) {
     if (c.id == learned) return c;
   }
@@ -230,7 +198,8 @@ Transaction? _closestUnique(BankTransaction b, List<Transaction> strong) {
   return closest.length == 1 ? closest.single : null;
 }
 
-/// Matches bank transactions against manual entries as of [today].
+/// Matches bank transactions against manual entries: only the unambiguous
+/// pairs (same account, amount, label and a close date) are made.
 ReconciliationResult reconcile({
   required List<BankTransaction> bank,
   required List<Transaction> manual,
@@ -238,102 +207,26 @@ ReconciliationResult reconcile({
   required DateTime today,
 }) {
   final autoMatches = <AutoMatch>[];
-  final items = <ReconciliationItem>[];
   final claimed = <String>{};
-  final referenced = <String>{};
-  final leftovers = <BankTransaction>[];
-
   final pool = manual.where((m) => m.bankReference == null).toList();
 
-  final unmatched = <BankTransaction>[];
   for (final b in bank) {
-    final free = pool.where((m) => !claimed.contains(m.id)).toList();
-    final candidates = free
+    final candidates = pool
         .where(
           (m) =>
+              !claimed.contains(m.id) &&
               m.accountId == b.accountId &&
               m.amount == b.amount &&
               _inWindow(b.bookingDate, m.date),
         )
         .toList();
-    if (candidates.isEmpty) {
-      unmatched.add(b);
-      continue;
-    }
     final strong = candidates.where((m) => sameLabel(b, m, rules)).toList();
     final best = _closestUnique(b, strong);
     if (best != null) {
       claimed.add(best.id);
       autoMatches.add(AutoMatch(bank: b, manual: best));
-    } else {
-      referenced.addAll(candidates.map((m) => m.id));
-      items.add(LabelToLinkItem(bank: b, candidates: candidates));
     }
   }
 
-  for (final b in unmatched) {
-    final mismatch = pool
-        .where(
-          (m) =>
-              !claimed.contains(m.id) &&
-              !referenced.contains(m.id) &&
-              m.accountId == b.accountId &&
-              _inWindow(b.bookingDate, m.date) &&
-              sameLabel(b, m, rules),
-        )
-        .toList();
-    if (mismatch.isEmpty) {
-      leftovers.add(b);
-      continue;
-    }
-    claimed.add(mismatch.first.id);
-    items.add(AmountMismatchItem(bank: b, manual: mismatch.first));
-  }
-
-  final paired = <String>{};
-  final pairs = <(BankTransaction, BankTransaction, int)>[];
-  for (final out in leftovers.where((b) => b.amount.cents < 0)) {
-    for (final inn in leftovers.where((b) => b.amount.cents > 0)) {
-      final gap = daysBetween(out.bookingDate, inn.bookingDate).abs();
-      if (out.accountId != inn.accountId &&
-          out.amount == -inn.amount &&
-          gap <= transferLegToleranceDays) {
-        pairs.add((out, inn, gap));
-      }
-    }
-  }
-  // Stable sort: closest pairs first, ties keep input order.
-  final ordered = [for (var k = 0; k < pairs.length; k++) (k, pairs[k])]
-    ..sort((a, b) {
-      final c = a.$2.$3.compareTo(b.$2.$3);
-      return c != 0 ? c : a.$1.compareTo(b.$1);
-    });
-  for (final (_, (out, inn, _)) in ordered) {
-    if (paired.contains(out.reference) || paired.contains(inn.reference)) {
-      continue;
-    }
-    paired
-      ..add(out.reference)
-      ..add(inn.reference);
-    items.add(InternalTransferItem(outgoing: out, incoming: inn));
-  }
-  for (final b in leftovers.where((b) => !paired.contains(b.reference))) {
-    items.add(
-      NewTransactionItem(
-        bank: b,
-        suggestedCategoryId: _ruleFor(b, rules)?.categoryId,
-      ),
-    );
-  }
-
-  for (final m in pool) {
-    if (claimed.contains(m.id) || referenced.contains(m.id)) continue;
-    // An imported entry is never reported as missing: the bank may predate it.
-    if (m.source != TransactionSource.imported &&
-        daysBetween(today, m.date) >= missingAfterDays) {
-      items.add(MissingEntryItem(manual: m));
-    }
-  }
-
-  return ReconciliationResult(autoMatches: autoMatches, items: items);
+  return ReconciliationResult(autoMatches: autoMatches);
 }

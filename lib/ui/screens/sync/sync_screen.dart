@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../application/app_log.dart';
 import '../../../application/associations.dart';
+import '../../../application/balance_gap.dart';
 import '../../../application/bank_connection.dart';
 import '../../../application/entry.dart';
 import '../../../application/navigation.dart';
@@ -15,32 +16,23 @@ import '../../../domain/log_entry.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/category.dart';
 import '../../../domain/model/transaction_source.dart';
-import '../../../domain/money.dart';
-import '../../../domain/reconciliation/reconciliation.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../shell.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/app_toast.dart';
 import '../../widgets/pastel_card.dart';
 import '../../widgets/round_icon_button.dart';
+import 'balance_gap_card.dart';
 
 /// Reconciliation: sync status, items awaiting a decision, learned rules.
 class SyncScreen extends ConsumerStatefulWidget {
-  const SyncScreen({
-    super.key,
-    this.onOpenSettings,
-    this.onOpenGap,
-    this.onOpenAssociations,
-  });
+  const SyncScreen({super.key, this.onOpenSettings, this.onOpenAssociations});
 
   /// Opens the Associations screen (the bank history).
   final VoidCallback? onOpenAssociations;
 
   /// Opens the settings screen (navigation is the shell's job).
   final VoidCallback? onOpenSettings;
-
-  /// Opens the Correction d'écart screen of an account.
-  final ValueChanged<String>? onOpenGap;
 
   @override
   ConsumerState<SyncScreen> createState() => _SyncScreenState();
@@ -80,21 +72,13 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
     }
   }
 
-  Future<void> _resolve(
-    ReconciliationItem item,
-    ReconciliationDecision decision,
-  ) async {
-    await ref.read(resolveItemProvider)(item, decision);
-    ref.read(resolvedItemsProvider.notifier).add(ResolvedItem(item, decision));
-  }
-
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
-    final open = ref.watch(openItemsProvider).value ?? const [];
-    final resolved = ref.watch(resolvedItemsProvider);
+    final gapCards = ref.watch(balanceGapCardsProvider).value ?? const [];
+    final toReview = ref.watch(syncToReviewCountProvider);
     final rules = ref.watch(rulesProvider).value ?? const [];
     final lastSync = ref.watch(lastSyncProvider).value;
     final validUntil = ref.watch(bankValidUntilProvider).value;
@@ -172,13 +156,13 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: open.isEmpty ? p.a2 : p.a3,
+                  color: toReview == 0 ? p.a2 : p.a3,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                  open.isEmpty
+                  toReview == 0
                       ? l10n.syncPillDone
-                      : l10n.syncPillOpen(open.length),
+                      : l10n.syncPillOpen(toReview),
                   style: TextStyle(fontWeight: FontWeight.w600, color: p.ink),
                 ),
               ),
@@ -254,7 +238,7 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
                 Row(
                   children: [
                     counter('$autoMatched', l10n.syncCounterAuto),
-                    counter('${open.length}', l10n.syncCounterReview),
+                    counter('$unenteredAll', l10n.syncCounterUnentered),
                     counter('${rules.length}', l10n.syncCounterRules),
                   ],
                 ),
@@ -313,35 +297,11 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
             onTap: widget.onOpenAssociations,
           ),
           const SizedBox(height: 16),
-          for (final item in open) ...[
-            _ItemCard(
-              item: item,
-              accounts: accounts,
-              locale: locale,
-              onDecide: (d) => _resolve(item, d),
-              onOpenGap: widget.onOpenGap,
-            ),
-            const SizedBox(height: 12),
-          ],
-          for (final r in resolved) ...[
-            Opacity(
-              opacity: 0.55,
-              child: PastelCard(
-                color: p.card,
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  children: [
-                    Icon(Icons.check_circle_rounded, color: p.ink),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        _doneText(l10n, locale, r),
-                        style: const TextStyle(fontWeight: FontWeight.w500),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+          for (final card in gapCards) ...[
+            BalanceGapCardView(
+              card: card,
+              account: accounts[card.accountId],
+              date: lastSync,
             ),
             const SizedBox(height: 12),
           ],
@@ -410,320 +370,6 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
                 ],
               ),
             ),
-        ],
-      ),
-    );
-  }
-}
-
-String _doneText(AppLocalizations l10n, String locale, ResolvedItem r) {
-  final item = r.item;
-  return switch (r.decision) {
-    ReconciliationDecision.add => l10n.syncDoneAdd,
-    ReconciliationDecision.ignore => l10n.syncDoneIgnore,
-    ReconciliationDecision.correctToBank => l10n.syncDoneCorrect(
-      item is AmountMismatchItem ? item.bank.amount.abs().format(locale) : '',
-    ),
-    ReconciliationDecision.keepEntry => l10n.syncDoneKeep,
-    ReconciliationDecision.link => l10n.syncDoneLink,
-    ReconciliationDecision.linkAndLearn => l10n.syncDoneLinkRule,
-    ReconciliationDecision.linkAsTransfer => l10n.syncDoneTransfer,
-    ReconciliationDecision.separate => l10n.syncDoneSeparate,
-    ReconciliationDecision.paidInCash => l10n.syncDoneCash,
-    ReconciliationDecision.deleteEntry => l10n.syncDoneDelete,
-    ReconciliationDecision.acknowledge => l10n.syncDoneAcknowledge,
-    ReconciliationDecision.explained => l10n.syncDoneExplained(r.pendingCount),
-  };
-}
-
-class _ItemCard extends StatelessWidget {
-  const _ItemCard({
-    required this.item,
-    required this.accounts,
-    required this.locale,
-    required this.onDecide,
-    this.onOpenGap,
-  });
-
-  final ReconciliationItem item;
-  final Map<String, Account> accounts;
-  final String locale;
-  final ValueChanged<ReconciliationDecision> onDecide;
-  final ValueChanged<String>? onOpenGap;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    final l10n = AppLocalizations.of(context);
-
-    final (kindKey, kind, color, explanation) = switch (item) {
-      NewTransactionItem() => (
-        'new',
-        l10n.syncKindNew,
-        p.a3,
-        l10n.syncExplainNew,
-      ),
-      AmountMismatchItem() => (
-        'mismatch',
-        l10n.syncKindMismatch,
-        p.a1,
-        l10n.syncExplainMismatch,
-      ),
-      LabelToLinkItem() => (
-        'label',
-        l10n.syncKindLabel,
-        p.a2,
-        l10n.syncExplainLabel,
-      ),
-      InternalTransferItem() => (
-        'transfer',
-        l10n.syncKindTransfer,
-        p.a2,
-        l10n.syncExplainTransfer,
-      ),
-      MissingEntryItem() => (
-        'missing',
-        l10n.syncKindMissing,
-        p.a1,
-        l10n.syncExplainMissing,
-      ),
-      BalanceGapItem() => ('gap', l10n.syncKindGap, p.a3, l10n.syncExplainGap),
-    };
-
-    final (DateTime? date, String accountId) = switch (item) {
-      NewTransactionItem(:final bank) ||
-      AmountMismatchItem(:final bank) ||
-      LabelToLinkItem(:final bank) => (bank.bookingDate, bank.accountId),
-      InternalTransferItem(:final outgoing) => (
-        outgoing.bookingDate,
-        outgoing.accountId,
-      ),
-      MissingEntryItem(:final manual) => (manual.date, manual.accountId),
-      BalanceGapItem(:final accountId) => (null, accountId),
-    };
-    final accountName = accounts[accountId]?.shortName ?? '';
-
-    Widget line(String tag, String label, Money amount, {bool mono = false}) =>
-        Container(
-          margin: const EdgeInsets.only(top: 6),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-            color: p.bg,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Row(
-            children: [
-              SizedBox(
-                width: 64,
-                child: Text(
-                  tag,
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
-                    color: p.textSecondary,
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Text(
-                  label,
-                  overflow: TextOverflow.ellipsis,
-                  style: mono
-                      ? const TextStyle(fontFamily: 'monospace', fontSize: 12)
-                      : null,
-                ),
-              ),
-              Text(
-                amount.format(locale),
-                style: const TextStyle(fontWeight: FontWeight.w600),
-              ),
-            ],
-          ),
-        );
-
-    Widget action(
-      String label,
-      ReconciliationDecision? d, {
-      bool primary = false,
-      Key? key,
-      // Replaces the decision: the button navigates instead of resolving.
-      VoidCallback? onTap,
-    }) {
-      final child = FittedBox(fit: BoxFit.scaleDown, child: Text(label));
-      const size = Size(48, 44);
-      void onPressed() {
-        if (onTap != null) {
-          onTap();
-        } else if (d != null) {
-          onDecide(d);
-        }
-      }
-
-      return primary
-          ? FilledButton(
-              key: key,
-              style: FilledButton.styleFrom(
-                minimumSize: size,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                backgroundColor: p.ink,
-                foregroundColor: p.card,
-              ),
-              onPressed: onPressed,
-              child: child,
-            )
-          : OutlinedButton(
-              key: key,
-              style: OutlinedButton.styleFrom(
-                minimumSize: size,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                foregroundColor: p.ink,
-                side: BorderSide(color: p.outline),
-              ),
-              onPressed: onPressed,
-              child: child,
-            );
-    }
-
-    final (lines, actions) = switch (item) {
-      NewTransactionItem(:final bank) => (
-        [line(l10n.syncBank, bank.rawLabel, bank.amount, mono: true)],
-        [
-          action(l10n.syncActionAdd, ReconciliationDecision.add, primary: true),
-          action(l10n.syncActionIgnore, ReconciliationDecision.ignore),
-        ],
-      ),
-      AmountMismatchItem(:final bank, :final manual) => (
-        [
-          line(l10n.syncBank, bank.rawLabel, bank.amount, mono: true),
-          line(l10n.syncEntry, manual.label, manual.amount),
-        ],
-        [
-          action(
-            l10n.syncActionCorrect(bank.amount.abs().format(locale)),
-            ReconciliationDecision.correctToBank,
-            primary: true,
-          ),
-          action(l10n.syncActionKeep, ReconciliationDecision.keepEntry),
-        ],
-      ),
-      LabelToLinkItem(:final bank, :final candidates) => (
-        [
-          line(l10n.syncBank, bank.rawLabel, bank.amount, mono: true),
-          if (candidates.isNotEmpty)
-            line(
-              l10n.syncEntry,
-              candidates.first.label,
-              candidates.first.amount,
-            ),
-        ],
-        [
-          action(
-            l10n.syncActionLink,
-            ReconciliationDecision.link,
-            primary: true,
-          ),
-          action(l10n.syncActionLinkRule, ReconciliationDecision.linkAndLearn),
-        ],
-      ),
-      InternalTransferItem(:final outgoing, :final incoming) => (
-        [
-          line(l10n.syncBank, outgoing.rawLabel, outgoing.amount, mono: true),
-          line(l10n.syncBank, incoming.rawLabel, incoming.amount, mono: true),
-        ],
-        [
-          action(
-            l10n.syncActionLinkTransfer,
-            ReconciliationDecision.linkAsTransfer,
-            primary: true,
-          ),
-          action(l10n.syncActionSeparate, ReconciliationDecision.separate),
-        ],
-      ),
-      MissingEntryItem(:final manual) => (
-        [line(l10n.syncEntry, manual.label, manual.amount)],
-        [
-          action(
-            l10n.syncActionCash,
-            ReconciliationDecision.paidInCash,
-            primary: true,
-          ),
-          action(l10n.syncActionDelete, ReconciliationDecision.deleteEntry),
-        ],
-      ),
-      BalanceGapItem(:final bankBalance, :final appBalance) => (
-        [
-          line(l10n.syncBank, '', bankBalance),
-          line(l10n.syncGapApp, '', appBalance),
-        ],
-        [
-          action(
-            l10n.syncActionFixGap,
-            null,
-            primary: true,
-            key: Key('sync.gap.$accountId.open'),
-            onTap: () => onOpenGap?.call(accountId),
-          ),
-          action(
-            l10n.syncActionAcknowledge,
-            ReconciliationDecision.acknowledge,
-          ),
-        ],
-      ),
-    };
-
-    return PastelCard(
-      key: Key('sync.item.$kindKey'),
-      color: p.card,
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: color,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
-                  kind,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  date == null
-                      ? accountName
-                      : '${DateFormat.MMMd(locale).format(date)} · $accountName',
-                  textAlign: TextAlign.end,
-                  style: TextStyle(fontSize: 11, color: p.textSecondary),
-                ),
-              ),
-            ],
-          ),
-          ...lines,
-          const SizedBox(height: 10),
-          Text(
-            explanation,
-            style: TextStyle(fontSize: 13, color: p.textSecondary),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              for (var i = 0; i < actions.length; i++) ...[
-                if (i > 0) const SizedBox(width: 8),
-                Expanded(child: actions[i]),
-              ],
-            ],
-          ),
         ],
       ),
     );

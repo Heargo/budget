@@ -103,7 +103,7 @@ class _AssociateDrawerState extends ConsumerState<AssociateDrawer> {
     if (correct) {
       final ok = await confirmWithBadge(
         context,
-        badge: l10n.syncKindMismatch,
+        badge: l10n.drawerMismatchBadge,
         title: l10n.drawerMismatchTitle,
         message: l10n.drawerMismatchBody(
           entry.label,

@@ -213,5 +213,5 @@ Retour d'usage : associer une opération à la banque n'est pas assez ergonomiqu
 | ✓ | 61 | **N03** Écran Associations : historique de la banque | **Voir la banque comme ses opérations.** | N02 |
 | ✓ | 62 | **N04** Drawer d'association : lier automatiquement, choisir, ajouter | **Associer en deux gestes.** | N03 |
 | ✓ | 63 | **N05** Icônes de statut bancaire dans les listes d'opérations | | N01 |
-|  | 64 | **N06** Synchro : carte Écart de solde avec compteurs et ajustement, fin des cartes de Régularisation | | N02, N05 |
+| ✓ | 64 | **N06** Synchro : carte Écart de solde avec compteurs et ajustement, fin des cartes de Régularisation | | N02, N05 |
 |  | 65 | **N07** Retrait de l'écran Correction d'écart | Plus de code mort. | N04, N06 |

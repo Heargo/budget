@@ -53,13 +53,13 @@ void main() {
       for (final row in day.rows) row.bank.reference,
   ];
 
-  test('demo: 14 transactions, 8 linked, 6 not entered', () async {
+  test('demo: 22 transactions, 16 linked, 6 not entered', () async {
     final v = await view();
-    expect(v.total, 14);
-    expect(v.linked, 8);
+    expect(v.total, 22);
+    expect(v.linked, 16);
     expect(v.unentered, 6);
     expect(v.unenteredAll, 6);
-    expect(v.shown, 14);
+    expect(v.shown, 22);
   });
 
   test('grouped by bank day, newest day first, in the bank order', () async {
@@ -73,10 +73,18 @@ void main() {
         DateTime(2026, 11, 24),
         DateTime(2026, 11, 23),
         DateTime(2026, 11, 22),
+        DateTime(2026, 11, 20),
+        DateTime(2026, 11, 17),
+        DateTime(2026, 11, 15),
+        DateTime(2026, 11, 14),
+        DateTime(2026, 11, 12),
+        DateTime(2026, 11, 10),
         DateTime(2026, 11, 8),
+        DateTime(2026, 11, 6),
         DateTime(2026, 11, 3),
         DateTime(2026, 11, 2),
         DateTime(2026, 11, 1),
+        DateTime(2026, 10, 30),
       ],
     );
     expect(
@@ -100,7 +108,10 @@ void main() {
 
   test('a row carries the operation holding the bank reference', () async {
     final v = await view();
-    final salary = v.days.last.rows.single;
+    final salary = v.days
+        .firstWhere((d) => d.day == DateTime(2026, 11, 1))
+        .rows
+        .single;
     expect(salary.bank.reference, 'demo-k14');
     expect(salary.entry?.id, 'tx-01');
     expect(salary.entry?.label, 'Salaire');
@@ -118,11 +129,11 @@ void main() {
     });
     expect(v.shown, 6);
     // The counters do not follow the filter.
-    expect(v.total, 14);
-    expect(v.linked, 8);
+    expect(v.total, 22);
+    expect(v.linked, 16);
   });
 
-  test('Linked keeps the 8 lines with an operation', () async {
+  test('Linked keeps the 16 lines with an operation', () async {
     final v = await view(status: AssociationStatus.linked);
     expect(refs(v).toSet(), {
       'demo-k3',
@@ -133,15 +144,22 @@ void main() {
       'demo-k11',
       'demo-k12',
       'demo-k14',
+      for (var k = 15; k <= 22; k++) 'demo-k$k',
     });
-    expect(v.shown, 8);
+    expect(v.shown, 16);
   });
 
   test('an account keeps its own transactions and counters', () async {
     final v = await view(account: const AccountFilter.account(_joint));
-    expect(refs(v).toSet(), {'demo-k5', 'demo-k7', 'demo-k10'});
-    expect(v.total, 3);
-    expect(v.linked, 2);
+    expect(refs(v).toSet(), {
+      'demo-k5',
+      'demo-k7',
+      'demo-k10',
+      'demo-k21',
+      'demo-k22',
+    });
+    expect(v.total, 5);
+    expect(v.linked, 4);
     expect(v.unentered, 1);
     // The Synchro card counts every account.
     expect(v.unenteredAll, 6);
@@ -196,7 +214,7 @@ void main() {
     final v = await view(status: AssociationStatus.unentered, query: 'cb');
     expect(refs(v).toSet(), {'demo-k1', 'demo-k4', 'demo-k9', 'demo-k10'});
     // The counters ignore the search.
-    expect(v.total, 14);
+    expect(v.total, 22);
   });
 
   test('last sync is null before any sync, then the stored date', () async {

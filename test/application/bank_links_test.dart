@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/bank_links_setup.dart';
+import '../helpers/learned_rules.dart';
 import '../helpers/pump_app.dart';
 
 const _current = DemoData.currentAccountId;
@@ -378,11 +379,10 @@ void main() {
   group('add from the bank', () {
     test('CB SNCF CONNECT PARIS: a linked entry of source bank, filed by the '
         'rule CB SNCF* under Transport', () async {
-      await container
-          .read(bankSyncRepositoryProvider)
-          .addRule(
-            const LearnedRule(pattern: 'CB SNCF*', categoryId: 'cat-transport'),
-          );
+      await insertRule(
+        db,
+        const LearnedRule(pattern: 'CB SNCF*', categoryId: 'cat-transport'),
+      );
       await store([_bank('k1', 27, -6700, 'CB SNCF CONNECT PARIS')]);
 
       await container.read(addFromBankProvider)('k1');

@@ -1,4 +1,9 @@
 import 'package:budget/data/db/database.dart';
+import 'package:budget/data/demo/demo_data.dart';
+import 'package:budget/data/repositories/drift_transaction_repository.dart';
+import 'package:budget/domain/model/transaction.dart';
+import 'package:budget/domain/model/transaction_source.dart';
+import 'package:budget/domain/money.dart';
 import 'package:budget/ui/screens/add/add_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -93,11 +98,25 @@ void main() {
     tester.view.physicalSize = const Size(800, 3200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await pumpApp(tester);
+    final db = (await tester.runAsync(demoDatabase))!;
+    await tester.runAsync(
+      () => DriftTransactionRepository(db).add(
+        Transaction(
+          id: 'tx-bank-free',
+          accountId: DemoData.currentAccountId,
+          date: DateTime(2026, 11, 26),
+          amount: const Money(-1800),
+          categoryId: 'cat-restaurants',
+          label: 'Brasserie du coin',
+          source: TransactionSource.bank,
+        ),
+      ),
+    );
+    await pumpApp(tester, database: db);
     await _settle(tester);
     await tester.tap(find.byKey(const Key('home.operations.all')));
     await _settle(tester);
-    await tester.tap(find.text('Auchan').first);
+    await tester.tap(find.text('Brasserie du coin').first);
     await tester.pumpAndSettle();
 
     expect(_inAdd("Modifier l'opération"), findsOneWidget);

@@ -254,41 +254,12 @@ void main() {
       expect(await bankStatus(h.db, 'b54'), 'done');
       expect((await current(h)).appBalance, const Money(209462));
     });
-
-    test('link closes the open item aiming at the bank transaction', () async {
-      final h = await gapHarness(
-        extraEntries: [gapEntry('e45', DateTime(2026, 11, 20), -4500, 'Dîner')],
-        extraBank: [
-          gapBank('b54', DateTime(2026, 11, 21), -5400, 'CB LE BISTROT'),
-        ],
-      );
-      final bank = gapBank(
-        'b54',
-        DateTime(2026, 11, 21),
-        -5400,
-        'CB LE BISTROT',
-      );
-      await h.container.read(bankSyncRepositoryProvider).replaceOpenItems([
-        NewTransactionItem(bank: bank),
-      ]);
-      final state = await open(h);
-
-      await notifier(h).link(
-        state.review.absentFromBank.firstWhere((e) => e.id == 'e45'),
-        bank,
-      );
-
-      expect(await openItems(h), isEmpty);
-    });
   });
 
   group('missing and absent lines', () {
-    test('addFromBank creates a bank entry and closes its open item', () async {
+    test('addFromBank creates a bank entry', () async {
       final h = await gapHarness();
       final b8 = mockupBankTx('b8');
-      await h.container.read(bankSyncRepositoryProvider).replaceOpenItems([
-        NewTransactionItem(bank: b8),
-      ]);
       await open(h);
 
       await notifier(h).addFromBank(b8, 'cat-groceries');
@@ -304,7 +275,6 @@ void main() {
       expect(added.label, 'CB BOULANGERIE MARIE');
       expect(added.date, DateTime(2026, 11, 18));
       expect(await bankStatus(h.db, 'b8'), 'done');
-      expect(await openItems(h), isEmpty);
       final after = await current(h);
       expect(
         after.review.confirmed.map((p) => p.bank.reference),

@@ -55,7 +55,7 @@ void main() {
     expect(blackCards(), findsNothing);
     _expectReadable(tester, find.textContaining('Open banking'));
     _expectReadable(tester, find.text('Rapprochées auto'));
-    _expectReadable(tester, find.text('À vérifier'));
+    _expectReadable(tester, find.text('Non saisies'));
     _expectReadable(tester, find.text('Règles'));
   });
 

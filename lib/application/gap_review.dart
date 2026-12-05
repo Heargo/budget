@@ -11,6 +11,9 @@ import 'bank_links.dart';
 import 'providers.dart';
 import 'sync.dart';
 
+/// The decision stored when the user finishes the review of a gap.
+const _explained = 'explained';
+
 /// Days of difference tolerated between an entry and its bank transaction.
 const _defaultToleranceDays = 7;
 
@@ -235,7 +238,6 @@ class GapReviewNotifier extends AsyncNotifier<GapReviewState> {
       final sync = ref.read(bankSyncRepositoryProvider);
       await sync.importNew([bank]);
       await sync.settle(bank);
-      await _closeOpenItems(bank, ReconciliationDecision.add);
     });
   }
 
@@ -283,19 +285,8 @@ class GapReviewNotifier extends AsyncNotifier<GapReviewState> {
       for (final pair in current.review.pointed) {
         await _link(pair.entry, pair.bank);
       }
-      await ref
-          .read(bankSyncRepositoryProvider)
-          .closeItem(item, ReconciliationDecision.explained.name);
+      await ref.read(bankSyncRepositoryProvider).closeItem(item, _explained);
     });
-    ref
-        .read(resolvedItemsProvider.notifier)
-        .add(
-          ResolvedItem(
-            item,
-            ReconciliationDecision.explained,
-            pendingCount: current.review.pendingAtBank.length,
-          ),
-        );
   }
 
   /// Creates the operation of today that cancels [amount], the part of the
@@ -324,29 +315,11 @@ class GapReviewNotifier extends AsyncNotifier<GapReviewState> {
       entry.id,
       correctAmount: true,
     );
-    await _closeOpenItems(bank, ReconciliationDecision.link);
   }
 
   Future<void> _write(Future<void> Function() action) async {
     await ref.read(transactionRepositoryProvider).inTransaction(action);
     ref.invalidate(openItemsProvider);
     await _refresh();
-  }
-
-  /// Closes the open items aiming at [bank].
-  Future<void> _closeOpenItems(
-    BankTransaction bank,
-    ReconciliationDecision decision,
-  ) async {
-    final sync = ref.read(bankSyncRepositoryProvider);
-    for (final item in await sync.watchOpenItems().first) {
-      final aimsAtBank = switch (item) {
-        NewTransactionItem(bank: final b) ||
-        AmountMismatchItem(bank: final b) ||
-        LabelToLinkItem(bank: final b) => b.reference == bank.reference,
-        _ => false,
-      };
-      if (aimsAtBank) await sync.closeItem(item, decision.name);
-    }
   }
 }

@@ -183,10 +183,7 @@ Future<BackupData> exportBackup(Ref ref) async {
         'key': r.key,
         'kind': r.kind,
         'bankId': r.bankId,
-        'bankId2': r.bankId2,
-        'manualId': r.manualId,
         'candidateIds': r.candidateIds?.split(','),
-        'suggestedCategoryId': r.suggestedCategoryId,
         'status': r.status,
         'decision': r.decision,
       },
@@ -441,12 +438,9 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
               key: i['key']! as String,
               kind: i['kind']! as String,
               bankId: Value(i['bankId'] as String?),
-              bankId2: Value(i['bankId2'] as String?),
-              manualId: Value(i['manualId'] as String?),
               candidateIds: Value(
                 (i['candidateIds'] as List<Object?>?)?.join(','),
               ),
-              suggestedCategoryId: Value(i['suggestedCategoryId'] as String?),
               status: i['status']! as String,
               decision: Value(i['decision'] as String?),
             ),
@@ -463,7 +457,6 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
     ..invalidate(openItemsProvider)
     ..invalidate(lastSyncProvider)
     ..invalidate(rulesProvider)
-    ..invalidate(resolvedItemsProvider)
     ..invalidate(annualHabitsProvider)
     ..invalidate(monthForecastProvider)
     ..invalidate(monthSummaryProvider)

@@ -27,22 +27,6 @@ class SyncResult {
   final int imported;
 }
 
-/// What the user decides for a reconciliation item.
-enum ReconciliationDecision {
-  add,
-  ignore,
-  correctToBank,
-  keepEntry,
-  link,
-  linkAndLearn,
-  linkAsTransfer,
-  separate,
-  paidInCash,
-  deleteEntry,
-  acknowledge,
-  explained,
-}
-
 /// Items waiting for a decision.
 final openItemsProvider = StreamProvider<List<ReconciliationItem>>(
   (ref) => ref.watch(bankSyncRepositoryProvider).watchOpenItems(),
@@ -64,29 +48,6 @@ class LastSyncNotifier extends AsyncNotifier<DateTime?> {
 final rulesProvider = FutureProvider<List<LearnedRule>>(
   (ref) => ref.watch(bankSyncRepositoryProvider).rules(),
 );
-
-/// An item the user settled during this session, kept to be shown as done.
-class ResolvedItem {
-  const ResolvedItem(this.item, this.decision, {this.pendingCount = 0});
-
-  final ReconciliationItem item;
-  final ReconciliationDecision decision;
-
-  /// Entries still waiting for the bank when a balance gap was explained.
-  final int pendingCount;
-}
-
-final resolvedItemsProvider =
-    NotifierProvider<ResolvedItemsNotifier, List<ResolvedItem>>(
-      ResolvedItemsNotifier.new,
-    );
-
-class ResolvedItemsNotifier extends Notifier<List<ResolvedItem>> {
-  @override
-  List<ResolvedItem> build() => const [];
-
-  void add(ResolvedItem resolved) => state = [resolved, ...state];
-}
 
 DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
@@ -152,13 +113,11 @@ Future<SyncResult> _runSync(Ref ref, AppLog log, Stopwatch timer) async {
   var matched = 0;
   await entries.inTransaction(() async {
     imported = await sync.importNew(fetched);
-    final paidInCash = await sync.paidInCashEntryIds();
     final manual = (await entries.watchAll().first)
         .where(
           (t) =>
-              (t.source == TransactionSource.manual ||
-                  t.source == TransactionSource.imported) &&
-              !paidInCash.contains(t.id),
+              t.source == TransactionSource.manual ||
+              t.source == TransactionSource.imported,
         )
         .toList();
     final result = reconcile(
@@ -189,7 +148,7 @@ Future<SyncResult> _runSync(Ref ref, AppLog log, Stopwatch timer) async {
         );
       }
     }
-    await sync.replaceOpenItems([...result.items, ...gaps]);
+    await sync.replaceOpenItems(gaps);
     await sync.setLastSync(now);
   });
   ref.invalidate(openItemsProvider);
@@ -218,115 +177,3 @@ Transaction entryFromBank(
   transferId: transferId,
   bankReference: bank.reference,
 );
-
-/// Applies [decision] to [item]: the effect on the ledger, then the item is
-/// closed. [categoryId] files an added bank transaction.
-final resolveItemProvider =
-    Provider<
-      Future<void> Function(
-        ReconciliationItem,
-        ReconciliationDecision, {
-        String? categoryId,
-      })
-    >(
-      (ref) => (item, decision, {categoryId}) async {
-        final sync = ref.read(bankSyncRepositoryProvider);
-        final entries = ref.read(transactionRepositoryProvider);
-        await entries.inTransaction(() async {
-          switch ((item, decision)) {
-            case (
-              NewTransactionItem(:final bank, :final suggestedCategoryId),
-              ReconciliationDecision.add,
-            ):
-              await entries.add(
-                entryFromBank(
-                  bank,
-                  categoryId: categoryId ?? suggestedCategoryId,
-                ),
-              );
-              await sync.settle(bank);
-            case (
-              NewTransactionItem(:final bank),
-              ReconciliationDecision.ignore,
-            ):
-              await sync.settle(bank);
-            case (
-              AmountMismatchItem(:final bank, :final manual),
-              ReconciliationDecision.correctToBank,
-            ):
-              await linkBankTransaction(
-                ref,
-                bank.reference,
-                manual.id,
-                correctAmount: true,
-              );
-            case (
-              AmountMismatchItem(:final bank, :final manual),
-              ReconciliationDecision.keepEntry,
-            ):
-              await linkBankTransaction(
-                ref,
-                bank.reference,
-                manual.id,
-                allowMismatch: true,
-              );
-            case (
-              LabelToLinkItem(:final bank, :final candidates),
-              ReconciliationDecision.link ||
-                  ReconciliationDecision.linkAndLearn,
-            ):
-              final entry = candidates.first;
-              await linkBankTransaction(
-                ref,
-                bank.reference,
-                entry.id,
-                allowMismatch: true,
-              );
-              if (decision == ReconciliationDecision.linkAndLearn &&
-                  entry.categoryId != null) {
-                await sync.addRule(
-                  LearnedRule(
-                    pattern: normalizeLabel(bank.rawLabel),
-                    categoryId: entry.categoryId!,
-                  ),
-                );
-              }
-            case (
-              InternalTransferItem(:final outgoing, :final incoming),
-              ReconciliationDecision.linkAsTransfer ||
-                  ReconciliationDecision.separate,
-            ):
-              final transferId =
-                  decision == ReconciliationDecision.linkAsTransfer
-                  ? _uuid.v4()
-                  : null;
-              await entries.add(
-                entryFromBank(outgoing, transferId: transferId),
-              );
-              await entries.add(
-                entryFromBank(incoming, transferId: transferId),
-              );
-              await sync.settle(outgoing);
-              await sync.settle(incoming);
-            case (MissingEntryItem(), ReconciliationDecision.paidInCash):
-              break;
-            case (
-              BalanceGapItem(),
-              ReconciliationDecision.acknowledge ||
-                  ReconciliationDecision.explained,
-            ):
-              break;
-            case (
-              MissingEntryItem(:final manual),
-              ReconciliationDecision.deleteEntry,
-            ):
-              await entries.delete(manual.id);
-            default:
-              throw ArgumentError('$decision does not apply to $item');
-          }
-          await sync.closeItem(item, decision.name);
-        });
-        ref.invalidate(openItemsProvider);
-        ref.invalidate(rulesProvider);
-      },
-    );

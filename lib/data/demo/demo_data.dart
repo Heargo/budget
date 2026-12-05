@@ -40,6 +40,17 @@ abstract final class DemoData {
       ('demo-k12', currentAccountId, 3, -89000, 'PRLV SEPA LOYER SCI'),
       ('demo-k13', currentAccountId, 2, -2990, 'PRLV BASIC FIT FRANCE'),
       ('demo-k14', currentAccountId, 1, 265000, 'VIR SEPA SALAIRE ACME'),
+      // The older operations of source bank, each carried by its line. The
+      // first one, booked on 30 Oct (day -1 of November), makes the history
+      // start before Salle de sport (31 Oct), which the bank does not find.
+      ('demo-k15', currentAccountId, -1, -24605, 'CB AUCHAN'),
+      ('demo-k16', currentAccountId, 10, -6220, 'CB TOTAL ENERGIES'),
+      ('demo-k17', currentAccountId, 12, -13930, 'CB RESTAURANTS'),
+      ('demo-k18', currentAccountId, 15, -9600, 'CB CINEMA CONCERT'),
+      ('demo-k19', currentAccountId, 17, -4798, 'PRLV ABONNEMENTS'),
+      ('demo-k20', currentAccountId, 20, -4200, 'CB PHARMACIE'),
+      ('demo-k21', jointAccountId, 6, -15320, 'CB COURSES DU MOIS'),
+      ('demo-k22', jointAccountId, 14, -6200, 'CB RESTAURANT'),
     ])
       BankTransaction(
         reference: ref,
@@ -178,7 +189,7 @@ abstract final class DemoData {
             'groceries',
             'Auchan',
             b,
-            null,
+            'demo-k15',
           ),
           (
             'tx-04',
@@ -198,7 +209,7 @@ abstract final class DemoData {
             'transport',
             'Essence',
             b,
-            null,
+            'demo-k16',
           ),
           (
             'tx-05',
@@ -208,7 +219,7 @@ abstract final class DemoData {
             'restaurants',
             'Restaurants',
             b,
-            null,
+            'demo-k17',
           ),
           (
             'tx-06',
@@ -218,7 +229,7 @@ abstract final class DemoData {
             'leisure',
             'Cinéma et concert',
             b,
-            null,
+            'demo-k18',
           ),
           (
             'tx-07',
@@ -228,7 +239,7 @@ abstract final class DemoData {
             'subscriptions',
             'Abonnements',
             b,
-            null,
+            'demo-k19',
           ),
           (
             'tx-08',
@@ -238,7 +249,7 @@ abstract final class DemoData {
             'health',
             'Pharmacie',
             b,
-            null,
+            'demo-k20',
           ),
           (
             'tx-09',
@@ -318,7 +329,7 @@ abstract final class DemoData {
             'groceries',
             'Courses du mois',
             b,
-            null,
+            'demo-k21',
           ),
           (
             'tx-12',
@@ -328,7 +339,7 @@ abstract final class DemoData {
             'restaurants',
             'Restaurant',
             b,
-            null,
+            'demo-k22',
           ),
           (
             'tx-13',

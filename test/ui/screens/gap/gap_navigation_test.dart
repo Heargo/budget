@@ -36,21 +36,6 @@ Future<GapHarness> _pumpAppWithGap(
 }
 
 void main() {
-  testWidgets('Régularisation › Écart de solde › Corriger l\'écart opens the '
-      'review of the right account', (tester) async {
-    final h = await _pumpAppWithGap(tester);
-    await tester.tap(find.byTooltip('Synchro').last);
-    await settleGap(tester);
-
-    await tapKey(tester, 'sync.gap.$gapAccount.open');
-
-    expect(find.text('Correction d\'écart'), findsOneWidget);
-    expect(find.text('Solde app'), findsOneWidget);
-    expect(find.text('2 148,62 €'), findsOneWidget);
-    expect(h.source.requests.map((r) => r.accountId), everyElement(gapAccount));
-    expect(h.source.requests, isNotEmpty);
-  });
-
   testWidgets('the account sheet of a linked account offers Pointer avec la '
       'banque', (tester) async {
     await _pumpAppWithGap(tester);
