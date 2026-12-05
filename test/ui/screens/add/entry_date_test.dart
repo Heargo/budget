@@ -155,9 +155,10 @@ void main() {
     await _tapText(tester, 'Enregistrer');
     await _settle(tester);
 
-    final added = (await tester.runAsync(
-      () => db.select(db.transactions).get(),
-    ))!.where((t) => t.amount.abs() == 30000).toList();
+    final added =
+        (await tester.runAsync(() => db.select(db.transactions).get()))!
+            .where((t) => t.amount.abs() == 30000 && t.transferId != 'tr-01')
+            .toList();
     expect(added, hasLength(2));
     expect(added.map((t) => t.date), [
       DateTime(2026, 11, 26),
@@ -238,8 +239,8 @@ void main() {
     );
   });
 
-  testWidgets('editing a matched entry: the pill is inert and the date '
-      'stays', (tester) async {
+  testWidgets('editing a matched entry: the pill opens the picker and the '
+      'new date is saved', (tester) async {
     tester.view.physicalSize = const Size(800, 3200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -248,16 +249,14 @@ void main() {
 
     await tester.tap(find.text('Carrefour City').first);
     await tester.pumpAndSettle();
-    expect(find.text('Montant et date fixés par la banque'), findsOneWidget);
-    await tester.tap(_pill);
-    await tester.pumpAndSettle();
+    expect(find.text('Montant fixé par la banque'), findsOneWidget);
+    await _pickDay(tester, '20');
 
-    expect(find.byType(DatePickerDialog), findsNothing);
     await _tapText(tester, 'Enregistrer');
     await _settle(tester);
     expect(
       (await _rows(tester, db, 'Carrefour City')).single.date,
-      DateTime(2026, 11, 26),
+      DateTime(2026, 11, 20),
     );
   });
 }

@@ -247,7 +247,7 @@ void main() {
 
     expect(result.imported, 7);
     final txs = await all();
-    expect(txs, hasLength(14 + 5 + 4));
+    expect(txs, hasLength(23 + 5 + 4));
     final t1 = txs.singleWhere((t) => t.id == 'imp-mm-t1');
     expect(t1.amount, const Money(-1250));
     expect(t1.date, DateTime(2026, 11, 3));
@@ -308,7 +308,7 @@ void main() {
     expect(txs.where((t) => t.label == 'Marche'), hasLength(1));
     expect(txs.where((t) => t.label == 'Paie de novembre'), hasLength(1));
     expect(txs.where((t) => t.label == 'Epargne'), hasLength(2));
-    expect(txs, hasLength(14 + 4 + 5));
+    expect(txs, hasLength(23 + 4 + 5));
     expect(txs.any((t) => t.id == 'imp-mm-t1'), isFalse);
     expect(txs.any((t) => t.id == 'imp-mm-t2'), isTrue);
     expect(txs.any((t) => t.id == 'imp-mm-tr2:out'), isTrue);
@@ -469,7 +469,7 @@ void main() {
     await apply(p, choices);
 
     final current = await account('Compte courant');
-    expect(current.openingBalance, const Money(148089));
+    expect(current.openingBalance, const Money(154229));
     expect(
       await balance(DemoData.currentAccountId),
       before + const Money(_principalMoves),
@@ -507,7 +507,7 @@ void main() {
     );
     expect(
       (await account('Compte courant')).openingBalance,
-      isNot(const Money(148089)),
+      isNot(const Money(154229)),
     );
   });
 }

@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../helpers/bank_status_finders.dart';
 import '../../../helpers/pump_app.dart';
 
 // Literal amounts: U+2212 minus, U+202F groups thousands, U+00A0 before €.
@@ -64,7 +65,7 @@ Future<void> _swipe(WidgetTester tester, String id) async {
 }
 
 void main() {
-  testWidgets('"Tout voir" opens Opérations on November, all accounts: 14 '
+  testWidgets('"Tout voir" opens Opérations on November, all accounts: 21 '
       'rows, Boulangerie under Aujourd\'hui at the top', (tester) async {
     await _pumpOperations(tester);
 
@@ -103,7 +104,10 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.descendant(of: row, matching: find.text('Rapproché')),
+      find.descendant(
+        of: row,
+        matching: semanticsLabel('Liée à la banque · CB CARREFOUR CITY 25/11'),
+      ),
       findsOneWidget,
     );
     expect(
@@ -112,10 +116,13 @@ void main() {
     );
     expect(
       find.descendant(of: _row('tx-10'), matching: find.text('Manuel')),
-      findsOneWidget,
+      findsNothing,
     );
     expect(
-      find.descendant(of: _row('tx-03'), matching: find.text('Banque')),
+      find.descendant(
+        of: _row('tx-10'),
+        matching: semanticsLabel('En attente de la banque'),
+      ),
       findsOneWidget,
     );
   });
@@ -128,11 +135,11 @@ void main() {
     expect(_inRows(spentAll), findsOneWidget);
   });
 
-  testWidgets('it opens on the Home account filter: Joint gives 4 rows and '
+  testWidgets('it opens on the Home account filter: Joint gives 5 rows and '
       'its total', (tester) async {
     await _pumpOperations(tester, homeAccount: 'Joint');
 
-    for (final id in ['tx-11', 'tx-12', 'tx-13', 'tx-14']) {
+    for (final id in ['tx-11', 'tx-12', 'tx-13', 'tx-14', 'tx-20']) {
       expect(_row(id), findsOneWidget);
     }
     expect(_row('tx-10'), findsNothing);
@@ -155,33 +162,58 @@ void main() {
     expect(_row('tx-11'), findsNothing);
   });
 
-  testWidgets('type Revenus shows only Salaire; Tout brings the rest back', (
+  testWidgets(
+    'type Revenus shows only Salaire and the refund; Tout brings the rest back',
+    (tester) async {
+      await _pumpOperations(tester);
+
+      await tester.tap(find.byKey(const Key('operations.type.income')));
+      await tester.pumpAndSettle();
+
+      expect(_row('tx-01'), findsOneWidget);
+      expect(_row('tx-17'), findsOneWidget);
+      expect(_row('tx-02'), findsNothing);
+      expect(_row('tx-10'), findsNothing);
+
+      await tester.tap(find.byKey(const Key('operations.type.all')));
+      await tester.pumpAndSettle();
+
+      expect(_row('tx-10'), findsOneWidget);
+    },
+  );
+
+  testWidgets('type Virements keeps only the demo transfer to the Livret A', (
     tester,
   ) async {
-    await _pumpOperations(tester);
-
-    await tester.tap(find.byKey(const Key('operations.type.income')));
-    await tester.pumpAndSettle();
-
-    expect(_row('tx-01'), findsOneWidget);
-    expect(_row('tx-02'), findsNothing);
-    expect(_row('tx-10'), findsNothing);
-
-    await tester.tap(find.byKey(const Key('operations.type.all')));
-    await tester.pumpAndSettle();
-
-    expect(_row('tx-10'), findsOneWidget);
-  });
-
-  testWidgets('type Virements on a list without transfer: "Aucune '
-      'opération"', (tester) async {
     await _pumpOperations(tester);
 
     await tester.tap(find.byKey(const Key('operations.type.transfer')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Aucune opération'), findsOneWidget);
+    expect(_row('tx-21'), findsOneWidget);
     expect(_row('tx-10'), findsNothing);
+  });
+
+  testWidgets('type Virements on an account without transfer: "Aucune '
+      'opération"', (tester) async {
+    await _pumpOperations(tester, homeAccount: 'Joint');
+
+    await tester.tap(find.byKey(const Key('operations.type.transfer')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Aucune opération'), findsOneWidget);
+    expect(_row('tx-21'), findsNothing);
+  });
+
+  testWidgets('the Courant pill keeps the Pharmacie row and drops the joint '
+      'Pharmacie du Marché', (tester) async {
+    await _pumpOperations(tester);
+
+    await tester.tap(find.byKey(const Key('operations.account.acc-current')));
+    await tester.pumpAndSettle();
+
+    expect(_row('tx-08'), findsOneWidget);
+    expect(_row('tx-14'), findsNothing);
   });
 
   testWidgets('search "pharma" keeps the two Pharmacie rows', (tester) async {
@@ -251,7 +283,7 @@ void main() {
     final rows = find.byWidgetPredicate(
       (w) => w.key.toString().startsWith("[<'operations.row."),
     );
-    expect(rows, findsNWidgets(15));
+    expect(rows, findsNWidgets(22));
 
     await tester.drag(find.text('Courant → Joint'), const Offset(-600, 0));
     await tester.pumpAndSettle();
@@ -259,7 +291,7 @@ void main() {
     await _settle(tester);
 
     expect(find.text('Courant → Joint'), findsNothing);
-    expect(await _count(tester, db), 14);
+    expect(await _count(tester, db), 23);
   });
 
   testWidgets('touching Boulangerie opens the edit screen; 4,20 → 5,00 '
@@ -295,7 +327,7 @@ void main() {
     await _settle(tester);
 
     expect(_row('tx-10'), findsNothing);
-    expect(await _count(tester, db), 13);
+    expect(await _count(tester, db), 22);
   });
 
   testWidgets('cancelling the swipe confirmation keeps the operation', (
@@ -308,7 +340,7 @@ void main() {
     await _settle(tester);
 
     expect(_row('tx-10'), findsOneWidget);
-    expect(await _count(tester, db), 14);
+    expect(await _count(tester, db), 23);
   });
 
   testWidgets('swiping Auchan (bank) shows the bank warning before '
@@ -318,12 +350,12 @@ void main() {
     await _swipe(tester, 'tx-03');
 
     expect(find.textContaining('relevé bancaire'), findsOneWidget);
-    expect(await _count(tester, db), 14);
+    expect(await _count(tester, db), 23);
     await tester.tap(find.text('Supprimer').last);
     await _settle(tester);
 
     expect(_row('tx-03'), findsNothing);
-    expect(await _count(tester, db), 13);
+    expect(await _count(tester, db), 22);
   });
 
   testWidgets('Carrefour City (matched): banner, locked amount; "Modifier '
@@ -336,7 +368,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('edit.bankBanner')), findsOneWidget);
-    expect(find.text('Validée par la banque'), findsOneWidget);
+    expect(find.text('Liée à la banque'), findsOneWidget);
     expect(
       tester.widget<TextField>(find.byKey(const Key('add.amount'))).readOnly,
       isTrue,
@@ -381,10 +413,16 @@ void main() {
     await tester.tap(find.text('Supprimer'));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('relevé bancaire'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.textContaining('relevé bancaire'),
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Supprimer').last);
     await _settle(tester);
 
-    expect(await _count(tester, db), 13);
+    expect(await _count(tester, db), 22);
   });
 }

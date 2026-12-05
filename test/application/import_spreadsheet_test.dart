@@ -14,12 +14,12 @@ import 'package:budget/domain/model/category.dart';
 import 'package:budget/domain/model/transaction.dart';
 import 'package:budget/domain/model/transaction_source.dart';
 import 'package:budget/domain/money.dart';
-import 'package:budget/domain/reconciliation/reconciliation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/bank_fixtures.dart';
 import '../helpers/pump_app.dart';
+import '../helpers/sync_setup.dart';
 
 // sample.xlsx on the demo data, by hand:
 // - 16 valid rows: 12 expenses, 2 incomes, 2 transfers (a transfer is one row);
@@ -27,8 +27,8 @@ import '../helpers/pump_app.dart';
 // - 1 row is already entered: "Carrefour City" 23,40 on 2026-11-26 on the
 //   current account, like the demo's tx-09.
 // - 15 rows are imported by default, 16 when the switch is off.
-// - the demo has 14 transactions; the 15 rows add 13 single operations and
-//   2 transfers of 2 legs: 14 + 17 = 31.
+// - the demo has 23 transactions; the 15 rows add 13 single operations and
+//   2 transfers of 2 legs: 23 + 17 = 40.
 // - November expenses: demo 204 257 cents + imported 84 886 = 289 143.
 /// One expense on "Principal": same day and amount as the demo's tx-08
 /// (Pharmacie, 42,00 on the current account, entered by hand).
@@ -167,7 +167,7 @@ void main() {
     expect(cats.where((c) => c.name == 'Voyage'), hasLength(1));
     expect(cats.where((c) => c.name == 'Lecture'), hasLength(1));
     expect(cats.where((c) => c.name == 'Courses'), hasLength(1));
-    expect(await all(), hasLength(31));
+    expect(await all(), hasLength(40));
   });
 
   test('applyImport writes imported operations on the matched account and '
@@ -258,7 +258,7 @@ void main() {
     expect(again.alreadyEntered, 1);
     final second = await apply(again);
     expect(second.imported, 0);
-    expect(await all(), hasLength(31));
+    expect(await all(), hasLength(40));
     expect((await accounts()), hasLength(5));
   });
 
@@ -290,7 +290,7 @@ void main() {
       carrefourCity.where((t) => t.source == TransactionSource.imported),
       hasLength(1),
     );
-    expect(await all(), hasLength(32));
+    expect(await all(), hasLength(41));
   });
 
   test('"already entered" follows the chosen account: a "Principal" row '
@@ -303,7 +303,7 @@ void main() {
     final skipped = await apply(p, const ImportChoices(accounts: onCurrent));
 
     expect(skipped.imported, 0);
-    expect(await labelled('Pharmacie'), hasLength(2));
+    expect(await labelled('Pharmacie'), hasLength(1));
   });
 
   test('a "Principal" row matching a current-account operation is imported '
@@ -321,7 +321,7 @@ void main() {
     );
 
     expect(result.imported, 1);
-    expect(await labelled('Pharmacie'), hasLength(3));
+    expect(await labelled('Pharmacie'), hasLength(2));
   });
 
   test('a row is not "already entered" once its account is changed to a new '
@@ -343,22 +343,21 @@ void main() {
     expect(imported.accountId, isNot(DemoData.currentAccountId));
   });
 
-  test('after an import, a sync creates no "Saisie non trouvée" for the '
-      'imported operations', () async {
-    containerWith(
-      source: FakeBankSource(transactions: loadBankFixture('five_cases')),
-    );
-    await apply(await preview());
+  test(
+    'after an import, a sync touches none of the imported operations',
+    () async {
+      containerWith(
+        source: FakeBankSource(transactions: loadBankFixture('five_cases')),
+      );
+      await dropMockupHistoryEntries(db);
+      await apply(await preview());
 
-    await container.read(runSyncProvider)();
+      await container.read(runSyncProvider)();
 
-    final sub = container.listen(openItemsProvider, (_, _) {});
-    addTearDown(sub.close);
-    final items = await container.read(openItemsProvider.future);
-    expect(items.whereType<MissingEntryItem>(), isEmpty);
-    final imported = (await all()).where(
-      (t) => t.source == TransactionSource.imported,
-    );
-    expect(imported, hasLength(17));
-  });
+      final imported = (await all()).where(
+        (t) => t.source == TransactionSource.imported,
+      );
+      expect(imported, hasLength(17));
+    },
+  );
 }

@@ -315,3 +315,41 @@ final balanceForecastProvider = FutureProvider.autoDispose
         ),
       );
     });
+
+/// The balance forecast of the accounts [filter] covers: one account's own, or
+/// for all accounts the day-by-day sum of every account's forecast (a transfer
+/// between two accounts cancels).
+final filterBalanceForecastProvider = FutureProvider.autoDispose
+    .family<AccountBalanceForecast, AccountFilter>((ref, filter) async {
+      final id = filter.accountId;
+      if (id != null) return ref.watch(balanceForecastProvider(id).future);
+      final accounts = await valueOrFirst(
+        ref.watch(accountsProvider),
+        ref.read(accountRepositoryProvider).watchAll,
+      );
+      final parts = [
+        for (final a in accounts)
+          await ref.watch(balanceForecastProvider(a.id).future),
+      ];
+      final first = parts.first.forecast.points;
+      return AccountBalanceForecast(
+        dailyVariable: parts.fold(
+          const Money(0),
+          (sum, p) => sum + p.dailyVariable,
+        ),
+        forecast: BalanceForecast(
+          points: [
+            for (var i = 0; i < first.length; i++)
+              BalancePoint(
+                date: first[i].date,
+                balance: parts.fold(
+                  const Money(0),
+                  (sum, p) => sum + p.forecast.points[i].balance,
+                ),
+              ),
+          ],
+          events: [for (final p in parts) ...p.forecast.events]
+            ..sort((a, b) => a.date.compareTo(b.date)),
+        ),
+      );
+    });

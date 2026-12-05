@@ -2,7 +2,6 @@ import 'package:budget/application/entry.dart';
 import 'package:budget/application/providers.dart';
 import 'package:budget/data/db/database.dart';
 import 'package:budget/data/demo/demo_data.dart';
-import 'package:budget/domain/budget_error.dart';
 import 'package:budget/domain/clock.dart';
 import 'package:budget/domain/model/transaction.dart';
 import 'package:budget/domain/money.dart';
@@ -93,25 +92,22 @@ void main() {
     expect((await byLabel('Boulangerie')).date, DateTime(2026, 11, 20));
   });
 
-  test('updateTransaction refuses a new date on a matched entry', () async {
+  test('updateTransaction accepts a new date on a matched entry', () async {
     final carrefour = await byLabel('Carrefour City');
 
-    await expectLater(
-      updateTransaction(
-        repository: repository,
-        transaction: Transaction(
-          id: carrefour.id,
-          accountId: carrefour.accountId,
-          date: DateTime(2026, 11, 20),
-          amount: carrefour.amount,
-          categoryId: carrefour.categoryId,
-          label: carrefour.label,
-          source: carrefour.source,
-        ),
+    await updateTransaction(
+      repository: repository,
+      transaction: Transaction(
+        id: carrefour.id,
+        accountId: carrefour.accountId,
+        date: DateTime(2026, 11, 20),
+        amount: carrefour.amount,
+        categoryId: carrefour.categoryId,
+        label: carrefour.label,
+        source: carrefour.source,
       ),
-      throwsA(isA<BudgetError>()),
     );
 
-    expect((await byLabel('Carrefour City')).date, DateTime(2026, 11, 26));
+    expect((await byLabel('Carrefour City')).date, DateTime(2026, 11, 20));
   });
 }

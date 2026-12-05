@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/bank_fixtures.dart';
 import '../helpers/pump_app.dart';
+import '../helpers/sync_setup.dart';
 
 class _MutableClock implements Clock {
   _MutableClock(this.current);
@@ -30,7 +31,7 @@ void main() {
   late _MutableClock clock;
 
   setUp(() async {
-    db = await demoDatabase();
+    db = await syncDemoDatabase();
     clock = _MutableClock(testNow);
     source = FakeBankSource(transactions: loadBankFixture('five_cases'));
     container = ProviderContainer(
@@ -106,37 +107,39 @@ void main() {
 
   Future<void> sync() => container.read(runSyncProvider)();
 
-  Future<void> resolve(
-    ReconciliationItem item,
-    ReconciliationDecision decision, {
-    String? categoryId,
-  }) => container.read(resolveItemProvider)(
-    item,
-    decision,
-    categoryId: categoryId,
-  );
-
-  test('runSync auto-matches the Boulangerie entry and opens the five '
-      'cases', () async {
+  test('runSync auto-matches the Boulangerie entry and nothing else: no '
+      'other item is opened', () async {
     await sync();
 
     final bakery = await tx('tx-10');
     expect(bakery.source, TransactionSource.matched);
     expect(bakery.bankReference, 'bak-1');
 
-    final items = await openItems();
-    expect(items, hasLength(5));
-    expect(
-      items.whereType<NewTransactionItem>().single.bank.reference,
-      'sncf-1',
-    );
-    expect(items.whereType<AmountMismatchItem>().single.manual.id, 'man-bis');
-    expect(items.whereType<LabelToLinkItem>().single.bank.reference, 'pp-1');
-    expect(
-      items.whereType<InternalTransferItem>().single.outgoing.reference,
-      'vir-out',
-    );
-    expect(items.whereType<MissingEntryItem>().single.manual.id, 'man-hair');
+    expect(await openItems(), isEmpty);
+    expect((await tx('man-bis')).source, TransactionSource.manual);
+    expect((await tx('man-bis')).amount, const Money(-4500));
+    expect((await tx('man-music')).bankReference, isNull);
+    expect((await tx('man-hair')).bankReference, isNull);
+  });
+
+  test('runSync creates no operation for the unmatched bank lines', () async {
+    final before = (await all()).length;
+
+    await sync();
+
+    expect((await all()).length, before);
+    expect((await all()).where((t) => t.bankReference == 'sncf-1'), isEmpty);
+    expect((await all()).where((t) => t.bankReference == 'vir-out'), isEmpty);
+  });
+
+  test('a manual entry older than 7 days without bank line is not reported '
+      'any more', () async {
+    clock.current = DateTime(2026, 12, 20, 10);
+
+    await sync();
+
+    expect(await openItems(), isEmpty);
+    expect(await tx('man-hair'), isNotNull);
   });
 
   test('a bank transaction dated 4 days after the entry is matched '
@@ -169,7 +172,7 @@ void main() {
     final late = await tx('man-late');
     expect(late.source, TransactionSource.matched);
     expect(late.bankReference, 'ph-1');
-    expect(await openItems(), hasLength(5));
+    expect(await openItems(), isEmpty);
   });
 
   test('a second runSync on the same data imports nothing', () async {
@@ -179,7 +182,7 @@ void main() {
 
     expect(first.imported, 6);
     expect(second.imported, 0);
-    expect(await openItems(), hasLength(5));
+    expect(await openItems(), isEmpty);
     expect((await all()).length, countAfterFirst);
   });
 
@@ -221,212 +224,12 @@ void main() {
       DateTime(2026, 12, 10),
     );
     expect(result.imported, 1);
-    final items = await openItems();
-    final references = items.whereType<NewTransactionItem>().map(
-      (i) => i.bank.reference,
-    );
+    final stored = await container
+        .read(bankSyncRepositoryProvider)
+        .known(DemoData.currentAccountId);
+    final references = stored.map((b) => b.reference);
     expect(references, contains('new-1'));
     expect(references, isNot(contains('old-1')));
-  });
-
-  test('Ajouter creates the bank transaction in its category', () async {
-    await sync();
-    final item = (await openItems()).whereType<NewTransactionItem>().single;
-
-    await resolve(
-      item,
-      ReconciliationDecision.add,
-      categoryId: 'cat-transport',
-    );
-
-    final created = (await all()).singleWhere(
-      (t) => t.bankReference == 'sncf-1',
-    );
-    expect(created.amount, const Money(-6700));
-    expect(created.accountId, DemoData.currentAccountId);
-    expect(created.categoryId, 'cat-transport');
-    expect(created.source, TransactionSource.bank);
-    expect(created.date, DateTime(2026, 11, 26));
-    expect((await openItems()).whereType<NewTransactionItem>(), isEmpty);
-  });
-
-  test('Ignorer creates nothing and the item does not come back', () async {
-    await sync();
-    final before = (await all()).length;
-    final item = (await openItems()).whereType<NewTransactionItem>().single;
-
-    await resolve(item, ReconciliationDecision.ignore);
-    await sync();
-
-    expect((await all()).length, before);
-    expect((await openItems()).whereType<NewTransactionItem>(), isEmpty);
-  });
-
-  test('Corriger sets the entry to -54,00 and matches it', () async {
-    await sync();
-    final item = (await openItems()).whereType<AmountMismatchItem>().single;
-
-    await resolve(item, ReconciliationDecision.correctToBank);
-
-    final fixed = await tx('man-bis');
-    expect(fixed.amount, const Money(-5400));
-    expect(fixed.source, TransactionSource.matched);
-    expect(fixed.bankReference, 'sumup-1');
-    expect((await openItems()).whereType<AmountMismatchItem>(), isEmpty);
-  });
-
-  test('Garder la saisie keeps -45,00 and links it to the bank '
-      'transaction', () async {
-    await sync();
-    final item = (await openItems()).whereType<AmountMismatchItem>().single;
-
-    await resolve(item, ReconciliationDecision.keepEntry);
-
-    final kept = await tx('man-bis');
-    expect(kept.amount, const Money(-4500));
-    expect(kept.source, TransactionSource.matched);
-    expect(kept.bankReference, 'sumup-1');
-    expect((await openItems()).whereType<AmountMismatchItem>(), isEmpty);
-  });
-
-  test('Lier matches the entry without creating a rule', () async {
-    await sync();
-    final item = (await openItems()).whereType<LabelToLinkItem>().single;
-
-    await resolve(item, ReconciliationDecision.link);
-
-    final linked = await tx('man-music');
-    expect(linked.source, TransactionSource.matched);
-    expect(linked.bankReference, 'pp-1');
-    expect(linked.amount, const Money(-1099));
-
-    await container
-        .read(transactionRepositoryProvider)
-        .add(
-          Transaction(
-            id: 'man-music-2',
-            accountId: DemoData.currentAccountId,
-            date: DateTime(2026, 11, 27),
-            amount: const Money(-1099),
-            categoryId: 'cat-subscriptions',
-            label: 'Streaming',
-            source: TransactionSource.manual,
-          ),
-        );
-    source.add(
-      BankTransaction(
-        reference: 'pp-2',
-        accountId: DemoData.currentAccountId,
-        bookingDate: DateTime(2026, 11, 27),
-        amount: const Money(-1099),
-        rawLabel: 'CB PAYPAL *SPOTIFY 27/11',
-      ),
-    );
-    await sync();
-    expect((await tx('man-music-2')).source, TransactionSource.manual);
-    expect(
-      (await openItems()).whereType<LabelToLinkItem>().single.bank.reference,
-      'pp-2',
-    );
-  });
-
-  test('Lier + créer une règle matches the entry and the rule auto-matches '
-      'the next sync', () async {
-    await sync();
-    final item = (await openItems()).whereType<LabelToLinkItem>().single;
-
-    await resolve(item, ReconciliationDecision.linkAndLearn);
-
-    final linked = await tx('man-music');
-    expect(linked.source, TransactionSource.matched);
-    expect(linked.bankReference, 'pp-1');
-
-    await container
-        .read(transactionRepositoryProvider)
-        .add(
-          Transaction(
-            id: 'man-music-2',
-            accountId: DemoData.currentAccountId,
-            date: DateTime(2026, 11, 27),
-            amount: const Money(-1099),
-            categoryId: 'cat-subscriptions',
-            label: 'Streaming',
-            source: TransactionSource.manual,
-          ),
-        );
-    source.add(
-      BankTransaction(
-        reference: 'pp-2',
-        accountId: DemoData.currentAccountId,
-        bookingDate: DateTime(2026, 11, 27),
-        amount: const Money(-1099),
-        rawLabel: 'CB PAYPAL *SPOTIFY 27/11',
-      ),
-    );
-    await sync();
-
-    final auto = await tx('man-music-2');
-    expect(auto.source, TransactionSource.matched);
-    expect(auto.bankReference, 'pp-2');
-    expect((await openItems()).whereType<LabelToLinkItem>(), isEmpty);
-  });
-
-  test('Lier en virement records a linked pair of bank transactions', () async {
-    await sync();
-    final item = (await openItems()).whereType<InternalTransferItem>().single;
-
-    await resolve(item, ReconciliationDecision.linkAsTransfer);
-
-    final out = (await all()).singleWhere((t) => t.bankReference == 'vir-out');
-    final inn = (await all()).singleWhere((t) => t.bankReference == 'vir-in');
-    expect(out.amount, const Money(-30000));
-    expect(out.accountId, DemoData.currentAccountId);
-    expect(inn.amount, const Money(30000));
-    expect(inn.accountId, DemoData.savingsAccountId);
-    expect(out.transferId, isNotNull);
-    expect(inn.transferId, out.transferId);
-    expect(out.source, TransactionSource.bank);
-    expect((await openItems()).whereType<InternalTransferItem>(), isEmpty);
-  });
-
-  test('Séparer records both movements without a transfer link', () async {
-    await sync();
-    final item = (await openItems()).whereType<InternalTransferItem>().single;
-
-    await resolve(item, ReconciliationDecision.separate);
-
-    final out = (await all()).singleWhere((t) => t.bankReference == 'vir-out');
-    final inn = (await all()).singleWhere((t) => t.bankReference == 'vir-in');
-    expect(out.transferId, isNull);
-    expect(inn.transferId, isNull);
-    expect(out.amount, const Money(-30000));
-    expect(inn.amount, const Money(30000));
-  });
-
-  test('Payé en espèces keeps the Coiffeur entry and the item does not '
-      'come back', () async {
-    await sync();
-    final item = (await openItems()).whereType<MissingEntryItem>().single;
-
-    await resolve(item, ReconciliationDecision.paidInCash);
-    await sync();
-
-    final hair = await tx('man-hair');
-    expect(hair.amount, const Money(-2500));
-    expect(hair.source, TransactionSource.manual);
-    expect((await openItems()).whereType<MissingEntryItem>(), isEmpty);
-  });
-
-  test('Supprimer removes the Coiffeur entry', () async {
-    await sync();
-    final item = (await openItems()).whereType<MissingEntryItem>().single;
-
-    await resolve(item, ReconciliationDecision.deleteEntry);
-
-    expect(
-      await container.read(transactionRepositoryProvider).getById('man-hair'),
-      isNull,
-    );
-    expect((await openItems()).whereType<MissingEntryItem>(), isEmpty);
+    expect(await openItems(), isEmpty);
   });
 }

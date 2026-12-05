@@ -14,6 +14,20 @@ class MainTabNotifier extends Notifier<MainTab> {
   void select(MainTab tab) => state = tab;
 }
 
+/// Whether the Associations screen replaces Synchro inside the Synchro tab.
+final associationsOpenProvider =
+    NotifierProvider<AssociationsOpenNotifier, bool>(
+      AssociationsOpenNotifier.new,
+    );
+
+class AssociationsOpenNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void open() => state = true;
+  void close() => state = false;
+}
+
 enum StatsTab { evolution, categories, savings, season, trend }
 
 /// The statistics sub-tab currently shown.

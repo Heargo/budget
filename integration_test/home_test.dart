@@ -71,7 +71,6 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 500)),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Prévision fin de mois'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('home.month')));
     await tester.pumpAndSettle();

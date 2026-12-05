@@ -8,8 +8,11 @@ class BottomSheetScaffold extends StatelessWidget {
     super.key,
     required this.title,
     required this.child,
+    this.leading,
   });
 
+  /// Shown before the title (a back button, for instance).
+  final Widget? leading;
   final String title;
   final Widget child;
 
@@ -44,13 +47,20 @@ class BottomSheetScaffold extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
-                color: p.ink,
-              ),
+            Row(
+              children: [
+                if (leading != null) ...[leading!, const SizedBox(width: 10)],
+                Expanded(
+                  child: Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                      color: p.ink,
+                    ),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 16),
             Flexible(child: child),

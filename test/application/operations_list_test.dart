@@ -73,16 +73,16 @@ void main() {
     label: 'Virement test',
   );
 
-  test('November, all accounts: 14 operations, one group per day, newest '
+  test('November, all accounts: 21 operations, one group per day, newest '
       'first', () async {
     final v = await view();
 
     expect(v.days.map((d) => d.day).first, DateTime(2026, 11, 27));
-    expect(v.days.map((d) => d.day).last, DateTime(2026, 11, 2));
-    expect(v.days, hasLength(14));
+    expect(v.days.map((d) => d.day).last, DateTime(2026, 11, 1));
+    expect(v.days, hasLength(16));
     expect(v.days.first.rows.single.transaction.label, 'Boulangerie');
     expect(v.days.first.expenses, const Money(420));
-    expect(labels(v), hasLength(14));
+    expect(labels(v), hasLength(21));
   });
 
   test('a day with two operations groups them and totals only the '
@@ -101,7 +101,7 @@ void main() {
     expect(v.days.first.day, DateTime(2026, 11, 27));
     expect(v.days.first.rows, hasLength(2));
     expect(v.days.first.expenses, const Money(420));
-    expect(v.days, hasLength(14));
+    expect(v.days, hasLength(16));
   });
 
   test('the filtered total is the sum of the visible expenses', () async {
@@ -112,7 +112,7 @@ void main() {
     );
   });
 
-  test('Joint filter: 4 operations', () async {
+  test('Joint filter: 5 operations', () async {
     final v = await view(
       account: const AccountFilter.account(DemoData.jointAccountId),
     );
@@ -120,28 +120,41 @@ void main() {
     expect(
       labels(v),
       unorderedEquals([
-        'Pharmacie',
-        'Loisirs',
+        'Pharmacie du Marché',
+        'Cinéma',
+        'Courses drive',
         'Restaurant',
         'Courses du mois',
       ]),
     );
   });
 
-  test('type Revenus: only Salaire; Dépenses excludes it', () async {
-    expect(labels(await view(type: OperationType.income)), ['Salaire']);
-    final expenses = await view(type: OperationType.expense);
-    expect(labels(expenses), hasLength(13));
-    expect(labels(expenses), isNot(contains('Salaire')));
-  });
+  test(
+    'type Revenus: Salaire and the health refund; Dépenses excludes them',
+    () async {
+      expect(labels(await view(type: OperationType.income)), [
+        'Remboursement santé',
+        'Salaire',
+      ]);
+      final expenses = await view(type: OperationType.expense);
+      expect(labels(expenses), hasLength(18));
+      expect(labels(expenses), isNot(contains('Salaire')));
+    },
+  );
 
   test('search "pharma" finds the two Pharmacie operations', () async {
-    expect(labels(await view(query: 'pharma')), ['Pharmacie', 'Pharmacie']);
+    expect(labels(await view(query: 'pharma')), [
+      'Pharmacie du Marché',
+      'Pharmacie',
+    ]);
   });
 
   test('search ignores case and accents: "CINEMA" finds Cinéma et '
       'concert', () async {
-    expect(labels(await view(query: 'CINEMA')), ['Cinéma et concert']);
+    expect(labels(await view(query: 'CINEMA')), [
+      'Cinéma',
+      'Cinéma et concert',
+    ]);
   });
 
   test('search matches the category name: "courses" finds the Courses '
@@ -154,6 +167,8 @@ void main() {
         'Auchan',
         'Carrefour City',
         'Boulangerie',
+        'Monoprix',
+        'Courses drive',
         'Courses du mois',
       ]),
     );
@@ -163,38 +178,44 @@ void main() {
   test(
     'search "sante" finds Santé operations through their category',
     () async {
-      expect(labels(await view(query: 'sante')), ['Pharmacie', 'Pharmacie']);
+      expect(labels(await view(query: 'sante')), [
+        'Pharmacie du Marché',
+        'Remboursement santé',
+        'Pharmacie',
+      ]);
     },
   );
 
-  test('another month is empty: no operation in October', () async {
+  test('another month holds only its own operation: Salle de sport in '
+      'October', () async {
     final v = await view(month: DateTime(2026, 10));
 
-    expect(v.days, isEmpty);
-    expect(v.total, const Money(0));
+    expect(labels(v), ['Salle de sport']);
+    expect(v.total, const Money(2990));
   });
 
   test('a transfer Courant → Joint is one row, keyed by its debit movement, '
       'and is not counted as an expense', () async {
     await addTestTransfer();
     final movements = (await repository.watchAll().first)
-        .where((t) => t.transferId != null)
+        .where((t) => t.transferId != null && t.transferId != 'tr-01')
         .toList();
     final debit = movements.singleWhere((t) => t.amount.cents < 0);
 
     final v = await view();
 
     final rows = [for (final d in v.days) ...d.rows];
-    expect(rows, hasLength(15));
-    final row = rows.singleWhere((r) => r.transaction.transferId != null);
+    expect(rows, hasLength(22));
+    final row = rows.singleWhere((r) => r.transaction.label == 'Virement test');
     expect(row.id, debit.id);
     expect(row.transaction.accountId, DemoData.currentAccountId);
     expect(row.toAccountId, DemoData.jointAccountId);
     expect(v.total, const Money(204257));
-    expect(labels(await view(type: OperationType.transfer)), hasLength(1));
+    // The demo's own transfer to the Livret A and this one.
+    expect(labels(await view(type: OperationType.transfer)), hasLength(2));
     expect(
       (await view(type: OperationType.expense)).days.expand((d) => d.rows),
-      hasLength(13),
+      hasLength(18),
     );
   });
 
@@ -202,13 +223,16 @@ void main() {
       'movements', () async {
     await addTestTransfer();
     final debit = (await repository.watchAll().first).singleWhere(
-      (t) => t.transferId != null && t.amount.cents < 0,
+      (t) =>
+          t.transferId != null && t.transferId != 'tr-01' && t.amount.cents < 0,
     );
 
     await deleteTransaction(repository: repository, id: debit.id);
 
     expect(
-      (await repository.watchAll().first).where((t) => t.transferId != null),
+      (await repository.watchAll().first).where(
+        (t) => t.transferId != null && t.transferId != 'tr-01',
+      ),
       isEmpty,
     );
   });

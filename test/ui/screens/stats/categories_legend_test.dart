@@ -28,6 +28,8 @@ Future<void> _pump(WidgetTester tester, {double width = 360}) async {
   final db = (await tester.runAsync(() async {
     final db = AppDatabase(NativeDatabase.memory());
     await DemoData.seed(db);
+    // No October operation: no "vs previous month" pill on the legend lines.
+    await DriftTransactionRepository(db).delete('tx-19');
     await DriftCategoryRepository(db).upsert(
       const Category(
         id: 'cat-gifts',

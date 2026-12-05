@@ -1182,28 +1182,6 @@ class $ReconciliationItemsTable extends ReconciliationItems
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _bankId2Meta = const VerificationMeta(
-    'bankId2',
-  );
-  @override
-  late final GeneratedColumn<String> bankId2 = GeneratedColumn<String>(
-    'bank_id2',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-  );
-  static const VerificationMeta _manualIdMeta = const VerificationMeta(
-    'manualId',
-  );
-  @override
-  late final GeneratedColumn<String> manualId = GeneratedColumn<String>(
-    'manual_id',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-  );
   static const VerificationMeta _candidateIdsMeta = const VerificationMeta(
     'candidateIds',
   );
@@ -1215,17 +1193,6 @@ class $ReconciliationItemsTable extends ReconciliationItems
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _suggestedCategoryIdMeta =
-      const VerificationMeta('suggestedCategoryId');
-  @override
-  late final GeneratedColumn<String> suggestedCategoryId =
-      GeneratedColumn<String>(
-        'suggested_category_id',
-        aliasedName,
-        true,
-        type: DriftSqlType.string,
-        requiredDuringInsert: false,
-      );
   static const VerificationMeta _statusMeta = const VerificationMeta('status');
   @override
   late final GeneratedColumn<String> status = GeneratedColumn<String>(
@@ -1251,10 +1218,7 @@ class $ReconciliationItemsTable extends ReconciliationItems
     key,
     kind,
     bankId,
-    bankId2,
-    manualId,
     candidateIds,
-    suggestedCategoryId,
     status,
     decision,
   ];
@@ -1292,33 +1256,12 @@ class $ReconciliationItemsTable extends ReconciliationItems
         bankId.isAcceptableOrUnknown(data['bank_id']!, _bankIdMeta),
       );
     }
-    if (data.containsKey('bank_id2')) {
-      context.handle(
-        _bankId2Meta,
-        bankId2.isAcceptableOrUnknown(data['bank_id2']!, _bankId2Meta),
-      );
-    }
-    if (data.containsKey('manual_id')) {
-      context.handle(
-        _manualIdMeta,
-        manualId.isAcceptableOrUnknown(data['manual_id']!, _manualIdMeta),
-      );
-    }
     if (data.containsKey('candidate_ids')) {
       context.handle(
         _candidateIdsMeta,
         candidateIds.isAcceptableOrUnknown(
           data['candidate_ids']!,
           _candidateIdsMeta,
-        ),
-      );
-    }
-    if (data.containsKey('suggested_category_id')) {
-      context.handle(
-        _suggestedCategoryIdMeta,
-        suggestedCategoryId.isAcceptableOrUnknown(
-          data['suggested_category_id']!,
-          _suggestedCategoryIdMeta,
         ),
       );
     }
@@ -1357,21 +1300,9 @@ class $ReconciliationItemsTable extends ReconciliationItems
         DriftSqlType.string,
         data['${effectivePrefix}bank_id'],
       ),
-      bankId2: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}bank_id2'],
-      ),
-      manualId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}manual_id'],
-      ),
       candidateIds: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}candidate_ids'],
-      ),
-      suggestedCategoryId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}suggested_category_id'],
       ),
       status: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
@@ -1395,22 +1326,16 @@ class ReconciliationItemRow extends DataClass
   final String key;
   final String kind;
   final String? bankId;
-  final String? bankId2;
-  final String? manualId;
 
-  /// Comma-separated ids of the candidate entries.
+  /// Balance gap: the bank and app balances in cents, comma-separated.
   final String? candidateIds;
-  final String? suggestedCategoryId;
   final String status;
   final String? decision;
   const ReconciliationItemRow({
     required this.key,
     required this.kind,
     this.bankId,
-    this.bankId2,
-    this.manualId,
     this.candidateIds,
-    this.suggestedCategoryId,
     required this.status,
     this.decision,
   });
@@ -1422,17 +1347,8 @@ class ReconciliationItemRow extends DataClass
     if (!nullToAbsent || bankId != null) {
       map['bank_id'] = Variable<String>(bankId);
     }
-    if (!nullToAbsent || bankId2 != null) {
-      map['bank_id2'] = Variable<String>(bankId2);
-    }
-    if (!nullToAbsent || manualId != null) {
-      map['manual_id'] = Variable<String>(manualId);
-    }
     if (!nullToAbsent || candidateIds != null) {
       map['candidate_ids'] = Variable<String>(candidateIds);
-    }
-    if (!nullToAbsent || suggestedCategoryId != null) {
-      map['suggested_category_id'] = Variable<String>(suggestedCategoryId);
     }
     map['status'] = Variable<String>(status);
     if (!nullToAbsent || decision != null) {
@@ -1448,18 +1364,9 @@ class ReconciliationItemRow extends DataClass
       bankId: bankId == null && nullToAbsent
           ? const Value.absent()
           : Value(bankId),
-      bankId2: bankId2 == null && nullToAbsent
-          ? const Value.absent()
-          : Value(bankId2),
-      manualId: manualId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(manualId),
       candidateIds: candidateIds == null && nullToAbsent
           ? const Value.absent()
           : Value(candidateIds),
-      suggestedCategoryId: suggestedCategoryId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(suggestedCategoryId),
       status: Value(status),
       decision: decision == null && nullToAbsent
           ? const Value.absent()
@@ -1476,12 +1383,7 @@ class ReconciliationItemRow extends DataClass
       key: serializer.fromJson<String>(json['key']),
       kind: serializer.fromJson<String>(json['kind']),
       bankId: serializer.fromJson<String?>(json['bankId']),
-      bankId2: serializer.fromJson<String?>(json['bankId2']),
-      manualId: serializer.fromJson<String?>(json['manualId']),
       candidateIds: serializer.fromJson<String?>(json['candidateIds']),
-      suggestedCategoryId: serializer.fromJson<String?>(
-        json['suggestedCategoryId'],
-      ),
       status: serializer.fromJson<String>(json['status']),
       decision: serializer.fromJson<String?>(json['decision']),
     );
@@ -1493,10 +1395,7 @@ class ReconciliationItemRow extends DataClass
       'key': serializer.toJson<String>(key),
       'kind': serializer.toJson<String>(kind),
       'bankId': serializer.toJson<String?>(bankId),
-      'bankId2': serializer.toJson<String?>(bankId2),
-      'manualId': serializer.toJson<String?>(manualId),
       'candidateIds': serializer.toJson<String?>(candidateIds),
-      'suggestedCategoryId': serializer.toJson<String?>(suggestedCategoryId),
       'status': serializer.toJson<String>(status),
       'decision': serializer.toJson<String?>(decision),
     };
@@ -1506,22 +1405,14 @@ class ReconciliationItemRow extends DataClass
     String? key,
     String? kind,
     Value<String?> bankId = const Value.absent(),
-    Value<String?> bankId2 = const Value.absent(),
-    Value<String?> manualId = const Value.absent(),
     Value<String?> candidateIds = const Value.absent(),
-    Value<String?> suggestedCategoryId = const Value.absent(),
     String? status,
     Value<String?> decision = const Value.absent(),
   }) => ReconciliationItemRow(
     key: key ?? this.key,
     kind: kind ?? this.kind,
     bankId: bankId.present ? bankId.value : this.bankId,
-    bankId2: bankId2.present ? bankId2.value : this.bankId2,
-    manualId: manualId.present ? manualId.value : this.manualId,
     candidateIds: candidateIds.present ? candidateIds.value : this.candidateIds,
-    suggestedCategoryId: suggestedCategoryId.present
-        ? suggestedCategoryId.value
-        : this.suggestedCategoryId,
     status: status ?? this.status,
     decision: decision.present ? decision.value : this.decision,
   );
@@ -1530,14 +1421,9 @@ class ReconciliationItemRow extends DataClass
       key: data.key.present ? data.key.value : this.key,
       kind: data.kind.present ? data.kind.value : this.kind,
       bankId: data.bankId.present ? data.bankId.value : this.bankId,
-      bankId2: data.bankId2.present ? data.bankId2.value : this.bankId2,
-      manualId: data.manualId.present ? data.manualId.value : this.manualId,
       candidateIds: data.candidateIds.present
           ? data.candidateIds.value
           : this.candidateIds,
-      suggestedCategoryId: data.suggestedCategoryId.present
-          ? data.suggestedCategoryId.value
-          : this.suggestedCategoryId,
       status: data.status.present ? data.status.value : this.status,
       decision: data.decision.present ? data.decision.value : this.decision,
     );
@@ -1549,10 +1435,7 @@ class ReconciliationItemRow extends DataClass
           ..write('key: $key, ')
           ..write('kind: $kind, ')
           ..write('bankId: $bankId, ')
-          ..write('bankId2: $bankId2, ')
-          ..write('manualId: $manualId, ')
           ..write('candidateIds: $candidateIds, ')
-          ..write('suggestedCategoryId: $suggestedCategoryId, ')
           ..write('status: $status, ')
           ..write('decision: $decision')
           ..write(')'))
@@ -1560,17 +1443,8 @@ class ReconciliationItemRow extends DataClass
   }
 
   @override
-  int get hashCode => Object.hash(
-    key,
-    kind,
-    bankId,
-    bankId2,
-    manualId,
-    candidateIds,
-    suggestedCategoryId,
-    status,
-    decision,
-  );
+  int get hashCode =>
+      Object.hash(key, kind, bankId, candidateIds, status, decision);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1578,10 +1452,7 @@ class ReconciliationItemRow extends DataClass
           other.key == this.key &&
           other.kind == this.kind &&
           other.bankId == this.bankId &&
-          other.bankId2 == this.bankId2 &&
-          other.manualId == this.manualId &&
           other.candidateIds == this.candidateIds &&
-          other.suggestedCategoryId == this.suggestedCategoryId &&
           other.status == this.status &&
           other.decision == this.decision);
 }
@@ -1591,10 +1462,7 @@ class ReconciliationItemsCompanion
   final Value<String> key;
   final Value<String> kind;
   final Value<String?> bankId;
-  final Value<String?> bankId2;
-  final Value<String?> manualId;
   final Value<String?> candidateIds;
-  final Value<String?> suggestedCategoryId;
   final Value<String> status;
   final Value<String?> decision;
   final Value<int> rowid;
@@ -1602,10 +1470,7 @@ class ReconciliationItemsCompanion
     this.key = const Value.absent(),
     this.kind = const Value.absent(),
     this.bankId = const Value.absent(),
-    this.bankId2 = const Value.absent(),
-    this.manualId = const Value.absent(),
     this.candidateIds = const Value.absent(),
-    this.suggestedCategoryId = const Value.absent(),
     this.status = const Value.absent(),
     this.decision = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -1614,10 +1479,7 @@ class ReconciliationItemsCompanion
     required String key,
     required String kind,
     this.bankId = const Value.absent(),
-    this.bankId2 = const Value.absent(),
-    this.manualId = const Value.absent(),
     this.candidateIds = const Value.absent(),
-    this.suggestedCategoryId = const Value.absent(),
     required String status,
     this.decision = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -1628,10 +1490,7 @@ class ReconciliationItemsCompanion
     Expression<String>? key,
     Expression<String>? kind,
     Expression<String>? bankId,
-    Expression<String>? bankId2,
-    Expression<String>? manualId,
     Expression<String>? candidateIds,
-    Expression<String>? suggestedCategoryId,
     Expression<String>? status,
     Expression<String>? decision,
     Expression<int>? rowid,
@@ -1640,11 +1499,7 @@ class ReconciliationItemsCompanion
       if (key != null) 'key': key,
       if (kind != null) 'kind': kind,
       if (bankId != null) 'bank_id': bankId,
-      if (bankId2 != null) 'bank_id2': bankId2,
-      if (manualId != null) 'manual_id': manualId,
       if (candidateIds != null) 'candidate_ids': candidateIds,
-      if (suggestedCategoryId != null)
-        'suggested_category_id': suggestedCategoryId,
       if (status != null) 'status': status,
       if (decision != null) 'decision': decision,
       if (rowid != null) 'rowid': rowid,
@@ -1655,10 +1510,7 @@ class ReconciliationItemsCompanion
     Value<String>? key,
     Value<String>? kind,
     Value<String?>? bankId,
-    Value<String?>? bankId2,
-    Value<String?>? manualId,
     Value<String?>? candidateIds,
-    Value<String?>? suggestedCategoryId,
     Value<String>? status,
     Value<String?>? decision,
     Value<int>? rowid,
@@ -1667,10 +1519,7 @@ class ReconciliationItemsCompanion
       key: key ?? this.key,
       kind: kind ?? this.kind,
       bankId: bankId ?? this.bankId,
-      bankId2: bankId2 ?? this.bankId2,
-      manualId: manualId ?? this.manualId,
       candidateIds: candidateIds ?? this.candidateIds,
-      suggestedCategoryId: suggestedCategoryId ?? this.suggestedCategoryId,
       status: status ?? this.status,
       decision: decision ?? this.decision,
       rowid: rowid ?? this.rowid,
@@ -1689,19 +1538,8 @@ class ReconciliationItemsCompanion
     if (bankId.present) {
       map['bank_id'] = Variable<String>(bankId.value);
     }
-    if (bankId2.present) {
-      map['bank_id2'] = Variable<String>(bankId2.value);
-    }
-    if (manualId.present) {
-      map['manual_id'] = Variable<String>(manualId.value);
-    }
     if (candidateIds.present) {
       map['candidate_ids'] = Variable<String>(candidateIds.value);
-    }
-    if (suggestedCategoryId.present) {
-      map['suggested_category_id'] = Variable<String>(
-        suggestedCategoryId.value,
-      );
     }
     if (status.present) {
       map['status'] = Variable<String>(status.value);
@@ -1721,10 +1559,7 @@ class ReconciliationItemsCompanion
           ..write('key: $key, ')
           ..write('kind: $kind, ')
           ..write('bankId: $bankId, ')
-          ..write('bankId2: $bankId2, ')
-          ..write('manualId: $manualId, ')
           ..write('candidateIds: $candidateIds, ')
-          ..write('suggestedCategoryId: $suggestedCategoryId, ')
           ..write('status: $status, ')
           ..write('decision: $decision, ')
           ..write('rowid: $rowid')
@@ -6086,10 +5921,7 @@ typedef $$ReconciliationItemsTableCreateCompanionBuilder =
       required String key,
       required String kind,
       Value<String?> bankId,
-      Value<String?> bankId2,
-      Value<String?> manualId,
       Value<String?> candidateIds,
-      Value<String?> suggestedCategoryId,
       required String status,
       Value<String?> decision,
       Value<int> rowid,
@@ -6099,10 +5931,7 @@ typedef $$ReconciliationItemsTableUpdateCompanionBuilder =
       Value<String> key,
       Value<String> kind,
       Value<String?> bankId,
-      Value<String?> bankId2,
-      Value<String?> manualId,
       Value<String?> candidateIds,
-      Value<String?> suggestedCategoryId,
       Value<String> status,
       Value<String?> decision,
       Value<int> rowid,
@@ -6132,23 +5961,8 @@ class $$ReconciliationItemsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get bankId2 => $composableBuilder(
-    column: $table.bankId2,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get manualId => $composableBuilder(
-    column: $table.manualId,
-    builder: (column) => ColumnFilters(column),
-  );
-
   ColumnFilters<String> get candidateIds => $composableBuilder(
     column: $table.candidateIds,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get suggestedCategoryId => $composableBuilder(
-    column: $table.suggestedCategoryId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6187,23 +6001,8 @@ class $$ReconciliationItemsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get bankId2 => $composableBuilder(
-    column: $table.bankId2,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<String> get manualId => $composableBuilder(
-    column: $table.manualId,
-    builder: (column) => ColumnOrderings(column),
-  );
-
   ColumnOrderings<String> get candidateIds => $composableBuilder(
     column: $table.candidateIds,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<String> get suggestedCategoryId => $composableBuilder(
-    column: $table.suggestedCategoryId,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -6236,19 +6035,8 @@ class $$ReconciliationItemsTableAnnotationComposer
   GeneratedColumn<String> get bankId =>
       $composableBuilder(column: $table.bankId, builder: (column) => column);
 
-  GeneratedColumn<String> get bankId2 =>
-      $composableBuilder(column: $table.bankId2, builder: (column) => column);
-
-  GeneratedColumn<String> get manualId =>
-      $composableBuilder(column: $table.manualId, builder: (column) => column);
-
   GeneratedColumn<String> get candidateIds => $composableBuilder(
     column: $table.candidateIds,
-    builder: (column) => column,
-  );
-
-  GeneratedColumn<String> get suggestedCategoryId => $composableBuilder(
-    column: $table.suggestedCategoryId,
     builder: (column) => column,
   );
 
@@ -6305,10 +6093,7 @@ class $$ReconciliationItemsTableTableManager
                 Value<String> key = const Value.absent(),
                 Value<String> kind = const Value.absent(),
                 Value<String?> bankId = const Value.absent(),
-                Value<String?> bankId2 = const Value.absent(),
-                Value<String?> manualId = const Value.absent(),
                 Value<String?> candidateIds = const Value.absent(),
-                Value<String?> suggestedCategoryId = const Value.absent(),
                 Value<String> status = const Value.absent(),
                 Value<String?> decision = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -6316,10 +6101,7 @@ class $$ReconciliationItemsTableTableManager
                 key: key,
                 kind: kind,
                 bankId: bankId,
-                bankId2: bankId2,
-                manualId: manualId,
                 candidateIds: candidateIds,
-                suggestedCategoryId: suggestedCategoryId,
                 status: status,
                 decision: decision,
                 rowid: rowid,
@@ -6329,10 +6111,7 @@ class $$ReconciliationItemsTableTableManager
                 required String key,
                 required String kind,
                 Value<String?> bankId = const Value.absent(),
-                Value<String?> bankId2 = const Value.absent(),
-                Value<String?> manualId = const Value.absent(),
                 Value<String?> candidateIds = const Value.absent(),
-                Value<String?> suggestedCategoryId = const Value.absent(),
                 required String status,
                 Value<String?> decision = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -6340,10 +6119,7 @@ class $$ReconciliationItemsTableTableManager
                 key: key,
                 kind: kind,
                 bankId: bankId,
-                bankId2: bankId2,
-                manualId: manualId,
                 candidateIds: candidateIds,
-                suggestedCategoryId: suggestedCategoryId,
                 status: status,
                 decision: decision,
                 rowid: rowid,

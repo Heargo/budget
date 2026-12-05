@@ -162,3 +162,9 @@ IconData categoryIcon(String iconId) => switch (iconId) {
   'autre' => Icons.more_horiz_rounded,
   _ => Icons.label_rounded,
 };
+
+/// Bank status icons, shared by the operation lists, Associations and Sync.
+const bankLinkedIcon = Icons.link_rounded;
+const bankPendingIcon = Icons.schedule_rounded;
+const bankAbsentIcon = Icons.link_off_rounded;
+const bankUnenteredIcon = Icons.add_circle_outline_rounded;

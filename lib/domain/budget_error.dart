@@ -53,6 +53,16 @@ final class CategoryNotFound extends BudgetError {
   String toString() => 'CategoryNotFound($id)';
 }
 
+/// A transfer leg cannot move to the account holding its other leg.
+final class TransferLegConflict extends BudgetError {
+  const TransferLegConflict(this.id);
+
+  final String id;
+
+  @override
+  String toString() => 'TransferLegConflict($id)';
+}
+
 /// What a backup reference points at.
 enum BackupEntity { account, category }
 
@@ -209,3 +219,23 @@ String budgetErrorName(BudgetError error) => switch (error) {
   BackupFolderNotFound() => 'BackupFolderNotFound',
   _ => 'BudgetError',
 };
+
+/// Linking two movements of different amounts without asking to correct it.
+final class AmountMismatch extends BudgetError {
+  const AmountMismatch(this.bankReference);
+
+  final String bankReference;
+
+  @override
+  String toString() => 'AmountMismatch($bankReference)';
+}
+
+/// The bank transaction already carries an operation.
+final class BankAlreadyLinked extends BudgetError {
+  const BankAlreadyLinked(this.bankReference);
+
+  final String bankReference;
+
+  @override
+  String toString() => 'BankAlreadyLinked($bankReference)';
+}

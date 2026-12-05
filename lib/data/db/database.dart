@@ -112,8 +112,8 @@ class AnnualHabits extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
-/// Transactions fetched from the bank; [status] is `pending`, `done` or
-/// `ignored`. The reference is unique per account.
+/// Transactions fetched from the bank; [status] is `pending` or `done`.
+/// The reference is unique per account.
 @DataClassName('BankTransactionRow')
 class BankTransactions extends Table {
   TextColumn get id => text()();
@@ -139,12 +139,9 @@ class ReconciliationItems extends Table {
   TextColumn get key => text()();
   TextColumn get kind => text()();
   TextColumn get bankId => text().nullable()();
-  TextColumn get bankId2 => text().nullable()();
-  TextColumn get manualId => text().nullable()();
 
-  /// Comma-separated ids of the candidate entries.
+  /// Balance gap: the bank and app balances in cents, comma-separated.
   TextColumn get candidateIds => text().nullable()();
-  TextColumn get suggestedCategoryId => text().nullable()();
   TextColumn get status => text()();
   TextColumn get decision => text().nullable()();
 
@@ -202,7 +199,7 @@ class AppDatabase extends _$AppDatabase {
     : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
-  int get schemaVersion => 10;
+  int get schemaVersion => 12;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -272,6 +269,30 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 10 && to >= 10) {
         await m.createTable(logEntries);
+      }
+      if (from < 11 && to >= 11) {
+        // The `ignored` status is gone: those lines wait again.
+        await customStatement(
+          "UPDATE bank_transactions SET status = 'pending' "
+          "WHERE status = 'ignored'",
+        );
+      }
+      // Before 5 the table is created in its current shape, columns dropped.
+      if (from >= 5 && from < 12 && to >= 12) {
+        // Only balance gaps remain: the other items and the "paid in cash"
+        // marks go, with the columns they alone used.
+        await customStatement(
+          "DELETE FROM reconciliation_items WHERE kind <> 'gap'",
+        );
+        for (final column in [
+          'bank_id2',
+          'manual_id',
+          'suggested_category_id',
+        ]) {
+          await customStatement(
+            'ALTER TABLE reconciliation_items DROP COLUMN $column',
+          );
+        }
       }
     },
   );

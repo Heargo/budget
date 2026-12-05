@@ -96,7 +96,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteConfirmTitle => 'Supprimer cette opération ?';
 
   @override
-  String get fixedByBankHint => 'Montant et date fixés par la banque';
+  String get fixedByBankHint => 'Montant fixé par la banque';
 
   @override
   String get transferNeedsTwoAccounts =>
@@ -367,18 +367,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get forecastTitle => 'Prévision fin de mois';
-
-  @override
-  String get statusOnTrack => 'Dans le budget';
-
-  @override
-  String get statusTight => 'Serré';
-
-  @override
-  String get statusOverrun => 'Dépassement prévu';
-
-  @override
   String get byCategoryTitle => 'Par catégorie';
 
   @override
@@ -400,12 +388,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sourceManual => 'Manuel';
-
-  @override
-  String get sourceBank => 'Banque';
-
-  @override
-  String get sourceMatched => 'Rapproché';
 
   @override
   String get backTooltip => 'Retour';
@@ -531,6 +513,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String balanceTitle(String account) {
     return 'Solde prévu · $account';
   }
+
+  @override
+  String get homeForecastDetail => '30 jours · détail';
 
   @override
   String get balanceDays30 => '30 jours';
@@ -964,9 +949,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get syncCounterAuto => 'Rapprochées auto';
 
   @override
-  String get syncCounterReview => 'À vérifier';
-
-  @override
   String get syncCounterRules => 'Règles';
 
   @override
@@ -976,109 +958,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get syncRunning => 'Synchronisation…';
 
   @override
-  String get syncKindNew => 'Nouvelle transaction';
-
-  @override
-  String get syncKindMismatch => 'Écart de montant';
-
-  @override
-  String get syncKindLabel => 'Libellé à lier';
-
-  @override
-  String get syncKindTransfer => 'Virement interne';
-
-  @override
-  String get syncKindMissing => 'Saisie non trouvée';
-
-  @override
   String get syncBank => 'BANQUE';
 
   @override
   String get syncEntry => 'SAISIE';
-
-  @override
-  String get syncExplainNew =>
-      'Cette opération bancaire n\'est pas dans ton budget.';
-
-  @override
-  String get syncExplainMismatch =>
-      'Même opération, mais le montant saisi diffère de celui de la banque.';
-
-  @override
-  String get syncExplainLabel =>
-      'Le libellé bancaire ressemble peu à ta saisie : c\'est peut-être la même opération.';
-
-  @override
-  String get syncExplainTransfer =>
-      'Deux mouvements opposés le même jour entre tes comptes.';
-
-  @override
-  String get syncExplainMissing => 'Cette saisie n\'apparaît pas à la banque.';
-
-  @override
-  String get syncActionAdd => 'Ajouter';
-
-  @override
-  String get syncActionIgnore => 'Ignorer';
-
-  @override
-  String syncActionCorrect(String amount) {
-    return 'Corriger à $amount';
-  }
-
-  @override
-  String get syncActionKeep => 'Garder ma saisie';
-
-  @override
-  String get syncActionLink => 'Lier';
-
-  @override
-  String get syncActionLinkRule => 'Lier + créer une règle';
-
-  @override
-  String get syncActionLinkTransfer => 'Lier en virement';
-
-  @override
-  String get syncActionSeparate => 'Garder séparés';
-
-  @override
-  String get syncActionCash => 'Payé en espèces';
-
-  @override
-  String get syncActionDelete => 'Supprimer la saisie';
-
-  @override
-  String get syncDoneAdd => 'Ajoutée à ton budget';
-
-  @override
-  String get syncDoneIgnore => 'Ignorée';
-
-  @override
-  String syncDoneCorrect(String amount) {
-    return 'Montant corrigé à $amount et lié';
-  }
-
-  @override
-  String get syncDoneKeep => 'Saisie conservée et liée';
-
-  @override
-  String get syncDoneLink => 'Lié';
-
-  @override
-  String get syncDoneLinkRule =>
-      'Lié · règle créée pour les prochaines synchros';
-
-  @override
-  String get syncDoneTransfer => 'Virement interne créé';
-
-  @override
-  String get syncDoneSeparate => 'Gardés séparés';
-
-  @override
-  String get syncDoneCash => 'Marquée payée en espèces';
-
-  @override
-  String get syncDoneDelete => 'Saisie supprimée';
 
   @override
   String get syncRulesTitle => 'Règles apprises';
@@ -1195,6 +1078,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sourceImported => 'Importé';
+
+  @override
+  String get sourceAdjustment => 'Ajustement';
 
   @override
   String get importTitle => 'Importer depuis une autre app';
@@ -1541,7 +1427,46 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette opération figure sur votre relevé bancaire. Elle ne sera pas recréée par la synchro et le solde du compte sera décalé.';
 
   @override
-  String get bankValidatedBanner => 'Validée par la banque';
+  String get bankLinkedTitle => 'Liée à la banque';
+
+  @override
+  String get bankStatusPending => 'En attente de la banque';
+
+  @override
+  String get bankStatusAbsent => 'Introuvable à la banque';
+
+  @override
+  String get operationsLegend =>
+      'Touchez une opération pour la modifier, balayez-la vers la gauche pour la supprimer. À droite : chaîne = liée à la banque, horloge = en attente de la banque (5 jours ou moins), chaîne brisée rouge = introuvable à la banque.';
+
+  @override
+  String get bankCardSubtitleBank => 'Créée depuis le relevé bancaire';
+
+  @override
+  String get bankCardSubtitleMatched =>
+      'Votre saisie est liée à cette transaction';
+
+  @override
+  String get bankCardBlock => 'Banque';
+
+  @override
+  String bankCardBooked(String date) {
+    return 'Passée à la banque $date';
+  }
+
+  @override
+  String bankCardDelay(String days) {
+    return '($days j)';
+  }
+
+  @override
+  String bankCardRef(String reference) {
+    return 'Réf. $reference';
+  }
+
+  @override
+  String get bankCardNote =>
+      'Le montant vient du relevé : la banque fait foi. La date reste la vôtre, la banque passe souvent les opérations avec retard.';
 
   @override
   String get editAnywayButton => 'Modifier quand même';
@@ -1551,7 +1476,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get editAnywayBody =>
-      'Cette opération figure sur votre relevé bancaire. Si vous changez le montant ou la date, le solde du compte sera décalé par rapport à la banque.';
+      'Cette opération figure sur votre relevé bancaire. Si vous changez le montant, le solde du compte sera décalé par rapport à la banque.';
 
   @override
   String get operationsSeeAll => 'Voir tout';
@@ -1756,18 +1681,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get yearSpendingTitle => 'Dépenses de l\'année';
 
   @override
-  String get balanceTile => 'Solde des comptes';
+  String get remainingOnAccounts => 'Reste sur les comptes';
 
   @override
-  String balanceTileAccount(String name) {
-    return 'Solde · $name';
+  String remainingOnAccount(String name) {
+    return 'Reste sur le $name';
   }
-
-  @override
-  String get showBalance => 'Afficher le solde';
-
-  @override
-  String get hideBalance => 'Masquer le solde';
 
   @override
   String get spentInDay => 'Dépensé ce jour';
@@ -1963,17 +1882,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get syncKindGap => 'Écart de solde';
 
   @override
-  String get syncExplainGap =>
-      'Le solde de la banque diffère de celui de l\'app. Vérifie tes saisies : rien n\'est corrigé automatiquement.';
-
-  @override
-  String get syncGapApp => 'APP';
-
-  @override
-  String get syncActionAcknowledge => 'Compris';
-
-  @override
-  String get syncDoneAcknowledge => 'Écart de solde noté';
+  String get syncGapApp => 'Solde app';
 
   @override
   String get settingsBankExpired => 'Accès expiré';
@@ -2111,4 +2020,493 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get autoBackupReasonOther => 'écriture impossible';
+
+  @override
+  String get syncActionFixGap => 'Corriger l\'écart';
+
+  @override
+  String get gapAdjustLabel => 'Ajustement de solde';
+
+  @override
+  String get associationsTitle => 'Associations';
+
+  @override
+  String associationsCardSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions bancaires non saisies',
+      one: '$count transaction bancaire non saisie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get associationsCardAllLinked =>
+      'Toutes les transactions bancaires sont liées';
+
+  @override
+  String associationsPillOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count non saisies',
+      one: '$count non saisie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get associationsPillDone => 'Tout est lié';
+
+  @override
+  String associationsSubtitle(String when) {
+    return 'Historique de la banque · dernière synchro $when';
+  }
+
+  @override
+  String associationsWhenToday(String time) {
+    return 'aujourd\'hui $time';
+  }
+
+  @override
+  String associationsWhenOn(String date, String time) {
+    return '$date $time';
+  }
+
+  @override
+  String get associationsNever => 'jamais';
+
+  @override
+  String get associationsSearchHint => 'Rechercher un libellé bancaire';
+
+  @override
+  String get associationsFilterAll => 'Toutes';
+
+  @override
+  String get associationsFilterUnentered => 'Non saisies';
+
+  @override
+  String get associationsFilterLinked => 'Liées';
+
+  @override
+  String associationsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions · banque',
+      one: '$count transaction · banque',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String associationsLinkedCount(int linked, int total) {
+    return '$linked / $total liées';
+  }
+
+  @override
+  String get associationsNotEntered => 'non saisie dans l\'app';
+
+  @override
+  String get associationsNotEnteredLabel => 'Non saisie dans l\'app';
+
+  @override
+  String associationsLinkedTo(String label) {
+    return 'Liée à « $label »';
+  }
+
+  @override
+  String get associationsEmptyUnentered =>
+      'Toutes les transactions bancaires sont saisies.';
+
+  @override
+  String get associationsEmpty => 'Aucune transaction';
+
+  @override
+  String get associationsHelp =>
+      'Touchez une transaction bancaire pour l\'associer à une opération de l\'app. Une opération associée garde sa date ; si son montant diffère de la banque, l\'app propose de le corriger.';
+
+  @override
+  String get associationsDrawerTitle => 'Transaction bancaire';
+
+  @override
+  String get drawerBankTag => 'BANQUE';
+
+  @override
+  String get drawerLinkedTag => 'LIÉE';
+
+  @override
+  String drawerBankMeta(String date, String account, String reference) {
+    return '$date · $account · Réf. $reference';
+  }
+
+  @override
+  String drawerLinkedMeta(
+    String date,
+    String shift,
+    String account,
+    String amount,
+  ) {
+    return '$date ($shift) · $account · $amount';
+  }
+
+  @override
+  String get drawerShiftSame => 'même jour';
+
+  @override
+  String drawerShiftDays(String value) {
+    return '$value j';
+  }
+
+  @override
+  String get drawerUnlink => 'Délier';
+
+  @override
+  String get drawerAuto => 'Lier automatiquement';
+
+  @override
+  String drawerAutoSub(String label, String date, String shift, String amount) {
+    return '« $label » · $date ($shift) · $amount';
+  }
+
+  @override
+  String get drawerAutoElsewhere =>
+      ' · déjà liée ailleurs : l\'ancien lien sera défait';
+
+  @override
+  String get drawerAutoNone =>
+      'Aucune opération du même montant à 3 jours près : choisissez-la dans la liste';
+
+  @override
+  String get drawerAutoDone => 'Déjà liée à l\'opération la plus probable';
+
+  @override
+  String get drawerChoose => 'Choisir une opération';
+
+  @override
+  String get drawerChooseSub =>
+      'Toutes les opérations de l\'app, même celles déjà liées';
+
+  @override
+  String get drawerAdd => 'Ajouter comme nouvelle opération';
+
+  @override
+  String drawerAddSub(
+    String category,
+    String origin,
+    String amount,
+    String date,
+  ) {
+    return '$category ($origin) · $amount · $date, modifiable ensuite';
+  }
+
+  @override
+  String drawerOriginRule(String pattern) {
+    return 'règle $pattern';
+  }
+
+  @override
+  String get drawerOriginFallback => 'par défaut';
+
+  @override
+  String get drawerAddLinked =>
+      'Déjà liée : déliez-la pour en faire une nouvelle opération';
+
+  @override
+  String get drawerNote =>
+      'Automatique : même montant, au plus 3 jours d\'écart avant ou après, même sur le mois précédent ; la plus proche en date l\'emporte.';
+
+  @override
+  String get drawerBack => 'Retour aux options';
+
+  @override
+  String get drawerSearchHint => 'Rechercher une opération';
+
+  @override
+  String get drawerPickNote =>
+      'Une opération déjà liée perd son ancien lien. Si le montant diffère, vous confirmez la correction avant de lier.';
+
+  @override
+  String get drawerPickEmpty => 'Aucune opération';
+
+  @override
+  String get drawerSameAmount => 'même montant';
+
+  @override
+  String drawerLinkedToBank(String label) {
+    return 'liée à $label';
+  }
+
+  @override
+  String get drawerLinkedHere => 'liée à cette transaction';
+
+  @override
+  String get drawerMismatchTitle => 'Montants différents';
+
+  @override
+  String drawerMismatchBody(String label, String app, String bank, String gap) {
+    return '« $label » vaut $app dans l\'app et $bank à la banque (écart $gap). En liant, l\'opération de l\'app sera corrigée à $bank.';
+  }
+
+  @override
+  String get drawerMismatchConfirm => 'Lier et corriger';
+
+  @override
+  String drawerToastLinked(String label) {
+    return '« $label » liée';
+  }
+
+  @override
+  String drawerToastCorrected(String amount) {
+    return ' · montant corrigé à $amount';
+  }
+
+  @override
+  String get drawerToastReplaced => ' · ancien lien défait';
+
+  @override
+  String drawerToastUnlinked(String label) {
+    return '« $label » déliée de la banque';
+  }
+
+  @override
+  String drawerToastAdded(String label, String category) {
+    return '« $label » ajoutée dans $category et liée';
+  }
+
+  @override
+  String get drawerUndo => 'Annuler';
+
+  @override
+  String get syncCounterUnentered => 'Non saisies';
+
+  @override
+  String get syncGapBankLabel => 'Solde banque';
+
+  @override
+  String get syncGapPending => 'En attente';
+
+  @override
+  String get syncGapAbsent => 'Introuvables';
+
+  @override
+  String get syncGapUnentered => 'Non saisies';
+
+  @override
+  String syncGapPendingHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n saisies attendent leur transaction à la banque',
+      one: '$n saisie attend sa transaction à la banque',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncGapAbsentHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n saisies introuvables à la banque',
+      one: '$n saisie introuvable à la banque',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncGapUnenteredHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n transactions bancaires non saisies',
+      one: '$n transaction bancaire non saisie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncGapMore(String amount) {
+    return 'L\'app affiche $amount de plus que la banque. Associez les transactions pour l\'expliquer, ou corrigez l\'écart.';
+  }
+
+  @override
+  String syncGapLess(String amount) {
+    return 'L\'app affiche $amount de moins que la banque. Associez les transactions pour l\'expliquer, ou corrigez l\'écart.';
+  }
+
+  @override
+  String get syncGapEqual =>
+      'Les soldes de l\'app et de la banque sont identiques.';
+
+  @override
+  String syncGapFixed(String amount) {
+    return 'Écart corrigé · ajustement de $amount';
+  }
+
+  @override
+  String get syncAdjustPill => 'Ajustement de solde';
+
+  @override
+  String get syncAdjustTitle => 'Corriger l\'écart ?';
+
+  @override
+  String syncAdjustSub(String category, String account) {
+    return '$category · $account · aujourd\'hui';
+  }
+
+  @override
+  String syncAdjustBody(String account, String balance) {
+    return 'Cette opération sera créée pour aligner le $account sur la banque ($balance).';
+  }
+
+  @override
+  String syncAdjustRemaining(int unentered, int absent, int pending) {
+    return 'Il reste $unentered non saisies, $absent introuvables, $pending en attente : associez-les d\'abord si elles expliquent l\'écart.';
+  }
+
+  @override
+  String get syncAdjustConfirm => 'Créer l\'ajustement';
+
+  @override
+  String syncAdjustToast(String amount, String category) {
+    return 'Ajustement de $amount ajouté dans $category';
+  }
+
+  @override
+  String get drawerMismatchBadge => 'Écart de montant';
+
+  @override
+  String get bankDeleteButton => 'Supprimer de l\'historique';
+
+  @override
+  String get bankDeleteBadge => 'Historique de la banque';
+
+  @override
+  String get bankDeleteTitle => 'Supprimer de l\'historique ?';
+
+  @override
+  String get bankDeleteConfirm => 'Supprimer';
+
+  @override
+  String get bankDeleteMessage =>
+      'La transaction disparaît de l\'historique de l\'app, pas de la banque. Une prochaine synchro peut la remettre si la banque la renvoie encore.';
+
+  @override
+  String bankDeleteMessageLinked(String label) {
+    return 'La transaction disparaît de l\'historique de l\'app, pas de la banque. « $label » est conservée et déliée. Une prochaine synchro peut la remettre si la banque la renvoie encore.';
+  }
+
+  @override
+  String get bankDeleteToast => 'Transaction supprimée de l\'historique';
+
+  @override
+  String get bankPurgeTooltip => 'Supprimer l\'historique sur une période';
+
+  @override
+  String get bankPurgeTitle => 'Supprimer l\'historique';
+
+  @override
+  String bankPurgeSubtitle(String account) {
+    return 'Transactions bancaires conservées dans l\'app · $account';
+  }
+
+  @override
+  String get bankPurgeAllAccounts => 'tous les comptes';
+
+  @override
+  String get bankPurgeFrom => 'Du';
+
+  @override
+  String get bankPurgeTo => 'Au';
+
+  @override
+  String bankPurgeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions bancaires',
+      one: '$count transaction bancaire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankPurgeNone => 'Aucune transaction sur cette période';
+
+  @override
+  String get bankPurgeNoneHint => 'Changez les dates ou le compte';
+
+  @override
+  String bankPurgeBreakdown(int linked, int unentered) {
+    String _temp0 = intl.Intl.pluralLogic(
+      linked,
+      locale: localeName,
+      other: '$linked liées',
+      one: '$linked liée',
+      zero: 'aucune liée',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      unentered,
+      locale: localeName,
+      other: '$unentered non saisies',
+      one: '$unentered non saisie',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get bankPurgeNote =>
+      'Les opérations de l\'app ne sont jamais supprimées : celles liées à ces transactions sont seulement déliées.';
+
+  @override
+  String bankPurgeButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '$count transaction',
+    );
+    return 'Supprimer $_temp0';
+  }
+
+  @override
+  String bankPurgeAskTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions bancaires',
+      one: '$count transaction bancaire',
+    );
+    return 'Supprimer $_temp0 ?';
+  }
+
+  @override
+  String bankPurgeAskMessage(String period, int linked) {
+    String _temp0 = intl.Intl.pluralLogic(
+      linked,
+      locale: localeName,
+      other: ' ; $linked opérations liées sont conservées et déliées',
+      one: ' ; $linked opération liée est conservée et déliée',
+      zero: '',
+    );
+    return '$period. Elles disparaissent de l\'historique de l\'app, pas de la banque$_temp0. Une prochaine synchro peut remettre celles que la banque renvoie encore.';
+  }
+
+  @override
+  String bankPurgePeriod(String from, String to, String account) {
+    return 'Du $from au $to · $account';
+  }
+
+  @override
+  String bankPurgeToast(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions supprimées',
+      one: '$count transaction supprimée',
+    );
+    return '$_temp0 de l\'historique';
+  }
 }

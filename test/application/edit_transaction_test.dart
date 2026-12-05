@@ -47,7 +47,9 @@ void main() {
       amount: const Money(30000),
       label: 'Virement test',
     );
-    return (await all()).where((t) => t.transferId != null).toList();
+    return (await all())
+        .where((t) => t.transferId != null && t.transferId != 'tr-01')
+        .toList();
   }
 
   test('updateTransaction on the manual Boulangerie: 4,20 becomes 5,00 and '
@@ -125,26 +127,23 @@ void main() {
     expect((await byLabel('Carrefour City')).amount, const Money(-2340));
   });
 
-  test('updateTransaction refuses a new date on a bank entry', () async {
+  test('updateTransaction accepts a new date on a bank entry', () async {
     final rent = await byLabel('Loyer');
 
-    await expectLater(
-      updateTransaction(
-        repository: repository,
-        transaction: Transaction(
-          id: rent.id,
-          accountId: rent.accountId,
-          date: DateTime(2026, 11, 10),
-          amount: rent.amount,
-          categoryId: rent.categoryId,
-          label: rent.label,
-          source: rent.source,
-        ),
+    await updateTransaction(
+      repository: repository,
+      transaction: Transaction(
+        id: rent.id,
+        accountId: rent.accountId,
+        date: DateTime(2026, 11, 10),
+        amount: rent.amount,
+        categoryId: rent.categoryId,
+        label: rent.label,
+        source: rent.source,
       ),
-      throwsA(isA<BudgetError>()),
     );
 
-    expect((await byLabel('Loyer')).date, DateTime(2026, 11, 3));
+    expect((await byLabel('Loyer')).date, DateTime(2026, 11, 10));
   });
 
   test('updateTransaction on a matched entry still changes category and '
@@ -220,7 +219,10 @@ void main() {
 
       final after = await all();
       expect(after, hasLength(before - 2));
-      expect(after.any((t) => t.transferId != null), isFalse);
+      expect(
+        after.any((t) => t.transferId != null && t.transferId != 'tr-01'),
+        isFalse,
+      );
     },
   );
 }

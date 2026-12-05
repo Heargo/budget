@@ -37,13 +37,13 @@ void main() {
     expect(container.read(accountFilterProvider), const AccountFilter.all());
   });
 
-  test('all accounts: spending, budget, share, forecast', () async {
+  test('all accounts: spending, budget, share', () async {
     final s = await summary(const AccountFilter.all());
     expect(s.spent, const Money(204257));
     expect(s.budget, const Money(245000));
     expect(s.budgetPercent, 83);
-    expect(s.forecast, const Money(209677));
-    expect(s.forecastStatus, ForecastStatus.onTrack);
+    // Opening balances plus all movements, savings account included.
+    expect(s.balance, const Money(1153272));
   });
 
   test(
@@ -82,15 +82,15 @@ void main() {
     final s = await summary(const AccountFilter.all());
     expect(s.recent.map((t) => t.id), [
       'tx-10',
+      'tx-15',
       'tx-09',
       'tx-14',
-      'tx-08',
-      'tx-13',
-      'tx-07',
+      'tx-17',
+      'tx-16',
     ]);
   });
 
-  test('Compte courant: its own spending, forecast and operations', () async {
+  test('Compte courant: its own spending and operations', () async {
     final s = await summary(
       const AccountFilter.account(DemoData.currentAccountId),
     );
@@ -98,8 +98,7 @@ void main() {
     // No budget per account in the demo: the sum of category budgets again.
     expect(s.budget, const Money(245000));
     expect(s.budgetPercent, 71);
-    expect(s.forecast, const Money(178647));
-    expect(s.forecastStatus, ForecastStatus.onTrack);
+    expect(s.balance, const Money(214862));
     expect(s.topCategories.map((c) => c.category.id), [
       'cat-housing',
       'cat-groceries',
@@ -109,23 +108,29 @@ void main() {
     expect(s.upcoming.map((u) => u.label), ['Assurance auto']);
     expect(s.recent.map((t) => t.id), [
       'tx-10',
+      'tx-15',
       'tx-09',
-      'tx-08',
-      'tx-07',
-      'tx-06',
-      'tx-05',
+      'tx-17',
+      'tx-16',
+      'tx-21',
     ]);
   });
 
-  test('Compte joint: nothing to come, only its four operations', () async {
+  test('Compte joint: nothing to come, only its five operations', () async {
     final s = await summary(
       const AccountFilter.account(DemoData.jointAccountId),
     );
     expect(s.spent, const Money(31030));
     expect(s.budget, const Money(245000));
     expect(s.budgetPercent, 13);
-    expect(s.forecast, const Money(31030));
+    expect(s.balance, const Money(96410));
     expect(s.upcoming, isEmpty);
-    expect(s.recent.map((t) => t.id), ['tx-14', 'tx-13', 'tx-12', 'tx-11']);
+    expect(s.recent.map((t) => t.id), [
+      'tx-14',
+      'tx-13',
+      'tx-20',
+      'tx-12',
+      'tx-11',
+    ]);
   });
 }

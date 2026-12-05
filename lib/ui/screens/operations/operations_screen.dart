@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../application/bank_links.dart';
 import '../../../application/dashboard/account_filter.dart';
 import '../../../application/dashboard/shown_period.dart';
 import '../../../application/entry.dart';
@@ -236,6 +237,17 @@ class _OperationsScreenState extends ConsumerState<OperationsScreen> {
                     confirmDelete: () => _confirmDelete(row),
                   ),
               ],
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 12, 4, 0),
+                child: Text(
+                  l10n.operationsLegend,
+                  style: TextStyle(
+                    fontSize: 11,
+                    height: 1.45,
+                    color: p.textSecondary,
+                  ),
+                ),
+              ),
             ],
           ],
         ),
@@ -289,7 +301,7 @@ class _DayHeader extends ConsumerWidget {
   }
 }
 
-class _OperationTile extends StatelessWidget {
+class _OperationTile extends ConsumerWidget {
   const _OperationTile({
     required this.row,
     required this.categories,
@@ -303,10 +315,11 @@ class _OperationTile extends StatelessWidget {
   final Future<bool> Function() confirmDelete;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final p = context.palette;
     final locale = Localizations.localeOf(context).languageCode;
     final t = row.transaction;
+    final status = ref.watch(bankStatusLookupProvider)(t);
     final isTransfer = t.transferId != null;
     final category = categories.where((c) => c.id == t.categoryId).firstOrNull;
     final account = accountNames[t.accountId] ?? '';
@@ -387,7 +400,7 @@ class _OperationTile extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 2),
-                        SourceBadge(source: t.source),
+                        SourceBadge(source: t.source, status: status),
                       ],
                     ),
                   ],

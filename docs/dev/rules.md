@@ -90,7 +90,7 @@ Les tâches passent par [`just`](https://github.com/casey/just). Flutter est att
 - `just gen` : régénère le code Drift et l10n
 - `just run` : l'app sur Linux desktop (développement)
 - `just test` : `flutter test` (unitaires + widget)
-- `just test-summary` : la même chose réduite à la ligne de résumé
+- `just test-summary` : la même chose réduite aux tests en échec (une ligne `FAIL <fichier>: <test>` chacun) et à la ligne de résumé ; sort en erreur si un test échoue. `just e2e-summary` fait de même pour l'E2E (`scripts/test-summary.awk`)
 - `just e2e` / `just e2e-summary` : `flutter test integration_test -d linux` sous `xvfb-run`, `WAYLAND_DISPLAY` retiré et `GDK_BACKEND=x11`
 - `just lint` : `dart format --set-exit-if-changed lib test integration_test` et `flutter analyze --fatal-infos`
 - `just apk` : APK release obfusqué, `build/app/outputs/flutter-apk/app-release.apk`. Signé par la clé de `android/key.properties` (gitignoré, keystore hors dépôt : `storeFile`, `storePassword`, `keyAlias`, `keyPassword`) ; sans ce fichier, signé avec la clé debug et un avertissement Gradle.

@@ -5,7 +5,7 @@ import '../../../helpers/black_card.dart';
 import '../../../helpers/pump_app.dart';
 
 // Demo data (no history), clock on 2026-11-27, current account: low
-// 2 094,42 € on 30 Nov, 3 022,95 € in 30 days.
+// 2 093,43 € on 30 Nov, 3 013,05 € in 30 days.
 
 Future<void> _openCard(WidgetTester tester) async {
   tester.view.physicalSize = const Size(800, 4000);
@@ -79,7 +79,7 @@ void main() {
 
     expect(find.text('Dans 30 jours'), findsOneWidget);
     expect(find.text('Point bas · 30 nov.'), findsOneWidget);
-    expect(find.text('2 094,42 €'), findsOneWidget);
-    expect(find.text('3 022,95 €'), findsOneWidget);
+    expect(find.text('2 093,43 €'), findsOneWidget);
+    expect(find.text('3 013,05 €'), findsOneWidget);
   });
 }

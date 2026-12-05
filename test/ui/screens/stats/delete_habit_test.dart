@@ -1,10 +1,12 @@
 import 'package:budget/data/db/database.dart';
 import 'package:budget/data/demo/history.dart';
 import 'package:budget/data/repositories/drift_annual_habit_repository.dart';
+import 'package:budget/domain/money.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../helpers/forecast_total.dart';
 import '../../../helpers/habit_fixtures.dart';
 import '../../../helpers/pump_app.dart';
 
@@ -96,11 +98,9 @@ void main() {
   });
 
   testWidgets('confirming deletes: the row goes, a message offers to undo, '
-      'the forecast on the home drops', (tester) async {
+      'the month forecast drops', (tester) async {
     await _pump(tester);
-    await tester.tap(find.byTooltip('Accueil'));
-    await _settle(tester);
-    expect(find.text('2 320,88 €'), findsOneWidget);
+    expect(await forecastTotal(tester), const Money(232088));
 
     await _openSeason(tester);
     await _confirmDelete(tester);
@@ -130,10 +130,8 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(find.byTooltip('Accueil'));
-    await _settle(tester);
     // Same figure as disabling Black Friday.
-    expect(find.text('2 212,98 €'), findsOneWidget);
+    expect(await forecastTotal(tester), const Money(221298));
   });
 
   testWidgets('swiping a habit row to the left deletes it after '

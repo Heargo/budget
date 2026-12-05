@@ -44,8 +44,7 @@ Future<AppDatabase?> _history() async {
 
 /// Demo data without history plus one 800,00 € expense in October.
 Future<AppDatabase?> _octoberOnly() async {
-  final db = AppDatabase(NativeDatabase.memory());
-  await DemoData.seed(db);
+  final db = await demoDatabaseWithoutHistory();
   await DriftTransactionRepository(db).add(
     Transaction(
       id: 'oct-housing',
@@ -60,11 +59,7 @@ Future<AppDatabase?> _octoberOnly() async {
   return db;
 }
 
-Future<AppDatabase?> _noHistory() async {
-  final db = AppDatabase(NativeDatabase.memory());
-  await DemoData.seed(db);
-  return db;
-}
+Future<AppDatabase?> _noHistory() => demoDatabaseWithoutHistory();
 
 String _value(WidgetTester tester, String month) => tester
     .widget<Text>(find.byKey(Key('stats.trend.bar.$month.value')))

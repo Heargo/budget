@@ -51,13 +51,11 @@ void main() {
     expect(find.text(spentAll), findsOneWidget);
     expect(find.text('sur 2 450 € de budget'), findsOneWidget);
     expect(_textMatching(RegExp(r'^83\s?%$')), findsOneWidget);
-    expect(find.text('Prévision fin de mois'), findsOneWidget);
-    expect(find.text('2 096,77 €'), findsOneWidget);
-    expect(find.text('Dans le budget'), findsOneWidget);
+    expect(find.text('Prévision fin de mois'), findsNothing);
     expect(find.text('Reste à dépenser'), findsNothing);
     expect(find.text('Soit par jour'), findsNothing);
     expect(find.text('Moyenne par mois'), findsNothing);
-    expect(find.byKey(const Key('home.balance')), findsOneWidget);
+    expect(find.byKey(const Key('home.remaining')), findsOneWidget);
   });
 
   testWidgets('the filter pills list the accounts by short name', (
@@ -74,13 +72,14 @@ void main() {
     tester,
   ) async {
     await _pumpHome(tester);
-    expect(find.text('Pharmacie'), findsNWidgets(2));
+    // The joint account's pharmacy is among the latest operations.
+    expect(find.text('Pharmacie du Marché'), findsOneWidget);
 
     await _tapPill(tester, 'Courant');
 
     expect(find.text(spentCurrent), findsOneWidget);
     expect(find.text(spentAll), findsNothing);
-    expect(find.text('Pharmacie'), findsOneWidget);
+    expect(find.text('Pharmacie du Marché'), findsNothing);
     expect(find.text('Loisirs'), findsNothing);
   });
 
@@ -103,6 +102,11 @@ void main() {
     tester,
   ) async {
     await _pumpHome(tester);
+    await tester.drag(
+      find.byKey(const Key('home.carousel')),
+      const Offset(-600, 0),
+    );
+    await _settle(tester);
 
     expect(find.text('Par catégorie'), findsOneWidget);
     expect(find.text('Tout voir'), findsOneWidget);
@@ -134,9 +138,9 @@ void main() {
 
     expect(find.text('Dernières opérations'), findsOneWidget);
     expect(find.text('Boulangerie'), findsOneWidget);
-    expect(find.text('Manuel'), findsOneWidget);
-    expect(find.text('Rapproché'), findsOneWidget);
-    expect(find.text('Banque'), findsNWidgets(4));
+    expect(find.text('Manuel'), findsNothing);
+    expect(find.text('Rapproché'), findsNothing);
+    expect(find.text('Banque'), findsNothing);
   });
 
   testWidgets('an expense added from the Add screen tops the latest '

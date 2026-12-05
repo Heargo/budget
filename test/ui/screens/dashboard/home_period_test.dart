@@ -9,7 +9,7 @@ import '../../../helpers/budget_fixtures.dart';
 import '../../../helpers/pump_app.dart';
 
 // Literal amounts: U+202F groups thousands, U+00A0 precedes the euro sign.
-const _spentWeek = '27,60 €';
+const _spentWeek = '117,39 €';
 const _spentDay = '4,20 €';
 const _spentYear = '12 802,57 €';
 
@@ -126,7 +126,7 @@ void main() {
       expect(find.text('Dépenses de la semaine'), findsOneWidget);
       expect(find.text(_spentWeek), findsWidgets);
       expect(find.text('Reste à dépenser'), findsNothing);
-      expect(find.byKey(const Key('home.balance')), findsOneWidget);
+      expect(find.byKey(const Key('home.remaining')), findsOneWidget);
       expect(find.text('Prévision fin de mois'), findsNothing);
       expect(find.text('Moyenne par mois'), findsNothing);
       expect(find.text('Boulangerie'), findsOneWidget);
@@ -157,7 +157,7 @@ void main() {
     expect(find.text("Dépenses de l'année"), findsOneWidget);
     expect(find.text(_spentYear), findsWidgets);
     expect(find.text('Moyenne par mois'), findsNothing);
-    expect(find.byKey(const Key('home.balance')), findsOneWidget);
+    expect(find.byKey(const Key('home.remaining')), findsOneWidget);
     expect(find.text('Prévision fin de mois'), findsNothing);
   });
 
@@ -167,7 +167,6 @@ void main() {
     await _pumpHome(tester);
 
     expect(find.text('Dépenses du mois'), findsOneWidget);
-    expect(find.text('Prévision fin de mois'), findsOneWidget);
     expect(find.text('Moyenne par mois'), findsNothing);
   });
 
@@ -185,6 +184,5 @@ void main() {
     expect(find.byKey(const Key('period.today')), findsNothing);
     expect(find.text('Novembre 2026'), findsOneWidget);
     expect(find.text('Dépenses du mois'), findsOneWidget);
-    expect(find.text('Prévision fin de mois'), findsOneWidget);
   });
 }

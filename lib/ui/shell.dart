@@ -2,16 +2,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../application/auto_backup.dart';
+import '../application/balance_gap.dart';
 import '../application/categories.dart' show useCaseRefProvider;
 import '../application/entry.dart';
+import '../application/forecast.dart' show annualHabitsProvider;
 import '../application/launch_sync.dart';
 import '../application/navigation.dart';
 import '../application/settings.dart';
-import '../application/sync.dart';
-
 import '../l10n/app_localizations.dart';
 import 'screens/accounts/accounts_screen.dart';
 import 'screens/add/add_screen.dart';
+import 'screens/associations/associations_screen.dart';
 import 'screens/budget/budget_screen.dart';
 import 'screens/dashboard/home_screen.dart';
 import 'screens/operations/operations_screen.dart';
@@ -81,12 +82,16 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
     // Warm the entry screen's data so it opens already filled.
     ref.watch(accountsProvider);
     ref.watch(categoriesProvider);
+    // The Comptes tab lists the yearly habits: load them now, or its content
+    // grows (and shifts) once they arrive.
+    ref.watch(annualHabitsProvider);
     // Same for the settings screen's switches.
     ref.watch(syncOnLaunchProvider);
     ref.watch(biometricLockProvider);
     ref.watch(autoBackupSettingsProvider);
     final tab = ref.watch(mainTabProvider);
-    final openCount = ref.watch(openItemsProvider).value?.length ?? 0;
+    final associations = ref.watch(associationsOpenProvider);
+    final openCount = ref.watch(syncToReviewCountProvider);
     void openBudget() => Navigator.of(context)
         .push(MaterialPageRoute<void>(builder: (_) => const BudgetScreen()));
     final body = switch (tab) {
@@ -123,7 +128,9 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
         ),
         onOpenBudget: openBudget,
       ),
+      MainTab.sync when associations => const AssociationsScreen(),
       MainTab.sync => SyncScreen(
+        onOpenAssociations: ref.read(associationsOpenProvider.notifier).open,
         onOpenSettings: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => SettingsScreen(onOpenBudget: openBudget),
@@ -132,9 +139,12 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
       ),
     };
     return PopScope(
-      canPop: tab == MainTab.home,
+      canPop: tab == MainTab.home && !associations,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) {
+        if (didPop) return;
+        if (associations) {
+          ref.read(associationsOpenProvider.notifier).close();
+        } else {
           ref.read(mainTabProvider.notifier).select(MainTab.home);
         }
       },
@@ -151,7 +161,10 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
                 child: _NavBar(
                   current: tab,
                   syncBadge: openCount,
-                  onSelect: ref.read(mainTabProvider.notifier).select,
+                  onSelect: (t) {
+                    ref.read(associationsOpenProvider.notifier).close();
+                    ref.read(mainTabProvider.notifier).select(t);
+                  },
                   onAdd: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(builder: (_) => const AddScreen()),
                   ),

@@ -87,13 +87,29 @@ void main() {
         .getById('man-bakery');
     expect(bakery!.source, TransactionSource.matched);
     expect(bakery.bankReference, 'ref-1');
-    final news = (await _openItems(c)).whereType<NewTransactionItem>();
-    expect(news.map((i) => i.bank.reference).toList()..sort(), [
+    expect(
+      (await _openItems(c)).whereType<BalanceGapItem>().length,
+      (await _openItems(c)).length,
+    );
+    final stored = await c
+        .read(bankSyncRepositoryProvider)
+        .known(syncAccountId);
+    expect(stored.map((b) => b.reference).toList()..sort(), [
+      'ref-1',
       'ref-2',
       'ref-3',
       'ref-4',
     ]);
-    expect(news.every((i) => i.bank.accountId == syncAccountId), isTrue);
+    final entries = await c
+        .read(transactionRepositoryProvider)
+        .watchAll()
+        .first;
+    expect(
+      entries.where(
+        (t) => {'ref-2', 'ref-3', 'ref-4'}.contains(t.bankReference),
+      ),
+      isEmpty,
+    );
   });
 
   test('a gap with the bank balance opens an Écart de solde item, the '

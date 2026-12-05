@@ -29,7 +29,7 @@
   "repeatOnce": "Une seule fois",
   "editTransactionTitle": "Modifier l'opération",
   "deleteConfirmTitle": "Supprimer cette opération ?",
-  "fixedByBankHint": "Montant et date fixés par la banque",
+  "fixedByBankHint": "Montant fixé par la banque",
   "transferNeedsTwoAccounts": "Un virement a besoin de deux comptes différents",
   "transactionLocked": "Cette opération ne peut pas être modifiée",
   "saveButton": "Enregistrer",
@@ -197,10 +197,6 @@
       }
     }
   },
-  "forecastTitle": "Prévision fin de mois",
-  "statusOnTrack": "Dans le budget",
-  "statusTight": "Serré",
-  "statusOverrun": "Dépassement prévu",
   "byCategoryTitle": "Par catégorie",
   "seeAll": "Tout voir",
   "percentOfBudget": "{percent} % du budget",
@@ -215,8 +211,6 @@
   "directDebit": "Prélèvement",
   "latestOperationsTitle": "Dernières opérations",
   "sourceManual": "Manuel",
-  "sourceBank": "Banque",
-  "sourceMatched": "Rapproché",
   "backTooltip": "Retour",
   "transferButton": "Virement",
   "accountsTotal": "{n, plural, one{Total sur {n} compte} other{Total sur {n} comptes}}",
@@ -294,6 +288,7 @@
       }
     }
   },
+  "homeForecastDetail": "30 jours · détail",
   "balanceDays30": "30 jours",
   "balanceLegendBalance": "Solde prévu",
   "balanceLegendIncome": "Rentrée",
@@ -563,56 +558,11 @@
   },
   "syncNever": "Jamais synchronisé",
   "syncCounterAuto": "Rapprochées auto",
-  "syncCounterReview": "À vérifier",
   "syncCounterRules": "Règles",
   "syncNow": "Synchroniser maintenant",
   "syncRunning": "Synchronisation…",
-  "syncKindNew": "Nouvelle transaction",
-  "syncKindMismatch": "Écart de montant",
-  "syncKindLabel": "Libellé à lier",
-  "syncKindTransfer": "Virement interne",
-  "syncKindMissing": "Saisie non trouvée",
   "syncBank": "BANQUE",
   "syncEntry": "SAISIE",
-  "syncExplainNew": "Cette opération bancaire n'est pas dans ton budget.",
-  "syncExplainMismatch": "Même opération, mais le montant saisi diffère de celui de la banque.",
-  "syncExplainLabel": "Le libellé bancaire ressemble peu à ta saisie : c'est peut-être la même opération.",
-  "syncExplainTransfer": "Deux mouvements opposés le même jour entre tes comptes.",
-  "syncExplainMissing": "Cette saisie n'apparaît pas à la banque.",
-  "syncActionAdd": "Ajouter",
-  "syncActionIgnore": "Ignorer",
-  "syncActionCorrect": "Corriger à {amount}",
-  "@syncActionCorrect": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "syncActionKeep": "Garder ma saisie",
-  "syncActionLink": "Lier",
-  "syncActionLinkRule": "Lier + créer une règle",
-  "syncActionLinkTransfer": "Lier en virement",
-  "syncActionSeparate": "Garder séparés",
-  "syncActionCash": "Payé en espèces",
-  "syncActionDelete": "Supprimer la saisie",
-  "syncDoneAdd": "Ajoutée à ton budget",
-  "syncDoneIgnore": "Ignorée",
-  "syncDoneCorrect": "Montant corrigé à {amount} et lié",
-  "@syncDoneCorrect": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "syncDoneKeep": "Saisie conservée et liée",
-  "syncDoneLink": "Lié",
-  "syncDoneLinkRule": "Lié · règle créée pour les prochaines synchros",
-  "syncDoneTransfer": "Virement interne créé",
-  "syncDoneSeparate": "Gardés séparés",
-  "syncDoneCash": "Marquée payée en espèces",
-  "syncDoneDelete": "Saisie supprimée",
   "syncRulesTitle": "Règles apprises",
   "syncRulesEmpty": "Aucune règle pour l'instant",
   "settingsDataTitle": "Données",
@@ -690,6 +640,7 @@
     }
   },
   "sourceImported": "Importé",
+  "sourceAdjustment": "Ajustement",
   "importTitle": "Importer depuis une autre app",
   "importSummary": "{expenses, plural, =1{1 dépense} other{{expenses} dépenses}} · {incomes, plural, =1{1 revenu} other{{incomes} revenus}} · {transfers, plural, =1{1 virement} other{{transfers} virements}}",
   "@importSummary": {"placeholders": {"expenses": {"type": "int"}, "incomes": {"type": "int"}, "transfers": {"type": "int"}}},
@@ -790,10 +741,23 @@
   "operationsTypeTransfers": "Virements",
   "operationsTotalLabel": "Dépenses affichées",
   "deleteBankWarning": "Cette opération figure sur votre relevé bancaire. Elle ne sera pas recréée par la synchro et le solde du compte sera décalé.",
-  "bankValidatedBanner": "Validée par la banque",
+  "bankLinkedTitle": "Liée à la banque",
+  "bankStatusPending": "En attente de la banque",
+  "bankStatusAbsent": "Introuvable à la banque",
+  "operationsLegend": "Touchez une opération pour la modifier, balayez-la vers la gauche pour la supprimer. À droite : chaîne = liée à la banque, horloge = en attente de la banque (5 jours ou moins), chaîne brisée rouge = introuvable à la banque.",
+  "bankCardSubtitleBank": "Créée depuis le relevé bancaire",
+  "bankCardSubtitleMatched": "Votre saisie est liée à cette transaction",
+  "bankCardBlock": "Banque",
+  "bankCardBooked": "Passée à la banque {date}",
+  "@bankCardBooked": {"placeholders": {"date": {"type": "String"}}},
+  "bankCardDelay": "({days} j)",
+  "@bankCardDelay": {"placeholders": {"days": {"type": "String"}}},
+  "bankCardRef": "Réf. {reference}",
+  "@bankCardRef": {"placeholders": {"reference": {"type": "String"}}},
+  "bankCardNote": "Le montant vient du relevé : la banque fait foi. La date reste la vôtre, la banque passe souvent les opérations avec retard.",
   "editAnywayButton": "Modifier quand même",
   "editAnywayTitle": "Modifier une opération validée ?",
-  "editAnywayBody": "Cette opération figure sur votre relevé bancaire. Si vous changez le montant ou la date, le solde du compte sera décalé par rapport à la banque.",
+  "editAnywayBody": "Cette opération figure sur votre relevé bancaire. Si vous changez le montant, le solde du compte sera décalé par rapport à la banque.",
   "operationsSeeAll": "Voir tout",
   "scheduledSeeAll": "Tout voir",
   "scheduledGroupActive": "Actifs",
@@ -872,11 +836,9 @@
   "daySpendingTitle": "Dépenses du jour",
   "weekSpendingTitle": "Dépenses de la semaine",
   "yearSpendingTitle": "Dépenses de l'année",
-  "balanceTile": "Solde des comptes",
-  "balanceTileAccount": "Solde · {name}",
-  "@balanceTileAccount": {"placeholders": {"name": {"type": "String"}}},
-  "showBalance": "Afficher le solde",
-  "hideBalance": "Masquer le solde",
+  "remainingOnAccounts": "Reste sur les comptes",
+  "remainingOnAccount": "Reste sur le {name}",
+  "@remainingOnAccount": {"placeholders": {"name": {"type": "String"}}},
   "spentInDay": "Dépensé ce jour",
   "spentInWeek": "Dépensé sur la semaine",
   "spentInYear": "Dépensé sur l'année",
@@ -938,10 +900,7 @@
   "reorderDone": "Terminé",
   "reorderHandleTooltip": "Déplacer",
   "syncKindGap": "Écart de solde",
-  "syncExplainGap": "Le solde de la banque diffère de celui de l'app. Vérifie tes saisies : rien n'est corrigé automatiquement.",
-  "syncGapApp": "APP",
-  "syncActionAcknowledge": "Compris",
-  "syncDoneAcknowledge": "Écart de solde noté",
+  "syncGapApp": "Solde app",
   "settingsBankExpired": "Accès expiré",
   "syncErrorAuthDenied": "Authentification refusée",
   "syncErrorExpired": "Accès bancaire expiré",
@@ -992,5 +951,201 @@
   "autoBackupFailed": "Sauvegarde automatique impossible : {reason}",
   "@autoBackupFailed": {"placeholders": {"reason": {"type": "String"}}},
   "autoBackupReasonFolderNotFound": "Dossier introuvable : choisissez-le de nouveau",
-  "autoBackupReasonOther": "écriture impossible"
+  "autoBackupReasonOther": "écriture impossible",
+  "syncActionFixGap": "Corriger l'écart",
+  "gapAdjustLabel": "Ajustement de solde",
+  "associationsTitle": "Associations",
+  "associationsCardSub": "{count, plural, one{{count} transaction bancaire non saisie} other{{count} transactions bancaires non saisies}}",
+  "@associationsCardSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "associationsCardAllLinked": "Toutes les transactions bancaires sont liées",
+  "associationsPillOpen": "{count, plural, one{{count} non saisie} other{{count} non saisies}}",
+  "@associationsPillOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "associationsPillDone": "Tout est lié",
+  "associationsSubtitle": "Historique de la banque · dernière synchro {when}",
+  "@associationsSubtitle": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "associationsWhenToday": "aujourd'hui {time}",
+  "@associationsWhenToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "associationsWhenOn": "{date} {time}",
+  "@associationsWhenOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "associationsNever": "jamais",
+  "associationsSearchHint": "Rechercher un libellé bancaire",
+  "associationsFilterAll": "Toutes",
+  "associationsFilterUnentered": "Non saisies",
+  "associationsFilterLinked": "Liées",
+  "associationsCount": "{count, plural, one{{count} transaction · banque} other{{count} transactions · banque}}",
+  "@associationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "associationsLinkedCount": "{linked} / {total} liées",
+  "@associationsLinkedCount": {
+    "placeholders": {
+      "linked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "associationsNotEntered": "non saisie dans l'app",
+  "associationsNotEnteredLabel": "Non saisie dans l'app",
+  "associationsLinkedTo": "Liée à « {label} »",
+  "@associationsLinkedTo": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "associationsEmptyUnentered": "Toutes les transactions bancaires sont saisies.",
+  "associationsEmpty": "Aucune transaction",
+  "associationsHelp": "Touchez une transaction bancaire pour l'associer à une opération de l'app. Une opération associée garde sa date ; si son montant diffère de la banque, l'app propose de le corriger.",
+  "associationsDrawerTitle": "Transaction bancaire",
+  "drawerBankTag": "BANQUE",
+  "drawerLinkedTag": "LIÉE",
+  "drawerBankMeta": "{date} · {account} · Réf. {reference}",
+  "@drawerBankMeta": {"placeholders": {"date": {"type": "String"}, "account": {"type": "String"}, "reference": {"type": "String"}}},
+  "drawerLinkedMeta": "{date} ({shift}) · {account} · {amount}",
+  "@drawerLinkedMeta": {"placeholders": {"date": {"type": "String"}, "shift": {"type": "String"}, "account": {"type": "String"}, "amount": {"type": "String"}}},
+  "drawerShiftSame": "même jour",
+  "drawerShiftDays": "{value} j",
+  "@drawerShiftDays": {"placeholders": {"value": {"type": "String"}}},
+  "drawerUnlink": "Délier",
+  "drawerAuto": "Lier automatiquement",
+  "drawerAutoSub": "« {label} » · {date} ({shift}) · {amount}",
+  "@drawerAutoSub": {"placeholders": {"label": {"type": "String"}, "date": {"type": "String"}, "shift": {"type": "String"}, "amount": {"type": "String"}}},
+  "drawerAutoElsewhere": " · déjà liée ailleurs : l'ancien lien sera défait",
+  "drawerAutoNone": "Aucune opération du même montant à 3 jours près : choisissez-la dans la liste",
+  "drawerAutoDone": "Déjà liée à l'opération la plus probable",
+  "drawerChoose": "Choisir une opération",
+  "drawerChooseSub": "Toutes les opérations de l'app, même celles déjà liées",
+  "drawerAdd": "Ajouter comme nouvelle opération",
+  "drawerAddSub": "{category} ({origin}) · {amount} · {date}, modifiable ensuite",
+  "@drawerAddSub": {"placeholders": {"category": {"type": "String"}, "origin": {"type": "String"}, "amount": {"type": "String"}, "date": {"type": "String"}}},
+  "drawerOriginRule": "règle {pattern}",
+  "@drawerOriginRule": {"placeholders": {"pattern": {"type": "String"}}},
+  "drawerOriginFallback": "par défaut",
+  "drawerAddLinked": "Déjà liée : déliez-la pour en faire une nouvelle opération",
+  "drawerNote": "Automatique : même montant, au plus 3 jours d'écart avant ou après, même sur le mois précédent ; la plus proche en date l'emporte.",
+  "drawerBack": "Retour aux options",
+  "drawerSearchHint": "Rechercher une opération",
+  "drawerPickNote": "Une opération déjà liée perd son ancien lien. Si le montant diffère, vous confirmez la correction avant de lier.",
+  "drawerPickEmpty": "Aucune opération",
+  "drawerSameAmount": "même montant",
+  "drawerLinkedToBank": "liée à {label}",
+  "@drawerLinkedToBank": {"placeholders": {"label": {"type": "String"}}},
+  "drawerLinkedHere": "liée à cette transaction",
+  "drawerMismatchTitle": "Montants différents",
+  "drawerMismatchBody": "« {label} » vaut {app} dans l'app et {bank} à la banque (écart {gap}). En liant, l'opération de l'app sera corrigée à {bank}.",
+  "@drawerMismatchBody": {"placeholders": {"label": {"type": "String"}, "app": {"type": "String"}, "bank": {"type": "String"}, "gap": {"type": "String"}}},
+  "drawerMismatchConfirm": "Lier et corriger",
+  "drawerToastLinked": "« {label} » liée",
+  "@drawerToastLinked": {"placeholders": {"label": {"type": "String"}}},
+  "drawerToastCorrected": " · montant corrigé à {amount}",
+  "@drawerToastCorrected": {"placeholders": {"amount": {"type": "String"}}},
+  "drawerToastReplaced": " · ancien lien défait",
+  "drawerToastUnlinked": "« {label} » déliée de la banque",
+  "@drawerToastUnlinked": {"placeholders": {"label": {"type": "String"}}},
+  "drawerToastAdded": "« {label} » ajoutée dans {category} et liée",
+  "@drawerToastAdded": {"placeholders": {"label": {"type": "String"}, "category": {"type": "String"}}},
+  "drawerUndo": "Annuler",
+  "syncCounterUnentered": "Non saisies",
+  "syncGapBankLabel": "Solde banque",
+  "syncGapPending": "En attente",
+  "syncGapAbsent": "Introuvables",
+  "syncGapUnentered": "Non saisies",
+  "syncGapPendingHint": "{n, plural, one{{n} saisie attend sa transaction à la banque} other{{n} saisies attendent leur transaction à la banque}}",
+  "@syncGapPendingHint": {"placeholders": {"n": {"type": "int"}}},
+  "syncGapAbsentHint": "{n, plural, one{{n} saisie introuvable à la banque} other{{n} saisies introuvables à la banque}}",
+  "@syncGapAbsentHint": {"placeholders": {"n": {"type": "int"}}},
+  "syncGapUnenteredHint": "{n, plural, one{{n} transaction bancaire non saisie} other{{n} transactions bancaires non saisies}}",
+  "@syncGapUnenteredHint": {"placeholders": {"n": {"type": "int"}}},
+  "syncGapMore": "L'app affiche {amount} de plus que la banque. Associez les transactions pour l'expliquer, ou corrigez l'écart.",
+  "@syncGapMore": {"placeholders": {"amount": {"type": "String"}}},
+  "syncGapLess": "L'app affiche {amount} de moins que la banque. Associez les transactions pour l'expliquer, ou corrigez l'écart.",
+  "@syncGapLess": {"placeholders": {"amount": {"type": "String"}}},
+  "syncGapEqual": "Les soldes de l'app et de la banque sont identiques.",
+  "syncGapFixed": "Écart corrigé · ajustement de {amount}",
+  "@syncGapFixed": {"placeholders": {"amount": {"type": "String"}}},
+  "syncAdjustPill": "Ajustement de solde",
+  "syncAdjustTitle": "Corriger l'écart ?",
+  "syncAdjustSub": "{category} · {account} · aujourd'hui",
+  "@syncAdjustSub": {"placeholders": {"category": {"type": "String"}, "account": {"type": "String"}}},
+  "syncAdjustBody": "Cette opération sera créée pour aligner le {account} sur la banque ({balance}).",
+  "@syncAdjustBody": {"placeholders": {"account": {"type": "String"}, "balance": {"type": "String"}}},
+  "syncAdjustRemaining": "Il reste {unentered} non saisies, {absent} introuvables, {pending} en attente : associez-les d'abord si elles expliquent l'écart.",
+  "@syncAdjustRemaining": {"placeholders": {"unentered": {"type": "int"}, "absent": {"type": "int"}, "pending": {"type": "int"}}},
+  "syncAdjustConfirm": "Créer l'ajustement",
+  "syncAdjustToast": "Ajustement de {amount} ajouté dans {category}",
+  "@syncAdjustToast": {"placeholders": {"amount": {"type": "String"}, "category": {"type": "String"}}},
+  "drawerMismatchBadge": "Écart de montant",
+  "bankDeleteButton": "Supprimer de l'historique",
+  "bankDeleteBadge": "Historique de la banque",
+  "bankDeleteTitle": "Supprimer de l'historique ?",
+  "bankDeleteConfirm": "Supprimer",
+  "bankDeleteMessage": "La transaction disparaît de l'historique de l'app, pas de la banque. Une prochaine synchro peut la remettre si la banque la renvoie encore.",
+  "bankDeleteMessageLinked": "La transaction disparaît de l'historique de l'app, pas de la banque. « {label} » est conservée et déliée. Une prochaine synchro peut la remettre si la banque la renvoie encore.",
+  "@bankDeleteMessageLinked": {"placeholders": {"label": {"type": "String"}}},
+  "bankDeleteToast": "Transaction supprimée de l'historique",
+  "bankPurgeTooltip": "Supprimer l'historique sur une période",
+  "bankPurgeTitle": "Supprimer l'historique",
+  "bankPurgeSubtitle": "Transactions bancaires conservées dans l'app · {account}",
+  "@bankPurgeSubtitle": {"placeholders": {"account": {"type": "String"}}},
+  "bankPurgeAllAccounts": "tous les comptes",
+  "bankPurgeFrom": "Du",
+  "bankPurgeTo": "Au",
+  "bankPurgeCount": "{count, plural, one{{count} transaction bancaire} other{{count} transactions bancaires}}",
+  "@bankPurgeCount": {"placeholders": {"count": {"type": "int"}}},
+  "bankPurgeNone": "Aucune transaction sur cette période",
+  "bankPurgeNoneHint": "Changez les dates ou le compte",
+  "bankPurgeBreakdown": "{linked, plural, =0{aucune liée} one{{linked} liée} other{{linked} liées}} · {unentered, plural, one{{unentered} non saisie} other{{unentered} non saisies}}",
+  "@bankPurgeBreakdown": {"placeholders": {"linked": {"type": "int"}, "unentered": {"type": "int"}}},
+  "bankPurgeNote": "Les opérations de l'app ne sont jamais supprimées : celles liées à ces transactions sont seulement déliées.",
+  "bankPurgeButton": "Supprimer {count, plural, one{{count} transaction} other{{count} transactions}}",
+  "@bankPurgeButton": {"placeholders": {"count": {"type": "int"}}},
+  "bankPurgeAskTitle": "Supprimer {count, plural, one{{count} transaction bancaire} other{{count} transactions bancaires}} ?",
+  "@bankPurgeAskTitle": {"placeholders": {"count": {"type": "int"}}},
+  "bankPurgeAskMessage": "{period}. Elles disparaissent de l'historique de l'app, pas de la banque{linked, plural, =0{} one{ ; {linked} opération liée est conservée et déliée} other{ ; {linked} opérations liées sont conservées et déliées}}. Une prochaine synchro peut remettre celles que la banque renvoie encore.",
+  "@bankPurgeAskMessage": {"placeholders": {"period": {"type": "String"}, "linked": {"type": "int"}}},
+  "bankPurgePeriod": "Du {from} au {to} · {account}",
+  "@bankPurgePeriod": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}, "account": {"type": "String"}}},
+  "bankPurgeToast": "{count, plural, one{{count} transaction supprimée} other{{count} transactions supprimées}} de l'historique",
+  "@bankPurgeToast": {"placeholders": {"count": {"type": "int"}}}
 }

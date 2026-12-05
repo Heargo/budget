@@ -149,7 +149,12 @@ void main() {
         find.descendant(of: _label, matching: find.text('Restaurants')),
         findsOneWidget,
       );
-      expect(find.text('facultatif · vide : Restaurants'), findsOneWidget);
+      // The demo's Restaurants operations carry labels: the hint lists the
+      // suggestions instead of the empty-label default.
+      expect(
+        find.text('suggestions : catégorie, montant, date'),
+        findsOneWidget,
+      );
       expect(find.byTooltip('Effacer le libellé'), findsNothing);
       final field = tester.widget<TextField>(_label);
       expect(field.maxLength, 60);
@@ -623,7 +628,7 @@ void main() {
         'amount stays the bank\'s', (tester) async {
       final db = await pumpHome(tester);
       await openRow(tester, 'tx-09');
-      expect(find.text('Montant et date fixés par la banque'), findsWidgets);
+      expect(find.text('Montant fixé par la banque'), findsWidgets);
       expect(_labelText(tester), 'Carrefour City');
 
       await _enterLabel(tester, 'Carrefour Express');

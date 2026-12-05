@@ -110,7 +110,7 @@ void main() {
       const id = DemoData.currentAccountId;
       final transactionsBefore = await db.select(db.transactions).get();
       final openingBefore = (await row(id)).openingBalance;
-      expect(openingBefore, 148089);
+      expect(openingBefore, 154229);
       final balanceBefore =
           (await container
                   .read(accountRepositoryProvider)
@@ -136,7 +136,7 @@ void main() {
                   .first)
               .cents;
       expect(balanceAfter, 100000);
-      expect((await row(id)).openingBalance, 148089 + (100000 - balanceBefore));
+      expect((await row(id)).openingBalance, 154229 + (100000 - balanceBefore));
       final transactionsAfter = await db.select(db.transactions).get();
       expect(
         transactionsAfter.map((t) => (t.id, t.amount, t.accountId)).toSet(),

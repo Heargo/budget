@@ -269,7 +269,7 @@ abstract class AppLocalizations {
   /// No description provided for @fixedByBankHint.
   ///
   /// In fr, this message translates to:
-  /// **'Montant et date fixés par la banque'**
+  /// **'Montant fixé par la banque'**
   String get fixedByBankHint;
 
   /// No description provided for @transferNeedsTwoAccounts.
@@ -764,30 +764,6 @@ abstract class AppLocalizations {
   /// **'sur {amount} de budget'**
   String ofBudget(String amount);
 
-  /// No description provided for @forecastTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Prévision fin de mois'**
-  String get forecastTitle;
-
-  /// No description provided for @statusOnTrack.
-  ///
-  /// In fr, this message translates to:
-  /// **'Dans le budget'**
-  String get statusOnTrack;
-
-  /// No description provided for @statusTight.
-  ///
-  /// In fr, this message translates to:
-  /// **'Serré'**
-  String get statusTight;
-
-  /// No description provided for @statusOverrun.
-  ///
-  /// In fr, this message translates to:
-  /// **'Dépassement prévu'**
-  String get statusOverrun;
-
   /// No description provided for @byCategoryTitle.
   ///
   /// In fr, this message translates to:
@@ -829,18 +805,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Manuel'**
   String get sourceManual;
-
-  /// No description provided for @sourceBank.
-  ///
-  /// In fr, this message translates to:
-  /// **'Banque'**
-  String get sourceBank;
-
-  /// No description provided for @sourceMatched.
-  ///
-  /// In fr, this message translates to:
-  /// **'Rapproché'**
-  String get sourceMatched;
 
   /// No description provided for @backTooltip.
   ///
@@ -1057,6 +1021,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Solde prévu · {account}'**
   String balanceTitle(String account);
+
+  /// No description provided for @homeForecastDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'30 jours · détail'**
+  String get homeForecastDetail;
 
   /// No description provided for @balanceDays30.
   ///
@@ -1723,12 +1693,6 @@ abstract class AppLocalizations {
   /// **'Rapprochées auto'**
   String get syncCounterAuto;
 
-  /// No description provided for @syncCounterReview.
-  ///
-  /// In fr, this message translates to:
-  /// **'À vérifier'**
-  String get syncCounterReview;
-
   /// No description provided for @syncCounterRules.
   ///
   /// In fr, this message translates to:
@@ -1747,36 +1711,6 @@ abstract class AppLocalizations {
   /// **'Synchronisation…'**
   String get syncRunning;
 
-  /// No description provided for @syncKindNew.
-  ///
-  /// In fr, this message translates to:
-  /// **'Nouvelle transaction'**
-  String get syncKindNew;
-
-  /// No description provided for @syncKindMismatch.
-  ///
-  /// In fr, this message translates to:
-  /// **'Écart de montant'**
-  String get syncKindMismatch;
-
-  /// No description provided for @syncKindLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Libellé à lier'**
-  String get syncKindLabel;
-
-  /// No description provided for @syncKindTransfer.
-  ///
-  /// In fr, this message translates to:
-  /// **'Virement interne'**
-  String get syncKindTransfer;
-
-  /// No description provided for @syncKindMissing.
-  ///
-  /// In fr, this message translates to:
-  /// **'Saisie non trouvée'**
-  String get syncKindMissing;
-
   /// No description provided for @syncBank.
   ///
   /// In fr, this message translates to:
@@ -1788,156 +1722,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'SAISIE'**
   String get syncEntry;
-
-  /// No description provided for @syncExplainNew.
-  ///
-  /// In fr, this message translates to:
-  /// **'Cette opération bancaire n\'est pas dans ton budget.'**
-  String get syncExplainNew;
-
-  /// No description provided for @syncExplainMismatch.
-  ///
-  /// In fr, this message translates to:
-  /// **'Même opération, mais le montant saisi diffère de celui de la banque.'**
-  String get syncExplainMismatch;
-
-  /// No description provided for @syncExplainLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le libellé bancaire ressemble peu à ta saisie : c\'est peut-être la même opération.'**
-  String get syncExplainLabel;
-
-  /// No description provided for @syncExplainTransfer.
-  ///
-  /// In fr, this message translates to:
-  /// **'Deux mouvements opposés le même jour entre tes comptes.'**
-  String get syncExplainTransfer;
-
-  /// No description provided for @syncExplainMissing.
-  ///
-  /// In fr, this message translates to:
-  /// **'Cette saisie n\'apparaît pas à la banque.'**
-  String get syncExplainMissing;
-
-  /// No description provided for @syncActionAdd.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ajouter'**
-  String get syncActionAdd;
-
-  /// No description provided for @syncActionIgnore.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ignorer'**
-  String get syncActionIgnore;
-
-  /// No description provided for @syncActionCorrect.
-  ///
-  /// In fr, this message translates to:
-  /// **'Corriger à {amount}'**
-  String syncActionCorrect(String amount);
-
-  /// No description provided for @syncActionKeep.
-  ///
-  /// In fr, this message translates to:
-  /// **'Garder ma saisie'**
-  String get syncActionKeep;
-
-  /// No description provided for @syncActionLink.
-  ///
-  /// In fr, this message translates to:
-  /// **'Lier'**
-  String get syncActionLink;
-
-  /// No description provided for @syncActionLinkRule.
-  ///
-  /// In fr, this message translates to:
-  /// **'Lier + créer une règle'**
-  String get syncActionLinkRule;
-
-  /// No description provided for @syncActionLinkTransfer.
-  ///
-  /// In fr, this message translates to:
-  /// **'Lier en virement'**
-  String get syncActionLinkTransfer;
-
-  /// No description provided for @syncActionSeparate.
-  ///
-  /// In fr, this message translates to:
-  /// **'Garder séparés'**
-  String get syncActionSeparate;
-
-  /// No description provided for @syncActionCash.
-  ///
-  /// In fr, this message translates to:
-  /// **'Payé en espèces'**
-  String get syncActionCash;
-
-  /// No description provided for @syncActionDelete.
-  ///
-  /// In fr, this message translates to:
-  /// **'Supprimer la saisie'**
-  String get syncActionDelete;
-
-  /// No description provided for @syncDoneAdd.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ajoutée à ton budget'**
-  String get syncDoneAdd;
-
-  /// No description provided for @syncDoneIgnore.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ignorée'**
-  String get syncDoneIgnore;
-
-  /// No description provided for @syncDoneCorrect.
-  ///
-  /// In fr, this message translates to:
-  /// **'Montant corrigé à {amount} et lié'**
-  String syncDoneCorrect(String amount);
-
-  /// No description provided for @syncDoneKeep.
-  ///
-  /// In fr, this message translates to:
-  /// **'Saisie conservée et liée'**
-  String get syncDoneKeep;
-
-  /// No description provided for @syncDoneLink.
-  ///
-  /// In fr, this message translates to:
-  /// **'Lié'**
-  String get syncDoneLink;
-
-  /// No description provided for @syncDoneLinkRule.
-  ///
-  /// In fr, this message translates to:
-  /// **'Lié · règle créée pour les prochaines synchros'**
-  String get syncDoneLinkRule;
-
-  /// No description provided for @syncDoneTransfer.
-  ///
-  /// In fr, this message translates to:
-  /// **'Virement interne créé'**
-  String get syncDoneTransfer;
-
-  /// No description provided for @syncDoneSeparate.
-  ///
-  /// In fr, this message translates to:
-  /// **'Gardés séparés'**
-  String get syncDoneSeparate;
-
-  /// No description provided for @syncDoneCash.
-  ///
-  /// In fr, this message translates to:
-  /// **'Marquée payée en espèces'**
-  String get syncDoneCash;
-
-  /// No description provided for @syncDoneDelete.
-  ///
-  /// In fr, this message translates to:
-  /// **'Saisie supprimée'**
-  String get syncDoneDelete;
 
   /// No description provided for @syncRulesTitle.
   ///
@@ -2124,6 +1908,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Importé'**
   String get sourceImported;
+
+  /// No description provided for @sourceAdjustment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajustement'**
+  String get sourceAdjustment;
 
   /// No description provided for @importTitle.
   ///
@@ -2653,11 +2443,71 @@ abstract class AppLocalizations {
   /// **'Cette opération figure sur votre relevé bancaire. Elle ne sera pas recréée par la synchro et le solde du compte sera décalé.'**
   String get deleteBankWarning;
 
-  /// No description provided for @bankValidatedBanner.
+  /// No description provided for @bankLinkedTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Validée par la banque'**
-  String get bankValidatedBanner;
+  /// **'Liée à la banque'**
+  String get bankLinkedTitle;
+
+  /// No description provided for @bankStatusPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente de la banque'**
+  String get bankStatusPending;
+
+  /// No description provided for @bankStatusAbsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Introuvable à la banque'**
+  String get bankStatusAbsent;
+
+  /// No description provided for @operationsLegend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez une opération pour la modifier, balayez-la vers la gauche pour la supprimer. À droite : chaîne = liée à la banque, horloge = en attente de la banque (5 jours ou moins), chaîne brisée rouge = introuvable à la banque.'**
+  String get operationsLegend;
+
+  /// No description provided for @bankCardSubtitleBank.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créée depuis le relevé bancaire'**
+  String get bankCardSubtitleBank;
+
+  /// No description provided for @bankCardSubtitleMatched.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre saisie est liée à cette transaction'**
+  String get bankCardSubtitleMatched;
+
+  /// No description provided for @bankCardBlock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Banque'**
+  String get bankCardBlock;
+
+  /// No description provided for @bankCardBooked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passée à la banque {date}'**
+  String bankCardBooked(String date);
+
+  /// No description provided for @bankCardDelay.
+  ///
+  /// In fr, this message translates to:
+  /// **'({days} j)'**
+  String bankCardDelay(String days);
+
+  /// No description provided for @bankCardRef.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réf. {reference}'**
+  String bankCardRef(String reference);
+
+  /// No description provided for @bankCardNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le montant vient du relevé : la banque fait foi. La date reste la vôtre, la banque passe souvent les opérations avec retard.'**
+  String get bankCardNote;
 
   /// No description provided for @editAnywayButton.
   ///
@@ -2674,7 +2524,7 @@ abstract class AppLocalizations {
   /// No description provided for @editAnywayBody.
   ///
   /// In fr, this message translates to:
-  /// **'Cette opération figure sur votre relevé bancaire. Si vous changez le montant ou la date, le solde du compte sera décalé par rapport à la banque.'**
+  /// **'Cette opération figure sur votre relevé bancaire. Si vous changez le montant, le solde du compte sera décalé par rapport à la banque.'**
   String get editAnywayBody;
 
   /// No description provided for @operationsSeeAll.
@@ -2983,29 +2833,17 @@ abstract class AppLocalizations {
   /// **'Dépenses de l\'année'**
   String get yearSpendingTitle;
 
-  /// No description provided for @balanceTile.
+  /// No description provided for @remainingOnAccounts.
   ///
   /// In fr, this message translates to:
-  /// **'Solde des comptes'**
-  String get balanceTile;
+  /// **'Reste sur les comptes'**
+  String get remainingOnAccounts;
 
-  /// No description provided for @balanceTileAccount.
+  /// No description provided for @remainingOnAccount.
   ///
   /// In fr, this message translates to:
-  /// **'Solde · {name}'**
-  String balanceTileAccount(String name);
-
-  /// No description provided for @showBalance.
-  ///
-  /// In fr, this message translates to:
-  /// **'Afficher le solde'**
-  String get showBalance;
-
-  /// No description provided for @hideBalance.
-  ///
-  /// In fr, this message translates to:
-  /// **'Masquer le solde'**
-  String get hideBalance;
+  /// **'Reste sur le {name}'**
+  String remainingOnAccount(String name);
 
   /// No description provided for @spentInDay.
   ///
@@ -3361,29 +3199,11 @@ abstract class AppLocalizations {
   /// **'Écart de solde'**
   String get syncKindGap;
 
-  /// No description provided for @syncExplainGap.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le solde de la banque diffère de celui de l\'app. Vérifie tes saisies : rien n\'est corrigé automatiquement.'**
-  String get syncExplainGap;
-
   /// No description provided for @syncGapApp.
   ///
   /// In fr, this message translates to:
-  /// **'APP'**
+  /// **'Solde app'**
   String get syncGapApp;
-
-  /// No description provided for @syncActionAcknowledge.
-  ///
-  /// In fr, this message translates to:
-  /// **'Compris'**
-  String get syncActionAcknowledge;
-
-  /// No description provided for @syncDoneAcknowledge.
-  ///
-  /// In fr, this message translates to:
-  /// **'Écart de solde noté'**
-  String get syncDoneAcknowledge;
 
   /// No description provided for @settingsBankExpired.
   ///
@@ -3618,6 +3438,634 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'écriture impossible'**
   String get autoBackupReasonOther;
+
+  /// No description provided for @syncActionFixGap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Corriger l\'écart'**
+  String get syncActionFixGap;
+
+  /// No description provided for @gapAdjustLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajustement de solde'**
+  String get gapAdjustLabel;
+
+  /// No description provided for @associationsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Associations'**
+  String get associationsTitle;
+
+  /// No description provided for @associationsCardSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} transaction bancaire non saisie} other{{count} transactions bancaires non saisies}}'**
+  String associationsCardSub(int count);
+
+  /// No description provided for @associationsCardAllLinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les transactions bancaires sont liées'**
+  String get associationsCardAllLinked;
+
+  /// No description provided for @associationsPillOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} non saisie} other{{count} non saisies}}'**
+  String associationsPillOpen(int count);
+
+  /// No description provided for @associationsPillDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est lié'**
+  String get associationsPillDone;
+
+  /// No description provided for @associationsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique de la banque · dernière synchro {when}'**
+  String associationsSubtitle(String when);
+
+  /// No description provided for @associationsWhenToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'aujourd\'hui {time}'**
+  String associationsWhenToday(String time);
+
+  /// No description provided for @associationsWhenOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} {time}'**
+  String associationsWhenOn(String date, String time);
+
+  /// No description provided for @associationsNever.
+  ///
+  /// In fr, this message translates to:
+  /// **'jamais'**
+  String get associationsNever;
+
+  /// No description provided for @associationsSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un libellé bancaire'**
+  String get associationsSearchHint;
+
+  /// No description provided for @associationsFilterAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get associationsFilterAll;
+
+  /// No description provided for @associationsFilterUnentered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non saisies'**
+  String get associationsFilterUnentered;
+
+  /// No description provided for @associationsFilterLinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liées'**
+  String get associationsFilterLinked;
+
+  /// No description provided for @associationsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} transaction · banque} other{{count} transactions · banque}}'**
+  String associationsCount(int count);
+
+  /// No description provided for @associationsLinkedCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{linked} / {total} liées'**
+  String associationsLinkedCount(int linked, int total);
+
+  /// No description provided for @associationsNotEntered.
+  ///
+  /// In fr, this message translates to:
+  /// **'non saisie dans l\'app'**
+  String get associationsNotEntered;
+
+  /// No description provided for @associationsNotEnteredLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non saisie dans l\'app'**
+  String get associationsNotEnteredLabel;
+
+  /// No description provided for @associationsLinkedTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liée à « {label} »'**
+  String associationsLinkedTo(String label);
+
+  /// No description provided for @associationsEmptyUnentered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les transactions bancaires sont saisies.'**
+  String get associationsEmptyUnentered;
+
+  /// No description provided for @associationsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune transaction'**
+  String get associationsEmpty;
+
+  /// No description provided for @associationsHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez une transaction bancaire pour l\'associer à une opération de l\'app. Une opération associée garde sa date ; si son montant diffère de la banque, l\'app propose de le corriger.'**
+  String get associationsHelp;
+
+  /// No description provided for @associationsDrawerTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transaction bancaire'**
+  String get associationsDrawerTitle;
+
+  /// No description provided for @drawerBankTag.
+  ///
+  /// In fr, this message translates to:
+  /// **'BANQUE'**
+  String get drawerBankTag;
+
+  /// No description provided for @drawerLinkedTag.
+  ///
+  /// In fr, this message translates to:
+  /// **'LIÉE'**
+  String get drawerLinkedTag;
+
+  /// No description provided for @drawerBankMeta.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} · {account} · Réf. {reference}'**
+  String drawerBankMeta(String date, String account, String reference);
+
+  /// No description provided for @drawerLinkedMeta.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} ({shift}) · {account} · {amount}'**
+  String drawerLinkedMeta(
+    String date,
+    String shift,
+    String account,
+    String amount,
+  );
+
+  /// No description provided for @drawerShiftSame.
+  ///
+  /// In fr, this message translates to:
+  /// **'même jour'**
+  String get drawerShiftSame;
+
+  /// No description provided for @drawerShiftDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'{value} j'**
+  String drawerShiftDays(String value);
+
+  /// No description provided for @drawerUnlink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Délier'**
+  String get drawerUnlink;
+
+  /// No description provided for @drawerAuto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lier automatiquement'**
+  String get drawerAuto;
+
+  /// No description provided for @drawerAutoSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {label} » · {date} ({shift}) · {amount}'**
+  String drawerAutoSub(String label, String date, String shift, String amount);
+
+  /// No description provided for @drawerAutoElsewhere.
+  ///
+  /// In fr, this message translates to:
+  /// **' · déjà liée ailleurs : l\'ancien lien sera défait'**
+  String get drawerAutoElsewhere;
+
+  /// No description provided for @drawerAutoNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune opération du même montant à 3 jours près : choisissez-la dans la liste'**
+  String get drawerAutoNone;
+
+  /// No description provided for @drawerAutoDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà liée à l\'opération la plus probable'**
+  String get drawerAutoDone;
+
+  /// No description provided for @drawerChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir une opération'**
+  String get drawerChoose;
+
+  /// No description provided for @drawerChooseSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les opérations de l\'app, même celles déjà liées'**
+  String get drawerChooseSub;
+
+  /// No description provided for @drawerAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter comme nouvelle opération'**
+  String get drawerAdd;
+
+  /// No description provided for @drawerAddSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{category} ({origin}) · {amount} · {date}, modifiable ensuite'**
+  String drawerAddSub(
+    String category,
+    String origin,
+    String amount,
+    String date,
+  );
+
+  /// No description provided for @drawerOriginRule.
+  ///
+  /// In fr, this message translates to:
+  /// **'règle {pattern}'**
+  String drawerOriginRule(String pattern);
+
+  /// No description provided for @drawerOriginFallback.
+  ///
+  /// In fr, this message translates to:
+  /// **'par défaut'**
+  String get drawerOriginFallback;
+
+  /// No description provided for @drawerAddLinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà liée : déliez-la pour en faire une nouvelle opération'**
+  String get drawerAddLinked;
+
+  /// No description provided for @drawerNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Automatique : même montant, au plus 3 jours d\'écart avant ou après, même sur le mois précédent ; la plus proche en date l\'emporte.'**
+  String get drawerNote;
+
+  /// No description provided for @drawerBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour aux options'**
+  String get drawerBack;
+
+  /// No description provided for @drawerSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une opération'**
+  String get drawerSearchHint;
+
+  /// No description provided for @drawerPickNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une opération déjà liée perd son ancien lien. Si le montant diffère, vous confirmez la correction avant de lier.'**
+  String get drawerPickNote;
+
+  /// No description provided for @drawerPickEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune opération'**
+  String get drawerPickEmpty;
+
+  /// No description provided for @drawerSameAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'même montant'**
+  String get drawerSameAmount;
+
+  /// No description provided for @drawerLinkedToBank.
+  ///
+  /// In fr, this message translates to:
+  /// **'liée à {label}'**
+  String drawerLinkedToBank(String label);
+
+  /// No description provided for @drawerLinkedHere.
+  ///
+  /// In fr, this message translates to:
+  /// **'liée à cette transaction'**
+  String get drawerLinkedHere;
+
+  /// No description provided for @drawerMismatchTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montants différents'**
+  String get drawerMismatchTitle;
+
+  /// No description provided for @drawerMismatchBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {label} » vaut {app} dans l\'app et {bank} à la banque (écart {gap}). En liant, l\'opération de l\'app sera corrigée à {bank}.'**
+  String drawerMismatchBody(String label, String app, String bank, String gap);
+
+  /// No description provided for @drawerMismatchConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lier et corriger'**
+  String get drawerMismatchConfirm;
+
+  /// No description provided for @drawerToastLinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {label} » liée'**
+  String drawerToastLinked(String label);
+
+  /// No description provided for @drawerToastCorrected.
+  ///
+  /// In fr, this message translates to:
+  /// **' · montant corrigé à {amount}'**
+  String drawerToastCorrected(String amount);
+
+  /// No description provided for @drawerToastReplaced.
+  ///
+  /// In fr, this message translates to:
+  /// **' · ancien lien défait'**
+  String get drawerToastReplaced;
+
+  /// No description provided for @drawerToastUnlinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {label} » déliée de la banque'**
+  String drawerToastUnlinked(String label);
+
+  /// No description provided for @drawerToastAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {label} » ajoutée dans {category} et liée'**
+  String drawerToastAdded(String label, String category);
+
+  /// No description provided for @drawerUndo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get drawerUndo;
+
+  /// No description provided for @syncCounterUnentered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non saisies'**
+  String get syncCounterUnentered;
+
+  /// No description provided for @syncGapBankLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde banque'**
+  String get syncGapBankLabel;
+
+  /// No description provided for @syncGapPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get syncGapPending;
+
+  /// No description provided for @syncGapAbsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Introuvables'**
+  String get syncGapAbsent;
+
+  /// No description provided for @syncGapUnentered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non saisies'**
+  String get syncGapUnentered;
+
+  /// No description provided for @syncGapPendingHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, one{{n} saisie attend sa transaction à la banque} other{{n} saisies attendent leur transaction à la banque}}'**
+  String syncGapPendingHint(int n);
+
+  /// No description provided for @syncGapAbsentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, one{{n} saisie introuvable à la banque} other{{n} saisies introuvables à la banque}}'**
+  String syncGapAbsentHint(int n);
+
+  /// No description provided for @syncGapUnenteredHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, one{{n} transaction bancaire non saisie} other{{n} transactions bancaires non saisies}}'**
+  String syncGapUnenteredHint(int n);
+
+  /// No description provided for @syncGapMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'app affiche {amount} de plus que la banque. Associez les transactions pour l\'expliquer, ou corrigez l\'écart.'**
+  String syncGapMore(String amount);
+
+  /// No description provided for @syncGapLess.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'app affiche {amount} de moins que la banque. Associez les transactions pour l\'expliquer, ou corrigez l\'écart.'**
+  String syncGapLess(String amount);
+
+  /// No description provided for @syncGapEqual.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les soldes de l\'app et de la banque sont identiques.'**
+  String get syncGapEqual;
+
+  /// No description provided for @syncGapFixed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écart corrigé · ajustement de {amount}'**
+  String syncGapFixed(String amount);
+
+  /// No description provided for @syncAdjustPill.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajustement de solde'**
+  String get syncAdjustPill;
+
+  /// No description provided for @syncAdjustTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Corriger l\'écart ?'**
+  String get syncAdjustTitle;
+
+  /// No description provided for @syncAdjustSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{category} · {account} · aujourd\'hui'**
+  String syncAdjustSub(String category, String account);
+
+  /// No description provided for @syncAdjustBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette opération sera créée pour aligner le {account} sur la banque ({balance}).'**
+  String syncAdjustBody(String account, String balance);
+
+  /// No description provided for @syncAdjustRemaining.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il reste {unentered} non saisies, {absent} introuvables, {pending} en attente : associez-les d\'abord si elles expliquent l\'écart.'**
+  String syncAdjustRemaining(int unentered, int absent, int pending);
+
+  /// No description provided for @syncAdjustConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer l\'ajustement'**
+  String get syncAdjustConfirm;
+
+  /// No description provided for @syncAdjustToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajustement de {amount} ajouté dans {category}'**
+  String syncAdjustToast(String amount, String category);
+
+  /// No description provided for @drawerMismatchBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écart de montant'**
+  String get drawerMismatchBadge;
+
+  /// No description provided for @bankDeleteButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer de l\'historique'**
+  String get bankDeleteButton;
+
+  /// No description provided for @bankDeleteBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique de la banque'**
+  String get bankDeleteBadge;
+
+  /// No description provided for @bankDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer de l\'historique ?'**
+  String get bankDeleteTitle;
+
+  /// No description provided for @bankDeleteConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get bankDeleteConfirm;
+
+  /// No description provided for @bankDeleteMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'La transaction disparaît de l\'historique de l\'app, pas de la banque. Une prochaine synchro peut la remettre si la banque la renvoie encore.'**
+  String get bankDeleteMessage;
+
+  /// No description provided for @bankDeleteMessageLinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'La transaction disparaît de l\'historique de l\'app, pas de la banque. « {label} » est conservée et déliée. Une prochaine synchro peut la remettre si la banque la renvoie encore.'**
+  String bankDeleteMessageLinked(String label);
+
+  /// No description provided for @bankDeleteToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transaction supprimée de l\'historique'**
+  String get bankDeleteToast;
+
+  /// No description provided for @bankPurgeTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer l\'historique sur une période'**
+  String get bankPurgeTooltip;
+
+  /// No description provided for @bankPurgeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer l\'historique'**
+  String get bankPurgeTitle;
+
+  /// No description provided for @bankPurgeSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transactions bancaires conservées dans l\'app · {account}'**
+  String bankPurgeSubtitle(String account);
+
+  /// No description provided for @bankPurgeAllAccounts.
+  ///
+  /// In fr, this message translates to:
+  /// **'tous les comptes'**
+  String get bankPurgeAllAccounts;
+
+  /// No description provided for @bankPurgeFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du'**
+  String get bankPurgeFrom;
+
+  /// No description provided for @bankPurgeTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au'**
+  String get bankPurgeTo;
+
+  /// No description provided for @bankPurgeCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} transaction bancaire} other{{count} transactions bancaires}}'**
+  String bankPurgeCount(int count);
+
+  /// No description provided for @bankPurgeNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune transaction sur cette période'**
+  String get bankPurgeNone;
+
+  /// No description provided for @bankPurgeNoneHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changez les dates ou le compte'**
+  String get bankPurgeNoneHint;
+
+  /// No description provided for @bankPurgeBreakdown.
+  ///
+  /// In fr, this message translates to:
+  /// **'{linked, plural, =0{aucune liée} one{{linked} liée} other{{linked} liées}} · {unentered, plural, one{{unentered} non saisie} other{{unentered} non saisies}}'**
+  String bankPurgeBreakdown(int linked, int unentered);
+
+  /// No description provided for @bankPurgeNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les opérations de l\'app ne sont jamais supprimées : celles liées à ces transactions sont seulement déliées.'**
+  String get bankPurgeNote;
+
+  /// No description provided for @bankPurgeButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer {count, plural, one{{count} transaction} other{{count} transactions}}'**
+  String bankPurgeButton(int count);
+
+  /// No description provided for @bankPurgeAskTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer {count, plural, one{{count} transaction bancaire} other{{count} transactions bancaires}} ?'**
+  String bankPurgeAskTitle(int count);
+
+  /// No description provided for @bankPurgeAskMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'{period}. Elles disparaissent de l\'historique de l\'app, pas de la banque{linked, plural, =0{} one{ ; {linked} opération liée est conservée et déliée} other{ ; {linked} opérations liées sont conservées et déliées}}. Une prochaine synchro peut remettre celles que la banque renvoie encore.'**
+  String bankPurgeAskMessage(String period, int linked);
+
+  /// No description provided for @bankPurgePeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du {from} au {to} · {account}'**
+  String bankPurgePeriod(String from, String to, String account);
+
+  /// No description provided for @bankPurgeToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} transaction supprimée} other{{count} transactions supprimées}} de l\'historique'**
+  String bankPurgeToast(int count);
 }
 
 class _AppLocalizationsDelegate

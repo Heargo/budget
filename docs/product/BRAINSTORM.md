@@ -30,6 +30,7 @@ Maquette interactive validée : [docs/product/maquette/index.html](maquette/inde
 - **Graphiques chiffrés** : axes et valeurs arrondies à l'euro (cumul, jours, donut, coefficients, tendance, solde prévu avec point bas et lecture au toucher) ; habitudes annuelles supprimables et restaurables.
 - **Période** : le bouton date de l'accueil choisit jour, semaine, mois ou année ; budget au prorata, prévision pour le mois en cours seulement.
 - **Budget** (Réglages › Comptes et budget, `?screen=budget`) : budget mensuel par compte, budgets des catégories, état de la répartition (non réparti, réparti, dépassement). Compte par défaut et filtre de l'accueil au lancement dans la même section.
+- **Écart de solde** (Synchro › carte « Écart de solde ») : pour un compte lié, solde app, solde banque et écart ; les opérations se rapprochent depuis Associations (drawer), et l'écart restant se solde par un ajustement de solde en dernier recours. Spec : `.scratch/bank-links/spec.md`.
 - **Réglages** : palette (Pastel, Océan, Sunset, Sauge), catégories de dépenses et de revenus (+ Ajouter), synchro au lancement, verrouillage biométrique, **données** (exporter une sauvegarde, restaurer, importer un tableur avec aperçu et correspondances des comptes et catégories), accès bancaire (renouveler, ajouter une banque).
 
 ## Hors périmètre pour l'instant

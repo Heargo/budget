@@ -28,9 +28,11 @@ run:
 test:
     flutter test
 
-# Ligne de résultat des tests unitaires et widget
+# Résultat des tests unitaires et widget : les tests en échec, puis la ligne de résumé
 test-summary:
-    @flutter test --reporter expanded 2>&1 | grep -E "All tests passed|Some tests failed|Test failed|error" | tail -3
+    #!/usr/bin/env bash
+    set -o pipefail
+    flutter test --reporter expanded 2>&1 | awk -v root="$PWD/" -f scripts/test-summary.awk
 
 # Tests E2E (app complète, Linux desktop, Xvfb)
 e2e:
@@ -40,9 +42,11 @@ e2e:
 e2e-file file:
     env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a flutter test integration_test/{{file}}_test.dart -d linux
 
-# Ligne de résultat des tests E2E
+# Résultat des tests E2E : les tests en échec, puis la ligne de résumé
 e2e-summary:
-    @env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a flutter test integration_test -d linux --reporter expanded 2>&1 | grep -E "All tests passed|Some tests failed|Test failed|Error" | tail -3
+    #!/usr/bin/env bash
+    set -o pipefail
+    env -u WAYLAND_DISPLAY GDK_BACKEND=x11 xvfb-run -a flutter test integration_test -d linux --reporter expanded 2>&1 | awk -v root="$PWD/" -f scripts/test-summary.awk
 
 # Capture d'écran d'un test E2E
 shot file:

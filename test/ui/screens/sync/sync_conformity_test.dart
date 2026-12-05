@@ -1,13 +1,18 @@
 import 'package:budget/application/providers.dart';
+import 'package:budget/application/sync.dart';
+import 'package:budget/data/demo/demo_bank_source.dart';
+import 'package:budget/domain/clock.dart';
+import 'package:budget/domain/reconciliation/reconciliation.dart';
 import 'package:budget/ui/theme/palettes.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/bank_access_setup.dart';
 import '../../../helpers/enable_banking_sync_setup.dart';
 import '../../../helpers/fake_certificate_sharer.dart';
+import '../../../helpers/learned_rules.dart';
 import '../../../helpers/pump_app.dart';
-import '../../../helpers/sync_setup.dart';
 
 // Literal amounts: U+00A0 precedes the euro sign, U+2212 is the minus.
 const _accessLine =
@@ -24,21 +29,37 @@ Future<void> _settle(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-/// Opens Régularisation at 390 dp on the five-cases database. [synced]:
-/// already synced once (five open items) or never. [bankAccess]: a connected
-/// bank access valid until 26 May 2027.
+/// Opens Régularisation at 390 dp on the demo. [synced]: already synced once
+/// against the demo bank (one balance gap) or never. [bankAccess]: a connected
+/// bank access valid until 26 May 2027. [rules] are stored beforehand.
 Future<void> _open(
   WidgetTester tester, {
   bool synced = true,
   bool bankAccess = false,
+  List<LearnedRule> rules = const [],
 }) async {
   tester.view.physicalSize = const Size(390, 3600);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final source = fiveCasesSource();
-  final db = (await tester.runAsync(
-    () => synced ? syncedDemoDatabase(source: source) : demoDatabase(),
-  ))!;
+  final source = DemoBankSource();
+  final db = (await tester.runAsync(() async {
+    final db = await demoDatabase();
+    for (final rule in rules) {
+      await insertRule(db, rule);
+    }
+    if (synced) {
+      final container = ProviderContainer(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          clockProvider.overrideWithValue(FixedClock(testNow)),
+          bankSourceProvider.overrideWithValue(source),
+        ],
+      );
+      await container.read(runSyncProvider)();
+      container.dispose();
+    }
+    return db;
+  }))!;
   await pumpApp(
     tester,
     database: db,
@@ -129,30 +150,17 @@ void main() {
     expect(find.text('Dépenses du mois'), findsOneWidget);
   });
 
-  testWidgets(
-    'the status pill: "5 à vérifier" on a3, "Tout est à jour" on a2',
-    (tester) async {
-      await _open(tester);
-      final p = _palette(tester);
+  testWidgets('the status pill: "7 à vérifier" on a3 (6 not entered and 1 '
+      'gap), and 6 without a synced gap', (tester) async {
+    await _open(tester);
+    final p = _palette(tester);
 
-      expect(_in('sync.status', find.text('5 à vérifier')), findsOneWidget);
-      expect(_fill(tester, find.text('5 à vérifier')), p.a3);
+    expect(_in('sync.status', find.text('7 à vérifier')), findsOneWidget);
+    expect(_fill(tester, find.text('7 à vérifier')), p.a3);
 
-      for (final action in [
-        'Ajouter',
-        'Corriger à 54,00 €',
-        'Lier',
-        'Lier en virement',
-        'Payé en espèces',
-      ]) {
-        await tester.tap(find.text(action));
-        await _settle(tester);
-      }
-
-      expect(_in('sync.status', find.text('Tout est à jour')), findsOneWidget);
-      expect(_fill(tester, find.text('Tout est à jour')), p.a2);
-    },
-  );
+    await _open(tester, synced: false);
+    expect(_in('sync.status', find.text('6 à vérifier')), findsOneWidget);
+  });
 
   testWidgets('the header shows "Open banking · 3 comptes" with the real '
       'last sync and a bank icon on an a2 circle', (tester) async {
@@ -196,27 +204,34 @@ void main() {
 
     for (final (label, value) in [
       ('Rapprochées auto', '2'),
-      ('À vérifier', '5'),
+      ('Non saisies', '6'),
       ('Règles', '0'),
     ]) {
-      final tile = _boxOf(find.text(label), p.bg).first;
+      final tile = _boxOf(
+        find.descendant(
+          of: find.byKey(const Key('sync.header')),
+          matching: find.text(label),
+        ),
+        p.bg,
+      ).first;
       final left = tester.getTopLeft(tile).dx;
       final valueText = find.descendant(of: tile, matching: find.text(value));
       expect(valueText, findsOneWidget, reason: label);
       expect(tester.getTopLeft(valueText).dx - left, lessThanOrEqualTo(16));
+      final labelText = find.descendant(of: tile, matching: find.text(label));
       expect(
         tester.getTopLeft(valueText).dx,
-        tester.getTopLeft(find.text(label)).dx,
+        tester.getTopLeft(labelText).dx,
         reason: label,
       );
       expect(
         tester.getTopLeft(valueText).dy,
-        lessThan(tester.getTopLeft(find.text(label)).dy),
+        lessThan(tester.getTopLeft(labelText).dy),
       );
       final v = tester.widget<Text>(valueText).style;
       expect(v?.fontSize, 20, reason: label);
       expect(v?.fontWeight, FontWeight.w600, reason: label);
-      expect(tester.widget<Text>(find.text(label)).style?.fontSize, 10);
+      expect(tester.widget<Text>(labelText).style?.fontSize, 10);
     }
   });
 
@@ -258,119 +273,22 @@ void main() {
     );
   });
 
-  testWidgets('each item card has its type pill, date · account on the right '
-      'and two buttons', (tester) async {
-    await _open(tester);
-    final p = _palette(tester);
-
-    for (final (kind, label, color, date) in [
-      ('new', 'Nouvelle transaction', p.a3, '26 nov. · Courant'),
-      ('mismatch', 'Écart de montant', p.a1, '25 nov. · Courant'),
-      ('label', 'Libellé à lier', p.a2, '24 nov. · Courant'),
-      ('transfer', 'Virement interne', p.a2, '26 nov. · Courant'),
-      ('missing', 'Saisie non trouvée', p.a1, '20 nov. · Courant'),
-    ]) {
-      final key = 'sync.item.$kind';
-      expect(find.byKey(Key(key)), findsOneWidget, reason: kind);
-      final pill = _in(key, find.text(label));
-      expect(pill, findsOneWidget, reason: kind);
-      expect(_fill(tester, pill), color, reason: kind);
-      final when = _in(key, find.text(date));
-      expect(when, findsOneWidget, reason: kind);
-      final card = tester.getRect(find.byKey(Key(key)));
-      expect(tester.getTopRight(when).dx, greaterThan(card.right - 24));
-      expect(
-        tester.getTopLeft(when).dx,
-        greaterThan(tester.getTopRight(pill).dx),
-      );
-      final buttons = find.descendant(
-        of: find.byKey(Key(key)),
-        matching: find.bySubtype<ButtonStyleButton>(),
-      );
-      expect(buttons, findsNWidgets(2), reason: kind);
-      for (final b in buttons.evaluate()) {
-        expect(tester.getSize(find.byWidget(b.widget)).height, 44);
-      }
-    }
-  });
-
-  testWidgets('the mismatch card: BANQUE and SAISIE rows on bg radius 12, '
-      'monospaced bank label, ink primary button and outlined secondary', (
-    tester,
-  ) async {
-    await _open(tester);
-    final p = _palette(tester);
-    const key = 'sync.item.mismatch';
-
-    final bank = _boxOf(_in(key, find.text('BANQUE')), p.bg).first;
-    final entry = _boxOf(_in(key, find.text('SAISIE')), p.bg).first;
-    for (final row in [bank, entry]) {
-      final deco =
-          (tester.widget<DecoratedBox>(row).decoration) as BoxDecoration;
-      expect(deco.borderRadius, BorderRadius.circular(12));
-    }
-    expect(
-      find.descendant(
-        of: bank,
-        matching: find.text('CB SUMUP *LE PETIT BIS 25/11'),
-      ),
-      findsOneWidget,
-    );
-    expect(
-      find.descendant(of: bank, matching: find.text('−54,00 €')),
-      findsOneWidget,
-    );
-    expect(
-      find.descendant(of: entry, matching: find.text('Le Petit Bis')),
-      findsOneWidget,
-    );
-    expect(
-      find.descendant(of: entry, matching: find.text('−45,00 €')),
-      findsOneWidget,
-    );
-    expect(
-      _isMono(
-        tester.widget<Text>(find.text('CB SUMUP *LE PETIT BIS 25/11')).style,
-      ),
-      isTrue,
-    );
-    expect(
-      _isMono(tester.widget<Text>(find.text('Le Petit Bis')).style),
-      isFalse,
-    );
-
-    final primary = _in(key, find.text('Corriger à 54,00 €'));
-    final secondary = _in(key, find.text('Garder ma saisie'));
-    expect(_fill(tester, primary), p.ink);
-    expect(_fill(tester, secondary), isNot(p.ink));
-    expect(
-      find.descendant(
-        of: find.byKey(const Key(key)),
-        matching: find.byType(OutlinedButton),
-      ),
-      findsOneWidget,
-    );
-  });
-
-  testWidgets('the internal transfer card shows two BANQUE rows', (
-    tester,
-  ) async {
-    await _open(tester);
-
-    expect(_in('sync.item.transfer', find.text('BANQUE')), findsNWidgets(2));
-    expect(_in('sync.item.new', find.text('SAISIE')), findsNothing);
-  });
-
   testWidgets('learned rules: monospaced pattern, arrow, category pill on a1', (
     tester,
   ) async {
-    await _open(tester);
-    final p = _palette(tester);
-    expect(find.text('Aucune règle pour l’instant'), findsNothing);
+    await _open(tester, synced: false);
     expect(find.text("Aucune règle pour l'instant"), findsOneWidget);
 
-    await tester.tap(find.text('Lier + créer une règle'));
-    await _settle(tester);
+    await _open(
+      tester,
+      rules: const [
+        LearnedRule(
+          pattern: 'PAYPAL *SPOTIFY*',
+          categoryId: 'cat-subscriptions',
+        ),
+      ],
+    );
+    final p = _palette(tester);
 
     final pill = find.text('Abonnements');
     expect(pill, findsOneWidget);

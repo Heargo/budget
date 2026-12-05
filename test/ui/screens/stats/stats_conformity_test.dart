@@ -244,11 +244,11 @@ void main() {
         expect(_fill(tester, 'stats.daily.bar.$i'), _p.ink, reason: 'bar $i');
       }
       expect(_fill(tester, 'stats.daily.bar.6'), _p.accent);
-      // 22 Nov: 12,80 EUR; 26 Nov: 23,40 EUR; 27 Nov: 4,20 EUR.
-      expect(_text(tester, 'stats.daily.bar.1.value'), '13 €');
-      expect(_text(tester, 'stats.daily.bar.5.value'), '23 €');
+      // 21 Nov: 38,75 EUR; 26 Nov: 68,40 EUR; 27 Nov: 4,20 EUR; 22 Nov: none.
+      expect(_text(tester, 'stats.daily.bar.0.value'), '39 €');
+      expect(_text(tester, 'stats.daily.bar.5.value'), '68 €');
       expect(_text(tester, 'stats.daily.bar.6.value'), '4 €');
-      expect(find.byKey(const Key('stats.daily.bar.0.value')), findsNothing);
+      expect(find.byKey(const Key('stats.daily.bar.1.value')), findsNothing);
       expect(
         tester
             .getBottomLeft(find.byKey(const Key('stats.daily.bar.5.value')))
@@ -502,7 +502,10 @@ void main() {
     testWidgets('without history the message stays and the habits section '
         'says there is none', (tester) async {
       _tall(tester);
-      await pumpApp(tester);
+      await pumpApp(
+        tester,
+        database: await tester.runAsync(demoDatabaseWithoutHistory),
+      );
       await _open(tester, 'Saison');
 
       expect(find.byKey(const Key('stats.season.noHistory')), findsOneWidget);

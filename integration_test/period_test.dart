@@ -47,7 +47,7 @@ void main() {
 
     // 26 Nov. Carrefour City (23,40) + 27 Nov. Boulangerie (4,20).
     expect(find.text('Dépenses de la semaine'), findsOneWidget);
-    expect(find.text('27,60 €'), findsWidgets);
+    expect(find.text('117,39 €'), findsWidgets);
     expect(find.text('2 042,57 €'), findsNothing);
     expect(find.text('Prévision fin de mois'), findsNothing);
   });

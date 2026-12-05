@@ -166,7 +166,7 @@ void main() {
 
     expect(f.spent, const Money(173227));
     expect(f.remainingScheduled, const Money(5420));
-    expect(f.total, const Money(178647));
+    expect(f.total, const Money(178745));
   });
 
   test('the December forecast counts the 15 Dec expense once', () async {

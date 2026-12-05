@@ -162,6 +162,8 @@ void main() {
     tester,
   ) async {
     await _pump(tester);
+    await tester.tap(find.byKey(const Key('home.carousel.dot.1')));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Tout voir'));
     await tester.pumpAndSettle();

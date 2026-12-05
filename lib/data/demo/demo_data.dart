@@ -7,9 +7,11 @@ import '../../domain/model/scheduled_payment.dart';
 import '../../domain/model/transaction.dart';
 import '../../domain/model/transaction_source.dart';
 import '../../domain/money.dart';
+import '../../domain/reconciliation/reconciliation.dart';
 import '../../domain/recurrence/recurrence.dart';
 import '../db/database.dart';
 import '../repositories/drift_account_repository.dart';
+import '../repositories/drift_bank_sync_repository.dart';
 import '../repositories/drift_category_repository.dart';
 import '../repositories/drift_scheduled_payment_repository.dart';
 import '../repositories/drift_transaction_repository.dart';
@@ -19,6 +21,45 @@ abstract final class DemoData {
   static const currentAccountId = 'acc-current';
   static const jointAccountId = 'acc-joint';
   static const savingsAccountId = 'acc-savings';
+
+  /// BANK_HIST of the mockup: what the simulated bank holds, 14 lines
+  /// (27 Nov 2026 is the day of the mockup).
+  static final bankHistory = [
+    for (final (ref, account, day, cents, label) in const [
+      ('demo-k1', currentAccountId, 27, -6700, 'CB SNCF CONNECT PARIS'),
+      ('demo-k2', currentAccountId, 27, -1099, 'PAYPAL *SPOTIFY 35314'),
+      ('demo-k3', currentAccountId, 26, -2340, 'CB CARREFOUR CITY 25/11'),
+      ('demo-k4', currentAccountId, 26, -5400, 'CB SUMUP *LE PETIT BIS'),
+      ('demo-k5', jointAccountId, 25, -1280, 'CB PHARMACIE DU MARCHE'),
+      ('demo-k6', currentAccountId, 25, 1850, 'VIR CPAM PARIS REMB SOINS'),
+      ('demo-k7', jointAccountId, 24, -2100, 'CB PATHE BEAUGRENELLE'),
+      ('demo-k8', currentAccountId, 23, -30000, 'VIR SEPA LIVRET A'),
+      ('demo-k9', currentAccountId, 23, -3875, 'CB MONOPRIX 0412'),
+      ('demo-k10', jointAccountId, 22, -6130, 'CB LECLERC DRIVE'),
+      ('demo-k11', currentAccountId, 8, -8640, 'PRLV NAVIGO ANNUEL'),
+      ('demo-k12', currentAccountId, 3, -89000, 'PRLV SEPA LOYER SCI'),
+      ('demo-k13', currentAccountId, 2, -2990, 'PRLV BASIC FIT FRANCE'),
+      ('demo-k14', currentAccountId, 1, 265000, 'VIR SEPA SALAIRE ACME'),
+      // The older operations of source bank, each carried by its line. The
+      // first one, booked on 30 Oct (day -1 of November), makes the history
+      // start before Salle de sport (31 Oct), which the bank does not find.
+      ('demo-k15', currentAccountId, -1, -24605, 'CB AUCHAN'),
+      ('demo-k16', currentAccountId, 10, -6220, 'CB TOTAL ENERGIES'),
+      ('demo-k17', currentAccountId, 12, -13930, 'CB RESTAURANTS'),
+      ('demo-k18', currentAccountId, 15, -9600, 'CB CINEMA CONCERT'),
+      ('demo-k19', currentAccountId, 17, -4798, 'PRLV ABONNEMENTS'),
+      ('demo-k20', currentAccountId, 20, -4200, 'CB PHARMACIE'),
+      ('demo-k21', jointAccountId, 6, -15320, 'CB COURSES DU MOIS'),
+      ('demo-k22', jointAccountId, 14, -6200, 'CB RESTAURANT'),
+    ])
+      BankTransaction(
+        reference: ref,
+        accountId: account,
+        bookingDate: DateTime(2026, 11, day),
+        amount: Money(cents),
+        rawLabel: label,
+      ),
+  ];
 
   static Future<void> seed(AppDatabase db) async {
     final accounts = DriftAccountRepository(db);
@@ -34,7 +75,7 @@ abstract final class DemoData {
         number: '4821',
         kind: AccountKind.current,
         colorRef: ColorRef.palette(0),
-        openingBalance: Money(148089),
+        openingBalance: Money(154229),
       ),
     );
     await accounts.add(
@@ -56,7 +97,7 @@ abstract final class DemoData {
         number: '0954',
         kind: AccountKind.savings,
         colorRef: ColorRef.palette(2),
-        openingBalance: Money(842000),
+        openingBalance: Money(812000),
       ),
     );
 
@@ -103,38 +144,280 @@ abstract final class DemoData {
       );
     }
 
-    // (id, account, day, cents, category, label, source)
+    // (id, account, date, cents, category, label, source, bank reference)
     const m = TransactionSource.manual;
     const b = TransactionSource.bank;
     const x = TransactionSource.matched;
-    const rows = [
-      ('tx-01', currentAccountId, 2, 240000, 'salary', 'Salaire', b),
-      ('tx-02', currentAccountId, 3, -89000, 'housing', 'Loyer', b),
-      ('tx-03', currentAccountId, 5, -28480, 'groceries', 'Auchan', b),
-      ('tx-04', currentAccountId, 8, -14860, 'transport', 'Navigo', b),
-      ('tx-05', currentAccountId, 12, -18430, 'restaurants', 'Restaurants', b),
-      ('tx-06', currentAccountId, 15, -9600, 'leisure', 'Cinéma et concert', b),
-      ('tx-07', currentAccountId, 17, -5897, 'subscriptions', 'Abonnements', b),
-      ('tx-08', currentAccountId, 20, -4200, 'health', 'Pharmacie', b),
-      ('tx-09', currentAccountId, 26, -2340, 'groceries', 'Carrefour City', x),
-      ('tx-10', currentAccountId, 27, -420, 'groceries', 'Boulangerie', m),
-      ('tx-11', jointAccountId, 6, -21450, 'groceries', 'Courses du mois', b),
-      ('tx-12', jointAccountId, 14, -6200, 'restaurants', 'Restaurant', b),
-      ('tx-13', jointAccountId, 18, -2100, 'leisure', 'Loisirs', b),
-      ('tx-14', jointAccountId, 22, -1280, 'health', 'Pharmacie', b),
-    ];
-    for (final (id, account, day, cents, category, label, source) in rows) {
+    final rows =
+        <
+          (
+            String,
+            String,
+            DateTime,
+            int,
+            String,
+            String,
+            TransactionSource,
+            String?,
+          )
+        >[
+          (
+            'tx-01',
+            currentAccountId,
+            DateTime(2026, 11, 1),
+            265000,
+            'salary',
+            'Salaire',
+            b,
+            'demo-k14',
+          ),
+          (
+            'tx-02',
+            currentAccountId,
+            DateTime(2026, 11, 3),
+            -89000,
+            'housing',
+            'Loyer',
+            b,
+            'demo-k12',
+          ),
+          (
+            'tx-03',
+            currentAccountId,
+            DateTime(2026, 11, 5),
+            -24605,
+            'groceries',
+            'Auchan',
+            b,
+            'demo-k15',
+          ),
+          (
+            'tx-04',
+            currentAccountId,
+            DateTime(2026, 11, 8),
+            -8640,
+            'transport',
+            'Navigo',
+            b,
+            'demo-k11',
+          ),
+          (
+            'tx-04b',
+            currentAccountId,
+            DateTime(2026, 11, 10),
+            -6220,
+            'transport',
+            'Essence',
+            b,
+            'demo-k16',
+          ),
+          (
+            'tx-05',
+            currentAccountId,
+            DateTime(2026, 11, 12),
+            -13930,
+            'restaurants',
+            'Restaurants',
+            b,
+            'demo-k17',
+          ),
+          (
+            'tx-06',
+            currentAccountId,
+            DateTime(2026, 11, 15),
+            -9600,
+            'leisure',
+            'Cinéma et concert',
+            b,
+            'demo-k18',
+          ),
+          (
+            'tx-07',
+            currentAccountId,
+            DateTime(2026, 11, 17),
+            -4798,
+            'subscriptions',
+            'Abonnements',
+            b,
+            'demo-k19',
+          ),
+          (
+            'tx-08',
+            currentAccountId,
+            DateTime(2026, 11, 20),
+            -4200,
+            'health',
+            'Pharmacie',
+            b,
+            'demo-k20',
+          ),
+          (
+            'tx-09',
+            currentAccountId,
+            DateTime(2026, 11, 26),
+            -2340,
+            'groceries',
+            'Carrefour City',
+            x,
+            'demo-k3',
+          ),
+          (
+            'tx-10',
+            currentAccountId,
+            DateTime(2026, 11, 27),
+            -420,
+            'groceries',
+            'Boulangerie',
+            m,
+            null,
+          ),
+          (
+            'tx-15',
+            currentAccountId,
+            DateTime(2026, 11, 26),
+            -4500,
+            'restaurants',
+            'Le Petit Bistrot',
+            m,
+            null,
+          ),
+          (
+            'tx-16',
+            currentAccountId,
+            DateTime(2026, 11, 25),
+            -1099,
+            'subscriptions',
+            'Spotify',
+            m,
+            null,
+          ),
+          (
+            'tx-17',
+            currentAccountId,
+            DateTime(2026, 11, 25),
+            1850,
+            'refund',
+            'Remboursement santé',
+            b,
+            'demo-k6',
+          ),
+          (
+            'tx-18',
+            currentAccountId,
+            DateTime(2026, 11, 21),
+            -3875,
+            'groceries',
+            'Monoprix',
+            m,
+            null,
+          ),
+          (
+            'tx-19',
+            currentAccountId,
+            DateTime(2026, 10, 31),
+            -2990,
+            'leisure',
+            'Salle de sport',
+            m,
+            null,
+          ),
+          (
+            'tx-11',
+            jointAccountId,
+            DateTime(2026, 11, 6),
+            -15320,
+            'groceries',
+            'Courses du mois',
+            b,
+            'demo-k21',
+          ),
+          (
+            'tx-12',
+            jointAccountId,
+            DateTime(2026, 11, 14),
+            -6200,
+            'restaurants',
+            'Restaurant',
+            b,
+            'demo-k22',
+          ),
+          (
+            'tx-13',
+            jointAccountId,
+            DateTime(2026, 11, 23),
+            -2100,
+            'leisure',
+            'Cinéma',
+            x,
+            'demo-k7',
+          ),
+          (
+            'tx-14',
+            jointAccountId,
+            DateTime(2026, 11, 25),
+            -1280,
+            'health',
+            'Pharmacie du Marché',
+            b,
+            'demo-k5',
+          ),
+          (
+            'tx-20',
+            jointAccountId,
+            DateTime(2026, 11, 17),
+            -6130,
+            'groceries',
+            'Courses drive',
+            m,
+            null,
+          ),
+        ];
+    for (final (id, account, date, cents, category, label, source, ref)
+        in rows) {
       await transactions.add(
         Transaction(
           id: id,
           accountId: account,
-          date: DateTime(2026, 11, day),
+          date: date,
           amount: Money(cents),
           categoryId: 'cat-$category',
           label: label,
           source: source,
+          bankReference: ref,
         ),
       );
+    }
+    // The transfer to the Livret A, carried by its bank transaction k8.
+    await transactions.addTransfer(
+      transferId: 'tr-01',
+      fromTransactionId: 'tx-21',
+      toTransactionId: 'tx-21b',
+      fromAccountId: currentAccountId,
+      toAccountId: savingsAccountId,
+      amount: const Money(30000),
+      date: DateTime(2026, 11, 23),
+      label: 'Virement → Livret A',
+    );
+    final leg = (await transactions.getById('tx-21'))!;
+    await transactions.update(
+      Transaction(
+        id: leg.id,
+        accountId: leg.accountId,
+        date: leg.date,
+        amount: leg.amount,
+        categoryId: leg.categoryId,
+        label: leg.label,
+        source: TransactionSource.bank,
+        transferId: leg.transferId,
+        bankReference: 'demo-k8',
+      ),
+    );
+    final sync = DriftBankSyncRepository(db);
+    await sync.importNew(bankHistory);
+    // The demo's history is already handled: a sync of the demo only
+    // proposes what the simulated bank adds to it.
+    for (final bank in bankHistory) {
+      await sync.settle(bank);
     }
     await _seedScheduledPayments(db);
   }

@@ -16,7 +16,7 @@ Entrée : le chemin d'un ticket, `.scratch/<feature>/issues/NN-slug.md`. Le suiv
 Ça tourne sur un forfait Claude, donc chaque token compte :
 
 - Tu lis le ticket et lances des commandes git/test courtes ; les subagents lisent le code. Laisse-leur l'exploration.
-- Fais passer chaque run de tests dans `tail` ou un `grep` sur la ligne de résumé (`just test-summary`, `just e2e-summary`).
+- Fais passer chaque run de tests dans `tail` ou un `grep` sur la ligne de résumé (`just test-summary`, `just e2e-summary`). Ces deux recettes nomment chaque test en échec (`FAIL …`) : un échec de baseline se note par son nom, jamais comme un simple compteur, et un nom qui change d'un run à l'autre se signale.
 - Les briefs suivent les modèles ci-dessous, remplis. Les subagents mettent le détail dans le ticket et répondent par un bloc court.
 - Pour réessayer une étape, continue le même subagent avec `SendMessage`, qui garde son contexte.
 - Un ticket par run.
