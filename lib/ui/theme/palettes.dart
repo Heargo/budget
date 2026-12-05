@@ -60,6 +60,13 @@ class Palette extends ThemeExtension<Palette> {
   /// "3-month average" series of the cumulative chart.
   Color get seriesAverage => const Color(0xFFD9731F);
 
+  /// Bank transaction not entered in the app: icon and neutral circle.
+  Color get unentered => const Color(0xFFB5600B);
+  Color get unenteredCircle => const Color(0xFFEDEDF0);
+
+  /// Quiet icons (link mark of a linked bank transaction).
+  Color get iconMuted => const Color(0xFF8A8A92);
+
   /// Budget overrun: gauge fill and status chip, with white text.
   Color get danger => const Color(0xFFB42318);
 

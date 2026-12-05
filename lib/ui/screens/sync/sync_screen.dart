@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../application/app_log.dart';
+import '../../../application/associations.dart';
 import '../../../application/bank_connection.dart';
 import '../../../application/entry.dart';
 import '../../../application/navigation.dart';
@@ -25,7 +26,15 @@ import '../../widgets/round_icon_button.dart';
 
 /// Reconciliation: sync status, items awaiting a decision, learned rules.
 class SyncScreen extends ConsumerStatefulWidget {
-  const SyncScreen({super.key, this.onOpenSettings, this.onOpenGap});
+  const SyncScreen({
+    super.key,
+    this.onOpenSettings,
+    this.onOpenGap,
+    this.onOpenAssociations,
+  });
+
+  /// Opens the Associations screen (the bank history).
+  final VoidCallback? onOpenAssociations;
 
   /// Opens the settings screen (navigation is the shell's job).
   final VoidCallback? onOpenSettings;
@@ -98,6 +107,12 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
       for (final c in ref.watch(categoriesProvider).value ?? const <Category>[])
         c.id: c,
     };
+    final unenteredAll =
+        ref
+            .watch(associationsProvider(const AssociationsFilter()))
+            .value
+            ?.unenteredAll ??
+        0;
     final autoMatched = (ref.watch(transactionsProvider).value ?? const [])
         .where((t) => t.source == TransactionSource.matched)
         .length;
@@ -290,6 +305,12 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
                 ],
               ],
             ),
+          ),
+          const SizedBox(height: 12),
+          _AssociationsCard(
+            key: const Key('sync.associations'),
+            unentered: unenteredAll,
+            onTap: widget.onOpenAssociations,
           ),
           const SizedBox(height: 16),
           for (final item in open) ...[
@@ -704,6 +725,95 @@ class _ItemCard extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Entry to the bank history, under the Open banking card.
+class _AssociationsCard extends StatelessWidget {
+  const _AssociationsCard({
+    super.key,
+    required this.unentered,
+    required this.onTap,
+  });
+
+  final int unentered;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final l10n = AppLocalizations.of(context);
+    return Material(
+      color: p.card,
+      borderRadius: BorderRadius.circular(24),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(24),
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 68),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: p.a1,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(Icons.link_rounded, size: 20, color: p.ink),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.associationsTitle,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        unentered > 0
+                            ? l10n.associationsCardSub(unentered)
+                            : l10n.associationsCardAllLinked,
+                        style: TextStyle(fontSize: 11, color: p.textSecondary),
+                      ),
+                    ],
+                  ),
+                ),
+                if (unentered > 0) ...[
+                  Container(
+                    constraints: const BoxConstraints(minWidth: 24),
+                    height: 24,
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: p.a3,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      '$unentered',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: p.ink,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                ],
+                Icon(Icons.chevron_right_rounded, size: 18, color: p.ink),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

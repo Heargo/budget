@@ -5,21 +5,16 @@ import '../domain/budget_error.dart';
 import '../domain/model/transaction.dart';
 import '../domain/model/transaction_source.dart';
 import '../domain/money.dart';
+import '../domain/reconciliation/associations.dart';
 import '../domain/reconciliation/reconciliation.dart';
 import 'providers.dart';
+
+export '../domain/reconciliation/associations.dart' show BankHistoryItem;
 
 const _uuid = Uuid();
 
 /// Puts everything back as it was before an action.
 typedef Undo = Future<void> Function();
-
-/// A stored bank transaction and the operation carrying its reference.
-class BankHistoryItem {
-  const BankHistoryItem({required this.bank, this.entry});
-
-  final BankTransaction bank;
-  final Transaction? entry;
-}
 
 final _storedBankProvider = StreamProvider<List<BankTransaction>>(
   (ref) => ref.watch(bankSyncRepositoryProvider).watchAll(),

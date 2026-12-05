@@ -13,6 +13,7 @@ import '../application/sync.dart';
 import '../l10n/app_localizations.dart';
 import 'screens/accounts/accounts_screen.dart';
 import 'screens/add/add_screen.dart';
+import 'screens/associations/associations_screen.dart';
 import 'screens/budget/budget_screen.dart';
 import 'screens/dashboard/home_screen.dart';
 import 'screens/gap/gap_screen.dart';
@@ -91,6 +92,7 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
     ref.watch(biometricLockProvider);
     ref.watch(autoBackupSettingsProvider);
     final tab = ref.watch(mainTabProvider);
+    final associations = ref.watch(associationsOpenProvider);
     final openCount = ref.watch(openItemsProvider).value?.length ?? 0;
     void openBudget() => Navigator.of(context)
         .push(MaterialPageRoute<void>(builder: (_) => const BudgetScreen()));
@@ -132,8 +134,10 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
         onOpenBudget: openBudget,
         onOpenGap: openGap,
       ),
+      MainTab.sync when associations => const AssociationsScreen(),
       MainTab.sync => SyncScreen(
         onOpenGap: openGap,
+        onOpenAssociations: ref.read(associationsOpenProvider.notifier).open,
         onOpenSettings: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => SettingsScreen(onOpenBudget: openBudget),
@@ -142,9 +146,12 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
       ),
     };
     return PopScope(
-      canPop: tab == MainTab.home,
+      canPop: tab == MainTab.home && !associations,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) {
+        if (didPop) return;
+        if (associations) {
+          ref.read(associationsOpenProvider.notifier).close();
+        } else {
           ref.read(mainTabProvider.notifier).select(MainTab.home);
         }
       },
@@ -161,7 +168,10 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
                 child: _NavBar(
                   current: tab,
                   syncBadge: openCount,
-                  onSelect: ref.read(mainTabProvider.notifier).select,
+                  onSelect: (t) {
+                    ref.read(associationsOpenProvider.notifier).close();
+                    ref.read(mainTabProvider.notifier).select(t);
+                  },
                   onAdd: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(builder: (_) => const AddScreen()),
                   ),

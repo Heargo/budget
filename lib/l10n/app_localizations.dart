@@ -4152,6 +4152,138 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Cette opération est la moitié d\'un virement avec ce compte.'**
   String get gapMoveConflict;
+
+  /// No description provided for @associationsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Associations'**
+  String get associationsTitle;
+
+  /// No description provided for @associationsCardSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} transaction bancaire non saisie} other{{count} transactions bancaires non saisies}}'**
+  String associationsCardSub(int count);
+
+  /// No description provided for @associationsCardAllLinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les transactions bancaires sont liées'**
+  String get associationsCardAllLinked;
+
+  /// No description provided for @associationsPillOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} non saisie} other{{count} non saisies}}'**
+  String associationsPillOpen(int count);
+
+  /// No description provided for @associationsPillDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est lié'**
+  String get associationsPillDone;
+
+  /// No description provided for @associationsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique de la banque · dernière synchro {when}'**
+  String associationsSubtitle(String when);
+
+  /// No description provided for @associationsWhenToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'aujourd\'hui {time}'**
+  String associationsWhenToday(String time);
+
+  /// No description provided for @associationsWhenOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} {time}'**
+  String associationsWhenOn(String date, String time);
+
+  /// No description provided for @associationsNever.
+  ///
+  /// In fr, this message translates to:
+  /// **'jamais'**
+  String get associationsNever;
+
+  /// No description provided for @associationsSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un libellé bancaire'**
+  String get associationsSearchHint;
+
+  /// No description provided for @associationsFilterAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get associationsFilterAll;
+
+  /// No description provided for @associationsFilterUnentered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non saisies'**
+  String get associationsFilterUnentered;
+
+  /// No description provided for @associationsFilterLinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liées'**
+  String get associationsFilterLinked;
+
+  /// No description provided for @associationsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} transaction · banque} other{{count} transactions · banque}}'**
+  String associationsCount(int count);
+
+  /// No description provided for @associationsLinkedCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{linked} / {total} liées'**
+  String associationsLinkedCount(int linked, int total);
+
+  /// No description provided for @associationsNotEntered.
+  ///
+  /// In fr, this message translates to:
+  /// **'non saisie dans l\'app'**
+  String get associationsNotEntered;
+
+  /// No description provided for @associationsNotEnteredLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non saisie dans l\'app'**
+  String get associationsNotEnteredLabel;
+
+  /// No description provided for @associationsLinkedTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liée à « {label} »'**
+  String associationsLinkedTo(String label);
+
+  /// No description provided for @associationsEmptyUnentered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les transactions bancaires sont saisies.'**
+  String get associationsEmptyUnentered;
+
+  /// No description provided for @associationsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune transaction'**
+  String get associationsEmpty;
+
+  /// No description provided for @associationsHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez une transaction bancaire pour l\'associer à une opération de l\'app. Une opération associée garde sa date ; si son montant diffère de la banque, l\'app propose de le corriger.'**
+  String get associationsHelp;
+
+  /// No description provided for @associationsDrawerTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transaction bancaire'**
+  String get associationsDrawerTitle;
 }
 
 class _AppLocalizationsDelegate

@@ -2449,4 +2449,107 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get gapMoveConflict =>
       'Cette opération est la moitié d\'un virement avec ce compte.';
+
+  @override
+  String get associationsTitle => 'Associations';
+
+  @override
+  String associationsCardSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions bancaires non saisies',
+      one: '$count transaction bancaire non saisie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get associationsCardAllLinked =>
+      'Toutes les transactions bancaires sont liées';
+
+  @override
+  String associationsPillOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count non saisies',
+      one: '$count non saisie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get associationsPillDone => 'Tout est lié';
+
+  @override
+  String associationsSubtitle(String when) {
+    return 'Historique de la banque · dernière synchro $when';
+  }
+
+  @override
+  String associationsWhenToday(String time) {
+    return 'aujourd\'hui $time';
+  }
+
+  @override
+  String associationsWhenOn(String date, String time) {
+    return '$date $time';
+  }
+
+  @override
+  String get associationsNever => 'jamais';
+
+  @override
+  String get associationsSearchHint => 'Rechercher un libellé bancaire';
+
+  @override
+  String get associationsFilterAll => 'Toutes';
+
+  @override
+  String get associationsFilterUnentered => 'Non saisies';
+
+  @override
+  String get associationsFilterLinked => 'Liées';
+
+  @override
+  String associationsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions · banque',
+      one: '$count transaction · banque',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String associationsLinkedCount(int linked, int total) {
+    return '$linked / $total liées';
+  }
+
+  @override
+  String get associationsNotEntered => 'non saisie dans l\'app';
+
+  @override
+  String get associationsNotEnteredLabel => 'Non saisie dans l\'app';
+
+  @override
+  String associationsLinkedTo(String label) {
+    return 'Liée à « $label »';
+  }
+
+  @override
+  String get associationsEmptyUnentered =>
+      'Toutes les transactions bancaires sont saisies.';
+
+  @override
+  String get associationsEmpty => 'Aucune transaction';
+
+  @override
+  String get associationsHelp =>
+      'Touchez une transaction bancaire pour l\'associer à une opération de l\'app. Une opération associée garde sa date ; si son montant diffère de la banque, l\'app propose de le corriger.';
+
+  @override
+  String get associationsDrawerTitle => 'Transaction bancaire';
 }

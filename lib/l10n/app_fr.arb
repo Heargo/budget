@@ -1106,5 +1106,89 @@
   "gapToastMoved": "Déplacée vers {account}",
   "@gapToastMoved": {"placeholders": {"account": {"type": "String"}}},
   "gapToastDeleted": "Opération supprimée",
-  "gapMoveConflict": "Cette opération est la moitié d'un virement avec ce compte."
+  "gapMoveConflict": "Cette opération est la moitié d'un virement avec ce compte.",
+  "associationsTitle": "Associations",
+  "associationsCardSub": "{count, plural, one{{count} transaction bancaire non saisie} other{{count} transactions bancaires non saisies}}",
+  "@associationsCardSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "associationsCardAllLinked": "Toutes les transactions bancaires sont liées",
+  "associationsPillOpen": "{count, plural, one{{count} non saisie} other{{count} non saisies}}",
+  "@associationsPillOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "associationsPillDone": "Tout est lié",
+  "associationsSubtitle": "Historique de la banque · dernière synchro {when}",
+  "@associationsSubtitle": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "associationsWhenToday": "aujourd'hui {time}",
+  "@associationsWhenToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "associationsWhenOn": "{date} {time}",
+  "@associationsWhenOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "associationsNever": "jamais",
+  "associationsSearchHint": "Rechercher un libellé bancaire",
+  "associationsFilterAll": "Toutes",
+  "associationsFilterUnentered": "Non saisies",
+  "associationsFilterLinked": "Liées",
+  "associationsCount": "{count, plural, one{{count} transaction · banque} other{{count} transactions · banque}}",
+  "@associationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "associationsLinkedCount": "{linked} / {total} liées",
+  "@associationsLinkedCount": {
+    "placeholders": {
+      "linked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "associationsNotEntered": "non saisie dans l'app",
+  "associationsNotEnteredLabel": "Non saisie dans l'app",
+  "associationsLinkedTo": "Liée à « {label} »",
+  "@associationsLinkedTo": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "associationsEmptyUnentered": "Toutes les transactions bancaires sont saisies.",
+  "associationsEmpty": "Aucune transaction",
+  "associationsHelp": "Touchez une transaction bancaire pour l'associer à une opération de l'app. Une opération associée garde sa date ; si son montant diffère de la banque, l'app propose de le corriger.",
+  "associationsDrawerTitle": "Transaction bancaire"
 }

@@ -1106,5 +1106,89 @@
   "gapToastMoved": "Moved to {account}",
   "@gapToastMoved": {"placeholders": {"account": {"type": "String"}}},
   "gapToastDeleted": "Entry deleted",
-  "gapMoveConflict": "This entry is one half of a transfer with that account."
+  "gapMoveConflict": "This entry is one half of a transfer with that account.",
+  "associationsTitle": "Associations",
+  "associationsCardSub": "{count, plural, one{{count} unentered bank transaction} other{{count} unentered bank transactions}}",
+  "@associationsCardSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "associationsCardAllLinked": "All bank transactions are linked",
+  "associationsPillOpen": "{count} unentered",
+  "@associationsPillOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "associationsPillDone": "All linked",
+  "associationsSubtitle": "Bank history · last sync {when}",
+  "@associationsSubtitle": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "associationsWhenToday": "today {time}",
+  "@associationsWhenToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "associationsWhenOn": "{date} {time}",
+  "@associationsWhenOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "associationsNever": "never",
+  "associationsSearchHint": "Search a bank label",
+  "associationsFilterAll": "All",
+  "associationsFilterUnentered": "Unentered",
+  "associationsFilterLinked": "Linked",
+  "associationsCount": "{count, plural, one{{count} transaction · bank} other{{count} transactions · bank}}",
+  "@associationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "associationsLinkedCount": "{linked} / {total} linked",
+  "@associationsLinkedCount": {
+    "placeholders": {
+      "linked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "associationsNotEntered": "not entered in the app",
+  "associationsNotEnteredLabel": "Not entered in the app",
+  "associationsLinkedTo": "Linked to “{label}”",
+  "@associationsLinkedTo": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "associationsEmptyUnentered": "All bank transactions are entered.",
+  "associationsEmpty": "No transactions",
+  "associationsHelp": "Tap a bank transaction to link it to an operation of the app. A linked operation keeps its date; if its amount differs from the bank, the app offers to correct it.",
+  "associationsDrawerTitle": "Bank transaction"
 }
