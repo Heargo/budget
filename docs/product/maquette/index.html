@@ -26,7 +26,7 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <div class="meta">
   <h1>Budget · maquette interactive</h1>
-  Navigation par la barre du bas ; palette, sauvegarde et import dans Réglages (icône curseurs) ; <code>?screen=settings&amp;sheet=export|restore|import</code> ouvre une feuille ; <code>?screen=ops</code> (opérations) et <code>?screen=sched</code> (paiements programmés), <code>?screen=budget</code> (budget mensuel), <code>?screen=assoc</code> (associations : historique de la banque, aussi depuis Synchro), <code>?screen=add</code> (saisie, avec libellé et suggestions), Statistiques › Épargne, Comptes › crayon (compte d'épargne). Données fictives, date figée au 27/11/2026.
+  Navigation par la barre du bas ; palette, sauvegarde et import dans Réglages (icône curseurs) ; <code>?screen=settings&amp;sheet=export|restore|import</code> ouvre une feuille ; <code>?screen=ops</code> (opérations) et <code>?screen=sched</code> (paiements programmés), <code>?screen=budget</code> (budget mensuel), <code>?screen=assoc</code> (associations : historique de la banque, aussi depuis Synchro), <code>?screen=bankhelp</code> (aide : connecter la banque, aussi depuis Réglages), paiements programmés › touchez un paiement › date (décaler une échéance ou la série), <code>?screen=add</code> (saisie, avec libellé et suggestions), Statistiques › Épargne, Comptes › crayon (compte d'épargne). Données fictives, date figée au 27/11/2026.
   Source : <code>docs/product/maquette/index.html</code> (généré depuis le canevas de design, logique d'origine conservée).
 </div>
 <div class="frame"><div id="app"></div></div>
@@ -1119,7 +1119,91 @@ button{font-family:inherit;cursor:pointer}
       <button onClick="{{renew}}" style="flex: 1; height: 44px; border-radius: 22px; border: none; background: {{p.a1}}; color: #141416; font-size: 12px; font-weight: 600;">Renouveler l'accès</button>
       <button onClick="{{addBank}}" style="flex: 1; height: 44px; border-radius: 22px; border: 1px solid #D5D5DB; background: transparent; color: #141416; font-size: 12px; font-weight: 600;">Ajouter une banque</button>
     </div>
+    <button onClick="{{go.bankhelp}}" style="height: 44px; border-radius: 22px; border: none; background: #F6F6F8; color: #141416; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 0 1 4.9.7c0 1.8-2.4 2.3-2.4 3.8M12 17h.01"></path></svg>
+      Comment connecter ma banque ?
+    </button>
   </div>
+</div>
+</sc-if>
+
+<!-- ================= AIDE : CONNECTER LA BANQUE ================= -->
+<sc-if value="{{show.bankhelp}}" hint-placeholder-val="{{false}}">
+<div class="hs addc" style="position: absolute; inset: 0; overflow-y: auto; padding: 22px 20px 112px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px;">
+  <div style="display: flex; align-items: center; justify-content: space-between;">
+    <button onClick="{{go.settings}}" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #141416;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </button>
+    <span style="height: 32px; padding: 0 12px; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; font-size: 12px; font-weight: 600;">{{bh.progress}}</span>
+  </div>
+  <h1 style="margin: 0; font-size: 31px; line-height: 1.12; font-weight: 700; letter-spacing: -0.6px;">Connecter<br>votre banque</h1>
+  <div style="background: {{p.a1}}; border-radius: 24px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px;">
+    <span style="font-size: 13px; font-weight: 600;">Une fois, environ 10 minutes</span>
+    <span style="font-size: 12px; color: #2E2E34; line-height: 1.5;">L'app lit vos comptes avec Enable Banking, un service d'open banking agréé, gratuit pour vos propres comptes. Pas de serveur entre vous et eux : votre téléphone signe chaque appel avec une clé qui ne le quitte pas. Il vous faut votre téléphone, vos identifiants de banque en ligne, et idéalement un ordinateur pour l'étape 3.</span>
+  </div>
+
+  <sc-for list="{{bh.steps}}" as="s" hint-placeholder-count="6">
+    <div style="background: #FFFFFF; border-radius: 22px; padding: 4px 16px; border: 1.5px solid {{s.border}};">
+      <button onClick="{{s.toggle}}" aria-expanded="{{s.open}}" style="width: 100%; border: none; background: transparent; padding: 12px 0; display: flex; align-items: center; gap: 12px; text-align: left; color: #141416;">
+        <span style="width: 32px; height: 32px; border-radius: 16px; background: {{s.numBg}}; color: {{s.numFg}}; display: flex; align-items: center; justify-content: center; flex: none; font-size: 13px; font-weight: 600;">
+          <sc-if value="{{s.done}}" hint-placeholder-val="{{false}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if>
+          <sc-if value="{{s.notDone}}" hint-placeholder-val="{{true}}">{{s.n}}</sc-if>
+        </span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 14px; font-weight: 600;">{{s.title}}</span>
+          <span style="font-size: 11px; color: #66666E;">{{s.where}}</span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8A92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{s.rot}}); flex: none;"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      <sc-if value="{{s.open}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 0 0 14px 44px;">
+          <sc-for list="{{s.body}}" as="b" hint-placeholder-count="2">
+            <span style="font-size: 12px; color: #2E2E34; line-height: 1.55;">{{b}}</span>
+          </sc-for>
+          <sc-if value="{{s.hasFields}}" hint-placeholder-val="{{false}}">
+            <div style="background: #F6F6F8; border-radius: 16px; padding: 2px 12px;">
+              <sc-for list="{{s.fields}}" as="fd" hint-placeholder-count="4">
+                <div style="display: flex; align-items: center; gap: 8px; padding: 9px 0; border-bottom: {{fd.border}};">
+                  <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;">
+                    <span style="font-size: 10px; font-weight: 600; color: #66666E;">{{fd.k}}</span>
+                    <span style="font-size: 12px; font-weight: 500; overflow-wrap: anywhere;">{{fd.v}}</span>
+                  </span>
+                  <sc-if value="{{fd.copy}}" hint-placeholder-val="{{false}}">
+                    <button onClick="{{fd.doCopy}}" aria-label="{{fd.aria}}" style="height: 30px; padding: 0 10px; border-radius: 15px; border: 1px solid #D5D5DB; background: #FFFFFF; font-size: 11px; font-weight: 600; color: #141416; flex: none;">Copier</button>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{s.hasTip}}" hint-placeholder-val="{{false}}">
+            <span style="font-size: 11px; color: #45454D; line-height: 1.5; background: {{p.a3}}; border-radius: 14px; padding: 10px 12px;">{{s.tip}}</span>
+          </sc-if>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <sc-if value="{{s.hasAction}}" hint-placeholder-val="{{false}}">
+              <button onClick="{{s.act}}" style="height: 40px; padding: 0 14px; border-radius: 20px; border: none; background: {{p.a1}}; font-size: 12px; font-weight: 600; color: #141416;">{{s.actLbl}}</button>
+            </sc-if>
+            <button onClick="{{s.markDone}}" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #D5D5DB; background: #FFFFFF; font-size: 12px; font-weight: 600; color: #141416;">{{s.doneLbl}}</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </sc-for>
+
+  <h2 style="margin: 4px 0 0; font-size: 15px; font-weight: 600;">En cas de souci</h2>
+  <div style="background: #FFFFFF; border-radius: 24px; padding: 4px 16px; margin-top: -6px;">
+    <sc-for list="{{bh.faq}}" as="q" hint-placeholder-count="5">
+      <div style="border-bottom: {{q.border}};">
+        <button onClick="{{q.toggle}}" aria-expanded="{{q.open}}" style="width: 100%; border: none; background: transparent; padding: 13px 0; display: flex; align-items: center; gap: 10px; text-align: left; color: #141416; font-size: 13px; font-weight: 500;">
+          <span style="flex: 1;">{{q.q}}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8A92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{q.rot}}); flex: none;"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <sc-if value="{{q.open}}" hint-placeholder-val="{{false}}">
+          <span style="display: block; font-size: 12px; color: #45454D; line-height: 1.55; padding: 0 0 13px;">{{q.a}}</span>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+  <span style="font-size: 11px; color: #55555D; line-height: 1.45; padding: 0 4px;">Lecture seule : l'app voit vos soldes et vos transactions, elle ne peut faire aucun paiement. Enable Banking ne voit pas votre budget ; l'app ne voit jamais vos identifiants de banque, saisis chez votre banque.</span>
 </div>
 </sc-if>
 
@@ -1374,6 +1458,54 @@ button{font-family:inherit;cursor:pointer}
       </div>
       <button onClick="{{per.today}}" style="height: 48px; border-radius: 24px; border: 1px solid #D5D5DB; background: #FFFFFF; font-size: 13px; font-weight: 600; color: #141416;">Revenir à aujourd'hui</button>
       <span style="font-size: 11px; color: #55555D; line-height: 1.45;">Budget de la période au prorata du budget mensuel. La prévision n'existe que pour le mois en cours.</span>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ================= FEUILLE : DATE D'UN PAIEMENT PROGRAMMÉ ================= -->
+<sc-if value="{{sd.open}}" hint-placeholder-val="{{false}}">
+  <div style="position: absolute; inset: 0; background: rgba(20,20,22,0.45); display: flex; flex-direction: column; justify-content: flex-end;">
+    <button onClick="{{sh.close}}" aria-label="Fermer" style="flex: 1; border: none; background: transparent;"></button>
+    <div style="background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 12px;">
+      <div style="width: 40px; height: 4px; border-radius: 2px; background: #CFCFD5; align-self: center;"></div>
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 18px; font-weight: 600;">Prochaine échéance</span>
+        <span style="font-size: 12px; color: #66666E;">{{sd.sub}}</span>
+      </div>
+      <sc-if value="{{sd.isRec}}" hint-placeholder-val="{{true}}">
+        <div role="radiogroup" aria-label="Échéances concernées" style="display: flex; gap: 4px; background: #EFEFF2; border-radius: 22px; padding: 4px;">
+          <sc-for list="{{sd.scopes}}" as="o" hint-placeholder-count="2">
+            <button onClick="{{o.pick}}" role="radio" aria-checked="{{o.on}}" style="flex: 1; height: 36px; border-radius: 18px; border: none; background: {{o.bg}}; color: {{o.fg}}; font-size: 12px; font-weight: 600;">{{o.label}}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <button onClick="{{sd.prev}}" aria-label="Mois précédent" style="width: 40px; height: 40px; border-radius: 20px; border: 1px solid #D5D5DB; background: #FFFFFF; opacity: {{sd.prevOp}}; display: flex; align-items: center; justify-content: center; color: #141416;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+        </button>
+        <span style="font-size: 14px; font-weight: 600;">{{sd.monthTxt}}</span>
+        <button onClick="{{sd.next}}" aria-label="Mois suivant" style="width: 40px; height: 40px; border-radius: 20px; border: 1px solid #D5D5DB; background: #FFFFFF; opacity: {{sd.nextOp}}; display: flex; align-items: center; justify-content: center; color: #141416;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+        </button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center;">
+        <sc-for list="{{sd.wd}}" as="w" hint-placeholder-count="7">
+          <span style="font-size: 10px; font-weight: 600; color: #8A8A92; height: 18px;">{{w}}</span>
+        </sc-for>
+        <sc-for list="{{sd.cells}}" as="c" hint-placeholder-count="35">
+          <button onClick="{{c.pick}}" aria-label="{{c.aria}}" aria-pressed="{{c.on}}" style="width: 38px; height: 38px; justify-self: center; border-radius: 19px; border: {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; opacity: {{c.opacity}}; font-size: 13px; font-weight: {{c.weight}}; padding: 0; visibility: {{c.vis}};">{{c.label}}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 14px; font-size: 10px; color: #66666E; align-items: center;">
+        <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 14px; border-radius: 7px; border: 1.5px dashed #141416; box-sizing: border-box;"></span>Date prévue</span>
+        <span style="display: flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 14px; border-radius: 7px; background: #141416;"></span>Nouvelle date</span>
+      </div>
+      <div style="background: {{p.a2}}; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 13px; font-weight: 600;">{{sd.effect}}</span>
+        <span style="font-size: 11px; color: #45454D; line-height: 1.45;">{{sd.effectSub}}</span>
+      </div>
+      <button onClick="{{sd.ok}}" style="height: 52px; border-radius: 26px; border: none; background: #141416; color: #FFFFFF; font-size: 14px; font-weight: 600;">Valider</button>
+      <span style="font-size: 11px; color: #55555D; line-height: 1.45;">{{sd.note}}</span>
     </div>
   </div>
 </sc-if>
@@ -2561,22 +2693,31 @@ class Component extends DCLogic {
     var c = CATS.concat(INC).filter(function (c) { return c.name === e.label; })[0];
     if (c) f.cat = c.id; else if (f.type === 'inc') f.cat = 'salaire';
     f.freq = /une fois/.test(e.freq) ? 'once' : /trimestr/.test(e.freq) ? 'quarter' : /annuel|année/.test(e.freq) ? 'year' : /semaine|jeudi/.test(e.freq) ? 'week' : 'month';
-    f.day = e.d;
+    f.day = e.d; f.origD = e.moved != null ? e.moved : e.d; f.scope = 'one'; f.calM = new Date(2026, 10, 27 + e.d).getMonth() === 10 ? 0 : new Date(2026, 10, 27 + e.d).getFullYear() > 2026 ? 2 : 1;
+    f.every = e.every || 0; f.per = e.every || (/trimestr/.test(e.freq) ? 91 : /2 mois/.test(e.freq) ? 61 : /annuel/.test(e.freq) ? 365 : /2 semaines/.test(e.freq) ? 14 : /semaine|jeudi/.test(e.freq) ? 7 : 30);
     f.lbl = c || /^Virement [→←] /.test(e.label) ? '' : e.label;
     this.setState({ form: f, editSched: e.id, edit: null, back: this.state.screen || this.props.start || 'dash', screen: 'add' });
   }
   saveSched(v) {
-    var st = this.state, f = st.form, self = this;
+    var st = this.state, f = st.form, self = this, moved = null;
     this.schedAll().forEach(function (e) {
       if (e.id === st.editSched) {
-        e.amt = e.amt > 0 ? v : -v; e.d = Math.max(1, f.day);
+        e.amt = e.amt > 0 ? v : -v;
+        if (f.day !== e.d) {
+          if (f.freq !== 'once' && f.scope === 'one') { if (e.moved == null) e.moved = e.d; }
+          else { delete e.moved; if (/le \S+ du mois/.test(e.freq)) e.freq = e.freq.replace(/le \S+ du mois/, 'le ' + (dayDate(f.day).day === 1 ? '1er' : dayDate(f.day).day) + ' du mois'); }
+          moved = { from: e.d, to: f.day, scope: f.freq !== 'once' ? f.scope : 'all' };
+        }
+        e.d = Math.max(1, f.day);
         if ((f.lbl || '').trim()) e.label = f.lbl.trim();
         e.freq = f.freq === 'once' ? 'une fois' : /une fois/.test(e.freq) || f.freq !== 'month' ? self.recText(f).toLowerCase() : e.freq;
       }
-      if (e.pair === st.editSched) { e.amt = v; e.d = Math.max(1, f.day); }
+      if (e.pair === st.editSched) { e.amt = v; e.d = Math.max(1, f.day); if (f.freq !== 'once' && f.scope === 'one' && f.day !== f.origD) e.moved = f.origD; else delete e.moved; }
     });
     this.setState({ editSched: null, screen: st.back || 'sched', back: null, form: this.blankForm(), extraSched: st.extraSched.slice() });
-    this.toastMsg('Paiement programmé modifié · les opérations déjà créées ne changent pas');
+    this.toastMsg(!moved ? 'Paiement programmé modifié · les opérations déjà créées ne changent pas'
+      : moved.scope === 'one' ? 'Échéance du ' + dayLabel(moved.from) + ' décalée au ' + dayLabel(moved.to) + ' · les suivantes ne bougent pas'
+      : 'Échéances décalées à partir du ' + dayLabel(moved.to) + ' · prévisions mises à jour');
   }
   askDeleteSched() {
     var self = this, id = this.state.editSched, e = this.schedAll().filter(function (x) { return x.id === id; })[0];
@@ -2812,7 +2953,7 @@ class Component extends DCLogic {
     var M = this.monthFor(st.acct);
 
     var go = {};
-    ['dash', 'stats', 'accts', 'sync', 'settings', 'add', 'ops', 'sched', 'assoc'].forEach(function (s) { go[s] = function () { self.go(s); }; });
+    ['dash', 'stats', 'accts', 'sync', 'settings', 'add', 'ops', 'sched', 'assoc', 'bankhelp'].forEach(function (s) { go[s] = function () { self.go(s); }; });
     go.add = function () { self.setState({ screen: 'add', back: screen, edit: null, editSched: null, form: self.blankForm() }); };
     go.statsCats = function () { self.go('stats', { statsTab: 'cats' }); };
 
@@ -3168,7 +3309,7 @@ class Component extends DCLogic {
       var dd = dayDate(e.d || 0), on = !st.paused[e.id];
       return {
         label: e.label, day: ended ? '—' : dd.day, mon: ended ? '' : dd.mon,
-        sub: e.kind + ' · ' + e.freq + ' · ' + acctById(e.acct).short + (ended ? ' · ' + e.last : ''),
+        sub: e.moved != null && !ended ? 'Décalée · prévue le ' + dayLabel(e.moved) + ' · ' + acctById(e.acct).short : e.kind + ' · ' + e.freq + ' · ' + acctById(e.acct).short + (ended ? ' · ' + e.last : ''),
         amtTxt: sgn(e.amt), color: e.amt > 0 ? '#1F7A55' : INK,
         bg: ended || !on ? '#EFEFF2' : e.kind.indexOf('Virement') === 0 ? p.a2 : e.amt > 0 ? p.a2 : e.kind === 'Abonnement' ? p.a3 : p.a1,
         border: i === arr.length - 1 ? 'none' : '1px solid #EFEFF2',
@@ -3583,7 +3724,7 @@ class Component extends DCLogic {
     var toCheck = pending + bFreeAll;
     // ---- nav
     var navDef = [['dash', 'Accueil', IC.home], ['stats', 'Statistiques', IC.stats], ['add', 'Ajouter une opération', IC.plus], ['accts', 'Comptes', IC.wallet], ['sync', 'Synchro', IC.sync]];
-    var navScreen = screen === 'ops' ? 'dash' : screen === 'sched' ? 'accts' : screen === 'budget' ? 'settings' : screen === 'assoc' ? 'sync' : screen;
+    var navScreen = screen === 'ops' ? 'dash' : screen === 'sched' ? 'accts' : screen === 'budget' || screen === 'bankhelp' ? 'settings' : screen === 'assoc' ? 'sync' : screen;
     var nav = navDef.map(function (n) {
       var on = navScreen === n[0], isAdd = n[0] === 'add';
       return {
@@ -3649,7 +3790,7 @@ class Component extends DCLogic {
     var edTx = ed && ed.bank ? st.txs.filter(function (t) { return t.id === ed.id; })[0] : null, edBank = edTx ? txBank(edTx) : null;
     var DATES = [[-1, 'Hier'], [0, "Aujourd'hui"], [1, 'Demain'], [4, '1er déc.'], [18, '15 déc.'], [39, '5 janv.']];
     var sh = {
-      acct: st.sheet === 'acct' || sheetTo, rec: st.sheet === 'rec', date: st.sheet === 'date',
+      acct: st.sheet === 'acct' || sheetTo, rec: st.sheet === 'rec', date: st.sheet === 'date' && !st.editSched,
       dates: DATES.map(function (d) {
         var on = f.day === d[0], off = !!ed && d[0] > 0;
         var dt = new Date(2026, 10, 27 + d[0]);
@@ -3676,6 +3817,100 @@ class Component extends DCLogic {
       var on = lblTrim.toLowerCase() === l.toLowerCase();
       return { label: l, on: on, bg: on ? INK : '#FFFFFF', fg: on ? '#FFFFFF' : INK, border: on ? INK : '#D5D5DB', pick: function () { self.setForm({ lbl: l }); } };
     });
+
+    // ---- feuille calendrier d'un paiement programmé
+    var sd = { open: st.sheet === 'date' && !!st.editSched };
+    if (sd.open) {
+      var cm = f.calM || 0, base = new Date(2026, 10, 27), mDate = new Date(2026, 10 + cm, 1);
+      var maxD = f.freq !== 'once' && f.scope === 'one' ? f.origD + f.per - 1 : 120;
+      var offOf = function (dt) { return Math.round((dt - base) / 864e5); };
+      var first = (mDate.getDay() + 6) % 7, nDays = new Date(2026, 11 + cm, 0).getDate(), cells = [];
+      for (var bi = 0; bi < first; bi++) cells.push({ label: '', vis: 'hidden', pick: function () {}, border: 'none', bg: 'transparent', fg: INK, opacity: '1', weight: '400', aria: '', on: false });
+      for (var di = 1; di <= nDays; di++) (function (di) {
+        var off = offOf(new Date(2026, 10 + cm, di)), ok = off >= 1 && off <= maxD, on = off === f.day, orig = off === f.origD;
+        cells.push({ label: String(di), vis: 'visible', on: on, aria: dayLabel(off) + (orig ? ' · date prévue' : '') + (ok ? '' : ' · indisponible'),
+          bg: on ? INK : 'transparent', fg: on ? '#FFFFFF' : INK, weight: on || orig ? '600' : '400',
+          border: orig && !on ? '1.5px dashed #141416' : 'none', opacity: ok || orig ? '1' : '0.25',
+          pick: function () { if (ok) self.setForm({ day: off }); } });
+      })(di);
+      var dd = dayDate(f.day), od = dayDate(f.origD), changed = f.day !== f.origD, rec = f.freq !== 'once';
+      var dom = function (x) { return x === 1 ? '1er' : String(x); };
+      var allTxt = f.per >= 28 ? 'le ' + dom(dd.day) + ' de chaque ' + (f.per >= 365 ? 'année (' + dd.day + ' ' + dd.mon + ')' : f.per >= 90 ? 'trimestre' : f.per >= 60 ? 'période de 2 mois' : 'mois')
+        : f.per === 7 ? 'chaque ' + ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'][new Date(2026, 10, 27 + f.day).getDay()] : 'tous les ' + f.per + ' jours à partir du ' + dd.day + ' ' + dd.mon;
+      sd.sub = (f.lbl || catById(f.cat).name) + ' · prévue le ' + dayLabel(f.origD);
+      sd.isRec = rec;
+      sd.scopes = [['one', 'Cette échéance'], ['all', 'Toute la série']].map(function (o) {
+        var on = (f.scope || 'one') === o[0];
+        return { label: o[1], on: on, bg: on ? '#FFFFFF' : 'transparent', fg: INK, pick: function () {
+          var nf = clone(f); nf.scope = o[0]; if (o[0] === 'one' && nf.day > nf.origD + nf.per - 1) nf.day = nf.origD; self.setState({ form: nf }); } };
+      });
+      sd.monthTxt = ['Novembre 2026', 'Décembre 2026', 'Janvier 2027', 'Février 2027', 'Mars 2027'][cm];
+      sd.prevOp = cm > 0 ? '1' : '0.3'; sd.nextOp = cm < 4 ? '1' : '0.3';
+      sd.prev = function () { if (cm > 0) self.setForm({ calM: cm - 1 }); };
+      sd.next = function () { if (cm < 4) self.setForm({ calM: cm + 1 }); };
+      sd.wd = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+      sd.cells = cells;
+      sd.effect = !changed ? 'Date inchangée : le ' + dayLabel(f.day) : !rec ? 'Le ' + dayLabel(f.origD) + ' → le ' + dayLabel(f.day)
+        : f.scope === 'one' ? 'Seulement le ' + dayLabel(f.origD) + ' → le ' + dayLabel(f.day) : 'À partir du ' + dayLabel(f.day) + ' : ' + allTxt;
+      sd.effectSub = !changed ? 'Choisissez un jour, à partir de demain.' : !rec ? 'Le solde prévu en tient compte.'
+        : f.scope === 'one' ? 'Les échéances suivantes restent ' + (f.per >= 28 ? 'le ' + dom(od.day) + ' de chaque mois' : 'au même rythme') + '. Une seule échéance ne peut pas dépasser la suivante.'
+        : 'Toutes les échéances à venir suivent la nouvelle date' + (dd.day >= 29 && f.per >= 28 && f.per < 365 ? ' ; les mois plus courts, le dernier jour du mois' : '') + '. Les opérations déjà créées ne bougent pas.';
+      sd.ok = function () { self.setState({ sheet: null }); };
+      sd.note = "Dans l'app : calendrier du système, à partir de demain. Une échéance du jour est déjà créée : modifiez l'opération à la place.";
+    }
+
+    // ---- aide : connecter la banque
+    var bhDone = st.bhDone || {}, bhOpen = st.bhOpen === undefined ? 0 : st.bhOpen;
+    var BH_URL = { cb: 'https://heargo.github.io/budget/bank-callback/', pv: 'https://heargo.github.io/budget/privacy/', tm: 'https://heargo.github.io/budget/terms/' };
+    var copyF = function (k, v, c) { return { k: k, v: v, copy: !!c, aria: 'Copier ' + k, doCopy: function () { self.toastMsg(k + ' copiée'); } }; };
+    var BH = [
+      { title: 'Créer un compte Enable Banking', where: 'Sur enablebanking.com · 2 min',
+        body: ["Sur enablebanking.com, connectez-vous avec votre e-mail : le compte est créé à la première connexion, par un lien reçu par e-mail. C'est gratuit pour vos propres comptes, sans carte bancaire.", 'Confirmez votre e-mail, puis restez connecté : vous y reviendrez aux étapes 3 et 4.'],
+        actLbl: 'Ouvrir enablebanking.com', act: 'Ouverture du navigateur : enablebanking.com/cp' },
+      { title: 'Générer la clé dans l’app', where: 'Réglages › Accès bancaire › Configurer',
+        body: ['Touchez « Générer et sauvegarder ». L’app crée la clé qui signera les appels à Enable Banking, puis vous demande une phrase de passe pour en enregistrer une sauvegarde chiffrée.', 'Ensuite, « Partager le certificat » : envoyez-le vers votre ordinateur (e-mail, Drive…). Il est public, n’importe quel moyen convient.'],
+        tip: 'Phrase de passe : 12 caractères minimum. Rangez le fichier de sauvegarde et la phrase dans votre gestionnaire de mots de passe : ils évitent de tout refaire en changeant de téléphone.',
+        actLbl: 'Configurer maintenant', act: 'Réglages › Accès bancaire › Configurer' },
+      { title: 'Déclarer l’application', where: 'Control Panel › API applications · 4 min',
+        body: ['Remplissez le formulaire de nouvelle application, puis « Register » :'],
+        fields: [copyF('Environnement', 'Production'), copyF('Nom', 'Budget (au choix)'), copyF('Description', 'Mon budget personnel (vue par vous seul, au consentement)'), copyF('Clé', 'fournir votre propre clé publique : le certificat de l’étape 2 (pas « Generate in the browser »)'),
+          copyF('URL de redirection', BH_URL.cb, true), copyF('Politique de confidentialité', BH_URL.pv, true), copyF('Conditions d’utilisation', BH_URL.tm, true), copyF('E-mail de protection des données', 'le vôtre')],
+        tip: 'L’URL de redirection doit être exacte, barre finale comprise : c’est la page qui vous ramène dans l’app après la connexion à la banque.' },
+      { title: 'Activer en liant vos comptes', where: 'Control Panel › API applications · 2 min',
+        body: ['Une application de production commence « Inactive ». Pour un usage personnel, elle passe « Active » en mode restreint : elle ne voit que les comptes que vous liez vous-même.', 'Touchez « Activate by linking accounts », choisissez votre banque et connectez-vous chez elle. Faites-le pour chaque banque que vous voulez suivre.'],
+        tip: 'Ce lien ne connecte pas encore l’app : il autorise seulement ces comptes. La connexion se fait à l’étape 6.' },
+      { title: 'Saisir l’id d’application', where: 'Réglages › Accès bancaire › étape 3',
+        body: ['Copiez l’id de l’application affiché dans le Control Panel (de la forme 3f2a9c1e-…-…) et collez-le dans l’app, puis « Enregistrer ».'],
+        tip: 'Id refusé ? Il faut l’UUID complet, 36 caractères avec les tirets, sans espace.',
+        actLbl: 'Saisir l’id', act: 'Réglages › Accès bancaire › Id d’application' },
+      { title: 'Ajouter votre banque', where: 'Réglages › Connexion bancaire',
+        body: ['« Ajouter une banque » : choisissez-la, connectez-vous chez elle, puis associez chaque compte bancaire à un compte de l’app (ou créez-en un).', 'L’accès dure jusqu’à 180 jours, selon la banque. L’app vous prévient avant l’échéance : « Renouveler l’accès » suffit, rien à refaire chez Enable Banking.'],
+        actLbl: 'Ajouter une banque', act: 'Choix de la banque (liste Enable Banking)' }
+    ];
+    var nDone = BH.filter(function (_, i) { return bhDone[i]; }).length;
+    var bh = {
+      progress: nDone === BH.length ? 'Terminé' : nDone + ' / ' + BH.length + ' étapes',
+      steps: BH.map(function (b, i) {
+        var open = bhOpen === i, done = !!bhDone[i];
+        return { n: i + 1, title: b.title, where: b.where, body: b.body, open: open, done: done, notDone: !done, rot: open ? '180deg' : '0deg',
+          border: open ? INK : 'transparent', numBg: done ? INK : open ? p.a1 : '#EFEFF2', numFg: done ? '#FFFFFF' : INK,
+          hasFields: !!b.fields, fields: (b.fields || []).map(function (fd, j, arr) { fd.border = j === arr.length - 1 ? 'none' : '1px solid #E6E6EA'; return fd; }),
+          hasTip: !!b.tip, tip: b.tip || '', hasAction: !!b.act, actLbl: b.actLbl || '', act: function () { self.toastMsg(b.act); },
+          doneLbl: done ? 'Marquer à refaire' : i === BH.length - 1 ? 'C’est fait' : 'C’est fait · étape suivante',
+          toggle: function () { self.setState({ bhOpen: open ? null : i }); },
+          markDone: function () { var d2 = clone(bhDone); d2[i] = !done; self.setState({ bhDone: d2, bhOpen: done ? i : i + 1 < BH.length ? i + 1 : null }); if (!done && i === BH.length - 1) self.toastMsg('Banque connectée · première synchro au prochain lancement'); } };
+      }),
+      faq: [
+        ['Ma banque n’est pas dans la liste', 'Enable Banking couvre la plupart des banques européennes, mais pas toutes les néobanques. Vérifiez sur leur site la liste des banques prises en charge en France ; sans elle, vous pouvez continuer en saisie manuelle et importer un relevé.'],
+        ['Après la banque, je reste sur une page web', 'La page « Retour vers Budget » doit rouvrir l’app. Si le navigateur la bloque, touchez « Ouvrir Budget ». Vérifiez aussi l’URL de redirection déclarée à l’étape 3.'],
+        ['Réglages affiche « Clé à régénérer »', 'Le téléphone a invalidé la clé (nouvelle empreinte, verrouillage d’écran retiré, changement de téléphone). Importez votre sauvegarde de clé : rien à refaire chez Enable Banking. Sans sauvegarde, régénérez-la et refaites les étapes 2 et 3.'],
+        ['« Accès expiré »', 'Le consentement donné à la banque a atteint sa durée (180 jours au plus, souvent moins selon la banque). « Renouveler l’accès » vous renvoie chez la banque, le reste est conservé.'],
+        ['Pourquoi l’empreinte à chaque synchro ?', 'La clé qui signe les appels est protégée par le téléphone et exige votre empreinte ou votre code. C’est aussi pourquoi la synchro ne tourne pas en arrière-plan : elle se fait à l’ouverture de l’app.']
+      ].map(function (q, i, arr) {
+        var open = st.bhFaq === i;
+        return { q: q[0], a: q[1], open: open, rot: open ? '180deg' : '0deg', border: i === arr.length - 1 ? 'none' : '1px solid #EFEFF2', toggle: function () { self.setState({ bhFaq: open ? null : i }); } };
+      })
+    };
     var form = {
       lbl: lblTxt, hasLbl: lblTxt.length > 0, sugs: sugs, hasSugs: sugs.length > 0,
       lblPh: f.type === 'tr' ? 'Virement → ' + acctById(f.to).short : catName,
@@ -3699,7 +3934,7 @@ class Component extends DCLogic {
       dateBg: future ? p.a2 : '#FFFFFF', dateBorder: future ? INK : '#D5D5DB',
       saveLbl: st.editSched || ed ? 'Enregistrer' : future ? 'Programmer' : 'Enregistrer',
       amtTxt: (f.type === 'exp' ? '−' : f.type === 'inc' ? '+' : '') + (f.amt || '0') + ' €',
-      hint: st.editSched ? 'les opérations déjà créées ne changent pas' : future ? 'future : devient un paiement programmé' : f.type === 'tr' ? 'exclu des dépenses' : f.freq !== 'once' ? 'paiement programmé, pris en compte dans les prévisions' : ed ? 'source : ' + SRC[ed.src][0].toLowerCase() : 'saisie manuelle, rapprochée à la synchro',
+      hint: st.editSched && f.day !== f.origD ? (f.freq !== 'once' && f.scope === 'one' ? 'décalée du ' + dayLabel(f.origD) + ' · les suivantes ne bougent pas' : 'série décalée à partir du ' + dayLabel(f.day)) : st.editSched ? 'touchez la date pour décaler l\'échéance' : future ? 'future : devient un paiement programmé' : f.type === 'tr' ? 'exclu des dépenses' : f.freq !== 'once' ? 'paiement programmé, pris en compte dans les prévisions' : ed ? 'source : ' + SRC[ed.src][0].toLowerCase() : 'saisie manuelle, rapprochée à la synchro',
       freqs: freqs, isRec: isRec, isCustom: f.freq === 'custom', every: f.every, units: units, endModes: endModes,
       endIsDate: f.endMode === 'date', endIsCount: f.endMode === 'count',
       endDateTxt: dLong(endDate), endCountTxt: f.endCount + ' fois · dernière le ' + dShort(occ(f.endCount - 1)) + ' ' + occ(f.endCount - 1).getFullYear(),
@@ -3767,10 +4002,10 @@ class Component extends DCLogic {
       okBg: dl && dl.danger ? '#B42318' : INK, ok: dl ? dl.ok : function () {}, cancel: function () { self.setState({ dlg: null }); } };
 
     return {
-      p: p, ic: IC, go: go, as: asv, ops: ops, sl: sl, hd: hd, dlg: dlg, per: per, bd: bd, defs: defs,
+      p: p, ic: IC, go: go, as: asv, ops: ops, sl: sl, sd: sd, bh: bh, hd: hd, dlg: dlg, per: per, bd: bd, defs: defs,
       hasUndo: !!st.undo, undo: st.undo || function () {},
       upAssur: !st.paused.cc0 && FUTURE.cc.some(function (e) { return e.id === 'cc0'; }), noUpAssur: !(!st.paused.cc0 && FUTURE.cc.some(function (e) { return e.id === 'cc0'; })),
-      show: { dash: screen === 'dash', stats: screen === 'stats', accts: screen === 'accts', sync: screen === 'sync', settings: screen === 'settings', add: screen === 'add', ops: screen === 'ops', sched: screen === 'sched', budget: screen === 'budget', assoc: screen === 'assoc' },
+      show: { dash: screen === 'dash', stats: screen === 'stats', accts: screen === 'accts', sync: screen === 'sync', settings: screen === 'settings', add: screen === 'add', ops: screen === 'ops', sched: screen === 'sched', budget: screen === 'budget', assoc: screen === 'assoc', bankhelp: screen === 'bankhelp' },
       tab: { evo: st.statsTab === 'evo', cats: st.statsTab === 'cats', season: st.statsTab === 'season', trend: st.statsTab === 'trend', save: st.statsTab === 'save' },
       trendPredTxt: trendPredTxt, trendHasBudget: !!M.budget, seasonBars: seasonBars, seasonBaseY: seasonBaseY, annual: annual, decPredTxt: decPredTxt, decLyTxt: decLyTxt,
       cs: cs, catGroups: catGroups, newCat: function () { self.openCat(f.type === 'inc' ? 'inc' : 'exp'); },

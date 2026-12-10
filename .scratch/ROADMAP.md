@@ -216,3 +216,12 @@ Retour d'usage : associer une opération à la banque n'est pas assez ergonomiqu
 | ✓ | 64 | **N06** Synchro : carte Écart de solde avec compteurs et ajustement, fin des cartes de Régularisation | | N02, N05 |
 | ✓ | 65 | **N07** Retrait de l'écran Correction d'écart | Plus de code mort. | N04, N06 |
 | ✓ | 66 | **N08** Supprimer des transactions de l'historique de la banque | Retour d'usage : un doublon de la banque (ancienne transaction en attente) empêche de lier. | N07 |
+
+## Phase 14 : retours d'usage
+
+Retours d'usage : décaler la date d'un paiement régulier, et une aide pour connecter la banque à Enable Banking. Maquettes validées le 2026-12-10 (`?screen=sched` › un paiement › date, `?screen=bankhelp`). Specs : `.scratch/management/spec.md`, `.scratch/open-banking/spec.md`.
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+|   | 67 | **G12** Décaler l'échéance d'un paiement programmé | Retour d'usage : la date d'un paiement programmé ne se modifie pas ; une échéance ou toute la série. | aucun |
+|   | 68 | **B09** Aide : connecter votre banque | Retour d'usage : le parcours Enable Banking se fait hors de l'app, sans guide. | aucun |
