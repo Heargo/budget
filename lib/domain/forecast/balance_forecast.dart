@@ -56,7 +56,6 @@ BalanceForecast forecastBalance({
   final events = <BalanceEvent>[];
   for (final p in scheduled) {
     if (!p.active) continue;
-    final done = p.materializedThrough;
     final isTransfer = p.kind == ScheduledPaymentKind.transfer;
     final Money amount;
     if (p.accountId == account.id) {
@@ -66,8 +65,7 @@ BalanceForecast forecastBalance({
     } else {
       continue;
     }
-    for (final o in p.recurrence.occurrences(from: from, to: to)) {
-      if (done != null && !o.isAfter(done)) continue;
+    for (final o in p.dueBetween(from: from, to: to)) {
       events.add(BalanceEvent(date: o, amount: amount, label: p.label));
     }
   }

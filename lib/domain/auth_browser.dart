@@ -3,6 +3,11 @@
 /// to [bankCallbackLink] (`docs/bank-callback/index.html`).
 const bankRedirectUrl = 'https://heargo.github.io/budget/bank-callback/';
 
+/// The pages Enable Banking asks for at registration, under the same root as
+/// [bankRedirectUrl].
+const bankPrivacyUrl = 'https://heargo.github.io/budget/privacy/';
+const bankTermsUrl = 'https://heargo.github.io/budget/terms/';
+
 /// The link the app listens to, reached through the https page above.
 ///
 /// Must match the intent filter of `AndroidManifest.xml`.
@@ -13,4 +18,7 @@ abstract interface class AuthBrowser {
   /// Opens [url]; returns the return link (`bankCallbackLink?code=…&state=…`).
   /// Throws `AuthDenied` when the user cancels.
   Future<Uri> authorize(Uri url);
+
+  /// Opens [url] in the browser, without waiting for a return.
+  Future<void> openLink(Uri url);
 }

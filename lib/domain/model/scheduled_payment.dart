@@ -16,6 +16,7 @@ class ScheduledPayment {
     this.toAccountId,
     this.materializedThrough,
     this.active = true,
+    this.shift,
   });
 
   final String id;
@@ -33,22 +34,54 @@ class ScheduledPayment {
   /// A paused payment (false) is ignored by materialization and forecasts.
   final bool active;
 
-  ScheduledPayment copyWith({DateTime? materializedThrough, bool? active}) =>
-      ScheduledPayment(
-        id: id,
-        accountId: accountId,
-        amount: amount,
-        categoryId: categoryId,
-        label: label,
-        kind: kind,
-        recurrence: recurrence,
-        toAccountId: toAccountId,
-        materializedThrough: materializedThrough ?? this.materializedThrough,
-        active: active ?? this.active,
-      );
+  /// One occurrence moved from its original date [from] to [to], if any.
+  final ({DateTime from, DateTime to})? shift;
 
-  /// First occurrence not yet materialized; null once the recurrence is over.
-  DateTime? get nextDue {
+  ScheduledPayment copyWith({
+    DateTime? materializedThrough,
+    bool? active,
+    Recurrence? recurrence,
+    ({DateTime from, DateTime to})? shift,
+    bool clearShift = false,
+  }) => ScheduledPayment(
+    id: id,
+    accountId: accountId,
+    amount: amount,
+    categoryId: categoryId,
+    label: label,
+    kind: kind,
+    recurrence: recurrence ?? this.recurrence,
+    toAccountId: toAccountId,
+    materializedThrough: materializedThrough ?? this.materializedThrough,
+    active: active ?? this.active,
+    shift: clearShift ? null : (shift ?? this.shift),
+  );
+
+  /// Next due date, shifted if the next occurrence was moved; null once the
+  /// recurrence is over.
+  DateTime? get nextDue => shift?.to ?? originalNextDue;
+
+  /// Dates falling in [from] (inclusive) .. [to] (exclusive) that are not yet
+  /// materialized, the shifted occurrence being at its new date only.
+  List<DateTime> dueBetween({required DateTime from, required DateTime to}) {
+    final s = shift;
+    final done = materializedThrough;
+    final result = <DateTime>[];
+    for (var k = 0; ; k++) {
+      final o = recurrence.occurrence(k);
+      if (o == null) break;
+      final moved = s != null && o == s.from;
+      if (!o.isBefore(to) && (s == null || o.isAfter(s.from))) break;
+      final d = moved ? s.to : o;
+      if (done != null && !d.isAfter(done)) continue;
+      if (!d.isBefore(from) && d.isBefore(to)) result.add(d);
+    }
+    result.sort();
+    return result;
+  }
+
+  /// First occurrence not yet materialized, ignoring any shift.
+  DateTime? get originalNextDue {
     final done = materializedThrough;
     for (var k = 0; ; k++) {
       final date = recurrence.occurrence(k);

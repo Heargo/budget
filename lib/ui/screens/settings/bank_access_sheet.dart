@@ -8,6 +8,7 @@ import '../../../domain/file_gateway.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/bottom_sheet_scaffold.dart';
+import 'bank_help_screen.dart';
 
 /// « Configurer »: generate and back up (or import) the key, share the certificate, enter the id.
 Future<void> showBankAccessSheet(
@@ -311,6 +312,13 @@ class _BankAccessSheetState extends ConsumerState<_BankAccessSheet> {
             Text(
               l10n.bankShareHelp,
               style: TextStyle(fontSize: 13, color: p.textSecondary),
+            ),
+            TextButton(
+              key: const Key('bank.help'),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const BankHelpScreen()),
+              ),
+              child: Text(l10n.bankHelpLink),
             ),
             const SizedBox(height: 8),
             FilledButton(

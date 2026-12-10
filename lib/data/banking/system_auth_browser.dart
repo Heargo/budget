@@ -21,6 +21,11 @@ class SystemAuthBrowser implements AuthBrowser {
   final AppLinks _links;
 
   @override
+  Future<void> openLink(Uri url) async {
+    await launchUrl(url, mode: LaunchMode.externalApplication);
+  }
+
+  @override
   Future<Uri> authorize(Uri url) async {
     final back = Completer<Uri>();
     // Listen before leaving the app so the return link cannot be missed.

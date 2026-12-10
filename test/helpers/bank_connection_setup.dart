@@ -66,6 +66,14 @@ class FakeAuthBrowser implements AuthBrowser {
   final String? stateOverride;
   final List<Uri> opened = [];
 
+  /// Links opened for reading only (`openLink`), such as the Control Panel.
+  final List<Uri> links = [];
+
+  @override
+  Future<void> openLink(Uri url) async {
+    links.add(url);
+  }
+
   @override
   Future<Uri> authorize(Uri url) async {
     opened.add(url);

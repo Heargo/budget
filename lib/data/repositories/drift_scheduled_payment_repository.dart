@@ -46,7 +46,7 @@ class DriftScheduledPaymentRepository implements ScheduledPaymentRepository {
             kind: p.kind.name,
             startDate: p.materializedThrough == null
                 ? p.recurrence.start
-                : (p.nextDue ?? p.recurrence.start),
+                : (p.originalNextDue ?? p.recurrence.start),
             anchorDate: Value(
               p.materializedThrough == null ? null : p.recurrence.start,
             ),
@@ -62,6 +62,8 @@ class DriftScheduledPaymentRepository implements ScheduledPaymentRepository {
             endCount: Value(end is CountEnd ? end.n : null),
             toAccountId: Value(p.toAccountId),
             active: Value(p.active),
+            shiftFrom: Value(p.shift?.from),
+            shiftTo: Value(p.shift?.to),
           ),
         );
   }
@@ -93,6 +95,9 @@ class DriftScheduledPaymentRepository implements ScheduledPaymentRepository {
     toAccountId: r.toAccountId,
     materializedThrough: r.materializedThrough,
     active: r.active,
+    shift: r.shiftFrom == null || r.shiftTo == null
+        ? null
+        : (from: r.shiftFrom!, to: r.shiftTo!),
     recurrence: Recurrence(
       start: r.anchorDate ?? r.startDate,
       interval: Interval(

@@ -30,6 +30,7 @@ import 'add_bank_screen.dart';
 import 'auto_backup_sheet.dart';
 import 'auto_backup_text.dart';
 import 'bank_access_sheet.dart';
+import 'bank_help_screen.dart';
 import 'export_backup_sheet.dart';
 import 'import_spreadsheet_sheet.dart';
 import 'log_screen.dart';
@@ -987,6 +988,13 @@ class _BankAccessCard extends ConsumerWidget {
               },
               child: Text(l10n.settingsBankRegenerate),
             ),
+          TextButton(
+            key: const Key('settings.bankHelp'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const BankHelpScreen()),
+            ),
+            child: Text(l10n.settingsBankHelp),
+          ),
         ],
       ),
     );

@@ -17,6 +17,7 @@ import '../../../domain/model/transaction.dart';
 import '../../../domain/model/transaction_source.dart';
 import '../../../domain/money.dart';
 import '../../../domain/recurrence/recurrence.dart';
+import '../../../domain/recurrence/shift.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/account_picker_sheet.dart';
@@ -27,6 +28,7 @@ import '../../widgets/operation_dialogs.dart';
 import 'bank_card.dart';
 import 'repeat_sheet.dart';
 import 'repeat_summary_logic.dart';
+import 'shift_sheet.dart';
 
 enum _EntryType { expense, income, transfer }
 
@@ -279,6 +281,79 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     });
   }
 
+  ShiftScope _shiftScope = ShiftScope.one;
+  DateTime? _shiftTo;
+  bool _repeatEdited = false;
+
+  /// The date the sheet moves the next due date to, when it differs.
+  DateTime? get _pendingShiftTo {
+    final edit = widget.editingScheduled;
+    final to = _shiftTo;
+    return edit == null || to == null || to == edit.nextDue ? null : to;
+  }
+
+  Future<void> _chooseShift() async {
+    final edit = widget.editingScheduled;
+    if (edit == null) return;
+    final today = _today;
+    final chosen = await showShiftSheet(
+      context,
+      payment: edit,
+      today: today,
+      scope: _shiftScope,
+      selected: _shiftTo ?? edit.nextDue ?? today,
+    );
+    if (chosen == null || !mounted) return;
+    setState(() {
+      _shiftScope = chosen.scope;
+      _shiftTo = chosen.to;
+    });
+  }
+
+  /// [base] with the chosen shift applied, or [base] itself.
+  ScheduledPayment _withShift(ScheduledPayment base) {
+    final to = _pendingShiftTo;
+    if (to == null) return base;
+    return shiftScheduledPayment(
+      base,
+      to: to,
+      scope: _shiftScope,
+      today: _today,
+    );
+  }
+
+  String? _shiftMessage(AppLocalizations l10n, String locale) {
+    final edit = widget.editingScheduled;
+    final to = _pendingShiftTo;
+    if (edit == null || to == null) return null;
+    final fmt = DateFormat.MMMd(locale);
+    final oneOff = edit.recurrence.occurrence(1) == null;
+    if (oneOff || _shiftScope == ShiftScope.series) {
+      return l10n.shiftSavedSeries(fmt.format(to));
+    }
+    final from = edit.shift?.from ?? edit.originalNextDue;
+    if (from == null || from == to) return null;
+    return l10n.shiftSavedOne(fmt.format(from), fmt.format(to));
+  }
+
+  String? _shiftHint(AppLocalizations l10n, String locale) {
+    final edit = widget.editingScheduled;
+    if (edit == null || edit.recurrence.occurrence(1) == null) return null;
+    final fmt = DateFormat.MMMd(locale);
+    final to = _pendingShiftTo;
+    if (to != null) {
+      if (_shiftScope == ShiftScope.series) {
+        return l10n.shiftHintSeries(fmt.format(to));
+      }
+      final from = edit.shift?.from ?? edit.originalNextDue;
+      return from == null || from == to
+          ? null
+          : l10n.shiftHintOne(fmt.format(from));
+    }
+    final shift = edit.shift;
+    return shift == null ? null : l10n.shiftHintOne(fmt.format(shift.from));
+  }
+
   Future<void> _chooseRepeat() async {
     final date = _date;
     final chosen = await showRepeatSheet(
@@ -286,7 +361,12 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       today: date,
       initial: _repeat ?? RecurrencePreset.once.toRecurrence(start: date),
     );
-    if (chosen != null && mounted) setState(() => _repeat = chosen);
+    if (chosen != null && mounted) {
+      setState(() {
+        _repeat = chosen;
+        _repeatEdited = true;
+      });
+    }
   }
 
   Future<void> _newCategory() async {
@@ -327,6 +407,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     }
     final future = _isFuture;
     final locale = Localizations.localeOf(context).languageCode;
+    final shiftMessage = _shiftMessage(l10n, locale);
     setState(() => _saving = true);
     try {
       await _write(
@@ -343,9 +424,11 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       showAppToast(context, l10n.transactionLocked, kind: AppToastKind.warning);
       return;
     }
-    final message = future
-        ? l10n.scheduledSaved(DateFormat.MMMd(locale).format(_date))
-        : l10n.transactionSaved;
+    final message =
+        shiftMessage ??
+        (future
+            ? l10n.scheduledSaved(DateFormat.MMMd(locale).format(_date))
+            : l10n.transactionSaved);
     if (!mounted) return;
     showAppToast(context, message);
     navigator.pop();
@@ -370,17 +453,20 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     if (scheduledEdit != null) {
       await updateScheduledPayment(
         ref.read(useCaseRefProvider),
-        ScheduledPayment(
-          id: scheduledEdit.id,
-          accountId: scheduledEdit.accountId,
-          amount: Money(_type == _EntryType.income ? cents : -cents),
-          categoryId: _type == _EntryType.transfer ? null : categoryId,
-          label: label,
-          kind: scheduledEdit.kind,
-          recurrence: _repeat ?? scheduledEdit.recurrence,
-          toAccountId: scheduledEdit.toAccountId,
-          materializedThrough: scheduledEdit.materializedThrough,
-          active: scheduledEdit.active,
+        _withShift(
+          ScheduledPayment(
+            id: scheduledEdit.id,
+            accountId: scheduledEdit.accountId,
+            amount: Money(_type == _EntryType.income ? cents : -cents),
+            categoryId: _type == _EntryType.transfer ? null : categoryId,
+            label: label,
+            kind: scheduledEdit.kind,
+            recurrence: _repeat ?? scheduledEdit.recurrence,
+            toAccountId: scheduledEdit.toAccountId,
+            materializedThrough: scheduledEdit.materializedThrough,
+            active: scheduledEdit.active,
+            shift: _repeatEdited ? null : scheduledEdit.shift,
+          ),
         ),
       );
       return;
@@ -490,6 +576,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   Widget build(BuildContext context) {
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
     final accounts = ref.watch(accountsProvider).value ?? const <Account>[];
     final categories = _categories();
     final category = categories.isEmpty
@@ -529,9 +616,10 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       toAccount: toAccount,
       repeat: _repeat,
       today: _date,
-      date: scheduledEdit?.nextDue ?? _date,
+      date: _pendingShiftTo ?? scheduledEdit?.nextDue ?? _date,
       todayDate: _today,
-      onDate: scheduledEdit != null ? null : _chooseDate,
+      onDate: scheduledEdit != null ? _chooseShift : _chooseDate,
+      dateHint: scheduledEdit == null ? null : _shiftHint(l10n, locale),
       onRepeat: _chooseRepeat,
       onType: (t) => setState(() => _type = t),
       onCategory: (c) => setState(() => _categoryId = c.id),
@@ -684,6 +772,7 @@ class _TopContent extends StatelessWidget {
     required this.date,
     required this.todayDate,
     required this.onDate,
+    required this.dateHint,
     required this.onRepeat,
     required this.onType,
     required this.onCategory,
@@ -722,6 +811,7 @@ class _TopContent extends StatelessWidget {
   final DateTime date;
   final DateTime todayDate;
   final VoidCallback? onDate;
+  final String? dateHint;
   final VoidCallback onRepeat;
   final ValueChanged<_EntryType> onType;
   final ValueChanged<Category> onCategory;
@@ -792,6 +882,13 @@ class _TopContent extends StatelessWidget {
               onTap: onDate,
             ),
           ),
+          if (dateHint != null)
+            Center(
+              child: Text(
+                dateHint!,
+                style: TextStyle(fontSize: 12, color: p.textSecondary),
+              ),
+            ),
           if (fixedByBank)
             Center(
               child: Text(

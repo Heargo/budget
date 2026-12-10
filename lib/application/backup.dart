@@ -147,6 +147,10 @@ Future<BackupData> exportBackup(Ref ref) async {
             ? null
             : _day(r.materializedThrough!),
         'active': r.active,
+        if (r.shiftFrom != null && r.shiftTo != null) ...{
+          'shiftFrom': _day(r.shiftFrom!),
+          'shiftTo': _day(r.shiftTo!),
+        },
       },
     ),
     annualHabits: sortedBy<AnnualHabitRow, Map<String, Object?>>(
@@ -366,7 +370,7 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
               kind: ScheduledPaymentKind.values.byName(p['kind']! as String),
               recurrence: recurrence,
               materializedThrough: through,
-            ).nextDue;
+            ).originalNextDue;
       await db
           .into(db.scheduledPayments)
           .insert(
@@ -387,6 +391,8 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
               endCount: Value(end['count'] as int?),
               toAccountId: Value(p['toAccountId'] as String?),
               active: Value(p['active'] as bool? ?? true),
+              shiftFrom: Value(_optDay(p['shiftFrom'])),
+              shiftTo: Value(_optDay(p['shiftTo'])),
             ),
           );
     }
