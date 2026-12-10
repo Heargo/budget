@@ -219,9 +219,9 @@ Retour d'usage : associer une opération à la banque n'est pas assez ergonomiqu
 
 ## Phase 14 : retours d'usage
 
-Retours d'usage : décaler la date d'un paiement régulier, et une aide pour connecter la banque à Enable Banking. Maquettes validées le 2026-12-10 (`?screen=sched` › un paiement › date, `?screen=bankhelp`). Specs : `.scratch/archived/management/spec-shift-due-date.md`, `.scratch/open-banking/spec.md`.
+Retours d'usage : décaler la date d'un paiement régulier, et une aide pour connecter la banque à Enable Banking. Maquettes validées le 2026-12-10 (`?screen=sched` › un paiement › date, `?screen=bankhelp`). Specs : `.scratch/archived/management/spec-shift-due-date.md`, `.scratch/archived/open-banking/spec-connect-help.md`.
 
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
 | ✓ | 67 | **G12** Décaler l'échéance d'un paiement programmé | Retour d'usage : la date d'un paiement programmé ne se modifie pas ; une échéance ou toute la série. | aucun |
-|   | 68 | **B09** Aide : connecter votre banque | Retour d'usage : le parcours Enable Banking se fait hors de l'app, sans guide. | aucun |
+| ✓ | 68 | **B09** Aide : connecter votre banque | Retour d'usage : le parcours Enable Banking se fait hors de l'app, sans guide. | aucun |

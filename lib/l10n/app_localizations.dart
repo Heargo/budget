@@ -3034,7 +3034,7 @@ abstract class AppLocalizations {
   /// No description provided for @bankShareHelp.
   ///
   /// In fr, this message translates to:
-  /// **'Dans le control panel d\'Enable Banking : créez une application, choisissez « Import your own public key », importez le certificat partagé, puis copiez l\'id de l\'application.'**
+  /// **'Dans le control panel d\'Enable Banking : créez une application, choisissez de fournir votre propre clé publique, importez le certificat partagé, validez par « Register », puis copiez l\'id de l\'application.'**
   String get bankShareHelp;
 
   /// No description provided for @bankShareButton.
@@ -4174,6 +4174,330 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Décalée · prévue le {date} · {account}'**
   String scheduledShifted(String date, String account);
+
+  /// No description provided for @settingsBankHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment connecter ma banque ?'**
+  String get settingsBankHelp;
+
+  /// No description provided for @bankHelpLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aide pas à pas pour connecter ma banque'**
+  String get bankHelpLink;
+
+  /// No description provided for @bankHelpTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connecter votre banque'**
+  String get bankHelpTitle;
+
+  /// No description provided for @bankHelpProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{done} / 6 étapes'**
+  String bankHelpProgress(int done);
+
+  /// No description provided for @bankHelpComplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminé'**
+  String get bankHelpComplete;
+
+  /// No description provided for @bankHelpIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'La connexion se fait en six étapes, en partie dans l\'app et en partie dans le Control Panel d\'Enable Banking. Comptez environ dix minutes, une seule fois.'**
+  String get bankHelpIntro;
+
+  /// No description provided for @bankHelpDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est fait · étape suivante'**
+  String get bankHelpDone;
+
+  /// No description provided for @bankHelpStep1Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un compte Enable Banking'**
+  String get bankHelpStep1Title;
+
+  /// No description provided for @bankHelpStep1Where.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur enablebanking.com'**
+  String get bankHelpStep1Where;
+
+  /// No description provided for @bankHelpStep1Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous avec votre e-mail : le compte est créé à la première connexion, par un lien reçu par e-mail. C\'est gratuit pour vos propres comptes.'**
+  String get bankHelpStep1Body;
+
+  /// No description provided for @bankHelpStep1Action.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le Control Panel'**
+  String get bankHelpStep1Action;
+
+  /// No description provided for @bankHelpStep2Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Générer la clé dans l\'app'**
+  String get bankHelpStep2Title;
+
+  /// No description provided for @bankHelpStep2Where.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans l\'app'**
+  String get bankHelpStep2Where;
+
+  /// No description provided for @bankHelpStep2Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez « Générer et sauvegarder », choisissez une phrase de passe de 12 caractères au moins, puis « Partager le certificat ».'**
+  String get bankHelpStep2Body;
+
+  /// No description provided for @bankHelpStep2Action.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir la configuration'**
+  String get bankHelpStep2Action;
+
+  /// No description provided for @bankHelpStep3Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déclarer l\'application'**
+  String get bankHelpStep3Title;
+
+  /// No description provided for @bankHelpStep3Where.
+  ///
+  /// In fr, this message translates to:
+  /// **'Control Panel › API applications'**
+  String get bankHelpStep3Where;
+
+  /// No description provided for @bankHelpStep3Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez une application, renseignez les champs ci-dessous, puis validez par « Register ».'**
+  String get bankHelpStep3Body;
+
+  /// No description provided for @bankHelpField1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Environnement : Production'**
+  String get bankHelpField1;
+
+  /// No description provided for @bankHelpField2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom : celui que vous voulez'**
+  String get bankHelpField2;
+
+  /// No description provided for @bankHelpField3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description : visible au moment du consentement'**
+  String get bankHelpField3;
+
+  /// No description provided for @bankHelpField4.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clé : fournissez votre propre clé publique, le certificat de l\'étape 2, et non « Generate in the browser »'**
+  String get bankHelpField4;
+
+  /// No description provided for @bankHelpField5.
+  ///
+  /// In fr, this message translates to:
+  /// **'URL de redirection'**
+  String get bankHelpField5;
+
+  /// No description provided for @bankHelpField6.
+  ///
+  /// In fr, this message translates to:
+  /// **'Politique de confidentialité'**
+  String get bankHelpField6;
+
+  /// No description provided for @bankHelpField7.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conditions d\'utilisation'**
+  String get bankHelpField7;
+
+  /// No description provided for @bankHelpField8.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail de protection des données : le vôtre'**
+  String get bankHelpField8;
+
+  /// No description provided for @bankHelpCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier'**
+  String get bankHelpCopy;
+
+  /// No description provided for @bankHelpCopiedRedirect.
+  ///
+  /// In fr, this message translates to:
+  /// **'URL de redirection copiée'**
+  String get bankHelpCopiedRedirect;
+
+  /// No description provided for @bankHelpCopiedPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'URL de la politique de confidentialité copiée'**
+  String get bankHelpCopiedPrivacy;
+
+  /// No description provided for @bankHelpCopiedTerms.
+  ///
+  /// In fr, this message translates to:
+  /// **'URL des conditions d\'utilisation copiée'**
+  String get bankHelpCopiedTerms;
+
+  /// No description provided for @bankHelpStep4Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer en liant ses comptes'**
+  String get bankHelpStep4Title;
+
+  /// No description provided for @bankHelpStep4Where.
+  ///
+  /// In fr, this message translates to:
+  /// **'Control Panel › votre application'**
+  String get bankHelpStep4Where;
+
+  /// No description provided for @bankHelpStep4Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une application de production commence « Inactive ». Touchez « Activate by linking accounts » : elle passe « Active » en mode restreint, limitée aux comptes liés.'**
+  String get bankHelpStep4Body;
+
+  /// No description provided for @bankHelpStep4Tip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce lien n\'autorise que ces comptes. La connexion de l\'app se fait à l\'étape 6.'**
+  String get bankHelpStep4Tip;
+
+  /// No description provided for @bankHelpStep5Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisir l\'id d\'application'**
+  String get bankHelpStep5Title;
+
+  /// No description provided for @bankHelpStep5Where.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans l\'app'**
+  String get bankHelpStep5Where;
+
+  /// No description provided for @bankHelpStep5Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copiez l\'id de l\'application dans le Control Panel (un UUID de 36 caractères) et saisissez-le dans la feuille de configuration.'**
+  String get bankHelpStep5Body;
+
+  /// No description provided for @bankHelpStep5Action.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir la configuration'**
+  String get bankHelpStep5Action;
+
+  /// No description provided for @bankHelpStep6Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter sa banque'**
+  String get bankHelpStep6Title;
+
+  /// No description provided for @bankHelpStep6Where.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans l\'app'**
+  String get bankHelpStep6Where;
+
+  /// No description provided for @bankHelpStep6Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez « Ajouter une banque », choisissez-la, puis associez ses comptes à ceux de l\'app. L\'accès dure jusqu\'à 180 jours, selon la banque.'**
+  String get bankHelpStep6Body;
+
+  /// No description provided for @bankHelpStep6Action.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une banque'**
+  String get bankHelpStep6Action;
+
+  /// No description provided for @bankHelpFaqTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cas de souci'**
+  String get bankHelpFaqTitle;
+
+  /// No description provided for @bankHelpFaq1Q.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma banque n\'apparaît pas dans la liste'**
+  String get bankHelpFaq1Q;
+
+  /// No description provided for @bankHelpFaq1A.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cherchez-la par son nom commercial et vérifiez le pays. Si elle manque toujours, Enable Banking ne la prend pas encore en charge.'**
+  String get bankHelpFaq1A;
+
+  /// No description provided for @bankHelpFaq2Q.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je reste sur la page de retour'**
+  String get bankHelpFaq2Q;
+
+  /// No description provided for @bankHelpFaq2A.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez « Ouvrir Budget » sur cette page. Si rien ne se passe, vérifiez que l\'URL de redirection du Control Panel est exactement celle de l\'étape 3.'**
+  String get bankHelpFaq2A;
+
+  /// No description provided for @bankHelpFaq3Q.
+  ///
+  /// In fr, this message translates to:
+  /// **'La clé est à régénérer'**
+  String get bankHelpFaq3Q;
+
+  /// No description provided for @bankHelpFaq3A.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si le téléphone a changé ses empreintes ou son code, la clé devient inutilisable. Dans Réglages › Connexion bancaire, régénérez-la, puis refaites les étapes 3 à 5.'**
+  String get bankHelpFaq3A;
+
+  /// No description provided for @bankHelpFaq4Q.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'accès a expiré'**
+  String get bankHelpFaq4Q;
+
+  /// No description provided for @bankHelpFaq4A.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'accès bancaire dure jusqu\'à 180 jours. Dans Réglages › Connexion bancaire, touchez « Renouveler » pour le prolonger.'**
+  String get bankHelpFaq4A;
+
+  /// No description provided for @bankHelpFaq5Q.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pourquoi l\'empreinte à chaque synchro ?'**
+  String get bankHelpFaq5Q;
+
+  /// No description provided for @bankHelpFaq5A.
+  ///
+  /// In fr, this message translates to:
+  /// **'La clé qui signe les demandes est protégée par votre empreinte ou votre code : personne d\'autre ne peut synchroniser vos comptes depuis ce téléphone.'**
+  String get bankHelpFaq5A;
+
+  /// No description provided for @bankHelpFooter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture seule : aucun paiement n\'est possible. L\'app ne voit jamais vos identifiants bancaires.'**
+  String get bankHelpFooter;
 }
 
 class _AppLocalizationsDelegate

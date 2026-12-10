@@ -1790,7 +1790,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bankShareHelp =>
-      'Dans le control panel d\'Enable Banking : créez une application, choisissez « Import your own public key », importez le certificat partagé, puis copiez l\'id de l\'application.';
+      'Dans le control panel d\'Enable Banking : créez une application, choisissez de fournir votre propre clé publique, importez le certificat partagé, validez par « Register », puis copiez l\'id de l\'application.';
 
   @override
   String get bankShareButton => 'Partager le certificat';
@@ -2589,4 +2589,185 @@ class AppLocalizationsFr extends AppLocalizations {
   String scheduledShifted(String date, String account) {
     return 'Décalée · prévue le $date · $account';
   }
+
+  @override
+  String get settingsBankHelp => 'Comment connecter ma banque ?';
+
+  @override
+  String get bankHelpLink => 'Aide pas à pas pour connecter ma banque';
+
+  @override
+  String get bankHelpTitle => 'Connecter votre banque';
+
+  @override
+  String bankHelpProgress(int done) {
+    return '$done / 6 étapes';
+  }
+
+  @override
+  String get bankHelpComplete => 'Terminé';
+
+  @override
+  String get bankHelpIntro =>
+      'La connexion se fait en six étapes, en partie dans l\'app et en partie dans le Control Panel d\'Enable Banking. Comptez environ dix minutes, une seule fois.';
+
+  @override
+  String get bankHelpDone => 'C\'est fait · étape suivante';
+
+  @override
+  String get bankHelpStep1Title => 'Créer un compte Enable Banking';
+
+  @override
+  String get bankHelpStep1Where => 'Sur enablebanking.com';
+
+  @override
+  String get bankHelpStep1Body =>
+      'Connectez-vous avec votre e-mail : le compte est créé à la première connexion, par un lien reçu par e-mail. C\'est gratuit pour vos propres comptes.';
+
+  @override
+  String get bankHelpStep1Action => 'Ouvrir le Control Panel';
+
+  @override
+  String get bankHelpStep2Title => 'Générer la clé dans l\'app';
+
+  @override
+  String get bankHelpStep2Where => 'Dans l\'app';
+
+  @override
+  String get bankHelpStep2Body =>
+      'Touchez « Générer et sauvegarder », choisissez une phrase de passe de 12 caractères au moins, puis « Partager le certificat ».';
+
+  @override
+  String get bankHelpStep2Action => 'Ouvrir la configuration';
+
+  @override
+  String get bankHelpStep3Title => 'Déclarer l\'application';
+
+  @override
+  String get bankHelpStep3Where => 'Control Panel › API applications';
+
+  @override
+  String get bankHelpStep3Body =>
+      'Créez une application, renseignez les champs ci-dessous, puis validez par « Register ».';
+
+  @override
+  String get bankHelpField1 => 'Environnement : Production';
+
+  @override
+  String get bankHelpField2 => 'Nom : celui que vous voulez';
+
+  @override
+  String get bankHelpField3 =>
+      'Description : visible au moment du consentement';
+
+  @override
+  String get bankHelpField4 =>
+      'Clé : fournissez votre propre clé publique, le certificat de l\'étape 2, et non « Generate in the browser »';
+
+  @override
+  String get bankHelpField5 => 'URL de redirection';
+
+  @override
+  String get bankHelpField6 => 'Politique de confidentialité';
+
+  @override
+  String get bankHelpField7 => 'Conditions d\'utilisation';
+
+  @override
+  String get bankHelpField8 => 'E-mail de protection des données : le vôtre';
+
+  @override
+  String get bankHelpCopy => 'Copier';
+
+  @override
+  String get bankHelpCopiedRedirect => 'URL de redirection copiée';
+
+  @override
+  String get bankHelpCopiedPrivacy =>
+      'URL de la politique de confidentialité copiée';
+
+  @override
+  String get bankHelpCopiedTerms => 'URL des conditions d\'utilisation copiée';
+
+  @override
+  String get bankHelpStep4Title => 'Activer en liant ses comptes';
+
+  @override
+  String get bankHelpStep4Where => 'Control Panel › votre application';
+
+  @override
+  String get bankHelpStep4Body =>
+      'Une application de production commence « Inactive ». Touchez « Activate by linking accounts » : elle passe « Active » en mode restreint, limitée aux comptes liés.';
+
+  @override
+  String get bankHelpStep4Tip =>
+      'Ce lien n\'autorise que ces comptes. La connexion de l\'app se fait à l\'étape 6.';
+
+  @override
+  String get bankHelpStep5Title => 'Saisir l\'id d\'application';
+
+  @override
+  String get bankHelpStep5Where => 'Dans l\'app';
+
+  @override
+  String get bankHelpStep5Body =>
+      'Copiez l\'id de l\'application dans le Control Panel (un UUID de 36 caractères) et saisissez-le dans la feuille de configuration.';
+
+  @override
+  String get bankHelpStep5Action => 'Ouvrir la configuration';
+
+  @override
+  String get bankHelpStep6Title => 'Ajouter sa banque';
+
+  @override
+  String get bankHelpStep6Where => 'Dans l\'app';
+
+  @override
+  String get bankHelpStep6Body =>
+      'Touchez « Ajouter une banque », choisissez-la, puis associez ses comptes à ceux de l\'app. L\'accès dure jusqu\'à 180 jours, selon la banque.';
+
+  @override
+  String get bankHelpStep6Action => 'Ajouter une banque';
+
+  @override
+  String get bankHelpFaqTitle => 'En cas de souci';
+
+  @override
+  String get bankHelpFaq1Q => 'Ma banque n\'apparaît pas dans la liste';
+
+  @override
+  String get bankHelpFaq1A =>
+      'Cherchez-la par son nom commercial et vérifiez le pays. Si elle manque toujours, Enable Banking ne la prend pas encore en charge.';
+
+  @override
+  String get bankHelpFaq2Q => 'Je reste sur la page de retour';
+
+  @override
+  String get bankHelpFaq2A =>
+      'Touchez « Ouvrir Budget » sur cette page. Si rien ne se passe, vérifiez que l\'URL de redirection du Control Panel est exactement celle de l\'étape 3.';
+
+  @override
+  String get bankHelpFaq3Q => 'La clé est à régénérer';
+
+  @override
+  String get bankHelpFaq3A =>
+      'Si le téléphone a changé ses empreintes ou son code, la clé devient inutilisable. Dans Réglages › Connexion bancaire, régénérez-la, puis refaites les étapes 3 à 5.';
+
+  @override
+  String get bankHelpFaq4Q => 'L\'accès a expiré';
+
+  @override
+  String get bankHelpFaq4A =>
+      'L\'accès bancaire dure jusqu\'à 180 jours. Dans Réglages › Connexion bancaire, touchez « Renouveler » pour le prolonger.';
+
+  @override
+  String get bankHelpFaq5Q => 'Pourquoi l\'empreinte à chaque synchro ?';
+
+  @override
+  String get bankHelpFaq5A =>
+      'La clé qui signe les demandes est protégée par votre empreinte ou votre code : personne d\'autre ne peut synchroniser vos comptes depuis ce téléphone.';
+
+  @override
+  String get bankHelpFooter =>
+      'Lecture seule : aucun paiement n\'est possible. L\'app ne voit jamais vos identifiants bancaires.';
 }

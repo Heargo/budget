@@ -1798,7 +1798,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankShareHelp =>
-      'In the Enable Banking control panel: create an application, choose \"Import your own public key\", import the shared certificate, then copy the application id.';
+      'In the Enable Banking control panel: create an application, choose to provide your own public key, import the shared certificate, confirm with \"Register\", then copy the application id.';
 
   @override
   String get bankShareButton => 'Share the certificate';
@@ -2580,4 +2580,183 @@ class AppLocalizationsEn extends AppLocalizations {
   String scheduledShifted(String date, String account) {
     return 'Moved · was due $date · $account';
   }
+
+  @override
+  String get settingsBankHelp => 'How do I connect my bank?';
+
+  @override
+  String get bankHelpLink => 'Step-by-step help to connect my bank';
+
+  @override
+  String get bankHelpTitle => 'Connect your bank';
+
+  @override
+  String bankHelpProgress(int done) {
+    return '$done / 6 steps';
+  }
+
+  @override
+  String get bankHelpComplete => 'Done';
+
+  @override
+  String get bankHelpIntro =>
+      'Connecting takes six steps, partly in the app and partly in the Enable Banking Control Panel. Allow about ten minutes, once.';
+
+  @override
+  String get bankHelpDone => 'Done · next step';
+
+  @override
+  String get bankHelpStep1Title => 'Create an Enable Banking account';
+
+  @override
+  String get bankHelpStep1Where => 'On enablebanking.com';
+
+  @override
+  String get bankHelpStep1Body =>
+      'Sign in with your e-mail: the account is created on first sign-in, through a link sent by e-mail. It is free for your own accounts.';
+
+  @override
+  String get bankHelpStep1Action => 'Open the Control Panel';
+
+  @override
+  String get bankHelpStep2Title => 'Generate the key in the app';
+
+  @override
+  String get bankHelpStep2Where => 'In the app';
+
+  @override
+  String get bankHelpStep2Body =>
+      'Tap \"Generate and save\", pick a passphrase of at least 12 characters, then \"Share the certificate\".';
+
+  @override
+  String get bankHelpStep2Action => 'Open the setup';
+
+  @override
+  String get bankHelpStep3Title => 'Register the application';
+
+  @override
+  String get bankHelpStep3Where => 'Control Panel › API applications';
+
+  @override
+  String get bankHelpStep3Body =>
+      'Create an application, fill in the fields below, then confirm with \"Register\".';
+
+  @override
+  String get bankHelpField1 => 'Environment: Production';
+
+  @override
+  String get bankHelpField2 => 'Name: whatever you like';
+
+  @override
+  String get bankHelpField3 => 'Description: shown when you give consent';
+
+  @override
+  String get bankHelpField4 =>
+      'Key: provide your own public key, the certificate from step 2, not \"Generate in the browser\"';
+
+  @override
+  String get bankHelpField5 => 'Redirect URL';
+
+  @override
+  String get bankHelpField6 => 'Privacy policy';
+
+  @override
+  String get bankHelpField7 => 'Terms of use';
+
+  @override
+  String get bankHelpField8 => 'Data protection e-mail: your own';
+
+  @override
+  String get bankHelpCopy => 'Copy';
+
+  @override
+  String get bankHelpCopiedRedirect => 'Redirect URL copied';
+
+  @override
+  String get bankHelpCopiedPrivacy => 'Privacy policy URL copied';
+
+  @override
+  String get bankHelpCopiedTerms => 'Terms of use URL copied';
+
+  @override
+  String get bankHelpStep4Title => 'Activate by linking your accounts';
+
+  @override
+  String get bankHelpStep4Where => 'Control Panel › your application';
+
+  @override
+  String get bankHelpStep4Body =>
+      'A production application starts \"Inactive\". Tap \"Activate by linking accounts\": it becomes \"Active\" in restricted mode, limited to the linked accounts.';
+
+  @override
+  String get bankHelpStep4Tip =>
+      'This link only authorises those accounts. The app connects in step 6.';
+
+  @override
+  String get bankHelpStep5Title => 'Enter the application id';
+
+  @override
+  String get bankHelpStep5Where => 'In the app';
+
+  @override
+  String get bankHelpStep5Body =>
+      'Copy the application id from the Control Panel (a 36-character UUID) and enter it in the setup sheet.';
+
+  @override
+  String get bankHelpStep5Action => 'Open the setup';
+
+  @override
+  String get bankHelpStep6Title => 'Add your bank';
+
+  @override
+  String get bankHelpStep6Where => 'In the app';
+
+  @override
+  String get bankHelpStep6Body =>
+      'Tap \"Add a bank\", pick it, then match its accounts to the app\'s. Access lasts up to 180 days, depending on the bank.';
+
+  @override
+  String get bankHelpStep6Action => 'Add a bank';
+
+  @override
+  String get bankHelpFaqTitle => 'If something goes wrong';
+
+  @override
+  String get bankHelpFaq1Q => 'My bank is not in the list';
+
+  @override
+  String get bankHelpFaq1A =>
+      'Search by its trade name and check the country. If it is still missing, Enable Banking does not support it yet.';
+
+  @override
+  String get bankHelpFaq2Q => 'I am stuck on the return page';
+
+  @override
+  String get bankHelpFaq2A =>
+      'Tap \"Open Budget\" on that page. If nothing happens, check that the redirect URL in the Control Panel is exactly the one from step 3.';
+
+  @override
+  String get bankHelpFaq3Q => 'The key must be regenerated';
+
+  @override
+  String get bankHelpFaq3A =>
+      'If the phone changed its fingerprints or code, the key becomes unusable. In Settings › Bank connection, regenerate it, then redo steps 3 to 5.';
+
+  @override
+  String get bankHelpFaq4Q => 'Access has expired';
+
+  @override
+  String get bankHelpFaq4A =>
+      'Bank access lasts up to 180 days. In Settings › Bank connection, tap \"Renew\" to extend it.';
+
+  @override
+  String get bankHelpFaq5Q => 'Why a fingerprint on every sync?';
+
+  @override
+  String get bankHelpFaq5A =>
+      'The key that signs requests is protected by your fingerprint or code: nobody else can sync your accounts from this phone.';
+
+  @override
+  String get bankHelpFooter =>
+      'Read-only: no payment is possible. The app never sees your bank credentials.';
 }
