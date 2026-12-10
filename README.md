@@ -1,3 +1,93 @@
-# budget
+# Budget
 
-A new Flutter project.
+A personal budget app for Android. Track your spending, income and transfers by category, across several accounts. See where the month is heading, and keep the app in step with your bank.
+
+> [!WARNING]
+> **Personal use only.** Budget is a personal project, written by its author to follow his own accounts. It is not a service offered to anyone. If you build or run it, you do so on your own, for your own accounts, and at your own risk.
+>
+> The app is provided **as is, without any warranty**. Balances, forecasts and statistics are indicative only: your bank statements are the only reference. The author accepts **no responsibility** for:
+> - any misuse of the app or of its source code;
+> - any financial decision made from what it shows;
+> - lost or wrong data;
+> - any outage of your bank or of Enable Banking.
+>
+> This app is not financial advice. It is not affiliated with Enable Banking or with any bank.
+>
+> See the [terms of use](https://heargo.github.io/budget/terms/) and the [privacy policy](https://heargo.github.io/budget/privacy/).
+
+## What it does
+
+- **Spending, income and transfers**: each with a category, an account, a date and an optional label. Label suggestions are based on the category, amount and date.
+- **Several accounts**: current, joint and savings accounts, each with its balance and an optional monthly budget.
+- **Home screen**: what is left on your accounts, this month's spending by category against your budget, and what is coming up.
+- **Scheduled payments**: rent, salary, subscriptions and transfers, repeated on any rhythm. You can pause one, or move its next due date (just that one, or the whole series).
+- **Forecasts**:
+  - this month's spending, from your habits and your scheduled payments;
+  - your account balance over the next 30 days.
+
+  Forecasts take seasonality and yearly expenses into account.
+- **Statistics**: evolution over the month, categories, seasons, trends and savings.
+- **Bank sync**: at launch, through [Enable Banking](https://enablebanking.com). The app reads your accounts, balances and transactions, then links them to what you entered. It flags what is pending, missing or out of step with the bank.
+- **Backup and import**: a readable JSON backup (manual or automatic, to a folder on the phone) and a spreadsheet import from another app.
+
+The interface is in French, with an English translation.
+
+## Your data
+
+Everything stays on your phone. There is no server, no account, no analytics and no ads.
+
+The only network traffic is to the Enable Banking API, and only if you connect a bank. That access is **read-only**: the app cannot make any payment.
+
+The key that signs these calls is protected by the phone's Android Keystore. It needs your fingerprint or your device code. Details are in the [privacy policy](https://heargo.github.io/budget/privacy/).
+
+## Connecting your bank
+
+The bank connection is optional: the app works with manual entry alone.
+
+To connect a bank, you register your own Enable Banking application. It is free for your own accounts. Then you link your accounts to it. The app walks you through this: **Settings › Bank connection › "Comment connecter ma banque ?"**. It takes about ten minutes, once.
+
+The consent you give your bank lasts up to 180 days, depending on the bank. The app reminds you to renew it.
+
+## Requirements
+
+- Android 11 (API 30) or later.
+- A fingerprint or device lock code, if you connect a bank.
+
+There is no store release. You build the APK yourself (see below) and install it on your own phone.
+
+## Running the project
+
+The project is a Flutter app. Tasks run through [`just`](https://github.com/casey/just).
+
+### Prerequisites
+
+- Flutter (Dart SDK 3.14 or later), in your `PATH` or in `~/.local/share/flutter/bin`.
+- `just`.
+- On Linux, `libsecret-1-dev` (needed by `flutter_secure_storage`).
+- For the Android build: the Android SDK, for example through Android Studio. Then accept the licenses with `flutter doctor --android-licenses`.
+
+### Common tasks
+
+```bash
+just setup    # flutter pub get, then generate Drift and l10n code
+just run      # run the app on Linux desktop with demo data
+just test     # unit and widget tests
+just e2e      # end-to-end tests (Linux desktop, headless under Xvfb)
+just lint     # dart format check and flutter analyze
+just apk      # release APK in build/app/outputs/flutter-apk/app-release.apk
+```
+
+### Signing the APK
+
+`just apk` signs the APK with the keystore described in `android/key.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). This file is ignored by git. Without it, the APK is signed with the debug key and Gradle prints a warning.
+
+Never commit `key.properties`, a keystore or any other secret.
+
+### Learn more
+
+- [`docs/dev/rules.md`](docs/dev/rules.md): structure, layers, tests and commands.
+- [`docs/adr/`](docs/adr/): architecture decisions (secrets, sync, forecasts, backup).
+- [`GLOSSARY.md`](GLOSSARY.md): domain vocabulary.
+- [`docs/product/maquette/index.html`](docs/product/maquette/index.html): the interactive mockup.
+
+Questions and bug reports: [GitHub issues](https://github.com/Heargo/budget/issues).
