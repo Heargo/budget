@@ -57,6 +57,8 @@ lint:
     dart format --output=none --set-exit-if-changed lib test integration_test
     flutter analyze --fatal-infos
 
-# APK Android release (X01)
+# APK Android release (X01), copié en build/app/outputs/flutter-apk/budget-release-<AAAAMMJJ>.apk
 apk:
     flutter build apk --release --obfuscate --split-debug-info=build/symbols
+    cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/budget-release-$(date +%Y%m%d).apk
+    @echo "APK : build/app/outputs/flutter-apk/budget-release-$(date +%Y%m%d).apk"

@@ -53,7 +53,7 @@ The consent you give your bank lasts up to 180 days, depending on the bank. The 
 - Android 11 (API 30) or later.
 - A fingerprint or device lock code, if you connect a bank.
 
-There is no store release. You build the APK yourself (see below) and install it on your own phone.
+There is no store release. Test builds signed with the debug key are published as [GitHub pre-releases](https://github.com/Heargo/budget/releases). Otherwise, build the APK yourself (see below) and install it on your own phone.
 
 ## Running the project
 
@@ -74,7 +74,7 @@ just run      # run the app on Linux desktop with demo data
 just test     # unit and widget tests
 just e2e      # end-to-end tests (Linux desktop, headless under Xvfb)
 just lint     # dart format check and flutter analyze
-just apk      # release APK in build/app/outputs/flutter-apk/app-release.apk
+just apk      # release APK: build/app/outputs/flutter-apk/budget-release-<YYYYMMDD>.apk
 ```
 
 ### Signing the APK
