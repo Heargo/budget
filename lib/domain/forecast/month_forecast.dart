@@ -80,12 +80,7 @@ MonthForecast forecastMonth({
         p.kind == ScheduledPaymentKind.income) {
       continue;
     }
-    final done = p.materializedThrough;
-    for (final o in p.recurrence.occurrences(
-      from: tomorrow,
-      to: nextMonthStart,
-    )) {
-      if (done != null && !o.isAfter(done)) continue;
+    for (final _ in p.dueBetween(from: tomorrow, to: nextMonthStart)) {
       remainingScheduled -= p.amount.cents;
     }
   }

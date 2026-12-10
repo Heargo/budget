@@ -2509,4 +2509,84 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0 de l\'historique';
   }
+
+  @override
+  String get shiftSheetTitle => 'Prochaine échéance';
+
+  @override
+  String shiftSheetDue(String label, String date) {
+    return '$label · prévue le $date';
+  }
+
+  @override
+  String get shiftScopeOne => 'Cette échéance';
+
+  @override
+  String get shiftScopeSeries => 'Toute la série';
+
+  @override
+  String shiftEffectUnchanged(String date) {
+    return 'Date inchangée : le $date';
+  }
+
+  @override
+  String shiftEffectOne(String from, String to) {
+    return 'Seulement le $from → le $to';
+  }
+
+  @override
+  String shiftEffectOneNoteMonthly(int day) {
+    return 'Les échéances suivantes restent le $day de chaque mois.';
+  }
+
+  @override
+  String get shiftEffectOneNote => 'Les échéances suivantes ne bougent pas.';
+
+  @override
+  String shiftEffectSeriesMonthly(String date, int day) {
+    return 'À partir du $date : le $day de chaque mois';
+  }
+
+  @override
+  String shiftEffectSeries(String date) {
+    return 'À partir du $date';
+  }
+
+  @override
+  String get shiftEffectSeriesNote =>
+      'Toutes les échéances à venir suivent la nouvelle date. Les opérations déjà créées ne bougent pas.';
+
+  @override
+  String get shiftEffectLastDay =>
+      'Les mois plus courts, l\'échéance tombe le dernier jour du mois.';
+
+  @override
+  String shiftEffectOnce(String date) {
+    return 'Nouvelle échéance : le $date';
+  }
+
+  @override
+  String shiftHintOne(String from) {
+    return 'décalée du $from · les suivantes ne bougent pas';
+  }
+
+  @override
+  String shiftHintSeries(String date) {
+    return 'série décalée à partir du $date';
+  }
+
+  @override
+  String shiftSavedOne(String from, String to) {
+    return 'Échéance du $from décalée au $to · les suivantes ne bougent pas';
+  }
+
+  @override
+  String shiftSavedSeries(String date) {
+    return 'Échéances décalées à partir du $date · prévisions mises à jour';
+  }
+
+  @override
+  String scheduledShifted(String date, String account) {
+    return 'Décalée · prévue le $date · $account';
+  }
 }

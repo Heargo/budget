@@ -91,6 +91,12 @@ class ScheduledPayments extends Table {
   /// Recurrence anchor when [startDate] holds the first due date instead.
   DateTimeColumn get anchorDate => dateTime().nullable()();
 
+  /// Original due date of the occurrence moved to [shiftTo], if any.
+  DateTimeColumn get shiftFrom => dateTime().nullable()();
+
+  /// New date of the occurrence moved from [shiftFrom].
+  DateTimeColumn get shiftTo => dateTime().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -199,7 +205,7 @@ class AppDatabase extends _$AppDatabase {
     : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
-  int get schemaVersion => 12;
+  int get schemaVersion => 13;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -212,6 +218,14 @@ class AppDatabase extends _$AppDatabase {
         if (to < 6) {
           await customStatement(
             'ALTER TABLE scheduled_payments DROP COLUMN active',
+          );
+        }
+        if (to < 13) {
+          await customStatement(
+            'ALTER TABLE scheduled_payments DROP COLUMN shift_from',
+          );
+          await customStatement(
+            'ALTER TABLE scheduled_payments DROP COLUMN shift_to',
           );
         }
       }
@@ -293,6 +307,10 @@ class AppDatabase extends _$AppDatabase {
             'ALTER TABLE reconciliation_items DROP COLUMN $column',
           );
         }
+      }
+      if (from >= 2 && from < 13 && to >= 13) {
+        await m.addColumn(scheduledPayments, scheduledPayments.shiftFrom);
+        await m.addColumn(scheduledPayments, scheduledPayments.shiftTo);
       }
     },
   );

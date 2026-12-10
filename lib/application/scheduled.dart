@@ -41,10 +41,20 @@ Future<void> materializeDueOccurrences(Ref ref, DateTime today) async {
         : DateTime(done.year, done.month, done.day + 1);
     final to = DateTime(today.year, today.month, today.day + 1);
     final created = [
-      for (final date in p.recurrence.occurrences(from: from, to: to))
+      for (final date in p.dueBetween(from: from, to: to))
         ..._transactionsFor(p, date),
     ];
-    await payments.materialize(p, created, today);
+    final shift = p.shift;
+    // The shifted occurrence is made: the shift goes, and its original date
+    // must not be made again.
+    final used =
+        shift != null && !shift.to.isBefore(from) && shift.to.isBefore(to);
+    final through = used && shift.from.isAfter(today) ? shift.from : today;
+    await payments.materialize(
+      used ? p.copyWith(clearShift: true) : p,
+      created,
+      through,
+    );
   }
 }
 
@@ -83,10 +93,14 @@ Future<void> setScheduledPaymentActive(Ref ref, String id, bool active) async {
     return;
   }
   final now = ref.read(clockProvider).now();
+  final today = DateTime(now.year, now.month, now.day);
+  final shift = payment.shift;
+  final past = shift != null && shift.to.isBefore(today);
   await repository.upsert(
     payment.copyWith(
       active: true,
       materializedThrough: DateTime(now.year, now.month, now.day - 1),
+      clearShift: past,
     ),
   );
 }

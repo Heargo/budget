@@ -125,6 +125,8 @@ abstract final class BackupCodec {
         ('toAccountId', _Type.stringOrNull),
         ('materializedThrough', _Type.dayOrNull),
         ('active', _Type.booleanOrNull),
+        ('shiftFrom', _Type.dayOrNull),
+        ('shiftTo', _Type.dayOrNull),
       ]),
       annualHabits: _list(root, 'annualHabits', [
         ('key', _Type.string),

@@ -367,7 +367,13 @@ class _Row extends ConsumerWidget {
                   ),
                   if (account != null)
                     Text(
-                      account,
+                      payment.shift == null
+                          ? account
+                          : l10n.scheduledShifted(
+                              DateFormat.MMMd(locale)
+                                  .format(payment.shift!.from),
+                              account,
+                            ),
                       style: TextStyle(fontSize: 11, color: p.textSecondary),
                     ),
                 ],

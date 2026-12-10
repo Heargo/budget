@@ -239,3 +239,13 @@ final class BankAlreadyLinked extends BudgetError {
   @override
   String toString() => 'BankAlreadyLinked($bankReference)';
 }
+
+/// A new due date outside the allowed bounds of a shift.
+final class ShiftOutOfRange extends BudgetError {
+  const ShiftOutOfRange(this.date);
+
+  final DateTime date;
+
+  @override
+  String toString() => 'ShiftOutOfRange($date)';
+}

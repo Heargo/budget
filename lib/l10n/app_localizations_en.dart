@@ -2500,4 +2500,84 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0 deleted from history';
   }
+
+  @override
+  String get shiftSheetTitle => 'Next due date';
+
+  @override
+  String shiftSheetDue(String label, String date) {
+    return '$label · due $date';
+  }
+
+  @override
+  String get shiftScopeOne => 'This one';
+
+  @override
+  String get shiftScopeSeries => 'Whole series';
+
+  @override
+  String shiftEffectUnchanged(String date) {
+    return 'Date unchanged: $date';
+  }
+
+  @override
+  String shiftEffectOne(String from, String to) {
+    return 'Only $from → $to';
+  }
+
+  @override
+  String shiftEffectOneNoteMonthly(int day) {
+    return 'The next ones stay on the $day of each month.';
+  }
+
+  @override
+  String get shiftEffectOneNote => 'The next ones do not move.';
+
+  @override
+  String shiftEffectSeriesMonthly(String date, int day) {
+    return 'From $date: the $day of each month';
+  }
+
+  @override
+  String shiftEffectSeries(String date) {
+    return 'From $date';
+  }
+
+  @override
+  String get shiftEffectSeriesNote =>
+      'All upcoming due dates follow the new date. Operations already created do not move.';
+
+  @override
+  String get shiftEffectLastDay =>
+      'In shorter months, the due date falls on the last day of the month.';
+
+  @override
+  String shiftEffectOnce(String date) {
+    return 'New due date: $date';
+  }
+
+  @override
+  String shiftHintOne(String from) {
+    return 'moved from $from · the next ones do not move';
+  }
+
+  @override
+  String shiftHintSeries(String date) {
+    return 'series moved from $date';
+  }
+
+  @override
+  String shiftSavedOne(String from, String to) {
+    return 'Due date of $from moved to $to · the next ones do not move';
+  }
+
+  @override
+  String shiftSavedSeries(String date) {
+    return 'Due dates moved from $date · forecasts updated';
+  }
+
+  @override
+  String scheduledShifted(String date, String account) {
+    return 'Moved · was due $date · $account';
+  }
 }

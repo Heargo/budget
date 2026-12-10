@@ -4066,6 +4066,114 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count, plural, one{{count} transaction supprimée} other{{count} transactions supprimées}} de l\'historique'**
   String bankPurgeToast(int count);
+
+  /// No description provided for @shiftSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prochaine échéance'**
+  String get shiftSheetTitle;
+
+  /// No description provided for @shiftSheetDue.
+  ///
+  /// In fr, this message translates to:
+  /// **'{label} · prévue le {date}'**
+  String shiftSheetDue(String label, String date);
+
+  /// No description provided for @shiftScopeOne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette échéance'**
+  String get shiftScopeOne;
+
+  /// No description provided for @shiftScopeSeries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toute la série'**
+  String get shiftScopeSeries;
+
+  /// No description provided for @shiftEffectUnchanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date inchangée : le {date}'**
+  String shiftEffectUnchanged(String date);
+
+  /// No description provided for @shiftEffectOne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seulement le {from} → le {to}'**
+  String shiftEffectOne(String from, String to);
+
+  /// No description provided for @shiftEffectOneNoteMonthly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les échéances suivantes restent le {day} de chaque mois.'**
+  String shiftEffectOneNoteMonthly(int day);
+
+  /// No description provided for @shiftEffectOneNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les échéances suivantes ne bougent pas.'**
+  String get shiftEffectOneNote;
+
+  /// No description provided for @shiftEffectSeriesMonthly.
+  ///
+  /// In fr, this message translates to:
+  /// **'À partir du {date} : le {day} de chaque mois'**
+  String shiftEffectSeriesMonthly(String date, int day);
+
+  /// No description provided for @shiftEffectSeries.
+  ///
+  /// In fr, this message translates to:
+  /// **'À partir du {date}'**
+  String shiftEffectSeries(String date);
+
+  /// No description provided for @shiftEffectSeriesNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les échéances à venir suivent la nouvelle date. Les opérations déjà créées ne bougent pas.'**
+  String get shiftEffectSeriesNote;
+
+  /// No description provided for @shiftEffectLastDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les mois plus courts, l\'échéance tombe le dernier jour du mois.'**
+  String get shiftEffectLastDay;
+
+  /// No description provided for @shiftEffectOnce.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle échéance : le {date}'**
+  String shiftEffectOnce(String date);
+
+  /// No description provided for @shiftHintOne.
+  ///
+  /// In fr, this message translates to:
+  /// **'décalée du {from} · les suivantes ne bougent pas'**
+  String shiftHintOne(String from);
+
+  /// No description provided for @shiftHintSeries.
+  ///
+  /// In fr, this message translates to:
+  /// **'série décalée à partir du {date}'**
+  String shiftHintSeries(String date);
+
+  /// No description provided for @shiftSavedOne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échéance du {from} décalée au {to} · les suivantes ne bougent pas'**
+  String shiftSavedOne(String from, String to);
+
+  /// No description provided for @shiftSavedSeries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échéances décalées à partir du {date} · prévisions mises à jour'**
+  String shiftSavedSeries(String date);
+
+  /// No description provided for @scheduledShifted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décalée · prévue le {date} · {account}'**
+  String scheduledShifted(String date, String account);
 }
 
 class _AppLocalizationsDelegate

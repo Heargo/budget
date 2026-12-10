@@ -125,9 +125,7 @@ MonthSummary summarizeMonth({
         p.kind != ScheduledPaymentKind.subscription) {
       continue;
     }
-    final done = p.materializedThrough;
-    for (final o in p.recurrence.occurrences(from: day, to: shown.end)) {
-      if (done != null && !o.isAfter(done)) continue;
+    for (final o in p.dueBetween(from: day, to: shown.end)) {
       upcoming.add(
         UpcomingPayment(
           label: p.label,
