@@ -96,6 +96,8 @@ Future<BackupData> exportBackup(Ref ref) async {
         'openingBalanceCents': r.openingBalance,
         'bankAccountUid': r.bankAccountUid,
         if (r.monthlyBudget != null) 'monthlyBudgetCents': r.monthlyBudget,
+        if (r.people != null) 'people': jsonDecode(r.people!),
+        if (r.myPersonId != null) 'myPersonId': r.myPersonId,
       },
     ),
     categories: inOrder<CategoryRow, Map<String, Object?>>(
@@ -124,6 +126,7 @@ Future<BackupData> exportBackup(Ref ref) async {
         'transferId': r.transferId,
         'scheduledPaymentId': r.scheduledPaymentId,
         'bankReference': r.bankReference,
+        if (r.personId != null) 'personId': r.personId,
       },
     ),
     scheduledPayments: sortedBy<ScheduledPaymentRow, Map<String, Object?>>(
@@ -151,6 +154,7 @@ Future<BackupData> exportBackup(Ref ref) async {
           'shiftFrom': _day(r.shiftFrom!),
           'shiftTo': _day(r.shiftTo!),
         },
+        if (r.personId != null) 'personId': r.personId,
       },
     ),
     annualHabits: sortedBy<AnnualHabitRow, Map<String, Object?>>(
@@ -301,6 +305,10 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
               bankAccountUid: Value(a['bankAccountUid'] as String?),
               monthlyBudget: Value(a['monthlyBudgetCents'] as int?),
               sortOrder: Value(index),
+              people: Value(
+                a['people'] == null ? null : jsonEncode(a['people']),
+              ),
+              myPersonId: Value(a['myPersonId'] as String?),
             ),
           );
     }
@@ -336,6 +344,7 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
               transferId: Value(t['transferId'] as String?),
               scheduledPaymentId: Value(t['scheduledPaymentId'] as String?),
               bankReference: Value(t['bankReference'] as String?),
+              personId: Value(t['personId'] as String?),
             ),
           );
     }
@@ -393,6 +402,7 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
               active: Value(p['active'] as bool? ?? true),
               shiftFrom: Value(_optDay(p['shiftFrom'])),
               shiftTo: Value(_optDay(p['shiftTo'])),
+              personId: Value(p['personId'] as String?),
             ),
           );
     }

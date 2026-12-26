@@ -18,6 +18,10 @@ class Accounts extends Table {
   /// Position chosen by the user (ascending).
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
 
+  /// The persons of a joint account, as JSON `[{"id", "name"}]`.
+  TextColumn get people => text().nullable()();
+  TextColumn get myPersonId => text().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -52,6 +56,7 @@ class Transactions extends Table {
   TextColumn get transferId => text().nullable()();
   TextColumn get scheduledPaymentId => text().nullable()();
   TextColumn get bankReference => text().nullable()();
+  TextColumn get personId => text().nullable()();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -96,6 +101,8 @@ class ScheduledPayments extends Table {
 
   /// New date of the occurrence moved from [shiftFrom].
   DateTimeColumn get shiftTo => dateTime().nullable()();
+
+  TextColumn get personId => text().nullable()();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -205,7 +212,7 @@ class AppDatabase extends _$AppDatabase {
     : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
-  int get schemaVersion => 13;
+  int get schemaVersion => 14;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -226,6 +233,11 @@ class AppDatabase extends _$AppDatabase {
           );
           await customStatement(
             'ALTER TABLE scheduled_payments DROP COLUMN shift_to',
+          );
+        }
+        if (to < 14) {
+          await customStatement(
+            'ALTER TABLE scheduled_payments DROP COLUMN person_id',
           );
         }
       }
@@ -311,6 +323,24 @@ class AppDatabase extends _$AppDatabase {
       if (from >= 2 && from < 13 && to >= 13) {
         await m.addColumn(scheduledPayments, scheduledPayments.shiftFrom);
         await m.addColumn(scheduledPayments, scheduledPayments.shiftTo);
+      }
+      if (from < 14 && to >= 14) {
+        await m.addColumn(accounts, accounts.people);
+        await m.addColumn(accounts, accounts.myPersonId);
+        await m.addColumn(transactions, transactions.personId);
+        // From 1 the table is created with the column already.
+        if (from >= 2) {
+          await m.addColumn(scheduledPayments, scheduledPayments.personId);
+        }
+        // A joint account gets its two persons, without names, with the
+        // identifiers of `jointPeopleOf`.
+        await customStatement(
+          'UPDATE accounts SET my_person_id = id || \':me\', '
+          'people = json_array('
+          "json_object('id', id || ':me', 'name', ''), "
+          "json_object('id', id || ':other', 'name', '')) "
+          "WHERE kind = 'joint'",
+        );
       }
     },
   );

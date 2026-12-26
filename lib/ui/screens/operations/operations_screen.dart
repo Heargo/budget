@@ -15,6 +15,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/account_pill.dart';
 import '../../widgets/category_icons.dart';
+import '../../widgets/done_by.dart';
 import '../../widgets/icon_circle.dart';
 import '../../widgets/operation_dialogs.dart';
 import '../../widgets/period_sheet.dart';
@@ -353,13 +354,16 @@ class _OperationTile extends ConsumerWidget {
                 padding: const EdgeInsets.all(14),
                 child: Row(
                   children: [
-                    IconCircle(
-                      icon: category == null
-                          ? Icons.swap_horiz_rounded
-                          : categoryIcon(category.iconId),
-                      color: category == null
-                          ? p.a3
-                          : p.resolve(category.colorRef),
+                    DoneByBadge(
+                      personId: t.personId,
+                      child: IconCircle(
+                        icon: category == null
+                            ? Icons.swap_horiz_rounded
+                            : categoryIcon(category.iconId),
+                        color: category == null
+                            ? p.a3
+                            : p.resolve(category.colorRef),
+                      ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(

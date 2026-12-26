@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../domain/account_repository.dart';
 import '../domain/budget_error.dart';
 import '../domain/clock.dart';
 import '../domain/model/account.dart';
@@ -13,6 +14,7 @@ import '../domain/reconciliation/reconciliation.dart';
 import '../domain/recurrence/recurrence.dart';
 import '../domain/scheduled_payment_repository.dart';
 import '../domain/transaction_repository.dart';
+import 'joint_people.dart';
 import 'providers.dart';
 
 const _uuid = Uuid();
@@ -70,15 +72,23 @@ Future<void> addTransaction({
   required String label,
   String? categoryId,
   DateTime? date,
-}) => repository.add(
-  Transaction(
-    id: _uuid.v4(),
-    accountId: accountId,
-    date: date ?? _today(clock),
-    amount: amount,
-    categoryId: categoryId,
-    label: label,
-    source: TransactionSource.manual,
+  String? personId,
+  AccountRepository? accounts,
+}) => writeNamingPerson(
+  accounts,
+  personId,
+  [accountId],
+  () => repository.add(
+    Transaction(
+      id: _uuid.v4(),
+      accountId: accountId,
+      date: date ?? _today(clock),
+      amount: amount,
+      categoryId: categoryId,
+      label: label,
+      source: TransactionSource.manual,
+      personId: personId,
+    ),
   ),
 );
 
@@ -91,15 +101,23 @@ Future<void> addTransfer({
   required Money amount,
   required String label,
   DateTime? date,
-}) => repository.addTransfer(
-  transferId: _uuid.v4(),
-  fromTransactionId: _uuid.v4(),
-  toTransactionId: _uuid.v4(),
-  fromAccountId: fromAccountId,
-  toAccountId: toAccountId,
-  amount: amount,
-  date: date ?? _today(clock),
-  label: label,
+  String? personId,
+  AccountRepository? accounts,
+}) => writeNamingPerson(
+  accounts,
+  personId,
+  [fromAccountId, toAccountId],
+  () => repository.addTransfer(
+    transferId: _uuid.v4(),
+    fromTransactionId: _uuid.v4(),
+    toTransactionId: _uuid.v4(),
+    fromAccountId: fromAccountId,
+    toAccountId: toAccountId,
+    amount: amount,
+    date: date ?? _today(clock),
+    label: label,
+    personId: personId,
+  ),
 );
 
 /// Replaces the transaction having [transaction]'s id. The amount of a
@@ -110,6 +128,7 @@ Future<void> updateTransaction({
   required TransactionRepository repository,
   required Transaction transaction,
   bool overrideBank = false,
+  AccountRepository? accounts,
 }) => repository.inTransaction(() async {
   final existing = await repository.getById(transaction.id);
   if (existing == null) throw TransactionNotFound(transaction.id);
@@ -119,10 +138,15 @@ Future<void> updateTransaction({
       existing.amount != transaction.amount) {
     throw FixedByBank(existing.id);
   }
-  await repository.update(transaction);
   final transferId = existing.transferId;
-  if (transferId == null) return;
-  for (final other in await repository.getByTransferId(transferId)) {
+  final movements = transferId == null
+      ? const <Transaction>[]
+      : await repository.getByTransferId(transferId);
+  await writeNamingPerson(accounts, transaction.personId, [
+    transaction.accountId,
+    for (final m in movements) m.accountId,
+  ], () => repository.update(transaction));
+  for (final other in movements) {
     if (other.id == transaction.id) continue;
     await repository.update(
       Transaction(
@@ -136,6 +160,7 @@ Future<void> updateTransaction({
         transferId: other.transferId,
         scheduledPaymentId: other.scheduledPaymentId,
         bankReference: other.bankReference,
+        personId: transaction.personId,
       ),
     );
   }
@@ -170,25 +195,30 @@ Future<void> scheduleRepeat({
   required String label,
   String? categoryId,
   String? toAccountId,
+  String? personId,
+  AccountRepository? accounts,
 }) async {
   if (recurrence.occurrence(1) == null) return;
-  await repository.upsert(
-    ScheduledPayment(
-      id: _uuid.v4(),
-      accountId: accountId,
-      amount: amount,
-      categoryId: categoryId,
-      label: label,
-      kind: toAccountId != null
-          ? ScheduledPaymentKind.transfer
-          : amount.cents < 0
-          ? ScheduledPaymentKind.bill
-          : ScheduledPaymentKind.income,
-      recurrence: recurrence,
-      toAccountId: toAccountId,
-      materializedThrough: recurrence.start,
-    ),
+  final payment = ScheduledPayment(
+    id: _uuid.v4(),
+    accountId: accountId,
+    amount: amount,
+    categoryId: categoryId,
+    label: label,
+    kind: toAccountId != null
+        ? ScheduledPaymentKind.transfer
+        : amount.cents < 0
+        ? ScheduledPaymentKind.bill
+        : ScheduledPaymentKind.income,
+    recurrence: recurrence,
+    toAccountId: toAccountId,
+    materializedThrough: recurrence.start,
+    personId: personId,
   );
+  await writeNamingPerson(accounts, personId, [
+    accountId,
+    toAccountId,
+  ], () => repository.upsert(payment));
 }
 
 /// Programs an entry dated in the future as a scheduled payment: one
@@ -203,8 +233,10 @@ Future<void> scheduleEntry({
   required String label,
   String? categoryId,
   String? toAccountId,
-}) => repository.upsert(
-  ScheduledPayment(
+  String? personId,
+  AccountRepository? accounts,
+}) => writeNamingPerson(accounts, personId, [accountId, toAccountId], () {
+  final payment = ScheduledPayment(
     id: _uuid.v4(),
     accountId: accountId,
     amount: amount,
@@ -223,8 +255,10 @@ Future<void> scheduleEntry({
           end: const RecurrenceEnd.count(1),
         ),
     toAccountId: toAccountId,
-  ),
-);
+    personId: personId,
+  );
+  return repository.upsert(payment);
+});
 
 /// The bank transaction behind an entry, by account and `bankReference`;
 /// null when the history no longer has it.

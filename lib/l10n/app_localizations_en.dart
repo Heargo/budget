@@ -449,9 +449,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currentBalanceLabel => 'Current balance';
 
   @override
-  String get accountKindCurrent => 'Current';
-
-  @override
   String get accountKindJoint => 'Joint';
 
   @override
@@ -2759,4 +2756,35 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bankHelpFooter =>
       'Read-only: no payment is possible. The app never sees your bank credentials.';
+
+  @override
+  String get savingsAccountTitle => 'Savings account';
+
+  @override
+  String get savingsAccountHint =>
+      'What comes into this account counts as set aside in Statistics › Savings.';
+
+  @override
+  String get jointAccountTitle => 'Joint account';
+
+  @override
+  String get jointAccountHint =>
+      'Each operation of this account shows who made it.';
+
+  @override
+  String get personMe => 'Me';
+
+  @override
+  String get personOther => 'The other';
+
+  @override
+  String get doneByTitle => 'Done by';
+
+  @override
+  String get doneByUnset => 'to be set';
+
+  @override
+  String doneBySemantics(String name) {
+    return 'Done by $name';
+  }
 }

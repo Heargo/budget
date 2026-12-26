@@ -231,7 +231,6 @@
   "euroSuffix": "€",
   "invalidAmount": "Montant invalide",
   "currentBalanceLabel": "Solde actuel",
-  "accountKindCurrent": "Courant",
   "accountKindJoint": "Joint",
   "accountKindSavings": "Épargne",
   "accountNameRequired": "Saisissez un nom",
@@ -1232,5 +1231,15 @@
   "bankHelpFaq4A": "L'accès bancaire dure jusqu'à 180 jours. Dans Réglages › Connexion bancaire, touchez « Renouveler » pour le prolonger.",
   "bankHelpFaq5Q": "Pourquoi l'empreinte à chaque synchro ?",
   "bankHelpFaq5A": "La clé qui signe les demandes est protégée par votre empreinte ou votre code : personne d'autre ne peut synchroniser vos comptes depuis ce téléphone.",
-  "bankHelpFooter": "Lecture seule : aucun paiement n'est possible. L'app ne voit jamais vos identifiants bancaires."
+  "bankHelpFooter": "Lecture seule : aucun paiement n'est possible. L'app ne voit jamais vos identifiants bancaires.",
+  "savingsAccountTitle": "Compte d'épargne",
+  "savingsAccountHint": "Ce qui entre sur ce compte compte comme mis de côté dans Statistiques › Épargne.",
+  "jointAccountTitle": "Compte joint",
+  "jointAccountHint": "Chaque opération de ce compte indique qui l'a faite.",
+  "personMe": "Moi",
+  "personOther": "L'autre",
+  "doneByTitle": "Fait par",
+  "doneByUnset": "à préciser",
+  "doneBySemantics": "Fait par {name}",
+  "@doneBySemantics": {"placeholders": {"name": {"type": "String"}}}
 }

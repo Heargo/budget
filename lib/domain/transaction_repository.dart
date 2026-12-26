@@ -29,6 +29,7 @@ abstract interface class TransactionRepository {
     required DateTime date,
     required String label,
     String? scheduledPaymentId,
+    String? personId,
   });
 
   Future<Transaction?> getById(String id);

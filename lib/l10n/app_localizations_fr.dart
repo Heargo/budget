@@ -437,9 +437,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get currentBalanceLabel => 'Solde actuel';
 
   @override
-  String get accountKindCurrent => 'Courant';
-
-  @override
   String get accountKindJoint => 'Joint';
 
   @override
@@ -2770,4 +2767,35 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get bankHelpFooter =>
       'Lecture seule : aucun paiement n\'est possible. L\'app ne voit jamais vos identifiants bancaires.';
+
+  @override
+  String get savingsAccountTitle => 'Compte d\'épargne';
+
+  @override
+  String get savingsAccountHint =>
+      'Ce qui entre sur ce compte compte comme mis de côté dans Statistiques › Épargne.';
+
+  @override
+  String get jointAccountTitle => 'Compte joint';
+
+  @override
+  String get jointAccountHint =>
+      'Chaque opération de ce compte indique qui l\'a faite.';
+
+  @override
+  String get personMe => 'Moi';
+
+  @override
+  String get personOther => 'L\'autre';
+
+  @override
+  String get doneByTitle => 'Fait par';
+
+  @override
+  String get doneByUnset => 'à préciser';
+
+  @override
+  String doneBySemantics(String name) {
+    return 'Fait par $name';
+  }
 }

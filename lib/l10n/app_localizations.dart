@@ -884,12 +884,6 @@ abstract class AppLocalizations {
   /// **'Solde actuel'**
   String get currentBalanceLabel;
 
-  /// No description provided for @accountKindCurrent.
-  ///
-  /// In fr, this message translates to:
-  /// **'Courant'**
-  String get accountKindCurrent;
-
   /// No description provided for @accountKindJoint.
   ///
   /// In fr, this message translates to:
@@ -4498,6 +4492,60 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Lecture seule : aucun paiement n\'est possible. L\'app ne voit jamais vos identifiants bancaires.'**
   String get bankHelpFooter;
+
+  /// No description provided for @savingsAccountTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte d\'épargne'**
+  String get savingsAccountTitle;
+
+  /// No description provided for @savingsAccountHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qui entre sur ce compte compte comme mis de côté dans Statistiques › Épargne.'**
+  String get savingsAccountHint;
+
+  /// No description provided for @jointAccountTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte joint'**
+  String get jointAccountTitle;
+
+  /// No description provided for @jointAccountHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque opération de ce compte indique qui l\'a faite.'**
+  String get jointAccountHint;
+
+  /// No description provided for @personMe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moi'**
+  String get personMe;
+
+  /// No description provided for @personOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'autre'**
+  String get personOther;
+
+  /// No description provided for @doneByTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fait par'**
+  String get doneByTitle;
+
+  /// No description provided for @doneByUnset.
+  ///
+  /// In fr, this message translates to:
+  /// **'à préciser'**
+  String get doneByUnset;
+
+  /// No description provided for @doneBySemantics.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fait par {name}'**
+  String doneBySemantics(String name);
 }
 
 class _AppLocalizationsDelegate

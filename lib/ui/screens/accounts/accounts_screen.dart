@@ -335,10 +335,15 @@ class _AccountCard extends ConsumerWidget {
                         ),
                       ),
                       if (account.kind == AccountKind.savings)
-                        _SavingsBadge(
+                        _KindBadge(
                           key: Key('accounts.card.${account.id}.savings'),
                           label: AppLocalizations.of(context)
                               .accountKindSavings,
+                        ),
+                      if (account.kind == AccountKind.joint)
+                        _KindBadge(
+                          key: Key('accounts.card.${account.id}.joint'),
+                          label: AppLocalizations.of(context).accountKindJoint,
                         ),
                     ],
                   ),
@@ -386,9 +391,9 @@ class _AccountCard extends ConsumerWidget {
   }
 }
 
-/// The "Épargne" pill on a savings account card.
-class _SavingsBadge extends StatelessWidget {
-  const _SavingsBadge({super.key, required this.label});
+/// The "Épargne" or "Joint" pill on an account card.
+class _KindBadge extends StatelessWidget {
+  const _KindBadge({super.key, required this.label});
 
   final String label;
 

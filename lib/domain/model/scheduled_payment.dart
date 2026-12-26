@@ -17,6 +17,7 @@ class ScheduledPayment {
     this.materializedThrough,
     this.active = true,
     this.shift,
+    this.personId,
   });
 
   final String id;
@@ -27,6 +28,9 @@ class ScheduledPayment {
   final ScheduledPaymentKind kind;
   final Recurrence recurrence;
   final String? toAccountId;
+
+  /// Who makes it, on a joint account; its operations carry it.
+  final String? personId;
 
   /// Last occurrence already turned into a transaction, if any.
   final DateTime? materializedThrough;
@@ -55,6 +59,7 @@ class ScheduledPayment {
     materializedThrough: materializedThrough ?? this.materializedThrough,
     active: active ?? this.active,
     shift: clearShift ? null : (shift ?? this.shift),
+    personId: personId,
   );
 
   /// Next due date, shifted if the next occurrence was moved; null once the

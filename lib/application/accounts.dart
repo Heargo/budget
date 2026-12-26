@@ -6,10 +6,12 @@ import '../data/repositories/drift_settings_repository.dart'
 import '../domain/budget_error.dart';
 import '../domain/model/account.dart';
 import '../domain/model/color_ref.dart';
+import '../domain/model/joint_people.dart';
 import '../domain/money.dart';
 import 'categories.dart';
 import 'default_account.dart';
 import 'entry.dart';
+import 'joint_people.dart';
 import 'providers.dart';
 
 const _uuid = Uuid();
@@ -30,8 +32,10 @@ Future<Account> addAccount(
   required ColorRef colorRef,
   required Money currentBalance,
   String? monthlyBudget,
+  String? myName,
+  String? otherName,
 }) async {
-  final account = Account(
+  var account = Account(
     id: _uuid.v4(),
     name: name.trim(),
     shortName: shortName.trim(),
@@ -41,9 +45,24 @@ Future<Account> addAccount(
     openingBalance: currentBalance,
     monthlyBudget: monthlyBudget == null ? null : _budgetOf(monthlyBudget),
   );
+  if (kind == AccountKind.joint) {
+    account = withJointPeople(
+      account,
+      renamePeople(
+        jointPeopleOf(account),
+        myName: myName,
+        otherName: otherName,
+      ),
+    );
+  }
   await ref.read(accountRepositoryProvider).add(account);
   return account;
 }
+
+/// The persons the lists can name, by identifier.
+final doneByProvider = Provider.autoDispose<Map<String, DoneBy>>(
+  (ref) => personsById(ref.watch(accountsProvider).value ?? const []),
+);
 
 Money? _budgetOf(String input) {
   final cents = parseBudgetCents(input);
@@ -67,6 +86,8 @@ Future<void> setAccountMonthlyBudget(Ref ref, String id, Money? budget) async {
         openingBalance: a.openingBalance,
         bankAccountUid: a.bankAccountUid,
         monthlyBudget: budget,
+        people: a.people,
+        myPersonId: a.myPersonId,
       ),
     );
   });
@@ -84,12 +105,22 @@ Future<void> updateAccount(
   ColorRef? colorRef,
   required Money currentBalance,
   String? monthlyBudget,
+  String? myName,
+  String? otherName,
 }) async {
   final repository = ref.read(accountRepositoryProvider);
   await repository.inTransaction(() async {
     final existing = await repository.getById(id);
     if (existing == null) throw AccountNotFound(id);
     final present = await repository.watchBalance(id).first;
+    // The persons stay when the mode is off.
+    final joint = (kind ?? existing.kind) == AccountKind.joint
+        ? renamePeople(
+            jointPeopleOf(existing),
+            myName: myName,
+            otherName: otherName,
+          )
+        : null;
     await repository.update(
       Account(
         id: id,
@@ -103,6 +134,8 @@ Future<void> updateAccount(
         monthlyBudget: monthlyBudget == null
             ? existing.monthlyBudget
             : _budgetOf(monthlyBudget),
+        people: joint?.people ?? existing.people,
+        myPersonId: joint?.me ?? existing.myPersonId,
       ),
     );
   });

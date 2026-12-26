@@ -5,6 +5,7 @@ import '../domain/model/scheduled_payment.dart';
 import '../domain/model/transaction.dart';
 import '../domain/model/transaction_source.dart';
 import '../domain/money.dart';
+import 'joint_people.dart';
 import 'providers.dart';
 
 const _uuid = Uuid();
@@ -70,6 +71,7 @@ List<Transaction> _transactionsFor(ScheduledPayment p, DateTime date) {
         source: TransactionSource.manual,
         transferId: transferId,
         scheduledPaymentId: p.id,
+        personId: p.personId,
       );
   final to = p.toAccountId;
   if (p.kind == ScheduledPaymentKind.transfer && to != null) {
@@ -107,4 +109,7 @@ Future<void> setScheduledPaymentActive(Ref ref, String id, bool active) async {
 
 /// Replaces the payment; transactions already created are left as they are.
 Future<void> updateScheduledPayment(Ref ref, ScheduledPayment payment) =>
-    ref.read(scheduledPaymentRepositoryProvider).upsert(payment);
+    writeNamingPerson(ref.read(accountRepositoryProvider), payment.personId, [
+      payment.accountId,
+      payment.toAccountId,
+    ], () => ref.read(scheduledPaymentRepositoryProvider).upsert(payment));

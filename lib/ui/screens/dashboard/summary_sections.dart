@@ -9,6 +9,7 @@ import '../../../domain/model/transaction.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/category_icons.dart';
+import '../../widgets/done_by.dart';
 import '../../widgets/icon_circle.dart';
 import '../../widgets/section_header.dart';
 import '../../widgets/source_badge.dart';
@@ -222,13 +223,16 @@ class RecentOperations extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      IconCircle(
-                        icon: category == null
-                            ? Icons.swap_horiz_rounded
-                            : categoryIcon(category.iconId),
-                        color: category == null
-                            ? p.a3
-                            : p.resolve(category.colorRef),
+                      DoneByBadge(
+                        personId: t.personId,
+                        child: IconCircle(
+                          icon: category == null
+                              ? Icons.swap_horiz_rounded
+                              : categoryIcon(category.iconId),
+                          color: category == null
+                              ? p.a3
+                              : p.resolve(category.colorRef),
+                        ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(

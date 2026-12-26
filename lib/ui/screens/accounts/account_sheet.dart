@@ -5,14 +5,15 @@ import '../../../application/accounts.dart';
 import '../../../application/categories.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/color_ref.dart';
+import '../../../domain/model/joint_people.dart';
 import '../../../domain/money.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/bottom_sheet_scaffold.dart';
 import '../../widgets/color_row.dart';
 import '../../widgets/custom_color_dialog.dart';
+import '../../widgets/done_by.dart';
 import '../../widgets/field_decoration.dart';
-import '../../widgets/segmented_toggle.dart';
 
 /// Opens the account form: empty to add, prefilled with [account] and its
 /// [balance] to edit.
@@ -59,9 +60,20 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
   bool _budgetInvalid = false;
   bool _balanceInvalid = false;
   bool _saving = false;
+  late final _myName = TextEditingController(text: _personName(me: true));
+  late final _otherName = TextEditingController(text: _personName(me: false));
+
+  String? _personName({required bool me}) {
+    final account = widget.account;
+    if (account == null) return null;
+    final joint = jointPeopleOf(account);
+    return joint.people.where((p) => (p.id == joint.me) == me).first.name;
+  }
 
   @override
   void dispose() {
+    _myName.dispose();
+    _otherName.dispose();
     _name.dispose();
     _shortName.dispose();
     _number.dispose();
@@ -69,6 +81,10 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
     _budget.dispose();
     super.dispose();
   }
+
+  /// Turning a mode on leaves the other; both off is a current account.
+  void _setKind(AccountKind kind, bool on) =>
+      setState(() => _kind = on ? kind : AccountKind.current);
 
   Future<void> _pickCustom() async {
     final argb = await showDialog<int>(
@@ -120,6 +136,8 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
           colorRef: _color,
           currentBalance: cents,
           monthlyBudget: budgetText,
+          myName: _myName.text,
+          otherName: _otherName.text,
         );
       } else {
         await updateAccount(
@@ -132,6 +150,8 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
           colorRef: _color,
           currentBalance: cents,
           monthlyBudget: budgetText,
+          myName: _myName.text,
+          otherName: _otherName.text,
         );
       }
       navigator.pop();
@@ -180,14 +200,19 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
               decoration: fieldDecoration(p, l10n.shortNameLabel),
             ),
             const SizedBox(height: 16),
-            SegmentedToggle(
-              labels: [
-                l10n.accountKindCurrent,
-                l10n.accountKindJoint,
-                l10n.accountKindSavings,
-              ],
-              selected: _kind.index,
-              onSelect: (i) => setState(() => _kind = AccountKind.values[i]),
+            _KindSwitch(
+              key: const Key('account.savings'),
+              title: l10n.savingsAccountTitle,
+              hint: l10n.savingsAccountHint,
+              value: _kind == AccountKind.savings,
+              onChanged: (on) => _setKind(AccountKind.savings, on),
+            ),
+            const SizedBox(height: 12),
+            _JointSection(
+              joint: _kind == AccountKind.joint,
+              onChanged: (on) => _setKind(AccountKind.joint, on),
+              myName: _myName,
+              otherName: _otherName,
             ),
             const SizedBox(height: 12),
             TextField(
@@ -255,6 +280,135 @@ class _AccountSheetState extends ConsumerState<_AccountSheet> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One mode of the account: its switch, name and what it does.
+class _KindSwitch extends StatelessWidget {
+  const _KindSwitch({
+    super.key,
+    required this.title,
+    required this.hint,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String title;
+  final String hint;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Material(
+      color: p.bg,
+      borderRadius: BorderRadius.circular(20),
+      child: SwitchListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+        value: value,
+        onChanged: onChanged,
+        title: Text(
+          title,
+          style: TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+            color: p.ink,
+          ),
+        ),
+        subtitle: Text(
+          hint,
+          style: TextStyle(fontSize: 11, color: p.textSecondary),
+        ),
+      ),
+    );
+  }
+}
+
+/// The « Compte joint » switch and, when on, the names of the two persons.
+class _JointSection extends StatelessWidget {
+  const _JointSection({
+    required this.joint,
+    required this.onChanged,
+    required this.myName,
+    required this.otherName,
+  });
+
+  final bool joint;
+  final ValueChanged<bool> onChanged;
+  final TextEditingController myName;
+  final TextEditingController otherName;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final l10n = AppLocalizations.of(context);
+    return Material(
+      color: p.bg,
+      borderRadius: BorderRadius.circular(20),
+      child: Column(
+        children: [
+          _KindSwitch(
+            key: const Key('account.joint'),
+            title: l10n.jointAccountTitle,
+            hint: l10n.jointAccountHint,
+            value: joint,
+            onChanged: onChanged,
+          ),
+          if (joint)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 2, 14, 14),
+              child: Column(
+                children: [
+                  _field(context, 'me', myName, l10n.personMe, p.ink),
+                  const SizedBox(height: 8),
+                  _field(
+                    context,
+                    'other',
+                    otherName,
+                    l10n.personOther,
+                    p.accent,
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _field(
+    BuildContext context,
+    String who,
+    TextEditingController controller,
+    String label,
+    Color color,
+  ) {
+    final p = context.palette;
+    return TextField(
+      key: Key('account.person.$who'),
+      controller: controller,
+      maxLength: 20,
+      textCapitalization: TextCapitalization.words,
+      decoration: fieldDecoration(p, label).copyWith(
+        counterText: '',
+        fillColor: p.card,
+        filled: true,
+        prefixIcon: Center(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: ListenableBuilder(
+            listenable: controller,
+            builder: (context, _) => ExcludeSemantics(
+              child: PersonDot(
+                name: controller.text.trim().isEmpty ? label : controller.text,
+                color: color,
+              ),
+            ),
+          ),
         ),
       ),
     );

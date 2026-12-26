@@ -97,6 +97,7 @@ Transaction _with(
   bankReference: identical(bankReference, _keep)
       ? t.bankReference
       : bankReference as String?,
+  personId: t.personId,
 );
 
 const _keep = Object();

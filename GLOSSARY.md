@@ -5,6 +5,9 @@ Le vocabulaire de budget. Les décisions qui le fondent sont dans `docs/adr/`.
 ## Argent
 
 - **Compte** : un compte bancaire suivi par l'app (courant, joint, livret). Il a un solde, éventuellement lié à un compte Enable Banking.
+- **Compte joint** : un compte en mode joint, dont chaque opération peut indiquer qui l'a faite. Un compte est courant, joint ou d'épargne.
+- **Personne** : l'une des deux personnes d'un compte joint, avec un identifiant stable et un prénom modifiable (vide : « Moi » ou « L'autre »). « Moi » est propre à chaque téléphone.
+- **Fait par** : la personne d'une opération ou d'un paiement programmé, ou rien ; une opération sans personne est « à préciser », on ne la devine jamais.
 - **Opération** : un mouvement sur un compte. Trois types : **dépense** (montant négatif, catégorie de dépense), **revenu** (positif, catégorie de revenu), **virement** (paire de mouvements opposés entre deux comptes de l'utilisateur, exclue des dépenses et des revenus).
 - **Catégorie** : classe d'opérations, de type dépense ou revenu, avec une icône, une couleur et un budget mensuel optionnel (dépense seulement).
 - **Budget** : plafond mensuel de dépenses, par compte ou par catégorie. Le budget global est la somme des budgets des comptes (à défaut, celle des catégories). La **répartition** compare la somme des budgets des catégories à celle des comptes : non réparti, réparti ou dépassement. Rapporté à une **période** (jour, semaine, mois, année) au prorata des jours.

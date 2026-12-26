@@ -12,6 +12,7 @@ import '../../../domain/budget_error.dart';
 import '../../../domain/labels/label_suggestions.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/category.dart';
+import '../../../domain/model/joint_people.dart';
 import '../../../domain/model/scheduled_payment.dart';
 import '../../../domain/model/transaction.dart';
 import '../../../domain/model/transaction_source.dart';
@@ -23,6 +24,7 @@ import '../../theme/palettes.dart';
 import '../../widgets/account_picker_sheet.dart';
 import '../../widgets/app_toast.dart';
 import '../../widgets/category_grid.dart';
+import '../../widgets/done_by.dart';
 import '../../widgets/new_category_sheet.dart';
 import '../../widgets/operation_dialogs.dart';
 import 'bank_card.dart';
@@ -94,6 +96,29 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       widget.accountId;
   late String? _toAccountId = widget.editingScheduled?.toAccountId;
   bool _saving = false;
+
+  /// The person picked in « Fait par »; null until one is touched.
+  String? _personId;
+
+  /// The joint account « Fait par » is about: the source one, else the
+  /// destination of a transfer; null when neither is joint.
+  Account? _jointAccount(Account? account, Account? toAccount) => [
+    account,
+    if (_type == _EntryType.transfer) toAccount,
+  ].nonNulls.where((a) => a.kind == AccountKind.joint).firstOrNull;
+
+  /// The person shown as selected and saved: « Moi » is preselected on a new
+  /// entry only, an existing one is never guessed.
+  String? _person(Account? joint) {
+    final original =
+        widget.editing?.personId ?? widget.editingScheduled?.personId;
+    final isNew = widget.editing == null && widget.editingScheduled == null;
+    if (joint == null) return original;
+    final persons = jointPeopleOf(joint);
+    final picked = _personId;
+    if (persons.people.any((p) => p.id == picked)) return picked;
+    return isNew ? persons.me : original;
+  }
 
   /// The amount of a bank-sourced entry cannot be changed.
   bool get _fixedByBank =>
@@ -443,6 +468,8 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     required String? categoryName,
   }) async {
     final isTransfer = _type == _EntryType.transfer;
+    final personId = _person(_jointAccount(account, toAccount));
+    final accounts = ref.read(accountRepositoryProvider);
     final label = resolveLabel(
       _labelController.text,
       fallback: isTransfer
@@ -466,6 +493,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
             materializedThrough: scheduledEdit.materializedThrough,
             active: scheduledEdit.active,
             shift: _repeatEdited ? null : scheduledEdit.shift,
+            personId: personId,
           ),
         ),
       );
@@ -493,8 +521,10 @@ class _AddScreenState extends ConsumerState<AddScreen> {
           transferId: editing.transferId,
           scheduledPaymentId: editing.scheduledPaymentId,
           bankReference: editing.bankReference,
+          personId: personId,
         ),
         overrideBank: _unlocked,
+        accounts: accounts,
       );
       return;
     }
@@ -512,6 +542,8 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         amount: Money(_type == _EntryType.income ? cents : -cents),
         label: label,
         categoryId: isTransfer ? null : categoryId,
+        personId: personId,
+        accounts: accounts,
       );
       return;
     }
@@ -524,6 +556,8 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         amount: Money(cents),
         label: label,
         date: _date,
+        personId: personId,
+        accounts: accounts,
       );
     } else {
       await addTransaction(
@@ -534,6 +568,8 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         label: label,
         categoryId: categoryId,
         date: _date,
+        personId: personId,
+        accounts: accounts,
       );
     }
     if (repeat != null) {
@@ -545,6 +581,8 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         amount: Money(_type == _EntryType.income ? cents : -cents),
         label: label,
         categoryId: isTransfer ? null : categoryId,
+        personId: personId,
+        accounts: accounts,
       );
     }
   }
@@ -590,6 +628,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       _accountId ?? ref.watch(defaultAccountIdProvider),
     );
     final toAccount = _pick(accounts, _toAccountId, excluding: account?.id);
+    final joint = _jointAccount(account, toAccount);
 
     final editing = widget.editing;
     final scheduledEdit = widget.editingScheduled;
@@ -614,6 +653,9 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       selectedCategory: category,
       account: account,
       toAccount: toAccount,
+      persons: joint == null ? null : jointPeopleOf(joint),
+      personId: _person(joint),
+      onPerson: (id) => setState(() => _personId = id),
       repeat: _repeat,
       today: _date,
       date: _pendingShiftTo ?? scheduledEdit?.nextDue ?? _date,
@@ -767,6 +809,9 @@ class _TopContent extends StatelessWidget {
     required this.selectedCategory,
     required this.account,
     required this.toAccount,
+    required this.persons,
+    required this.personId,
+    required this.onPerson,
     required this.repeat,
     required this.today,
     required this.date,
@@ -806,6 +851,11 @@ class _TopContent extends StatelessWidget {
   final Category? selectedCategory;
   final Account? account;
   final Account? toAccount;
+
+  /// The persons of the joint account; null hides « Fait par ».
+  final JointPeople? persons;
+  final String? personId;
+  final ValueChanged<String> onPerson;
   final Recurrence? repeat;
   final DateTime today;
   final DateTime date;
@@ -897,6 +947,14 @@ class _TopContent extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 12),
+          if (persons != null) ...[
+            DoneByPicker(
+              persons: persons!,
+              selected: personId,
+              onSelect: onPerson,
+            ),
+            const SizedBox(height: 12),
+          ],
           if (type != _EntryType.transfer) ...[
             Row(
               children: [

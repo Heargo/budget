@@ -1,7 +1,6 @@
 import 'package:budget/application/providers.dart';
 import 'package:budget/domain/clock.dart';
 import 'package:budget/ui/app.dart';
-import 'package:budget/ui/widgets/segmented_toggle.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -44,12 +43,9 @@ void main() {
       find.widgetWithText(TextField, 'Nom court'),
       'Jeune',
     );
-    await tester.tap(
-      find.descendant(
-        of: find.bySubtype<SegmentedToggle>(),
-        matching: find.text('Épargne'),
-      ),
-    );
+    await tester.ensureVisible(find.byKey(const Key('account.savings')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('account.savings')));
     await tester.pumpAndSettle();
     await tester.enterText(
       find.widgetWithText(TextField, '4 derniers chiffres'),
@@ -60,6 +56,8 @@ void main() {
       '500',
     );
     await tester.pump();
+    await tester.ensureVisible(find.text('Enregistrer'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Enregistrer'));
     await tester.pumpAndSettle();
 
@@ -95,6 +93,8 @@ void main() {
       'Compte perso',
     );
     await tester.pump();
+    await tester.ensureVisible(find.text('Enregistrer'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Enregistrer'));
     await tester.pumpAndSettle();
 
