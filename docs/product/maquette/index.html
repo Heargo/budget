@@ -26,7 +26,7 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <div class="meta">
   <h1>Budget · maquette interactive</h1>
-  Navigation par la barre du bas ; palette, sauvegarde et import dans Réglages (icône curseurs) ; <code>?screen=settings&amp;sheet=export|restore|import</code> ouvre une feuille ; <code>?screen=ops</code> (opérations) et <code>?screen=sched</code> (paiements programmés), <code>?screen=budget</code> (budget mensuel), <code>?screen=assoc</code> (associations : historique de la banque, aussi depuis Synchro), <code>?screen=bankhelp</code> (aide : connecter la banque, aussi depuis Réglages), paiements programmés › touchez un paiement › date (décaler une échéance ou la série), <code>?screen=add</code> (saisie, avec libellé et suggestions), Statistiques › Épargne, Comptes › crayon (compte d'épargne). Données fictives, date figée au 27/11/2026.
+  Navigation par la barre du bas ; palette, sauvegarde et import dans Réglages (icône curseurs) ; <code>?screen=settings&amp;sheet=export|restore|import</code> ouvre une feuille ; <code>?screen=ops</code> (opérations) et <code>?screen=sched</code> (paiements programmés), <code>?screen=budget</code> (budget mensuel), <code>?screen=assoc</code> (associations : historique de la banque, aussi depuis Synchro), <code>?screen=bankhelp</code> (aide : connecter la banque, aussi depuis Réglages), paiements programmés › touchez un paiement › date (décaler une échéance ou la série), <code>?screen=add</code> (saisie, avec libellé et suggestions), Statistiques › Épargne, Comptes › crayon (compte d'épargne, compte joint), <code>?screen=joint</code> (compte joint sur deux téléphones ; <code>&amp;share=on</code> ou <code>offline</code> : déjà partagé). Données fictives, date figée au 27/11/2026.
   Source : <code>docs/product/maquette/index.html</code> (généré depuis le canevas de design, logique d'origine conservée).
 </div>
 <div class="frame"><div id="app"></div></div>
@@ -153,8 +153,11 @@ button{font-family:inherit;cursor:pointer}
   <div style="background: #FFFFFF; border-radius: 24px; padding: 4px 16px; margin-top: -8px;">
     <sc-for list="{{recent}}" as="t" hint-placeholder-count="5">
       <button onClick="{{t.open}}" style="width: 100%; border: none; background: transparent; text-align: left; color: #141416; display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: {{t.border}};">
-        <span style="width: 40px; height: 40px; border-radius: 20px; background: {{t.bg}}; flex: none; display: flex; align-items: center; justify-content: center;">
+        <span style="position: relative; width: 40px; height: 40px; border-radius: 20px; background: {{t.bg}}; flex: none; display: flex; align-items: center; justify-content: center;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+              <sc-if value="{{t.hasWho}}" hint-placeholder-val="{{false}}">
+                <span role="img" aria-label="Fait par {{t.whoName}}" title="Fait par {{t.whoName}}" style="position: absolute; right: -5px; bottom: -4px; width: 20px; height: 20px; box-sizing: border-box; border-radius: 10px; border: 2px solid #FFFFFF; background: {{t.whoBg}}; color: #FFFFFF; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{t.whoIni}}</span>
+              </sc-if>
         </span>
         <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
           <span style="font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.label}}</span>
@@ -242,8 +245,11 @@ button{font-family:inherit;cursor:pointer}
       <div style="background: #FFFFFF; border-radius: 22px; padding: 2px 16px;">
         <sc-for list="{{g.rows}}" as="t" hint-placeholder-count="2">
           <button onClick="{{t.open}}" style="width: 100%; border: none; background: transparent; text-align: left; color: #141416; display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: {{t.border}};">
-            <span style="width: 38px; height: 38px; border-radius: 19px; background: {{t.bg}}; flex: none; display: flex; align-items: center; justify-content: center;">
+            <span style="position: relative; width: 38px; height: 38px; border-radius: 19px; background: {{t.bg}}; flex: none; display: flex; align-items: center; justify-content: center;">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+              <sc-if value="{{t.hasWho}}" hint-placeholder-val="{{false}}">
+                <span role="img" aria-label="Fait par {{t.whoName}}" title="Fait par {{t.whoName}}" style="position: absolute; right: -5px; bottom: -4px; width: 20px; height: 20px; box-sizing: border-box; border-radius: 10px; border: 2px solid #FFFFFF; background: {{t.whoBg}}; color: #FFFFFF; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{t.whoIni}}</span>
+              </sc-if>
             </span>
             <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
               <span style="font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.label}}</span>
@@ -712,9 +718,10 @@ button{font-family:inherit;cursor:pointer}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.bank}}"></path></svg>
         </span>
         <span style="flex: 1; display: flex; flex-direction: column; gap: 1px;">
-          <span style="font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px;">{{a.name}}<sc-if value="{{a.isSav}}" hint-placeholder-val="{{false}}"><span style="font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: #FFFFFF;">Épargne</span></sc-if></span>
+          <span style="font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px;">{{a.name}}<sc-if value="{{a.isSav}}" hint-placeholder-val="{{false}}"><span style="font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: #FFFFFF;">Épargne</span></sc-if><sc-if value="{{a.isJoint}}" hint-placeholder-val="{{false}}"><span style="font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: #FFFFFF;">Joint</span></sc-if></span>
           <span style="font-size: 11px; color: #45454D;">{{a.num}} · prévu fin déc. {{a.endTxt}}</span>
           <span style="font-size: 11px; color: #45454D;">{{a.budgetTxt}}</span>
+          <sc-if value="{{a.shared}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; color: #45454D;">{{a.sharedTxt}}</span></sc-if>
         </span>
         <span style="font-size: 15px; font-weight: 600;">{{a.balTxt}}</span>
       </button>
@@ -851,6 +858,22 @@ button{font-family:inherit;cursor:pointer}
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
   </button>
 
+  <sc-if value="{{jt.any}}" hint-placeholder-val="{{true}}">
+  <button onClick="{{go.joint}}" style="min-height: 68px; border-radius: 24px; border: none; background: #FFFFFF; display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-align: left; color: #141416;">
+    <span style="width: 44px; height: 44px; border-radius: 22px; background: {{p.a2}}; flex: none; display: flex; align-items: center; justify-content: center;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.people}}"></path></svg>
+    </span>
+    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+      <b style="font-size: 14px;">Compte joint</b>
+      <span style="font-size: 11px; color: #66666E;">{{jt.entryTxt}}</span>
+    </span>
+    <sc-if value="{{jt.hasConf}}" hint-placeholder-val="{{false}}">
+      <span style="min-width: 24px; height: 24px; padding: 0 6px; box-sizing: border-box; border-radius: 12px; background: {{p.a3}}; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{jt.nConf}}</span>
+    </sc-if>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+  </button>
+  </sc-if>
+
   <div style="display: flex; flex-direction: column; gap: 10px;">
     <sc-for list="{{syncItems}}" as="it" hint-placeholder-count="4">
       <div style="background: #FFFFFF; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 12px; opacity: {{it.opacity}};">
@@ -962,8 +985,11 @@ button{font-family:inherit;cursor:pointer}
       <div style="background: #FFFFFF; border-radius: 22px; padding: 2px 16px;">
         <sc-for list="{{g.rows}}" as="t" hint-placeholder-count="2">
           <button onClick="{{t.open}}" style="width: 100%; border: none; background: transparent; text-align: left; color: #141416; display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: {{t.border}};">
-            <span style="width: 38px; height: 38px; border-radius: 19px; background: {{t.bg}}; flex: none; display: flex; align-items: center; justify-content: center;">
+            <span style="position: relative; width: 38px; height: 38px; border-radius: 19px; background: {{t.bg}}; flex: none; display: flex; align-items: center; justify-content: center;">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+              <sc-if value="{{t.hasWho}}" hint-placeholder-val="{{false}}">
+                <span role="img" aria-label="Fait par {{t.whoName}}" title="Fait par {{t.whoName}}" style="position: absolute; right: -5px; bottom: -4px; width: 20px; height: 20px; box-sizing: border-box; border-radius: 10px; border: 2px solid #FFFFFF; background: {{t.whoBg}}; color: #FFFFFF; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{t.whoIni}}</span>
+              </sc-if>
             </span>
             <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
               <span style="font-size: 13px; font-weight: 500; font-family: ui-monospace, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.label}}</span>
@@ -988,6 +1014,162 @@ button{font-family:inherit;cursor:pointer}
   </sc-if>
   <span style="font-size: 11px; color: #55555D; line-height: 1.45; padding: 0 4px;">Touchez une transaction bancaire pour l'associer à une opération de l'app. Une opération associée garde sa date ; si son montant diffère de la banque, l'app propose de le corriger.</span>
 </div>
+</sc-if>
+
+<!-- ================= COMPTE JOINT SUR DEUX TÉLÉPHONES ================= -->
+<sc-if value="{{show.joint}}" hint-placeholder-val="{{false}}">
+<div class="hs addc" style="position: absolute; inset: 0; overflow-y: auto; padding: 22px 20px 112px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px;">
+  <div style="display: flex; align-items: center; justify-content: space-between;">
+    <button onClick="{{jt.back}}" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #141416;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </button>
+    <sc-if value="{{jt.on}}" hint-placeholder-val="{{false}}">
+      <span style="height: 32px; padding: 0 12px; border-radius: 16px; background: {{jt.stBg}}; font-size: 12px; font-weight: 600; display: flex; align-items: center;">{{jt.stTxt}}</span>
+    </sc-if>
+  </div>
+  <h1 style="margin: 0; font-size: 31px; line-height: 1.12; font-weight: 700; letter-spacing: -0.6px;">Compte joint</h1>
+
+  <sc-if value="{{jt.off}}" hint-placeholder-val="{{true}}">
+    <div style="background: #FFFFFF; border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 0;">
+        <sc-for list="{{jt.phones}}" as="w" hint-placeholder-count="2">
+          <span style="display: flex; align-items: center; gap: 10px;">
+            <sc-if value="{{w.second}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.swap}}"></path></svg></sc-if>
+            <span style="width: 58px; height: 96px; border-radius: 14px; border: 2px solid #141416; background: {{p.a2}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center;">
+              <span style="width: 32px; height: 32px; border-radius: 16px; background: {{w.dot}}; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{w.ini}}</span>
+            </span>
+          </span>
+        </sc-for>
+      </div>
+      <span style="font-size: 16px; font-weight: 600; text-align: center;">Le même compte joint sur deux téléphones</span>
+      <span style="font-size: 12px; color: #45454D; line-height: 1.5; text-align: center;">Ce que l'un saisit apparaît chez l'autre. Les téléphones se parlent directement, sans serveur, quand Budget est ouvert sur les deux et qu'ils sont sur le même Wi-Fi.</span>
+      <button onClick="{{jt.showQr}}" style="height: 52px; border-radius: 26px; border: none; background: #141416; color: #FFFFFF; font-size: 14px; font-weight: 600;">Afficher mon QR code</button>
+      <button onClick="{{jt.scan}}" style="height: 52px; border-radius: 26px; border: 1px solid #D5D5DB; background: #FFFFFF; color: #141416; font-size: 14px; font-weight: 600;">Scanner le QR code de l'autre</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{jt.on}}" hint-placeholder-val="{{false}}">
+    <div style="background: #FFFFFF; border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="width: 44px; height: 44px; border-radius: 22px; background: {{p.a2}}; display: flex; align-items: center; justify-content: center; flex: none;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.phones}}"></path></svg>
+        </span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+          <b style="font-size: 14px;">Téléphone de {{jt.other}}</b>
+          <span style="font-size: 11px; color: #66666E;">Dernière synchro {{jt.last}}</span>
+        </span>
+      </div>
+      <sc-if value="{{jt.offline}}" hint-placeholder-val="{{false}}">
+        <span role="status" style="background: {{p.a3}}; border-radius: 16px; padding: 12px 14px; font-size: 12px; line-height: 1.5;"><b>Téléphone de {{jt.other}} introuvable.</b> Ouvrez Budget sur les deux téléphones, sur le même Wi-Fi. {{jt.waiting}}</span>
+      </sc-if>
+      <button onClick="{{jt.sync}}" style="height: 48px; border-radius: 24px; border: none; background: {{p.a2}}; color: #141416; font-size: 13px; font-weight: 600;">{{jt.syncBtn}}</button>
+      <span style="font-size: 11px; color: #66666E; text-align: center; line-height: 1.45;">Automatique à l'ouverture et après chaque modification, quand Budget est ouvert sur les deux téléphones, sur le même Wi-Fi.</span>
+    </div>
+
+    <sc-if value="{{jt.hasConf}}" hint-placeholder-val="{{false}}">
+      <h2 style="margin: 4px 0 0; font-size: 17px; font-weight: 600;">À choisir</h2>
+      <div style="background: #FFFFFF; border-radius: 24px; padding: 4px 16px; margin-top: -8px;">
+        <sc-for list="{{jt.confs}}" as="c" hint-placeholder-count="2">
+          <button onClick="{{c.open}}" style="width: 100%; min-height: 64px; border: none; border-bottom: {{c.border}}; background: transparent; display: flex; align-items: center; gap: 12px; padding: 10px 0; text-align: left; color: #141416;">
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-size: 14px; font-weight: 500;">{{c.label}}</span>
+              <span style="font-size: 11px; color: #66666E;">{{c.sub}}</span>
+            </span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8A92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+  </sc-if>
+
+  <div style="background: #FFFFFF; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 14px;">
+    <span style="display: flex; flex-direction: column; gap: 4px;">
+      <b style="font-size: 13px;">Ce qui est partagé</b>
+      <span style="font-size: 12px; color: #45454D; line-height: 1.5;">Les opérations du compte joint, qui les a faites et leur catégorie, ses paiements programmés, son solde et son budget.</span>
+    </span>
+    <span style="height: 1px; background: #EFEFF2;"></span>
+    <span style="display: flex; flex-direction: column; gap: 4px;">
+      <b style="font-size: 13px;">Ce qui ne part jamais</b>
+      <span style="font-size: 12px; color: #45454D; line-height: 1.5;">Vos autres comptes, leur nom et leur solde, vos budgets par catégorie et votre accès à la banque. Un virement depuis un compte personnel arrive sans dire lequel.</span>
+    </span>
+  </div>
+  <sc-if value="{{jt.on}}" hint-placeholder-val="{{false}}">
+    <button onClick="{{jt.stop}}" style="height: 48px; border-radius: 24px; border: none; background: transparent; color: #B42318; font-size: 13px; font-weight: 600;">Arrêter le partage</button>
+  </sc-if>
+</div>
+</sc-if>
+
+<!-- ================= FEUILLE : ASSOCIER L'AUTRE TÉLÉPHONE ================= -->
+<sc-if value="{{pr.open}}" hint-placeholder-val="{{false}}">
+  <div style="position: absolute; inset: 0; background: rgba(20,20,22,0.45); display: flex; flex-direction: column; justify-content: flex-end; z-index: 3;">
+    <button onClick="{{pr.close}}" aria-label="Fermer" style="flex: 1; border: none; background: transparent;"></button>
+    <div style="background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 14px;">
+      <div style="width: 40px; height: 4px; border-radius: 2px; background: #CFCFD5; align-self: center;"></div>
+      <span style="display: flex; flex-direction: column; gap: 4px;">
+        <span style="font-size: 18px; font-weight: 600;">{{pr.title}}</span>
+        <span style="font-size: 12px; color: #55555D; line-height: 1.5;">{{pr.sub}}</span>
+      </span>
+      <sc-if value="{{pr.qr}}" hint-placeholder-val="{{true}}">
+        <button onClick="{{pr.next}}" aria-label="QR code à scanner. Maquette : touchez pour simuler le scan" style="align-self: center; width: 232px; height: 232px; border-radius: 24px; border: none; background: {{p.bg}}; padding: 18px;">
+          <svg width="196" height="196" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true"><path d="{{pr.qrPath}}" fill="#141416"></path></svg>
+        </button>
+        <span style="font-size: 11px; color: #66666E; text-align: center;">En attente de l'autre téléphone…</span>
+      </sc-if>
+      <sc-if value="{{pr.cam}}" hint-placeholder-val="{{false}}">
+        <button onClick="{{pr.next}}" aria-label="Appareil photo. Maquette : touchez pour simuler le scan" style="height: 270px; border-radius: 24px; border: none; background: #26262B; display: flex; align-items: center; justify-content: center;">
+          <span style="width: 170px; height: 170px; border-radius: 24px; border: 3px solid #FFFFFF;"></span>
+        </button>
+      </sc-if>
+      <sc-if value="{{pr.code}}" hint-placeholder-val="{{false}}">
+        <span style="border-radius: 24px; background: {{p.a2}}; padding: 26px 0; text-align: center; font-size: 38px; font-weight: 700; letter-spacing: 2px;">482 913</span>
+        <div style="display: flex; gap: 8px;">
+          <button onClick="{{pr.no}}" style="flex: 1; height: 52px; border-radius: 26px; border: 1px solid #D5D5DB; background: #FFFFFF; color: #141416; font-size: 13px; font-weight: 600;">Codes différents</button>
+          <button onClick="{{pr.next}}" style="flex: 1; height: 52px; border-radius: 26px; border: none; background: #141416; color: #FFFFFF; font-size: 13px; font-weight: 600;">C'est le même</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{pr.merge}}" hint-placeholder-val="{{false}}">
+        <div role="radiogroup" aria-label="Compte de ce téléphone" style="display: flex; flex-direction: column; gap: 8px;">
+          <sc-for list="{{pr.opts}}" as="o" hint-placeholder-count="2">
+            <button onClick="{{o.pick}}" role="radio" aria-checked="{{o.on}}" style="min-height: 64px; border-radius: 20px; border: 2px solid {{o.border}}; background: {{o.bg}}; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 2px; text-align: left; color: #141416;">
+              <b style="font-size: 13px;">{{o.label}}</b>
+              <span style="font-size: 11px; color: #45454D; line-height: 1.4;">{{o.sub}}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="background: {{p.bg}}; border-radius: 18px; padding: 4px 14px;">
+          <sc-for list="{{pr.sums}}" as="r" hint-placeholder-count="3">
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; font-size: 12px;"><span style="color: #45454D;">{{r.k}}</span><b>{{r.v}}</b></div>
+          </sc-for>
+        </div>
+        <button onClick="{{pr.next}}" style="height: 52px; border-radius: 26px; border: none; background: #141416; color: #FFFFFF; font-size: 14px; font-weight: 600;">Partager ce compte</button>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ================= FEUILLE : CHOISIR ENTRE DEUX VERSIONS ================= -->
+<sc-if value="{{cf.open}}" hint-placeholder-val="{{false}}">
+  <div style="position: absolute; inset: 0; background: rgba(20,20,22,0.45); display: flex; flex-direction: column; justify-content: flex-end; z-index: 3;">
+    <button onClick="{{cf.close}}" aria-label="Fermer" style="flex: 1; border: none; background: transparent;"></button>
+    <div style="background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 14px;">
+      <div style="width: 40px; height: 4px; border-radius: 2px; background: #CFCFD5; align-self: center;"></div>
+      <span style="display: flex; flex-direction: column; gap: 4px;">
+        <span style="font-size: 18px; font-weight: 600;">{{cf.label}}</span>
+        <span style="font-size: 12px; color: #55555D; line-height: 1.5;">{{cf.sub}}</span>
+      </span>
+      <div role="radiogroup" aria-label="Version à garder" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+        <sc-for list="{{cf.opts}}" as="o" hint-placeholder-count="2">
+          <button onClick="{{o.pick}}" role="radio" aria-checked="{{o.on}}" style="min-height: 124px; border-radius: 20px; border: 2px solid {{o.border}}; background: {{o.bg}}; padding: 14px; display: flex; flex-direction: column; gap: 6px; text-align: left; color: #141416;">
+            <span style="font-size: 11px; font-weight: 600; color: #45454D;">{{o.who}}</span>
+            <span style="font-size: 18px; font-weight: 600;">{{o.val}}</span>
+            <span style="font-size: 11px; color: #55555D; margin-top: auto;">{{o.at}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <button onClick="{{cf.ok}}" aria-disabled="{{cf.none}}" style="height: 52px; border-radius: 26px; border: none; background: {{cf.okBg}}; color: #FFFFFF; font-size: 14px; font-weight: 600;">Garder cette version</button>
+      <span style="font-size: 11px; color: #66666E; text-align: center;">Le choix s'applique aux deux téléphones.</span>
+    </div>
+  </div>
 </sc-if>
 
 <!-- ================= RÉGLAGES ================= -->
@@ -1339,6 +1521,20 @@ button{font-family:inherit;cursor:pointer}
       <span style="font-size: 11px; color: #66666E;">{{form.hint}}</span>
     </div>
   </div>
+  <sc-if value="{{form.hasWho}}" hint-placeholder-val="{{false}}">
+  <div role="radiogroup" aria-label="Fait par" style="display: flex; align-items: center; gap: 8px;">
+    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;">
+      <span style="font-size: 12px; font-weight: 600;">Fait par</span>
+      <sc-if value="{{form.whoUnset}}" hint-placeholder-val="{{false}}"><span style="font-size: 10px; color: #66666E;">à préciser</span></sc-if>
+    </span>
+    <sc-for list="{{form.who}}" as="w" hint-placeholder-count="2">
+      <button onClick="{{w.pick}}" role="radio" aria-checked="{{w.on}}" style="height: 48px; padding: 0 16px 0 8px; border-radius: 24px; border: 2px solid {{w.border}}; background: {{w.bg}}; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #141416; max-width: 130px;">
+        <span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 14px; background: {{w.dot}}; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none;">{{w.ini}}</span>
+        <span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{w.name}}</span>
+      </button>
+    </sc-for>
+  </div>
+  </sc-if>
   <sc-if value="{{form.hasCats}}" hint-placeholder-val="{{true}}">
   <div style="display: flex; flex-direction: column; gap: 6px;">
   <div style="display: flex; justify-content: space-between; align-items: center; height: 32px;">
@@ -1787,6 +1983,31 @@ button{font-family:inherit;cursor:pointer}
         </span>
         <span style="width: 46px; height: 26px; border-radius: 13px; background: {{ae.trackBg}}; position: relative; flex: none;"><span style="position: absolute; top: 2px; left: {{ae.knobX}}; width: 22px; height: 22px; border-radius: 11px; background: #FFFFFF;"></span></span>
       </button>
+      <div style="border-radius: 20px; background: {{p.bg}}; display: flex; flex-direction: column;">
+        <button onClick="{{ae.jToggle}}" role="switch" aria-checked="{{ae.jOn}}" style="min-height: 64px; border: none; background: transparent; display: flex; align-items: center; gap: 12px; padding: 10px 14px; text-align: left; color: #141416;">
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+            <b style="font-size: 13px;">Compte joint</b>
+            <span style="font-size: 11px; color: #55555D; line-height: 1.4;">Chaque opération de ce compte indique qui l'a faite.</span>
+          </span>
+          <span style="width: 46px; height: 26px; border-radius: 13px; background: {{ae.jTrackBg}}; position: relative; flex: none;"><span style="position: absolute; top: 2px; left: {{ae.jKnobX}}; width: 22px; height: 22px; border-radius: 11px; background: #FFFFFF;"></span></span>
+        </button>
+        <sc-if value="{{ae.jOn}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 2px 14px 14px;">
+            <sc-for list="{{ae.people}}" as="w" hint-placeholder-count="2">
+              <label style="height: 48px; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; gap: 10px; padding: 0 12px;">
+                <span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 14px; background: {{w.dot}}; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none;">{{w.ini}}</span>
+                <input value="{{w.name}}" onChange="{{w.onName}}" aria-label="{{w.lbl}}" maxlength="20" autocomplete="off" style="flex: 1; min-width: 0; border: none; background: transparent; font-family: inherit; font-size: 14px; font-weight: 600; color: #141416; outline: none;">
+                <span style="font-size: 11px; color: #66666E;">{{w.lbl}}</span>
+              </label>
+            </sc-for>
+            <button onClick="{{ae.share}}" style="min-height: 48px; border-radius: 16px; border: none; background: {{p.a2}}; display: flex; align-items: center; gap: 10px; padding: 0 12px; text-align: left; color: #141416;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.phones}}"></path></svg>
+              <span style="flex: 1; font-size: 13px; font-weight: 600;">{{ae.shareTxt}}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            </button>
+          </div>
+        </sc-if>
+      </div>
       <button onClick="{{ae.close}}" style="height: 52px; border-radius: 26px; border: none; background: #141416; color: #FFFFFF; font-size: 14px; font-weight: 600;">OK</button>
     </div>
   </div>
@@ -2208,6 +2429,8 @@ function start(props) {
 }
 
 var IC = {
+  people: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.4-4 3-6 6.500-6s6.100 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6.200M18 14.500c2 .8 3.200 2.700 3.500 5.500',
+  phones: 'M3 3h8v14H3zM13 7h8v14h-8zM6.500 14h1M16.500 18h1',
   clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
   unlink: 'M18.84 12.25l1.72-1.71a5 5 0 0 0-7.07-7.07l-1.72 1.71M5.17 11.75l-1.71 1.71a5 5 0 0 0 7.07 7.07l1.71-1.71M8 2v3M2 8h3M16 22v-3M22 16h-3',
   plusCircle: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8v8M8 12h8',
@@ -2469,6 +2692,20 @@ var BANK_ST = {
   absent: { label: 'Introuvable à la banque', color: '#B42318' },
   unentered: { label: "Non saisie dans l'app", color: '#B5600B' }
 };
+// Faux QR code (25 × 25), seulement pour l'image
+var QR_PATH = (function () {
+  var o = '', x, y, eye = function (a, b) { return Math.max(Math.abs(a), Math.abs(b)); };
+  for (y = 0; y < 25; y++) for (x = 0; x < 25; x++) {
+    var d = Math.min(eye(x - 3, y - 3), eye(x - 21, y - 3), eye(x - 3, y - 21));
+    if (d <= 4 ? (d === 3 || d <= 1) : (x * 7 + y * 13 + x * y * 5 + (x ^ y) * 3) % 11 < 5) o += 'M' + x + ' ' + y + 'h1v1h-1z';
+  }
+  return o;
+})();
+// Désaccords d'un compte joint : la même opération changée sur les deux téléphones entre deux synchros
+var J_CONF = [
+  { id: 'j1', tx: 14, label: 'Courses drive', sub: 'Montant différent sur les deux téléphones', mine: '61,30 €', theirs: '63,10 €', mineAt: 'modifié à 12:40', theirsAt: 'modifié à 12:52', amt: -63.1 },
+  { id: 'j2', tx: 7, label: 'Cinéma', sub: 'Supprimée sur l’autre téléphone, modifiée ici', mine: 'La garder', theirs: 'La supprimer', mineAt: 'modifiée hier à 21:05', theirsAt: 'supprimée hier à 21:30', del: true }
+];
 function txStatus(t) {
   if (t.bank) return 'linked';
   if (t.src === 'adjustment' || t.day > 0) return null;
@@ -2525,13 +2762,13 @@ class Component extends DCLogic {
         { id: 1, label: 'Boulangerie', cat: 'courses', acct: 'cc', amt: -4.2, day: 0, src: 'manual' },
         { id: 2, label: 'Carrefour City', cat: 'courses', acct: 'cc', amt: -23.4, day: -1, src: 'matched', bank: 'k3' },
         { id: 3, label: 'Le Petit Bistrot', cat: 'resto', acct: 'cc', amt: -45, day: -1, src: 'manual' },
-        { id: 4, label: 'Pharmacie du Marché', cat: 'sante', acct: 'joint', amt: -12.8, day: -2, src: 'bank', bank: 'k5' },
+        { id: 4, label: 'Pharmacie du Marché', cat: 'sante', acct: 'joint', by: 'ot', amt: -12.8, day: -2, src: 'bank', bank: 'k5' },
         { id: 5, label: 'Spotify', cat: 'abos', acct: 'cc', amt: -10.99, day: -2, src: 'manual' },
         { id: 6, label: 'Remboursement santé', cat: 'remb', acct: 'cc', amt: 18.5, day: -3, src: 'bank', bank: 'k6' },
         { id: 7, label: 'Cinéma', cat: 'loisirs', acct: 'joint', amt: -21, day: -4, src: 'matched', bank: 'k7' },
         { id: 8, label: 'Virement → Livret A', cat: 'transfer', acct: 'cc', to: 'la', amt: -300, day: -4, src: 'bank', bank: 'k8' },
         { id: 9, label: 'Monoprix', cat: 'courses', acct: 'cc', amt: -38.75, day: -6, src: 'imported' },
-        { id: 14, label: 'Courses drive', cat: 'courses', acct: 'joint', amt: -61.3, day: -10, src: 'manual' },
+        { id: 14, label: 'Courses drive', cat: 'courses', acct: 'joint', by: 'me', amt: -61.3, day: -10, src: 'manual' },
         { id: 10, label: 'Navigo', cat: 'transport', acct: 'cc', amt: -86.4, day: -19, src: 'bank', bank: 'k11' },
         { id: 11, label: 'Loyer', cat: 'logement', acct: 'cc', amt: -890, day: -24, src: 'bank', bank: 'k12' },
         { id: 12, label: 'Salaire', cat: 'salaire', acct: 'cc', amt: 2650, day: -26, src: 'bank', bank: 'k14' },
@@ -2545,6 +2782,8 @@ class Component extends DCLogic {
       habDel: { rentree: true }, habDelOpen: false,
       paused: {}, extraSched: [], slAcct: 'all', slEnded: false, fTip: null,
       savMode: null, sfSheet: false, savUnit: 'month', savSel: null, savings: { la: true }, acctEdit: null,
+      joint: { joint: true }, people: [{ id: 'me', name: 'Sam' }, { id: 'ot', name: 'Léa' }],
+      share: this.props.share || null, shareLast: "aujourd'hui 13:11", sharing: false, shareDone: {}, pair: null, conf: null,
       period: { unit: 'month', idx: 0 }, perSheet: false, perUnit: null,
       defAcct: 'cc', homeOn: 'all', acctBudget: { cc: 2000, joint: 600, la: 0 },
       ops: { q: '', type: 'all' }, edit: null, editSched: null, back: null, dlg: null, undo: null,
@@ -2556,7 +2795,7 @@ class Component extends DCLogic {
         { from: 'PRLV SEPA *LOYER*', to: 'Logement' },
         { from: 'CB SNCF*', to: 'Transport' }
       ],
-      form: { type: 'exp', amt: '', cat: 'courses', acct: 'cc', to: 'la', freq: 'once', every: 10, unit: 0, endMode: 'never', endCount: 12, endMonths: 12, day: 0, lbl: '' },
+      form: { type: 'exp', amt: '', cat: 'courses', acct: 'cc', to: 'la', freq: 'once', every: 10, unit: 0, endMode: 'never', endCount: 12, endMonths: 12, day: 0, lbl: '', by: 'me' },
       nextId: 100
     };
   }
@@ -2589,6 +2828,8 @@ class Component extends DCLogic {
     this.setForm({ amt: a });
   }
 
+  // « Fait par » n'existe que si un des comptes de l'opération est joint
+  byOf(f) { var j = this.state.joint; return (j[f.acct] || (f.type === 'tr' && j[f.to])) && f.by ? f.by : undefined; }
   save() {
     var st = this.state, f = st.form;
     var v = parseFloat((f.amt || '0').replace(',', '.'));
@@ -2608,13 +2849,14 @@ class Component extends DCLogic {
       bal[f.acct] -= v; bal[f.to] += v;
       tx = { id: id, label: (f.lbl || '').trim() || 'Virement → ' + acctById(f.to).short, cat: 'transfer', acct: f.acct, to: f.to, amt: -v, day: f.day, src: 'manual' };
     }
+    tx.by = this.byOf(f);
     var msg = f.freq !== 'once' ? 'Programmé : ' + this.recText(f).toLowerCase() + (f.endMode === 'count' ? ' · ' + f.endCount + ' fois' : f.endMode === 'date' ? ' · avec date de fin' : ' · sans fin') :'Enregistré · sera rapproché à la prochaine synchro';
     var txs = [tx].concat(st.txs).sort(function (a, b) { return b.day - a.day; });
     this.setState({ spent: spent, bal: bal, txs: txs, nextId: id + 1, screen: st.back || 'dash', back: null, form: this.blankForm() });
     this.toastMsg(msg);
   }
 
-  blankForm() { var d = (this.state && this.state.defAcct) || 'cc'; return { type: 'exp', amt: '', cat: 'courses', acct: d, to: d === 'la' ? 'cc' : 'la', freq: 'once', every: 10, unit: 0, endMode: 'never', endCount: 12, endMonths: 12, day: 0, lbl: '' }; }
+  blankForm() { var d = (this.state && this.state.defAcct) || 'cc'; return { type: 'exp', amt: '', cat: 'courses', acct: d, to: d === 'la' ? 'cc' : 'la', freq: 'once', every: 10, unit: 0, endMode: 'never', endCount: 12, endMonths: 12, day: 0, lbl: '', by: 'me' }; }
   closeForm() { this.setState({ screen: this.state.back || 'dash', back: null, edit: null, editSched: null, sheet: null, form: this.blankForm() }); }
 
   // effet d'une opération sur les dépenses du mois et les soldes ; k = +1 ajoute, -1 retire
@@ -2627,24 +2869,24 @@ class Component extends DCLogic {
     var f = this.blankForm();
     f.type = t.cat === 'transfer' ? 'tr' : t.amt > 0 ? 'inc' : 'exp';
     f.amt = String(Math.abs(t.amt)).replace('.', ',');
-    f.cat = t.cat === 'transfer' ? 'courses' : t.cat; f.acct = t.acct; f.to = t.to || 'la'; f.day = t.day;
+    f.cat = t.cat === 'transfer' ? 'courses' : t.cat; f.acct = t.acct; f.to = t.to || 'la'; f.day = t.day; f.by = t.by || null;
     // libellé égal au nom de la catégorie (ou au libellé par défaut d'un virement) : champ vide, il suit la catégorie
     f.lbl = t.cat === 'transfer' ? (/^Virement [→←] /.test(t.label) ? '' : t.label) : t.label === catById(t.cat).name ? '' : t.label;
     this.setState({ form: f, edit: { id: t.id, bank: !!t.bank, src: t.src, unlocked: false }, editSched: null, back: this.state.screen || this.props.start || 'dash', screen: 'add' });
   }
   saveEdit(v) {
-    var st = this.state, f = st.form, spent = clone(st.spent), bal = clone(st.bal), self = this;
+    var st = this.state, ed0 = st.edit, f = st.form, spent = clone(st.spent), bal = clone(st.bal), self = this;
     var txs = st.txs.map(function (t) {
       if (t.id !== st.edit.id) return t;
       self.applyTx(spent, bal, t, -1);
       var n = clone(t);
-      n.amt = f.type === 'inc' ? v : -v; n.acct = f.acct; n.day = f.day;
+      n.amt = f.type === 'inc' ? v : -v; n.acct = f.acct; n.day = f.day; n.by = self.byOf(f);
       if (f.type === 'tr') { n.to = f.to; n.label = (f.lbl || '').trim() || 'Virement → ' + acctById(f.to).short; } else { n.cat = f.cat; n.label = (f.lbl || '').trim() || catById(f.cat).name; }
       self.applyTx(spent, bal, n, 1);
       return n;
     }).sort(function (a, b) { return b.day - a.day; });
     this.setState({ txs: txs, spent: spent, bal: bal, edit: null, screen: st.back || 'dash', back: null, form: this.blankForm() });
-    this.toastMsg(st.edit.bank && st.edit.unlocked ? 'Modifiée · écart avec le relevé bancaire assumé' : 'Opération modifiée');
+    this.toastMsg(ed0.bank && ed0.unlocked ? 'Modifiée · écart avec le relevé bancaire assumé' : 'Opération modifiée');
   }
   askDeleteTx() {
     var st = this.state, t = st.txs.filter(function (x) { return x.id === st.edit.id; })[0], self = this;
@@ -2953,7 +3195,7 @@ class Component extends DCLogic {
     var M = this.monthFor(st.acct);
 
     var go = {};
-    ['dash', 'stats', 'accts', 'sync', 'settings', 'add', 'ops', 'sched', 'assoc', 'bankhelp'].forEach(function (s) { go[s] = function () { self.go(s); }; });
+    ['dash', 'stats', 'accts', 'sync', 'settings', 'add', 'ops', 'sched', 'assoc', 'bankhelp', 'joint'].forEach(function (s) { go[s] = function () { self.go(s); }; });
     go.add = function () { self.setState({ screen: 'add', back: screen, edit: null, editSched: null, form: self.blankForm() }); };
     go.statsCats = function () { self.go('stats', { statsTab: 'cats' }); };
 
@@ -3247,6 +3489,85 @@ class Component extends DCLogic {
       })
     };
 
+    // ---- compte joint : qui, partage avec l'autre téléphone
+    var who = function (id) {
+      var w = st.people.filter(function (x) { return x.id === id; })[0], nm = w ? (w.name.trim() || (id === 'me' ? 'Moi' : 'L’autre')) : '';
+      return { name: nm, ini: nm.charAt(0).toUpperCase(), dot: id === 'me' ? INK : p.accent };
+    };
+    go.joint = function () { self.setState({ screen: 'joint', back: screen, acctEdit: null }); };
+    var jId = Object.keys(st.joint).filter(function (k) { return st.joint[k]; })[0], ot = who('ot'), shOn = !!st.share, shOff = st.share === 'offline';
+    var jConfs = shOn && !shOff ? J_CONF.filter(function (c) { return !st.shareDone[c.id]; }) : [];
+    var jt = {
+      any: !!jId, on: shOn, off: !shOn, offline: shOff, other: ot.name, last: shOff ? 'hier 20:14' : st.shareLast,
+      waiting: '2 modifications partiront à la prochaine synchro.',
+      phones: [who('me'), ot].map(function (w, i) { w.second = i === 1; return w; }),
+      entryTxt: !shOn ? 'Partager avec un autre téléphone' : shOff ? 'Téléphone de ' + ot.name + ' · introuvable' : 'Téléphone de ' + ot.name + ' · synchro ' + st.shareLast,
+      stTxt: shOff ? 'Hors ligne' : jConfs.length ? jConfs.length + ' à choisir' : 'À jour', stBg: shOff || jConfs.length ? p.a3 : p.a2,
+      hasConf: jConfs.length > 0, nConf: jConfs.length,
+      confs: jConfs.map(function (c, i, arr) { return { label: c.label, sub: c.sub, border: i === arr.length - 1 ? 'none' : '1px solid #EFEFF2', open: function () { self.setState({ conf: { id: c.id, pick: null } }); } }; }),
+      back: function () { self.setState({ screen: st.back || 'accts', back: null }); },
+      showQr: function () { self.setState({ pair: { step: 'qr', host: true } }); },
+      scan: function () { self.setState({ pair: { step: 'cam', host: false, into: 'same' } }); },
+      syncBtn: st.sharing ? 'Synchronisation…' : 'Synchroniser maintenant',
+      sync: function () {
+        if (st.sharing) return;
+        self.setState({ sharing: true });
+        setTimeout(function () {
+          self.setState(shOff ? { sharing: false } : { sharing: false, shareLast: 'à l’instant' });
+          self.toastMsg(shOff ? 'Téléphone de ' + ot.name + ' introuvable' : 'Compte joint à jour sur les deux téléphones', null, shOff);
+        }, 900);
+      },
+      stop: function () {
+        self.setState({ dlg: { title: 'Arrêter le partage ?', okLbl: 'Arrêter', danger: true, bank: false,
+          msg: 'Chaque téléphone garde sa copie du compte joint, mais les changements ne passent plus de l’un à l’autre. Pour reprendre, il faudra associer les téléphones à nouveau.',
+          ok: function () { self.setState({ dlg: null, share: null, shareDone: {} }); self.toastMsg('Partage arrêté · vos opérations restent ici'); } } });
+      }
+    };
+    var pst = st.pair, pStep = pst ? pst.step : '', same = pst && pst.into === 'same';
+    var pr = {
+      open: !!pst, qr: pStep === 'qr', cam: pStep === 'cam', code: pStep === 'code', merge: pStep === 'merge', qrPath: QR_PATH,
+      title: { qr: 'Mon QR code', cam: 'Scanner le QR code', code: 'Le même code sur les deux ?', merge: 'Où mettre le compte joint ?' }[pStep] || '',
+      sub: { qr: 'Sur l’autre téléphone : Budget › Comptes › crayon du compte › Compte joint › Partager › Scanner. Les deux doivent être sur le même Wi-Fi.',
+        cam: 'Visez le QR code affiché par Budget sur l’autre téléphone.',
+        code: 'Comparez avec l’autre téléphone. Des codes identiques prouvent que personne ne s’est glissé entre les deux.',
+        merge: ot.name + ' partage « Compte joint •• 1307 ». Vous l’avez déjà sur ce téléphone.' }[pStep] || '',
+      opts: [['same', 'Réunir avec mon Compte joint', '•• 1307 · les opérations identiques n’en font plus qu’une'], ['new', 'Créer un nouveau compte', 'Mon Compte joint actuel reste à part, non partagé']].map(function (o) {
+        var on = !!pst && pst.into === o[0];
+        return { label: o[1], sub: o[2], on: on, border: on ? INK : 'transparent', bg: on ? p.a2 : p.bg, pick: function () { var n = clone(pst); n.into = o[0]; self.setState({ pair: n }); } };
+      }),
+      sums: (same ? [['Opérations réunies (même date, même montant)', '38'], ['Reçues de ' + ot.name, '12'], ['Envoyées à ' + ot.name, '5']] : [['Reçues de ' + ot.name, '50']]).map(function (r) { return { k: r[0], v: r[1] }; }),
+      close: function () { self.setState({ pair: null }); },
+      no: function () { self.setState({ pair: null }); self.toastMsg('Association annulée · rien n’a été partagé', null, true); },
+      next: function () {
+        if (pStep === 'qr' || pStep === 'cam') { var n = clone(pst); n.step = 'code'; self.setState({ pair: n }); return; }
+        if (pStep === 'code' && !pst.host) { var m2 = clone(pst); m2.step = 'merge'; self.setState({ pair: m2 }); return; }
+        self.setState({ pair: null, share: 'on', shareLast: 'à l’instant' });
+        self.toastMsg('Compte joint partagé avec ' + ot.name);
+      }
+    };
+    var cSt = st.conf, cO = cSt ? J_CONF.filter(function (c) { return c.id === cSt.id; })[0] : null;
+    var cf = {
+      open: !!cO, label: cO ? cO.label : '', sub: cO ? (cO.del ? 'Supprimée sur un téléphone et modifiée sur l’autre avant la synchro.' : 'Le montant a changé sur les deux téléphones avant la synchro.') : '',
+      none: !(cSt && cSt.pick), okBg: cSt && cSt.pick ? INK : '#8A8A92',
+      opts: cO ? [['mine', 'Ce téléphone', cO.mine, cO.mineAt], ['theirs', ot.name, cO.theirs, cO.theirsAt]].map(function (o) {
+        var on = cSt.pick === o[0];
+        return { who: o[1], val: o[2], at: o[3], on: on, border: on ? INK : 'transparent', bg: on ? p.a2 : p.bg, pick: function () { self.setState({ conf: { id: cO.id, pick: o[0] } }); } };
+      }) : [],
+      close: function () { self.setState({ conf: null }); },
+      ok: function () {
+        if (!cSt.pick) { self.toastMsg('Choisissez une version', null, true); return; }
+        var done = clone(st.shareDone), spent = clone(st.spent), bal = clone(st.bal), txs = st.txs; done[cO.id] = true;
+        if (cSt.pick === 'theirs') txs = txs.map(function (t) {
+          if (t.id !== cO.tx) return t;
+          self.applyTx(spent, bal, t, -1);
+          if (cO.del) return null;
+          var n = clone(t); n.amt = cO.amt; self.applyTx(spent, bal, n, 1); return n;
+        }).filter(Boolean);
+        self.setState({ conf: null, shareDone: done, txs: txs, spent: spent, bal: bal });
+        self.toastMsg('Choix appliqué aux deux téléphones');
+      }
+    };
+
     // ---- recent
     var inAcct = function (t) { return st.acct === 'all' || t.acct === st.acct || t.to === st.acct; };
     var recent = st.txs.filter(inAcct).filter(function (t) { return !PD.range || (t.day >= PD.range[0] && t.day <= PD.range[1]); }).slice(0, 6);
@@ -3259,6 +3580,7 @@ class Component extends DCLogic {
         amtTxt: tr ? fmt(-t.amt) : sgn(t.amt), color: t.amt > 0 ? '#1F7A55' : INK, src: SRC[t.src][0], srcBg: SRC[t.src][1],
         hasSt: !!txStatus(t), noSt: !txStatus(t), stIcon: { linked: IC.link, pending: IC.clock, absent: IC.unlink }[txStatus(t)] || '',
         stColor: txStatus(t) ? BANK_ST[txStatus(t)].color : '', stAria: !txStatus(t) ? '' : t.bank ? 'Liée à la banque · ' + bankById(t.bank).label : BANK_ST[txStatus(t)].label,
+        hasWho: !!t.by && !!(st.joint[t.acct] || st.joint[t.to]), whoName: who(t.by).name, whoIni: who(t.by).ini, whoBg: who(t.by).dot,
         border: i === arr.length - 1 ? 'none' : '1px solid #EFEFF2',
         open: function () { self.openTx(t); }
       };
@@ -3340,7 +3662,7 @@ class Component extends DCLogic {
       return {
         name: a.name, num: a.num, balTxt: fmt(st.bal[a.id]), endTxt: fmt(fpts[30], 0), on: on,
         budgetTxt: st.acctBudget[a.id] ? 'Budget ' + fmt(st.acctBudget[a.id], 0) + ' / mois' : 'Sans budget',
-        bg: tone(a.tone), border: on ? INK : 'transparent', isSav: !!st.savings[a.id],
+        bg: tone(a.tone), border: on ? INK : 'transparent', isSav: !!st.savings[a.id], isJoint: !!st.joint[a.id], shared: shOn && a.id === jId, sharedTxt: 'Partagé avec ' + ot.name + (shOff ? ' · hors ligne' : jConfs.length ? ' · ' + jConfs.length + ' à choisir' : ' · à jour'),
         pick: function () { self.setState({ fAcct: a.id }); },
         edit: function () { self.setState({ acctEdit: a.id }); }
       };
@@ -3349,7 +3671,19 @@ class Component extends DCLogic {
     var ae = {
       open: !!aeA, name: aeA ? aeA.name : '', num: aeA ? aeA.num : '', bg: aeA ? tone(aeA.tone) : '#FFFFFF',
       savOn: aeOn, trackBg: aeOn ? INK : '#D5D5DB', knobX: aeOn ? '22px' : '2px',
-      toggle: function () { var sv2 = clone(st.savings); sv2[aeA.id] = !aeOn; self.setState({ savings: sv2 }); },
+      toggle: function () { var sv2 = clone(st.savings); sv2[aeA.id] = !aeOn; var jo = clone(st.joint); if (!aeOn) { if (shOn && aeA.id === jId) { self.toastMsg('Arrêtez d’abord le partage', null, true); return; } jo[aeA.id] = false; } self.setState({ savings: sv2, joint: jo }); },
+      jOn: !!(aeA && st.joint[aeA.id]), jTrackBg: aeA && st.joint[aeA.id] ? INK : '#D5D5DB', jKnobX: aeA && st.joint[aeA.id] ? '22px' : '2px',
+      jToggle: function () {
+        var on = !!st.joint[aeA.id];
+        if (on && shOn && aeA.id === jId) { self.toastMsg('Arrêtez d’abord le partage', null, true); return; }
+        var jo = clone(st.joint), sv3 = clone(st.savings); jo[aeA.id] = !on; if (!on) sv3[aeA.id] = false;
+        self.setState({ joint: jo, savings: sv3 });
+      },
+      people: st.people.map(function (x, i) {
+        var w = who(x.id);
+        return { name: x.name, ini: w.ini, dot: w.dot, lbl: i ? 'L’autre' : 'Moi', onName: function (e) { var pp = clone(st.people); pp[i].name = e.target.value; self.setState({ people: pp }); } };
+      }),
+      share: go.joint, shareTxt: shOn && aeA && aeA.id === jId ? 'Partagé avec ' + ot.name : 'Partager avec un autre téléphone',
       close: function () { self.setState({ acctEdit: null }); }
     };
     // Solde prévu sur 30 jours de [ids] (la somme des comptes), courbe de hauteur FH ; tipKey : clé d'état du jour touché.
@@ -3724,7 +4058,7 @@ class Component extends DCLogic {
     var toCheck = pending + bFreeAll;
     // ---- nav
     var navDef = [['dash', 'Accueil', IC.home], ['stats', 'Statistiques', IC.stats], ['add', 'Ajouter une opération', IC.plus], ['accts', 'Comptes', IC.wallet], ['sync', 'Synchro', IC.sync]];
-    var navScreen = screen === 'ops' ? 'dash' : screen === 'sched' ? 'accts' : screen === 'budget' || screen === 'bankhelp' ? 'settings' : screen === 'assoc' ? 'sync' : screen;
+    var navScreen = screen === 'ops' ? 'dash' : screen === 'sched' ? 'accts' : screen === 'budget' || screen === 'bankhelp' ? 'settings' : screen === 'assoc' ? 'sync' : screen === 'joint' ? (st.back || 'sync') : screen;
     var nav = navDef.map(function (n) {
       var on = navScreen === n[0], isAdd = n[0] === 'add';
       return {
@@ -3928,6 +4262,11 @@ class Component extends DCLogic {
       bankMeta: edBank ? 'Passée à la banque ' + dayLabel(edBank.day).toLowerCase() + (edBank.day !== f.day ? ' (' + (edBank.day > f.day ? '+' : '−') + Math.abs(edBank.day - f.day) + ' j)' : '') + ' · ' + edBank.ref : '',
       bankTxt: locked ? 'Le montant vient du relevé : la banque fait foi. La date reste la vôtre, la banque passe souvent les opérations avec retard.' : "Déverrouillée : l'écart de montant avec le relevé sera conservé.",
       locked: locked, askUnlock: function () { self.askUnlock(); },
+      hasWho: !!(st.joint[f.acct] || (f.type === 'tr' && st.joint[f.to])), whoUnset: !f.by,
+      who: st.people.map(function (x) {
+        var w = who(x.id), on = f.by === x.id;
+        return { name: w.name, ini: w.ini, dot: w.dot, on: on, bg: on ? p.a2 : p.bg, border: on ? INK : 'transparent', pick: function () { self.setForm({ by: x.id }); } };
+      }),
       typesOpacity: ed ? '0.5' : '1', amtColor: locked ? '#8A8A92' : INK,
       openDate: function () { self.setState({ sheet: 'date' }); },
       dateTxt: dayLabel(f.day), dateIcon: IC.cal,
@@ -4002,10 +4341,10 @@ class Component extends DCLogic {
       okBg: dl && dl.danger ? '#B42318' : INK, ok: dl ? dl.ok : function () {}, cancel: function () { self.setState({ dlg: null }); } };
 
     return {
-      p: p, ic: IC, go: go, as: asv, ops: ops, sl: sl, sd: sd, bh: bh, hd: hd, dlg: dlg, per: per, bd: bd, defs: defs,
+      p: p, ic: IC, go: go, as: asv, jt: jt, pr: pr, cf: cf, ops: ops, sl: sl, sd: sd, bh: bh, hd: hd, dlg: dlg, per: per, bd: bd, defs: defs,
       hasUndo: !!st.undo, undo: st.undo || function () {},
       upAssur: !st.paused.cc0 && FUTURE.cc.some(function (e) { return e.id === 'cc0'; }), noUpAssur: !(!st.paused.cc0 && FUTURE.cc.some(function (e) { return e.id === 'cc0'; })),
-      show: { dash: screen === 'dash', stats: screen === 'stats', accts: screen === 'accts', sync: screen === 'sync', settings: screen === 'settings', add: screen === 'add', ops: screen === 'ops', sched: screen === 'sched', budget: screen === 'budget', assoc: screen === 'assoc', bankhelp: screen === 'bankhelp' },
+      show: { dash: screen === 'dash', stats: screen === 'stats', accts: screen === 'accts', sync: screen === 'sync', settings: screen === 'settings', add: screen === 'add', ops: screen === 'ops', sched: screen === 'sched', budget: screen === 'budget', assoc: screen === 'assoc', bankhelp: screen === 'bankhelp', joint: screen === 'joint' },
       tab: { evo: st.statsTab === 'evo', cats: st.statsTab === 'cats', season: st.statsTab === 'season', trend: st.statsTab === 'trend', save: st.statsTab === 'save' },
       trendPredTxt: trendPredTxt, trendHasBudget: !!M.budget, seasonBars: seasonBars, seasonBaseY: seasonBaseY, annual: annual, decPredTxt: decPredTxt, decLyTxt: decLyTxt,
       cs: cs, catGroups: catGroups, newCat: function () { self.openCat(f.type === 'inc' ? 'inc' : 'exp'); },
@@ -4031,6 +4370,7 @@ class Component extends DCLogic {
 }
 start({ palette: new URLSearchParams(location.search).get('palette') || 'pastel',
          start: new URLSearchParams(location.search).get('screen') || 'dash',
+         share: new URLSearchParams(location.search).get('share'),
          sheet: new URLSearchParams(location.search).get('sheet') });
 </script>
 </body>
