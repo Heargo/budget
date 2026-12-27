@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +11,9 @@ import '../data/banking/system_auth_browser.dart';
 import '../data/db/database.dart';
 import '../data/files/system_backup_destination.dart';
 import '../data/files/system_file_gateway.dart';
+import '../data/link/android_qr_scanner.dart';
+import '../data/link/lan_phone_link.dart';
+import '../data/link/mdns_discovery.dart';
 import '../data/repositories/drift_account_repository.dart';
 import '../data/repositories/drift_annual_habit_repository.dart';
 import '../data/repositories/drift_bank_sync_repository.dart';
@@ -16,6 +21,7 @@ import '../data/repositories/drift_category_repository.dart';
 import '../data/repositories/drift_log_repository.dart';
 import '../data/repositories/drift_scheduled_payment_repository.dart';
 import '../data/repositories/drift_settings_repository.dart';
+import '../data/repositories/drift_sharing_repository.dart';
 import '../data/repositories/drift_transaction_repository.dart';
 import '../data/secure/android_banking_key.dart';
 import '../data/secure/memory_secret_store.dart';
@@ -36,6 +42,8 @@ import '../domain/log_repository.dart';
 import '../domain/scheduled_payment_repository.dart';
 import '../domain/secret_store.dart';
 import '../domain/settings_repository.dart';
+import '../domain/sharing/phone_link.dart';
+import '../domain/sharing/sharing_repository.dart';
 import '../domain/transaction_repository.dart';
 import 'bank_connection.dart';
 
@@ -76,6 +84,27 @@ final bankSyncRepositoryProvider = Provider<BankSyncRepository>(
 
 final logRepositoryProvider = Provider<LogRepository>(
   (ref) => DriftLogRepository(ref.watch(databaseProvider)),
+);
+
+final sharingRepositoryProvider = Provider<SharingRepository>(
+  (ref) => DriftSharingRepository(ref.watch(databaseProvider)),
+);
+
+/// The link with the second phone of a joint account, on the local network.
+/// Read it only when an account is, or is being, shared: nothing listens
+/// before `start`. Overridden in tests.
+final phoneLinkProvider = Provider<PhoneLink>((ref) {
+  final link = LanPhoneLink(
+    secrets: ref.watch(secretStoreProvider),
+    discovery: MdnsDiscovery(),
+  );
+  ref.onDispose(() => unawaited(link.stop()));
+  return link;
+});
+
+/// The QR code reader of the phone; overridden in tests.
+final qrScannerProvider = Provider<QrScanner>(
+  (ref) => const AndroidQrScanner(),
 );
 
 /// The bank behind the sync: Enable Banking. `main` swaps in the simulated

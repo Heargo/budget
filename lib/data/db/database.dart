@@ -137,6 +137,9 @@ class BankTransactions extends Table {
   TextColumn get rawLabel => text()();
   TextColumn get status => text().withDefault(const Constant('pending'))();
 
+  /// Null for a line stored before v15.
+  BoolColumn get isEntryReference => boolean().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 
@@ -190,6 +193,58 @@ class LogEntries extends Table {
   TextColumn get message => text()();
 }
 
+/// The one account shared with a second phone (ADR 0008); `data` is JSON.
+@DataClassName('ShareRow')
+class Shares extends Table {
+  TextColumn get accountId => text()();
+  TextColumn get data => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {accountId};
+}
+
+/// Records of the shared account written since they were last dated: `op:<id>`,
+/// `sp:<id>` or `account`, filled by the triggers of [_shareTriggers]. A null
+/// [at] is still to be dated.
+class ShareTouches extends Table {
+  TextColumn get record => text()();
+  TextColumn get at => text().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {record};
+}
+
+/// Temporary triggers, set at each opening: every write of a record of the
+/// shared account is noted, without reading anything else.
+final _shareTriggers = () {
+  const shared = '(SELECT account_id FROM shares)';
+  String trigger(String table, String event, String row, String record) {
+    final when = switch (table) {
+      'accounts' => '$row.id IN $shared',
+      'transactions' => '$row.account_id IN $shared',
+      _ => '$row.account_id IN $shared OR $row.to_account_id IN $shared',
+    };
+    return 'CREATE TEMP TRIGGER IF NOT EXISTS '
+        'share_touch_${table}_${event.toLowerCase()} '
+        'AFTER $event ON $table WHEN $when BEGIN '
+        // Not OR REPLACE: an upsert firing the trigger would override it.
+        'DELETE FROM share_touches WHERE record = $record; '
+        'INSERT INTO share_touches (record, at) VALUES ($record, NULL); END';
+  }
+
+  return [
+    trigger('accounts', 'UPDATE', 'NEW', "'account'"),
+    for (final (table, prefix) in [
+      ('transactions', 'op:'),
+      ('scheduled_payments', 'sp:'),
+    ]) ...[
+      trigger(table, 'INSERT', 'NEW', "'$prefix' || NEW.id"),
+      trigger(table, 'UPDATE', 'NEW', "'$prefix' || NEW.id"),
+      trigger(table, 'DELETE', 'OLD', "'$prefix' || OLD.id"),
+    ],
+  ];
+}();
+
 @DriftDatabase(
   tables: [
     BankTransactions,
@@ -203,6 +258,8 @@ class LogEntries extends Table {
     ScheduledPayments,
     AnnualHabits,
     LogEntries,
+    Shares,
+    ShareTouches,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -212,7 +269,7 @@ class AppDatabase extends _$AppDatabase {
     : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
-  int get schemaVersion => 14;
+  int get schemaVersion => 15;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -266,6 +323,11 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(reconciliationItems);
         await m.createTable(learnedRules);
         await m.createTable(syncState);
+        if (to < 15) {
+          await customStatement(
+            'ALTER TABLE bank_transactions DROP COLUMN is_entry_reference',
+          );
+        }
       }
       // From 1 the table is created with the column already.
       if (from >= 2 && from < 6 && to >= 6) {
@@ -341,6 +403,24 @@ class AppDatabase extends _$AppDatabase {
           "json_object('id', id || ':other', 'name', '')) "
           "WHERE kind = 'joint'",
         );
+      }
+      if (from < 15 && to >= 15) {
+        await m.createTable(shares);
+        await m.createTable(shareTouches);
+        // From 4 and below the table is created with the column already.
+        if (from >= 5) {
+          await m.addColumn(
+            bankTransactions,
+            bankTransactions.isEntryReference,
+          );
+        }
+      }
+    },
+    beforeOpen: (details) async {
+      // Migration tests stop at versions without the shares.
+      if (details.versionNow < 15) return;
+      for (final statement in _shareTriggers) {
+        await customStatement(statement);
       }
     },
   );

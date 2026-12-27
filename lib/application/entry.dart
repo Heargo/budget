@@ -123,11 +123,14 @@ Future<void> addTransfer({
 /// Replaces the transaction having [transaction]'s id. The amount of a
 /// `bank` or `matched` entry is fixed by the bank ([FixedByBank]). On a
 /// transfer, the other movement follows (opposite amount, same date, label).
-/// [overrideBank] lets the user change it anyway.
+/// [overrideBank] lets the user change it anyway. A transfer whose other
+/// account is on the other phone keeps its amount and date ([LockedTransfer])
+/// unless [overrideShared], for an account no longer shared.
 Future<void> updateTransaction({
   required TransactionRepository repository,
   required Transaction transaction,
   bool overrideBank = false,
+  bool overrideShared = false,
   AccountRepository? accounts,
 }) => repository.inTransaction(() async {
   final existing = await repository.getById(transaction.id);
@@ -142,6 +145,13 @@ Future<void> updateTransaction({
   final movements = transferId == null
       ? const <Transaction>[]
       : await repository.getByTransferId(transferId);
+  // A lone movement: the other account is on the other phone.
+  if (!overrideShared &&
+      movements.length == 1 &&
+      (existing.amount != transaction.amount ||
+          existing.date != transaction.date)) {
+    throw LockedTransfer(existing.id);
+  }
   await writeNamingPerson(accounts, transaction.personId, [
     transaction.accountId,
     for (final m in movements) m.accountId,
@@ -166,10 +176,13 @@ Future<void> updateTransaction({
   }
 });
 
-/// Deletes the transaction [id]; a transfer loses both movements.
+/// Deletes the transaction [id]; a transfer loses both movements. One whose
+/// other account is on the other phone is kept ([LockedTransfer]) unless
+/// [overrideShared].
 Future<void> deleteTransaction({
   required TransactionRepository repository,
   required String id,
+  bool overrideShared = false,
 }) => repository.inTransaction(() async {
   final existing = await repository.getById(id);
   if (existing == null) return;
@@ -178,7 +191,9 @@ Future<void> deleteTransaction({
     await repository.delete(id);
     return;
   }
-  for (final movement in await repository.getByTransferId(transferId)) {
+  final movements = await repository.getByTransferId(transferId);
+  if (movements.length == 1 && !overrideShared) throw LockedTransfer(id);
+  for (final movement in movements) {
     await repository.delete(movement.id);
   }
 });

@@ -8,18 +8,21 @@ import '../../../application/dashboard/shown_period.dart';
 import '../../../application/entry.dart';
 import '../../../application/operations.dart';
 import '../../../application/providers.dart';
+import '../../../application/sharing.dart';
 import '../../../domain/dashboard/period.dart';
 import '../../../domain/forecast/account_filter.dart';
 import '../../../domain/model/category.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/account_pill.dart';
+import '../../widgets/app_toast.dart';
 import '../../widgets/category_icons.dart';
 import '../../widgets/done_by.dart';
 import '../../widgets/icon_circle.dart';
 import '../../widgets/operation_dialogs.dart';
 import '../../widgets/period_sheet.dart';
 import '../../widgets/segmented_toggle.dart';
+import '../../widgets/shown_label.dart';
 import '../../widgets/source_badge.dart';
 import '../add/add_screen.dart';
 
@@ -54,8 +57,27 @@ class _OperationsScreenState extends ConsumerState<OperationsScreen> {
 
   Future<bool> _confirmDelete(OperationRow row) async {
     final repository = ref.read(transactionRepositoryProvider);
+    // A transfer whose other account is on the other phone is deleted there.
+    var shared = false;
+    if (row.lone) {
+      final share = await ref.read(sharingProvider).watchState().first;
+      shared = share.accountId == row.transaction.accountId;
+      if (!mounted) return false;
+      if (shared) {
+        showAppToast(
+          context,
+          AppLocalizations.of(context).sharedLockHint,
+          kind: AppToastKind.warning,
+        );
+        return false;
+      }
+    }
     if (!await confirmDeleteOperation(context, row.transaction)) return false;
-    await deleteTransaction(repository: repository, id: row.id);
+    await deleteTransaction(
+      repository: repository,
+      id: row.id,
+      overrideShared: row.lone,
+    );
     // The list drops the row when the data changes.
     return false;
   }
@@ -324,11 +346,15 @@ class _OperationTile extends ConsumerWidget {
     final isTransfer = t.transferId != null;
     final category = categories.where((c) => c.id == t.categoryId).firstOrNull;
     final account = accountNames[t.accountId] ?? '';
-    final title = isTransfer
-        ? '$account → ${accountNames[row.toAccountId] ?? ''}'
-        : t.label;
-    final subtitle = isTransfer
+    final title = !isTransfer
         ? t.label
+        : !row.lone
+        ? '$account → ${accountNames[row.toAccountId] ?? ''}'
+        : t.amount.cents < 0
+        ? '$account →'
+        : '→ $account';
+    final subtitle = isTransfer
+        ? shownLabel(AppLocalizations.of(context), t.label)
         : '${category?.name ?? ''} · $account';
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),

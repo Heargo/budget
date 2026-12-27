@@ -19,6 +19,7 @@ A personal budget app for Android. Track your spending, income and transfers by 
 
 - **Spending, income and transfers**: each with a category, an account, a date and an optional label. Label suggestions are based on the category, amount and date.
 - **Several accounts**: current, joint and savings accounts, each with its balance and an optional monthly budget.
+- **Joint account on two phones**: pair two phones with a QR code, and the joint account stays up to date on both. They talk to each other over the same Wi-Fi, without a server, when the app is open on both. Your other accounts never leave your phone.
 - **Home screen**: what is left on your accounts, this month's spending by category against your budget, and what is coming up.
 - **Scheduled payments**: rent, salary, subscriptions and transfers, repeated on any rhythm. You can pause one, or move its next due date (just that one, or the whole series).
 - **Forecasts**:
@@ -34,9 +35,12 @@ The interface is in French, with an English translation.
 
 ## Your data
 
-Everything stays on your phone. There is no server, no account, no analytics and no ads.
+Your data is stored on your phone. There is no server, no account, no analytics and no ads.
 
-The only network traffic is to the Enable Banking API, and only if you connect a bank. That access is **read-only**: the app cannot make any payment.
+Network traffic happens in two cases only:
+
+- if you connect a bank, to the Enable Banking API. That access is **read-only**: the app cannot make any payment;
+- if you share a joint account, to the other phone, directly over your local network and encrypted. Only that account is sent.
 
 The key that signs these calls is protected by the phone's Android Keystore. It needs your fingerprint or your device code. Details are in the [privacy policy](https://heargo.github.io/budget/privacy/).
 

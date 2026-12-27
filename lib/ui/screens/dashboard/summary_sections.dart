@@ -12,6 +12,7 @@ import '../../widgets/category_icons.dart';
 import '../../widgets/done_by.dart';
 import '../../widgets/icon_circle.dart';
 import '../../widgets/section_header.dart';
+import '../../widgets/shown_label.dart';
 import '../../widgets/source_badge.dart';
 import '../add/add_screen.dart';
 
@@ -150,7 +151,7 @@ class UpcomingList extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          u.label,
+                          shownLabel(l10n, u.label),
                           style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
@@ -240,7 +241,7 @@ class RecentOperations extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              t.label,
+                              shownLabel(AppLocalizations.of(context), t.label),
                               style: const TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w600,

@@ -228,10 +228,10 @@ Retours d'usage : décaler la date d'un paiement régulier, et une aide pour con
 
 ## Phase 15 : compte joint
 
-Demande du 2026-12-26 : dire qui fait chaque opération d'un compte joint, et garder ce compte à jour sur deux téléphones, sans serveur, comme la synchro de Nook. Spec : `.scratch/joint-account/spec.md`, maquettes validées le 2026-12-26 : `?screen=accts` › crayon du compte joint et `?screen=joint`.
+Demande du 2026-12-26 : dire qui fait chaque opération d'un compte joint, et garder ce compte à jour sur deux téléphones, sans serveur, comme la synchro de Nook. Spec : `.scratch/archived/joint-account/spec.md`, maquettes validées le 2026-12-26 : `?screen=accts` › crayon du compte joint et `?screen=joint`.
 
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
 | ✓ | 69 | **Y01** Maquettes : qui fait l'opération, compte joint sur deux téléphones | À valider avant de coder. | aucun |
 | ✓ | 70 | **Y02** Compte joint : indiquer qui fait l'opération | **Savoir qui a payé quoi.** | Y01 |
-|   | 71 | **Y03** Synchro du compte joint entre deux téléphones | **Un seul compte joint, tenu à deux.** | Y02 |
+| ✓ | 71 | **Y03** Synchro du compte joint entre deux téléphones | **Un seul compte joint, tenu à deux.** | Y02 |

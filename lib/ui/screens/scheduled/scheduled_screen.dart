@@ -10,6 +10,7 @@ import '../../../domain/model/scheduled_payment.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/scheduled_labels.dart';
+import '../../widgets/shown_label.dart';
 import '../add/add_screen.dart';
 
 /// Every scheduled payment: active by next due date, paused, ended.
@@ -355,7 +356,7 @@ class _Row extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    payment.label,
+                    shownLabel(AppLocalizations.of(context), payment.label),
                     style: TextStyle(fontSize: 14, color: p.ink),
                   ),
                   Text(

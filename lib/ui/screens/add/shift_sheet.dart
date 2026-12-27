@@ -7,6 +7,7 @@ import '../../../domain/recurrence/shift.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/bottom_sheet_scaffold.dart';
+import '../../widgets/shown_label.dart';
 
 /// The choice made in the shift sheet.
 typedef ShiftChoice = ({ShiftScope scope, DateTime to});
@@ -122,7 +123,7 @@ class _ShiftSheetState extends State<_ShiftSheet> {
                   children: [
                     Text(
                       l10n.shiftSheetDue(
-                        _p.label,
+                        shownLabel(l10n, _p.label),
                         DateFormat.MMMd(locale).format(_original),
                       ),
                       style: TextStyle(fontSize: 13, color: p.textSecondary),

@@ -49,12 +49,11 @@ Maquettes validées le 2026-12-26, dans `docs/product/maquette/index.html` :
 
 ### Fusion
 
-Repris de Nook (ADR 0004 et 0032 de ce dépôt) :
+Le mécanisme est dans l'ADR 0008. Ce que voit l'utilisateur :
 
-- horloge logique hybride par enregistrement, journal de changements, point d'envoi avancé seulement à l'accusé final ;
-- fusion champ par champ à trois versions (ici, là-bas, dernière version commune) : deux champs différents fusionnent seuls ;
-- **seul le téléphone qui répond fusionne**, pour que les deux finissent identiques même après une coupure ;
-- même champ changé des deux côtés, ou opération supprimée d'un côté et modifiée de l'autre : l'utilisateur choisit une version, rien n'est présélectionné, et le choix vaut pour les deux téléphones. En attendant, chacun garde la sienne.
+- deux champs différents changés de chaque côté fusionnent seuls ;
+- même champ changé des deux côtés, ou opération supprimée d'un côté et modifiée de l'autre : l'utilisateur choisit une version, rien n'est présélectionné, et le choix vaut pour les deux téléphones. En attendant, chacun garde la sienne ;
+- une coupure à n'importe quel moment ne laisse ni doublon, ni perte, ni fausse question.
 
 Propre à Budget :
 
@@ -64,7 +63,7 @@ Propre à Budget :
 
 ### Arrêter, restaurer
 
-- Arrêter le partage : chaque téléphone garde sa copie, plus rien ne passe. L'autre l'apprend à la prochaine tentative.
+- Arrêter le partage : chaque téléphone garde sa copie, plus rien ne passe. L'autre est prévenu tout de suite s'il est joignable ; sinon il voit « introuvable » et peut arrêter de son côté.
 - Restaurer une sauvegarde arrête le partage : sinon, d'anciennes données reviendraient chez l'autre. Le dialogue de restauration le dit. La sauvegarde contient les personnes, jamais la clé ni l'association.
 - Deux versions de l'app qui ne se comprennent pas : la synchro se met en pause et l'écran demande la mise à jour.
 

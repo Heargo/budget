@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,12 +11,14 @@ import '../application/forecast.dart' show annualHabitsProvider;
 import '../application/launch_sync.dart';
 import '../application/navigation.dart';
 import '../application/settings.dart';
+import '../application/sharing_auto.dart';
 import '../l10n/app_localizations.dart';
 import 'screens/accounts/accounts_screen.dart';
 import 'screens/add/add_screen.dart';
 import 'screens/associations/associations_screen.dart';
 import 'screens/budget/budget_screen.dart';
 import 'screens/dashboard/home_screen.dart';
+import 'screens/joint/joint_screen.dart';
 import 'screens/operations/operations_screen.dart';
 import 'screens/scheduled/scheduled_screen.dart';
 import 'screens/settings/auto_backup_text.dart';
@@ -42,6 +46,7 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     ref.read(launchSyncProvider);
+    unawaited(ref.read(sharingAutoProvider).start());
     WidgetsBinding.instance.addObserver(this);
     // After the first screen, and after the launch sync when it runs.
     ref.listenManual(
@@ -59,7 +64,11 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) {
+      unawaited(ref.read(sharingAutoProvider).pause());
+    }
     if (state != AppLifecycleState.resumed) return;
+    unawaited(ref.read(sharingAutoProvider).resume());
     runAutoBackup(ref.read(useCaseRefProvider)).then(_warnIfFailed);
   }
 
@@ -91,6 +100,7 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
     ref.watch(autoBackupSettingsProvider);
     final tab = ref.watch(mainTabProvider);
     final associations = ref.watch(associationsOpenProvider);
+    final joint = ref.watch(jointOpenProvider);
     final openCount = ref.watch(syncToReviewCountProvider);
     void openBudget() => Navigator.of(context)
         .push(MaterialPageRoute<void>(builder: (_) => const BudgetScreen()));
@@ -127,9 +137,11 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
           MaterialPageRoute<void>(builder: (_) => const ScheduledScreen()),
         ),
         onOpenBudget: openBudget,
+        onOpenJoint: ref.read(jointOpenProvider.notifier).open,
       ),
       MainTab.sync when associations => const AssociationsScreen(),
       MainTab.sync => SyncScreen(
+        onOpenJoint: ref.read(jointOpenProvider.notifier).open,
         onOpenAssociations: ref.read(associationsOpenProvider.notifier).open,
         onOpenSettings: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
@@ -139,10 +151,12 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
       ),
     };
     return PopScope(
-      canPop: tab == MainTab.home && !associations,
+      canPop: tab == MainTab.home && !associations && joint == null,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
-        if (associations) {
+        if (joint != null) {
+          ref.read(jointOpenProvider.notifier).close();
+        } else if (associations) {
           ref.read(associationsOpenProvider.notifier).close();
         } else {
           ref.read(mainTabProvider.notifier).select(MainTab.home);
@@ -151,7 +165,11 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
       child: Scaffold(
         body: Stack(
           children: [
-            Positioned.fill(child: body),
+            Positioned.fill(
+              child: joint == null
+                  ? body
+                  : JointScreen(accountId: joint.accountId),
+            ),
             Positioned(
               left: 16,
               right: 16,
@@ -163,6 +181,7 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
                   syncBadge: openCount,
                   onSelect: (t) {
                     ref.read(associationsOpenProvider.notifier).close();
+                    ref.read(jointOpenProvider.notifier).close();
                     ref.read(mainTabProvider.notifier).select(t);
                   },
                   onAdd: () => Navigator.of(context).push(

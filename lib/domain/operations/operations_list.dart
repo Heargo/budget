@@ -37,12 +37,13 @@ class OperationsFilter {
 }
 
 /// One line of the list: a transaction, or a transfer seen once through its
-/// debit movement.
+/// debit movement (its only one when the other account is not here).
 class OperationRow {
   const OperationRow({
     required this.id,
     required this.transaction,
     this.toAccountId,
+    this.lone = false,
   });
 
   /// The transaction id (the debit movement for a transfer).
@@ -51,6 +52,9 @@ class OperationRow {
 
   /// The receiving account of a transfer; null otherwise.
   final String? toAccountId;
+
+  /// A transfer whose other account is on the other phone.
+  final bool lone;
 }
 
 class OperationDay {
@@ -109,9 +113,15 @@ OperationsView buildOperations({
   final query = normalizeSearch(filter.query.trim());
 
   final credits = <String, Transaction>{};
+  final debits = <String>{};
   for (final t in transactions) {
     final id = t.transferId;
-    if (id != null && t.amount.cents >= 0) credits[id] = t;
+    if (id == null) continue;
+    if (t.amount.cents >= 0) {
+      credits[id] = t;
+    } else {
+      debits.add(id);
+    }
   }
 
   final rows = <OperationRow>[];
@@ -122,11 +132,13 @@ OperationsView buildOperations({
     if (transferId == null) {
       row = OperationRow(id: t.id, transaction: t);
     } else {
-      if (t.amount.cents >= 0) continue;
+      final incoming = t.amount.cents >= 0;
+      if (incoming && debits.contains(transferId)) continue;
       row = OperationRow(
         id: t.id,
         transaction: t,
-        toAccountId: credits[transferId]?.accountId,
+        toAccountId: incoming ? null : credits[transferId]?.accountId,
+        lone: incoming || !credits.containsKey(transferId),
       );
     }
     final accountMatches =

@@ -20,13 +20,22 @@ import '../../../l10n/app_localizations.dart';
 import '../../shell.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/app_toast.dart';
+import '../../widgets/joint_card.dart';
 import '../../widgets/pastel_card.dart';
 import '../../widgets/round_icon_button.dart';
 import 'balance_gap_card.dart';
 
 /// Reconciliation: sync status, items awaiting a decision, learned rules.
 class SyncScreen extends ConsumerStatefulWidget {
-  const SyncScreen({super.key, this.onOpenSettings, this.onOpenAssociations});
+  const SyncScreen({
+    super.key,
+    this.onOpenSettings,
+    this.onOpenAssociations,
+    this.onOpenJoint,
+  });
+
+  /// Opens the shared joint account screen.
+  final VoidCallback? onOpenJoint;
 
   /// Opens the Associations screen (the bank history).
   final VoidCallback? onOpenAssociations;
@@ -296,6 +305,7 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
             unentered: unenteredAll,
             onTap: widget.onOpenAssociations,
           ),
+          JointCard(onTap: widget.onOpenJoint),
           const SizedBox(height: 16),
           for (final card in gapCards) ...[
             BalanceGapCardView(

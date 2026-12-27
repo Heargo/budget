@@ -35,6 +35,14 @@ Le vocabulaire de budget. Les décisions qui le fondent sont dans `docs/adr/`.
 - **Règle apprise** : un motif de libellé bancaire (`PAYPAL *SPOTIFY*`) associé à une catégorie ou à une saisie récurrente, appliqué automatiquement aux synchros suivantes.
 - **Libellé** : le nom qu'on donne à une opération (« Pizza Nonna »). Facultatif à la saisie ; vide, c'est le nom de la catégorie. À distinguer du libellé brut de la transaction bancaire.
 
+## Compte joint sur deux téléphones
+
+À ne pas confondre avec la **Synchro**, qui est bancaire : le partage va d'un téléphone à l'autre, sans serveur, sur le même Wi-Fi (ADR 0008).
+
+- **Partage** : la mise en commun d'un compte joint entre deux téléphones. Chacun en garde une copie complète ; les changements passent de l'un à l'autre à l'ouverture, après une modification et à la demande, avec Budget ouvert sur les deux. Seul le compte joint part.
+- **Association** : la mise en relation des deux téléphones, une fois : un QR code affiché par l'un et scanné par l'autre, puis un code à 6 chiffres comparé des deux côtés. Le téléphone qui a scanné choisit ensuite le compte à réunir.
+- **Désaccord** : un même champ changé des deux côtés, ou une opération supprimée d'un côté et modifiée de l'autre. L'utilisateur choisit une version, qui vaut pour les deux téléphones.
+
 ## Données
 
 - **Sauvegarde** : un fichier JSON lisible avec toutes les données de l'app, sans les secrets bancaires (ADR 0007). **Restaurer** une sauvegarde remplace toutes les données.

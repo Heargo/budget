@@ -5,7 +5,7 @@ Type: task
 Blocked by: Y01
 UI: oui
 
-Spec: `.scratch/joint-account/spec.md` › « Qui fait l'opération »
+Spec: `.scratch/archived/joint-account/spec.md` › « Qui fait l'opération »
 
 ## À faire
 

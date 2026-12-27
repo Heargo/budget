@@ -4546,6 +4546,636 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Fait par {name}'**
   String doneBySemantics(String name);
+
+  /// No description provided for @jointShareEntry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager avec un autre téléphone'**
+  String get jointShareEntry;
+
+  /// No description provided for @jointSharedWith.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partagé avec {name}'**
+  String jointSharedWith(String name);
+
+  /// No description provided for @jointCardUpToDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partagé avec {name} · à jour'**
+  String jointCardUpToDate(String name);
+
+  /// No description provided for @jointCardOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partagé avec {name} · hors ligne'**
+  String jointCardOffline(String name);
+
+  /// No description provided for @jointCardToChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partagé avec {name} · {count} à choisir'**
+  String jointCardToChoose(String name, int count);
+
+  /// No description provided for @jointCardUpdate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partagé avec {name} · mise à jour requise'**
+  String jointCardUpdate(String name);
+
+  /// No description provided for @jointEntry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone de {name}'**
+  String jointEntry(String name);
+
+  /// No description provided for @jointEntrySynced.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone de {name} · synchro {time}'**
+  String jointEntrySynced(String name, String time);
+
+  /// No description provided for @jointEntryNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone de {name} · introuvable'**
+  String jointEntryNotFound(String name);
+
+  /// No description provided for @jointStatusUpToDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'À jour'**
+  String get jointStatusUpToDate;
+
+  /// No description provided for @jointStatusOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hors ligne'**
+  String get jointStatusOffline;
+
+  /// No description provided for @jointStatusToChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} à choisir'**
+  String jointStatusToChoose(int count);
+
+  /// No description provided for @jointStatusUpdate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mise à jour requise'**
+  String get jointStatusUpdate;
+
+  /// No description provided for @jointIntroTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le même compte joint sur deux téléphones'**
+  String get jointIntroTitle;
+
+  /// No description provided for @jointIntroBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que l\'un saisit apparaît chez l\'autre. Les téléphones se parlent directement, sans serveur, quand Budget est ouvert sur les deux et qu\'ils sont sur le même Wi-Fi.'**
+  String get jointIntroBody;
+
+  /// No description provided for @jointShowQr.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher mon QR code'**
+  String get jointShowQr;
+
+  /// No description provided for @jointScan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scanner le QR code de l\'autre'**
+  String get jointScan;
+
+  /// No description provided for @jointPhoneOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone de {name}'**
+  String jointPhoneOf(String name);
+
+  /// No description provided for @jointLastSync.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernière synchro {when}'**
+  String jointLastSync(String when);
+
+  /// No description provided for @jointNever.
+  ///
+  /// In fr, this message translates to:
+  /// **'jamais'**
+  String get jointNever;
+
+  /// No description provided for @jointWhenToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'aujourd\'hui {time}'**
+  String jointWhenToday(String time);
+
+  /// No description provided for @jointWhenYesterday.
+  ///
+  /// In fr, this message translates to:
+  /// **'hier {time}'**
+  String jointWhenYesterday(String time);
+
+  /// No description provided for @jointWhenOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'le {date} à {time}'**
+  String jointWhenOn(String date, String time);
+
+  /// No description provided for @jointNotFoundTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone de {name} introuvable.'**
+  String jointNotFoundTitle(String name);
+
+  /// No description provided for @jointNotFoundBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrez Budget sur les deux téléphones, sur le même Wi-Fi.'**
+  String get jointNotFoundBody;
+
+  /// No description provided for @jointWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} modification partira à la prochaine synchro.} other{{count} modifications partiront à la prochaine synchro.}}'**
+  String jointWaiting(int count);
+
+  /// No description provided for @jointSyncNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Synchroniser maintenant'**
+  String get jointSyncNow;
+
+  /// No description provided for @jointSyncing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Synchronisation…'**
+  String get jointSyncing;
+
+  /// No description provided for @jointAutoNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Automatique à l\'ouverture et après chaque modification, quand Budget est ouvert sur les deux téléphones, sur le même Wi-Fi.'**
+  String get jointAutoNote;
+
+  /// No description provided for @jointToChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'À choisir'**
+  String get jointToChoose;
+
+  /// No description provided for @jointSharedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qui est partagé'**
+  String get jointSharedTitle;
+
+  /// No description provided for @jointSharedBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les opérations du compte joint, qui les a faites et leur catégorie, ses paiements programmés, son solde et son budget.'**
+  String get jointSharedBody;
+
+  /// No description provided for @jointPrivateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qui ne part jamais'**
+  String get jointPrivateTitle;
+
+  /// No description provided for @jointPrivateBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos autres comptes, leur nom et leur solde, vos budgets par catégorie et votre accès à la banque. Un virement depuis un compte personnel arrive sans dire lequel.'**
+  String get jointPrivateBody;
+
+  /// No description provided for @jointStop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter le partage'**
+  String get jointStop;
+
+  /// No description provided for @jointStopTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter le partage ?'**
+  String get jointStopTitle;
+
+  /// No description provided for @jointStopBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque téléphone garde sa copie du compte joint, mais les changements ne passent plus de l\'un à l\'autre. Pour reprendre, il faudra associer les téléphones à nouveau.'**
+  String get jointStopBody;
+
+  /// No description provided for @jointStopOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter'**
+  String get jointStopOk;
+
+  /// No description provided for @jointSynced.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte joint à jour sur les deux téléphones'**
+  String get jointSynced;
+
+  /// No description provided for @jointNotFoundToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone de {name} introuvable'**
+  String jointNotFoundToast(String name);
+
+  /// No description provided for @jointStopped.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partage arrêté · vos opérations restent ici'**
+  String get jointStopped;
+
+  /// No description provided for @jointShared.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte joint partagé avec {name}'**
+  String jointShared(String name);
+
+  /// No description provided for @jointCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Association annulée · rien n\'a été partagé'**
+  String get jointCancelled;
+
+  /// No description provided for @jointFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Association impossible'**
+  String get jointFailed;
+
+  /// No description provided for @jointScannerUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecteur de QR code indisponible'**
+  String get jointScannerUnavailable;
+
+  /// No description provided for @jointStopFirst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêtez d\'abord le partage'**
+  String get jointStopFirst;
+
+  /// No description provided for @jointUpdate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les deux téléphones n\'ont pas la même version de Budget. Mettez l\'application à jour sur les deux : la synchro reprendra.'**
+  String get jointUpdate;
+
+  /// No description provided for @jointQrTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon QR code'**
+  String get jointQrTitle;
+
+  /// No description provided for @jointQrSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur l\'autre téléphone : Budget › Comptes › crayon du compte › Compte joint › Partager › Scanner. Les deux doivent être sur le même Wi-Fi.'**
+  String get jointQrSub;
+
+  /// No description provided for @jointQrSemantics.
+  ///
+  /// In fr, this message translates to:
+  /// **'QR code à scanner'**
+  String get jointQrSemantics;
+
+  /// No description provided for @jointQrWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente de l\'autre téléphone…'**
+  String get jointQrWaiting;
+
+  /// No description provided for @jointCodeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le même code sur les deux ?'**
+  String get jointCodeTitle;
+
+  /// No description provided for @jointCodeSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comparez avec l\'autre téléphone. Des codes identiques prouvent que personne ne s\'est glissé entre les deux.'**
+  String get jointCodeSub;
+
+  /// No description provided for @jointCodeNo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Codes différents'**
+  String get jointCodeNo;
+
+  /// No description provided for @jointCodeYes.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est le même'**
+  String get jointCodeYes;
+
+  /// No description provided for @jointFinishingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Association en cours'**
+  String get jointFinishingTitle;
+
+  /// No description provided for @jointFinishingSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminez sur l\'autre téléphone.'**
+  String get jointFinishingSub;
+
+  /// No description provided for @jointMergeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Où mettre le compte joint ?'**
+  String get jointMergeTitle;
+
+  /// No description provided for @jointMergeSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} partage « {account} ».'**
+  String jointMergeSub(String name, String account);
+
+  /// No description provided for @jointMergeSubKnown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous l\'avez déjà sur ce téléphone.'**
+  String get jointMergeSubKnown;
+
+  /// No description provided for @jointAccountsGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte de ce téléphone'**
+  String get jointAccountsGroup;
+
+  /// No description provided for @jointMergeWith.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réunir avec mon {name}'**
+  String jointMergeWith(String name);
+
+  /// No description provided for @jointMergeWithSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'les opérations identiques n\'en font plus qu\'une'**
+  String get jointMergeWithSub;
+
+  /// No description provided for @jointMergeNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un nouveau compte'**
+  String get jointMergeNew;
+
+  /// No description provided for @jointMergeNewSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon {name} actuel reste à part, non partagé'**
+  String jointMergeNewSub(String name);
+
+  /// No description provided for @jointSumMerged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Opérations réunies (même date, même montant)'**
+  String get jointSumMerged;
+
+  /// No description provided for @jointSumReceived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reçues de {name}'**
+  String jointSumReceived(String name);
+
+  /// No description provided for @jointSumSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyées à {name}'**
+  String jointSumSent(String name);
+
+  /// No description provided for @jointShareButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager ce compte'**
+  String get jointShareButton;
+
+  /// No description provided for @jointConflictAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant différent sur les deux téléphones'**
+  String get jointConflictAmount;
+
+  /// No description provided for @jointConflictDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date différente sur les deux téléphones'**
+  String get jointConflictDate;
+
+  /// No description provided for @jointConflictLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libellé différent sur les deux téléphones'**
+  String get jointConflictLabel;
+
+  /// No description provided for @jointConflictCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie différente sur les deux téléphones'**
+  String get jointConflictCategory;
+
+  /// No description provided for @jointConflictPerson.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne différente sur les deux téléphones'**
+  String get jointConflictPerson;
+
+  /// No description provided for @jointConflictOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglage différent sur les deux téléphones'**
+  String get jointConflictOther;
+
+  /// No description provided for @jointConflictDeletedThere.
+  ///
+  /// In fr, this message translates to:
+  /// **'{record, select, payment{Supprimé sur l\'autre téléphone, modifié ici} other{Supprimée sur l\'autre téléphone, modifiée ici}}'**
+  String jointConflictDeletedThere(String record);
+
+  /// No description provided for @jointConflictDeletedHere.
+  ///
+  /// In fr, this message translates to:
+  /// **'{record, select, payment{Supprimé ici, modifié sur l\'autre téléphone} other{Supprimée ici, modifiée sur l\'autre téléphone}}'**
+  String jointConflictDeletedHere(String record);
+
+  /// No description provided for @jointConflictAmountSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le montant a changé sur les deux téléphones avant la synchro.'**
+  String get jointConflictAmountSub;
+
+  /// No description provided for @jointConflictDateSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'La date a changé sur les deux téléphones avant la synchro.'**
+  String get jointConflictDateSub;
+
+  /// No description provided for @jointConflictLabelSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le libellé a changé sur les deux téléphones avant la synchro.'**
+  String get jointConflictLabelSub;
+
+  /// No description provided for @jointConflictCategorySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'La catégorie a changé sur les deux téléphones avant la synchro.'**
+  String get jointConflictCategorySub;
+
+  /// No description provided for @jointConflictPersonSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'La personne a changé sur les deux téléphones avant la synchro.'**
+  String get jointConflictPersonSub;
+
+  /// No description provided for @jointConflictOtherSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le même réglage a changé sur les deux téléphones avant la synchro.'**
+  String get jointConflictOtherSub;
+
+  /// No description provided for @jointConflictDeletedSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{record, select, payment{Supprimé sur un téléphone et modifié sur l\'autre avant la synchro.} other{Supprimée sur un téléphone et modifiée sur l\'autre avant la synchro.}}'**
+  String jointConflictDeletedSub(String record);
+
+  /// No description provided for @jointVersions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version à garder'**
+  String get jointVersions;
+
+  /// No description provided for @jointThisPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce téléphone'**
+  String get jointThisPhone;
+
+  /// No description provided for @jointKeepIt.
+  ///
+  /// In fr, this message translates to:
+  /// **'{record, select, payment{Le garder} other{La garder}}'**
+  String jointKeepIt(String record);
+
+  /// No description provided for @jointDeleteIt.
+  ///
+  /// In fr, this message translates to:
+  /// **'{record, select, payment{Le supprimer} other{La supprimer}}'**
+  String jointDeleteIt(String record);
+
+  /// No description provided for @jointAtToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'à {time}'**
+  String jointAtToday(String time);
+
+  /// No description provided for @jointAtYesterday.
+  ///
+  /// In fr, this message translates to:
+  /// **'hier à {time}'**
+  String jointAtYesterday(String time);
+
+  /// No description provided for @jointAtOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'le {date} à {time}'**
+  String jointAtOn(String date, String time);
+
+  /// No description provided for @jointChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'modifié {when}'**
+  String jointChanged(String when);
+
+  /// No description provided for @jointChangedRecord.
+  ///
+  /// In fr, this message translates to:
+  /// **'modifiée {when}'**
+  String jointChangedRecord(String when);
+
+  /// No description provided for @jointDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'{record, select, payment{supprimé {when}} other{supprimée {when}}}'**
+  String jointDeleted(String record, String when);
+
+  /// No description provided for @jointOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activé'**
+  String get jointOn;
+
+  /// No description provided for @jointOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'En pause'**
+  String get jointOff;
+
+  /// No description provided for @jointNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun'**
+  String get jointNone;
+
+  /// No description provided for @jointKeep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Garder cette version'**
+  String get jointKeep;
+
+  /// No description provided for @jointChoiceBoth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le choix s\'applique aux deux téléphones.'**
+  String get jointChoiceBoth;
+
+  /// No description provided for @jointChooseFirst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une version'**
+  String get jointChooseFirst;
+
+  /// No description provided for @jointChoiceApplied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choix appliqué aux deux téléphones'**
+  String get jointChoiceApplied;
+
+  /// No description provided for @jointChoiceKept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choix enregistré · il partira à la prochaine synchro'**
+  String get jointChoiceKept;
+
+  /// No description provided for @sharedLockHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'autre compte de ce virement n\'est pas sur ce téléphone : le montant, la date et la suppression se changent sur l\'autre.'**
+  String get sharedLockHint;
+
+  /// No description provided for @backupRestoreSharing.
+  ///
+  /// In fr, this message translates to:
+  /// **'La restauration arrête le partage du compte joint avec {name}. Chaque téléphone garde sa copie.'**
+  String backupRestoreSharing(String name);
+
+  /// No description provided for @homeSyncTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Synchronisation'**
+  String get homeSyncTooltip;
 }
 
 class _AppLocalizationsDelegate

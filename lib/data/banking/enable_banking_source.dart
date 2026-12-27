@@ -58,6 +58,7 @@ class EnableBankingSource implements BankSource {
             bookingDate: t.bookingDate,
             amount: t.amount,
             rawLabel: t.rawLabel,
+            isEntryReference: t.isEntryReference,
           ),
         );
       }

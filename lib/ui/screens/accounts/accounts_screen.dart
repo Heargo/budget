@@ -5,11 +5,13 @@ import '../../../application/accounts.dart';
 import '../../../application/categories.dart' show useCaseRefProvider;
 import '../../../application/entry.dart';
 import '../../../application/navigation.dart';
+import '../../../application/sharing.dart';
 import '../../../domain/model/account.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../shell.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/dashed_border_painter.dart';
+import '../../widgets/joint_labels.dart';
 import '../../widgets/reorder_rows.dart';
 import '../../widgets/round_icon_button.dart';
 import '../add/add_screen.dart';
@@ -19,7 +21,15 @@ import 'scheduled_section.dart';
 
 /// The Comptes tab: total, one card per account, add button.
 class AccountsScreen extends ConsumerStatefulWidget {
-  const AccountsScreen({super.key, this.onOpenScheduled, this.onOpenBudget});
+  const AccountsScreen({
+    super.key,
+    this.onOpenScheduled,
+    this.onOpenBudget,
+    this.onOpenJoint,
+  });
+
+  /// Opens the shared joint account screen for one account.
+  final ValueChanged<String>? onOpenJoint;
 
   /// Opens the scheduled payments list (navigation is the shell's job).
   final VoidCallback? onOpenScheduled;
@@ -190,13 +200,15 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
                 _AccountCard(
                   account: account,
                   selected: account.id == selected,
+                  onShare: widget.onOpenJoint,
                 ),
                 const SizedBox(height: 10),
               ],
             const SizedBox(height: 4),
             _AddAccountButton(
               label: l10n.addAccountButton,
-              onPressed: () => showAccountSheet(context),
+              onPressed: () =>
+                  showAccountSheet(context, onShare: widget.onOpenJoint),
             ),
             if (selectedAccount != null) ...[
               const SizedBox(height: 24),
@@ -273,7 +285,10 @@ class _AccountCard extends ConsumerWidget {
     required this.account,
     required this.selected,
     this.editable = true,
+    this.onShare,
   });
+
+  final ValueChanged<String>? onShare;
 
   final Account account;
   final bool selected;
@@ -286,13 +301,21 @@ class _AccountCard extends ConsumerWidget {
     final p = context.palette;
     final locale = Localizations.localeOf(context).languageCode;
     final balance = ref.watch(accountBalanceProvider(account.id)).value;
+    final share = account.kind == AccountKind.joint
+        ? ref.watch(sharingStateProvider).value
+        : null;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: editable
           ? () => ref.read(selectedAccountProvider.notifier).select(account.id)
           : null,
       onLongPress: editable
-          ? () => showAccountSheet(context, account: account, balance: balance)
+          ? () => showAccountSheet(
+              context,
+              account: account,
+              balance: balance,
+              onShare: onShare,
+            )
           : null,
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 13, 8, 13),
@@ -351,6 +374,15 @@ class _AccountCard extends ConsumerWidget {
                     '•• ${account.number}',
                     style: TextStyle(fontSize: 11, color: p.textSecondary),
                   ),
+                  if (share != null && share.accountId == account.id)
+                    Text(
+                      sharedCardText(
+                        AppLocalizations.of(context),
+                        otherPersonName(AppLocalizations.of(context), account),
+                        share,
+                      ),
+                      style: TextStyle(fontSize: 11, color: p.textMuted),
+                    ),
                 ],
               ),
             ),
@@ -375,6 +407,7 @@ class _AccountCard extends ConsumerWidget {
                       context,
                       account: account,
                       balance: balance,
+                      onShare: onShare,
                     ),
                     child: SizedBox(
                       width: 48,

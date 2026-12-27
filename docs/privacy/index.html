@@ -21,7 +21,7 @@
 <body>
 <main>
 <h1>Politique de confidentialité</h1>
-<p class="meta">Budget, application Android personnelle de suivi de budget · mise à jour le 29 novembre 2026</p>
+<p class="meta">Budget, application Android personnelle de suivi de budget · mise à jour le 27 décembre 2026</p>
 
 <p>Budget est une application personnelle, utilisée par son auteur pour suivre ses propres comptes. Elle n'est pas proposée à des tiers et n'a ni serveur, ni compte utilisateur, ni publicité.</p>
 
@@ -32,17 +32,20 @@
 </ul>
 
 <h2>Où elles sont stockées</h2>
-<p>Toutes les données restent sur le téléphone : dans la base locale de l'application, et dans le stockage chiffré d'Android pour l'identifiant d'application, la session bancaire et l'association des comptes. La clé de signature est générée dans l'Android Keystore, liée à l'empreinte ou au code du téléphone, et ne quitte jamais l'appareil.</p>
+<p>Les données sont stockées sur le téléphone (et, pour un compte joint partagé, sur le second téléphone) : dans la base locale de l'application, et dans le stockage chiffré d'Android pour l'identifiant d'application, la session bancaire et l'association des comptes, ainsi que la clé du lien avec le second téléphone. La clé de signature est générée dans l'Android Keystore, liée à l'empreinte ou au code du téléphone, et ne quitte jamais l'appareil.</p>
 
 <h2>Ce qui sort du téléphone</h2>
-<p>L'application ne communique qu'avec l'API d'Enable Banking (<code>api.enablebanking.com</code>), pour demander le consentement à la banque puis lire les comptes, soldes et transactions. L'accès est en lecture seule : l'application ne peut initier aucun paiement. Aucune donnée n'est envoyée à un autre service : pas de statistiques d'usage, pas de rapport de plantage, pas de publicité.</p>
+<p>L'application communique avec l'API d'Enable Banking (<code>api.enablebanking.com</code>), pour demander le consentement à la banque puis lire les comptes, soldes et transactions. L'accès est en lecture seule : l'application ne peut initier aucun paiement. Aucune donnée de budget n'est envoyée à un autre service, et l'application ne contient ni statistiques d'usage, ni rapport de plantage, ni publicité.</p>
+<p>Si un compte joint est partagé avec un second téléphone, l'application communique aussi avec ce téléphone, directement sur le réseau Wi-Fi local, par une connexion chiffrée, sans serveur intermédiaire, et seulement quand l'application est ouverte sur les deux (pendant une association, le téléphone qui affiche le QR code reste joignable même si l'application passe en arrière-plan, jusqu'à la fin ou l'abandon de l'association). Partent : les opérations du compte joint (date, montant, libellé, personne, catégorie, référence bancaire et, pour une opération liée à la banque, la date et le libellé de la transaction), ses paiements programmés et ses réglages (nom, solde d'ouverture, budget mensuel, prénoms des deux personnes). Les autres comptes, leur nom et leur solde, les budgets par catégorie et l'accès à la banque ne partent jamais. Arrêter le partage met fin à ces échanges ; chaque téléphone garde sa copie.</p>
+<p>Pendant le partage ou une association, l'application s'annonce sur le réseau Wi-Fi (mDNS) pour que l'autre téléphone la trouve : les appareils de ce réseau peuvent voir le nom « Budget », un identifiant technique, l'adresse IP et le port du téléphone, sans aucune donnée de budget.</p>
+<p>Pour scanner le QR code qui associe les deux téléphones, l'application ouvre le lecteur de Google Play Services. Selon Google, l'image est traitée sur le téléphone. Ce lecteur envoie à Google des mesures techniques : modèle du téléphone, version d'Android, nom et version de l'application, identifiant d'installation, codes d'erreur (<a href="https://developers.google.com/ml-kit/android-data-disclosure">détail chez Google</a>).</p>
 <p>Enable Banking et la banque traitent les données nécessaires à ce service selon leurs propres politiques de confidentialité.</p>
 
 <h2>Cette page de retour</h2>
 <p>La page de retour de la connexion bancaire (<code>/bank-callback/</code>) transmet le code reçu à l'application, dans le navigateur du téléphone. Elle n'enregistre ni n'envoie rien.</p>
 
 <h2>Durée et suppression</h2>
-<p>Le consentement bancaire expire au plus tard après la durée accordée par la banque (180 jours au maximum). Désinstaller l'application, ou en effacer les données, supprime tout ce qu'elle a stocké.</p>
+<p>Le consentement bancaire expire au plus tard après la durée accordée par la banque (180 jours au maximum). Désinstaller l'application, ou en effacer les données, supprime tout ce qu'elle a stocké sur ce téléphone ; la copie d'un compte joint partagé reste sur l'autre.</p>
 
 <h2>Contact</h2>
 <p>Par les issues du dépôt : <a href="https://github.com/Heargo/budget/issues">github.com/Heargo/budget/issues</a>.</p>

@@ -127,12 +127,12 @@ void main() {
     );
   });
 
-  testWidgets('the sheet of a joint account does not offer to share it yet, '
-      'and turning the mode off makes it a current account', (tester) async {
+  testWidgets('turning the mode off makes a joint account a current account', (
+    tester,
+  ) async {
     final db = await _openAccounts(tester);
     await _edit(tester, DemoData.jointAccountId);
     expect(find.byKey(_switch), findsOneWidget);
-    expect(find.textContaining('Partager'), findsNothing);
 
     await _tap(tester, find.byKey(_switch));
     expect(find.byKey(_me), findsNothing);

@@ -17,6 +17,7 @@ import 'forecast.dart';
 import 'palette.dart';
 import 'providers.dart';
 import 'settings.dart';
+import 'sharing.dart';
 import 'stats.dart';
 import 'sync.dart';
 
@@ -182,6 +183,7 @@ Future<BackupData> exportBackup(Ref ref) async {
         'amountCents': r.amount,
         'rawLabel': r.rawLabel,
         'status': r.status,
+        if (r.isEntryReference != null) 'isEntryReference': r.isEntryReference,
       },
     ),
     reconciliationItems: sortedBy<ReconciliationItemRow, Map<String, Object?>>(
@@ -276,7 +278,13 @@ DateTime? _optDay(Object? s) =>
 /// Replaces every table with [data] in one transaction: all or nothing.
 Future<void> restoreBackup(Ref ref, BackupData data) async {
   final db = ref.read(databaseProvider);
+  // Old data must not come back to the other phone.
+  if (await ref.read(sharingRepositoryProvider).read() != null) {
+    await ref.read(sharingProvider).stop();
+  }
   await db.transaction(() async {
+    await db.delete(db.shares).go();
+    await db.delete(db.shareTouches).go();
     await db.delete(db.transactions).go();
     await db.delete(db.scheduledPayments).go();
     await db.delete(db.bankTransactions).go();
@@ -443,6 +451,7 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
               amount: b['amountCents']! as int,
               rawLabel: b['rawLabel']! as String,
               status: Value(b['status']! as String),
+              isEntryReference: Value(b['isEntryReference'] as bool?),
             ),
           );
     }

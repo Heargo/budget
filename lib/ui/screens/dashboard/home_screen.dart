@@ -90,7 +90,9 @@ class HomeScreen extends ConsumerWidget {
                   RoundIconButton(
                     key: const Key('home.sync'),
                     icon: Icons.sync_rounded,
-                    tooltip: l10n.navSync,
+                    // Not the tooltip of the tab of the bar.
+                    tooltip: l10n.homeSyncTooltip,
+                    semanticLabel: l10n.navSync,
                     color: p.card,
                     onTap: onOpenSync,
                   ),

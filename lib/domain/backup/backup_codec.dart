@@ -150,6 +150,7 @@ abstract final class BackupCodec {
         ('amountCents', _Type.integer),
         ('rawLabel', _Type.string),
         ('status', _Type.string),
+        ('isEntryReference', _Type.booleanOrNull),
       ]),
       reconciliationItems: _list(root, 'reconciliationItems', [
         ('key', _Type.string),
@@ -253,10 +254,10 @@ abstract final class BackupCodec {
         legs.update(id as String, (n) => n + 1, ifAbsent: () => 1);
       }
     }
+    // One movement only when the other account is on the other phone of a
+    // shared account, whatever the account became since.
     for (final e in legs.entries) {
-      if (e.value != 2) {
-        throw IncompleteTransfer(e.key);
-      }
+      if (e.value > 2) throw IncompleteTransfer(e.key);
     }
     for (final p in d.scheduledPayments) {
       need(accounts, p['accountId'], BackupEntity.account);

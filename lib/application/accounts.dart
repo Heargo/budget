@@ -112,6 +112,10 @@ Future<void> updateAccount(
   await repository.inTransaction(() async {
     final existing = await repository.getById(id);
     if (existing == null) throw AccountNotFound(id);
+    if (kind != null && kind != AccountKind.joint) {
+      final share = await ref.read(sharingRepositoryProvider).read();
+      if (share?.accountId == id) throw SharedAccountLocked(id);
+    }
     final present = await repository.watchBalance(id).first;
     // The persons stay when the mode is off.
     final joint = (kind ?? existing.kind) == AccountKind.joint

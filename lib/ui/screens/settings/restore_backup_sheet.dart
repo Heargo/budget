@@ -4,11 +4,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../application/backup.dart';
 import '../../../application/categories.dart';
+import '../../../application/entry.dart';
+import '../../../application/sharing.dart';
 import '../../../domain/budget_error.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/app_toast.dart';
 import '../../widgets/bottom_sheet_scaffold.dart';
+import '../../widgets/joint_labels.dart';
 
 /// "Restaurer une sauvegarde": picks a file, summarises it, warns, restores.
 Future<void> showRestoreBackupSheet(BuildContext context) {
@@ -85,6 +88,12 @@ class _RestoreBackupSheetState extends ConsumerState<_RestoreBackupSheet> {
       if (next.hasValue && next.value == null) Navigator.of(context).pop();
     });
     final preview = ref.watch(restorePreviewProvider);
+    final sharedId = ref.watch(sharingStateProvider).value?.accountId;
+    final sharedAccount = ref
+        .watch(accountsProvider)
+        .value
+        ?.where((a) => a.id == sharedId)
+        .firstOrNull;
     final data = preview.value?.data;
     final error =
         _failure ??
@@ -198,6 +207,16 @@ class _RestoreBackupSheetState extends ConsumerState<_RestoreBackupSheet> {
                   ],
                 ),
               ),
+              if (sharedId != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  l10n.backupRestoreSharing(
+                    otherPersonName(l10n, sharedAccount),
+                  ),
+                  key: const Key('backup.restore.sharing'),
+                  style: TextStyle(fontSize: 13, color: p.ink),
+                ),
+              ],
             ] else
               const Center(child: CircularProgressIndicator()),
             const SizedBox(height: 16),

@@ -2798,4 +2798,440 @@ class AppLocalizationsFr extends AppLocalizations {
   String doneBySemantics(String name) {
     return 'Fait par $name';
   }
+
+  @override
+  String get jointShareEntry => 'Partager avec un autre téléphone';
+
+  @override
+  String jointSharedWith(String name) {
+    return 'Partagé avec $name';
+  }
+
+  @override
+  String jointCardUpToDate(String name) {
+    return 'Partagé avec $name · à jour';
+  }
+
+  @override
+  String jointCardOffline(String name) {
+    return 'Partagé avec $name · hors ligne';
+  }
+
+  @override
+  String jointCardToChoose(String name, int count) {
+    return 'Partagé avec $name · $count à choisir';
+  }
+
+  @override
+  String jointCardUpdate(String name) {
+    return 'Partagé avec $name · mise à jour requise';
+  }
+
+  @override
+  String jointEntry(String name) {
+    return 'Téléphone de $name';
+  }
+
+  @override
+  String jointEntrySynced(String name, String time) {
+    return 'Téléphone de $name · synchro $time';
+  }
+
+  @override
+  String jointEntryNotFound(String name) {
+    return 'Téléphone de $name · introuvable';
+  }
+
+  @override
+  String get jointStatusUpToDate => 'À jour';
+
+  @override
+  String get jointStatusOffline => 'Hors ligne';
+
+  @override
+  String jointStatusToChoose(int count) {
+    return '$count à choisir';
+  }
+
+  @override
+  String get jointStatusUpdate => 'Mise à jour requise';
+
+  @override
+  String get jointIntroTitle => 'Le même compte joint sur deux téléphones';
+
+  @override
+  String get jointIntroBody =>
+      'Ce que l\'un saisit apparaît chez l\'autre. Les téléphones se parlent directement, sans serveur, quand Budget est ouvert sur les deux et qu\'ils sont sur le même Wi-Fi.';
+
+  @override
+  String get jointShowQr => 'Afficher mon QR code';
+
+  @override
+  String get jointScan => 'Scanner le QR code de l\'autre';
+
+  @override
+  String jointPhoneOf(String name) {
+    return 'Téléphone de $name';
+  }
+
+  @override
+  String jointLastSync(String when) {
+    return 'Dernière synchro $when';
+  }
+
+  @override
+  String get jointNever => 'jamais';
+
+  @override
+  String jointWhenToday(String time) {
+    return 'aujourd\'hui $time';
+  }
+
+  @override
+  String jointWhenYesterday(String time) {
+    return 'hier $time';
+  }
+
+  @override
+  String jointWhenOn(String date, String time) {
+    return 'le $date à $time';
+  }
+
+  @override
+  String jointNotFoundTitle(String name) {
+    return 'Téléphone de $name introuvable.';
+  }
+
+  @override
+  String get jointNotFoundBody =>
+      'Ouvrez Budget sur les deux téléphones, sur le même Wi-Fi.';
+
+  @override
+  String jointWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modifications partiront à la prochaine synchro.',
+      one: '$count modification partira à la prochaine synchro.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get jointSyncNow => 'Synchroniser maintenant';
+
+  @override
+  String get jointSyncing => 'Synchronisation…';
+
+  @override
+  String get jointAutoNote =>
+      'Automatique à l\'ouverture et après chaque modification, quand Budget est ouvert sur les deux téléphones, sur le même Wi-Fi.';
+
+  @override
+  String get jointToChoose => 'À choisir';
+
+  @override
+  String get jointSharedTitle => 'Ce qui est partagé';
+
+  @override
+  String get jointSharedBody =>
+      'Les opérations du compte joint, qui les a faites et leur catégorie, ses paiements programmés, son solde et son budget.';
+
+  @override
+  String get jointPrivateTitle => 'Ce qui ne part jamais';
+
+  @override
+  String get jointPrivateBody =>
+      'Vos autres comptes, leur nom et leur solde, vos budgets par catégorie et votre accès à la banque. Un virement depuis un compte personnel arrive sans dire lequel.';
+
+  @override
+  String get jointStop => 'Arrêter le partage';
+
+  @override
+  String get jointStopTitle => 'Arrêter le partage ?';
+
+  @override
+  String get jointStopBody =>
+      'Chaque téléphone garde sa copie du compte joint, mais les changements ne passent plus de l\'un à l\'autre. Pour reprendre, il faudra associer les téléphones à nouveau.';
+
+  @override
+  String get jointStopOk => 'Arrêter';
+
+  @override
+  String get jointSynced => 'Compte joint à jour sur les deux téléphones';
+
+  @override
+  String jointNotFoundToast(String name) {
+    return 'Téléphone de $name introuvable';
+  }
+
+  @override
+  String get jointStopped => 'Partage arrêté · vos opérations restent ici';
+
+  @override
+  String jointShared(String name) {
+    return 'Compte joint partagé avec $name';
+  }
+
+  @override
+  String get jointCancelled => 'Association annulée · rien n\'a été partagé';
+
+  @override
+  String get jointFailed => 'Association impossible';
+
+  @override
+  String get jointScannerUnavailable => 'Lecteur de QR code indisponible';
+
+  @override
+  String get jointStopFirst => 'Arrêtez d\'abord le partage';
+
+  @override
+  String get jointUpdate =>
+      'Les deux téléphones n\'ont pas la même version de Budget. Mettez l\'application à jour sur les deux : la synchro reprendra.';
+
+  @override
+  String get jointQrTitle => 'Mon QR code';
+
+  @override
+  String get jointQrSub =>
+      'Sur l\'autre téléphone : Budget › Comptes › crayon du compte › Compte joint › Partager › Scanner. Les deux doivent être sur le même Wi-Fi.';
+
+  @override
+  String get jointQrSemantics => 'QR code à scanner';
+
+  @override
+  String get jointQrWaiting => 'En attente de l\'autre téléphone…';
+
+  @override
+  String get jointCodeTitle => 'Le même code sur les deux ?';
+
+  @override
+  String get jointCodeSub =>
+      'Comparez avec l\'autre téléphone. Des codes identiques prouvent que personne ne s\'est glissé entre les deux.';
+
+  @override
+  String get jointCodeNo => 'Codes différents';
+
+  @override
+  String get jointCodeYes => 'C\'est le même';
+
+  @override
+  String get jointFinishingTitle => 'Association en cours';
+
+  @override
+  String get jointFinishingSub => 'Terminez sur l\'autre téléphone.';
+
+  @override
+  String get jointMergeTitle => 'Où mettre le compte joint ?';
+
+  @override
+  String jointMergeSub(String name, String account) {
+    return '$name partage « $account ».';
+  }
+
+  @override
+  String get jointMergeSubKnown => 'Vous l\'avez déjà sur ce téléphone.';
+
+  @override
+  String get jointAccountsGroup => 'Compte de ce téléphone';
+
+  @override
+  String jointMergeWith(String name) {
+    return 'Réunir avec mon $name';
+  }
+
+  @override
+  String get jointMergeWithSub =>
+      'les opérations identiques n\'en font plus qu\'une';
+
+  @override
+  String get jointMergeNew => 'Créer un nouveau compte';
+
+  @override
+  String jointMergeNewSub(String name) {
+    return 'Mon $name actuel reste à part, non partagé';
+  }
+
+  @override
+  String get jointSumMerged => 'Opérations réunies (même date, même montant)';
+
+  @override
+  String jointSumReceived(String name) {
+    return 'Reçues de $name';
+  }
+
+  @override
+  String jointSumSent(String name) {
+    return 'Envoyées à $name';
+  }
+
+  @override
+  String get jointShareButton => 'Partager ce compte';
+
+  @override
+  String get jointConflictAmount => 'Montant différent sur les deux téléphones';
+
+  @override
+  String get jointConflictDate => 'Date différente sur les deux téléphones';
+
+  @override
+  String get jointConflictLabel => 'Libellé différent sur les deux téléphones';
+
+  @override
+  String get jointConflictCategory =>
+      'Catégorie différente sur les deux téléphones';
+
+  @override
+  String get jointConflictPerson =>
+      'Personne différente sur les deux téléphones';
+
+  @override
+  String get jointConflictOther => 'Réglage différent sur les deux téléphones';
+
+  @override
+  String jointConflictDeletedThere(String record) {
+    String _temp0 = intl.Intl.selectLogic(record, {
+      'payment': 'Supprimé sur l\'autre téléphone, modifié ici',
+      'other': 'Supprimée sur l\'autre téléphone, modifiée ici',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String jointConflictDeletedHere(String record) {
+    String _temp0 = intl.Intl.selectLogic(record, {
+      'payment': 'Supprimé ici, modifié sur l\'autre téléphone',
+      'other': 'Supprimée ici, modifiée sur l\'autre téléphone',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get jointConflictAmountSub =>
+      'Le montant a changé sur les deux téléphones avant la synchro.';
+
+  @override
+  String get jointConflictDateSub =>
+      'La date a changé sur les deux téléphones avant la synchro.';
+
+  @override
+  String get jointConflictLabelSub =>
+      'Le libellé a changé sur les deux téléphones avant la synchro.';
+
+  @override
+  String get jointConflictCategorySub =>
+      'La catégorie a changé sur les deux téléphones avant la synchro.';
+
+  @override
+  String get jointConflictPersonSub =>
+      'La personne a changé sur les deux téléphones avant la synchro.';
+
+  @override
+  String get jointConflictOtherSub =>
+      'Le même réglage a changé sur les deux téléphones avant la synchro.';
+
+  @override
+  String jointConflictDeletedSub(String record) {
+    String _temp0 = intl.Intl.selectLogic(record, {
+      'payment':
+          'Supprimé sur un téléphone et modifié sur l\'autre avant la synchro.',
+      'other': 'Supprimée sur un téléphone et modifiée sur l\'autre avant la synchro.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get jointVersions => 'Version à garder';
+
+  @override
+  String get jointThisPhone => 'Ce téléphone';
+
+  @override
+  String jointKeepIt(String record) {
+    String _temp0 = intl.Intl.selectLogic(record, {
+      'payment': 'Le garder',
+      'other': 'La garder',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String jointDeleteIt(String record) {
+    String _temp0 = intl.Intl.selectLogic(record, {
+      'payment': 'Le supprimer',
+      'other': 'La supprimer',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String jointAtToday(String time) {
+    return 'à $time';
+  }
+
+  @override
+  String jointAtYesterday(String time) {
+    return 'hier à $time';
+  }
+
+  @override
+  String jointAtOn(String date, String time) {
+    return 'le $date à $time';
+  }
+
+  @override
+  String jointChanged(String when) {
+    return 'modifié $when';
+  }
+
+  @override
+  String jointChangedRecord(String when) {
+    return 'modifiée $when';
+  }
+
+  @override
+  String jointDeleted(String record, String when) {
+    String _temp0 = intl.Intl.selectLogic(record, {
+      'payment': 'supprimé $when',
+      'other': 'supprimée $when',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get jointOn => 'Activé';
+
+  @override
+  String get jointOff => 'En pause';
+
+  @override
+  String get jointNone => 'Aucun';
+
+  @override
+  String get jointKeep => 'Garder cette version';
+
+  @override
+  String get jointChoiceBoth => 'Le choix s\'applique aux deux téléphones.';
+
+  @override
+  String get jointChooseFirst => 'Choisissez une version';
+
+  @override
+  String get jointChoiceApplied => 'Choix appliqué aux deux téléphones';
+
+  @override
+  String get jointChoiceKept =>
+      'Choix enregistré · il partira à la prochaine synchro';
+
+  @override
+  String get sharedLockHint =>
+      'L\'autre compte de ce virement n\'est pas sur ce téléphone : le montant, la date et la suppression se changent sur l\'autre.';
+
+  @override
+  String backupRestoreSharing(String name) {
+    return 'La restauration arrête le partage du compte joint avec $name. Chaque téléphone garde sa copie.';
+  }
+
+  @override
+  String get homeSyncTooltip => 'Synchronisation';
 }
