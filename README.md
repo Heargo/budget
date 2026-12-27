@@ -79,13 +79,37 @@ just test     # unit and widget tests
 just e2e      # end-to-end tests (Linux desktop, headless under Xvfb)
 just lint     # dart format check and flutter analyze
 just apk      # release APK: build/app/outputs/flutter-apk/budget-release-<YYYYMMDD>.apk
+just aab      # signed app bundle: build/app/outputs/bundle/release/budget-release-<version>-<build>.aab
 ```
 
-### Signing the APK
+The build number (`versionCode`) of `just apk` and `just aab` is the number of git commits (`scripts/build-number.sh`). A shallow clone is refused: fetch the full history first.
 
-`just apk` signs the APK with the keystore described in `android/key.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). This file is ignored by git. Without it, the APK is signed with the debug key and Gradle prints a warning.
+The release app is `fr.heargo.budget`. A debug build is `fr.heargo.budget.debug` ("Budget debug") and installs next to it. A debug build does not receive the return from the bank.
 
-Never commit `key.properties`, a keystore or any other secret.
+### Signing
+
+`just aab` needs a release key and fails without one. `just apk` uses the same key, and falls back to the debug key with a warning when none is configured.
+
+Create the upload key once, **outside the repository**. `keytool` ships with the JDK (for example `/opt/android-studio/jbr/bin/keytool`) and asks for the password itself: never pass it on the command line.
+
+```bash
+mkdir -p ~/keys
+keytool -genkeypair -v -keystore ~/keys/budget-upload.jks \
+  -alias upload -keyalg RSA -keysize 4096 -validity 10000
+```
+
+Then write `android/key.properties` in an editor. It is ignored by git. `storeFile` is an absolute path (`~` is not expanded), and both passwords are the same with the default keystore format:
+
+```properties
+storeFile=/home/<you>/keys/budget-upload.jks
+storePassword=<password>
+keyAlias=upload
+keyPassword=<password>
+```
+
+Without this file (CI), the key is read from the environment variables `BUDGET_KEYSTORE` (path), `BUDGET_KEYSTORE_PASSWORD`, `BUDGET_KEY_ALIAS` and `BUDGET_KEY_PASSWORD`.
+
+Keep a copy of the keystore and its password somewhere safe. Never commit `key.properties`, a keystore or any other secret.
 
 ### Learn more
 

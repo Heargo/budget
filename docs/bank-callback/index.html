@@ -32,9 +32,19 @@
   (function () {
     var query = window.location.search || '';
     var android = /Android/i.test(navigator.userAgent);
+    // Two apps only, written here: nothing from the URL goes into scheme= or
+    // package=. The new app sends a state "fr.heargo.budget.<uuid>"; any other
+    // state goes to the old app.
+    // Remove dev.budget.app (and this choice) once the old app is uninstalled
+    // from both phones. Then open nothing for another state (a debug build
+    // sends fr.heargo.budget.debug.<uuid>): never fall back to the release app.
+    var state = new URLSearchParams(query).get('state') || '';
+    var app = /^fr\.heargo\.budget\.[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(state)
+      ? 'fr.heargo.budget'
+      : 'dev.budget.app';
     var target = android
-      ? 'intent://bank-callback' + query + '#Intent;scheme=dev.budget.app;package=dev.budget.app;end'
-      : 'dev.budget.app://bank-callback' + query;
+      ? 'intent://bank-callback' + query + '#Intent;scheme=' + app + ';package=' + app + ';end'
+      : app + '://bank-callback' + query;
     document.getElementById('open').setAttribute('href', target);
     if (query) {
       window.location.replace(target);

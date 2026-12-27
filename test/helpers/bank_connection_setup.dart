@@ -78,7 +78,7 @@ class FakeAuthBrowser implements AuthBrowser {
   Future<Uri> authorize(Uri url) async {
     opened.add(url);
     // The app listens on the custom scheme, whatever redirect_url was sent.
-    return Uri.parse('dev.budget.app://bank-callback').replace(
+    return Uri.parse('fr.heargo.budget://bank-callback').replace(
       queryParameters: {
         'code': code,
         'state': stateOverride ?? server.sentState ?? '',

@@ -78,7 +78,7 @@ void main() {
       aspspName: 'Banque Exemple',
       aspspCountry: 'FR',
       state: 'state-1',
-      redirectUrl: 'dev.budget.app://bank-callback',
+      redirectUrl: 'fr.heargo.budget://bank-callback',
       maximumConsentValidity: const Duration(days: 180),
     );
 
@@ -89,7 +89,7 @@ void main() {
     final body = jsonDecode(r.body) as Map<String, dynamic>;
     expect(body['aspsp'], {'name': 'Banque Exemple', 'country': 'FR'});
     expect(body['state'], 'state-1');
-    expect(body['redirect_url'], 'dev.budget.app://bank-callback');
+    expect(body['redirect_url'], 'fr.heargo.budget://bank-callback');
     expect((body['access'] as Map)['valid_until'], '2027-05-26T10:00:00Z');
     expect(auth.url, 'https://bank.example.test/consent?id=abc123');
   });
@@ -223,7 +223,7 @@ void main() {
         aspspName: 'Credit Fictif',
         aspspCountry: 'FR',
         state: 'state-1',
-        redirectUrl: 'dev.budget.app://bank-callback',
+        redirectUrl: 'fr.heargo.budget://bank-callback',
         maximumConsentValidity: max,
       );
       final body = jsonDecode(s.sent.single.body) as Map<String, dynamic>;

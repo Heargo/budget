@@ -6,10 +6,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'application/app_log.dart';
+import 'application/bank_connection.dart';
 import 'application/providers.dart';
 import 'data/db/database.dart';
 import 'data/demo/demo_bank_source.dart';
 import 'data/demo/demo_data.dart';
+import 'domain/auth_browser.dart';
 import 'domain/log_entry.dart';
 import 'ui/app.dart';
 
@@ -22,6 +24,10 @@ Future<void> main() async {
   final container = ProviderContainer(
     overrides: [
       databaseProvider.overrideWithValue(db),
+      // A debug build does not get the bank return: its state must not make
+      // the https page open the release app.
+      if (kDebugMode)
+        bankStatePrefixProvider.overrideWithValue('$bankAppId.debug'),
       if (_demo) bankSourceProvider.overrideWithValue(DemoBankSource()),
     ],
   );

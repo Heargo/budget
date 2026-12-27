@@ -58,13 +58,13 @@ void main() {
 
   test('a query string is masked', () {
     final masked = maskSensitive(
-      'Callback dev.budget.app://bank-callback?code=abc123&state=xyz789 ok',
+      'Callback fr.heargo.budget://bank-callback?code=abc123&state=xyz789 ok',
     );
 
     expect(masked, isNot(contains('abc123')));
     expect(masked, isNot(contains('xyz789')));
     expect(masked, isNot(contains('code=')));
-    expect(masked, contains('dev.budget.app://bank-callback'));
+    expect(masked, contains('fr.heargo.budget://bank-callback'));
   });
 
   test('a continuation key in a request path is masked', () {

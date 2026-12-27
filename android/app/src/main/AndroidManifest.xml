@@ -4,7 +4,7 @@
     <!-- mDNS discovery of the other phone (ADR 0008). -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <application
-        android:label="Budget"
+        android:label="${appLabel}"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
@@ -29,12 +29,14 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
             <!-- Return from the bank consent: bankCallbackLink in
-                 lib/domain/auth_browser.dart (docs/bank-callback/ forwards to it). -->
+                 lib/domain/auth_browser.dart (docs/bank-callback/ forwards to it).
+                 The scheme is the id of the build: the page never opens the
+                 debug one. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="dev.budget.app" android:host="bank-callback"/>
+                <data android:scheme="${applicationId}" android:host="bank-callback"/>
             </intent-filter>
         </activity>
         <!-- Downloads the Google Code Scanner module at install, not on the

@@ -67,6 +67,22 @@ version-check *args:
 
 # APK Android release (X01), copié en build/app/outputs/flutter-apk/budget-release-<AAAAMMJJ>.apk
 apk:
-    flutter build apk --release --obfuscate --split-debug-info=build/symbols
-    cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/budget-release-$(date +%Y%m%d).apk
-    @echo "APK : build/app/outputs/flutter-apk/budget-release-$(date +%Y%m%d).apk"
+    #!/usr/bin/env bash
+    set -euo pipefail
+    number=$(scripts/build-number.sh)
+    flutter build apk --release --obfuscate --split-debug-info="build/symbols/$number" --build-number="$number"
+    out=build/app/outputs/flutter-apk/budget-release-$(date +%Y%m%d).apk
+    cp build/app/outputs/flutter-apk/app-release.apk "$out"
+    echo "APK : $out"
+
+# AAB signé pour le Play Store (clé de release obligatoire)
+aab:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    number=$(scripts/build-number.sh)
+    version=$(sed -nE 's/^version: *([0-9]+\.[0-9]+\.[0-9]+).*/\1/p' pubspec.yaml)
+    [ -n "$version" ] || { echo "pas de version dans pubspec.yaml" >&2; exit 1; }
+    flutter build appbundle --release --obfuscate --split-debug-info="build/symbols/$number" --build-number="$number"
+    out=build/app/outputs/bundle/release/budget-release-$version-$number.aab
+    cp build/app/outputs/bundle/release/app-release.aab "$out"
+    echo "AAB : $out"

@@ -30,8 +30,15 @@ void main() {
     );
   });
 
-  test('the bank callback intent filter is still declared', () {
-    expect(manifest, contains('android:scheme="dev.budget.app"'));
+  // Each build type listens on its own id: debug never takes the return of the
+  // release app.
+  test('the bank callback scheme is the application id of the build', () {
+    expect(manifest, contains(r'android:scheme="${applicationId}"'));
     expect(manifest, contains('android:host="bank-callback"'));
+    expect(manifest, isNot(contains('dev.budget.app')));
+  });
+
+  test('the app name comes from the build type', () {
+    expect(manifest, contains(r'android:label="${appLabel}"'));
   });
 }

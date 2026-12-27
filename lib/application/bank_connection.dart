@@ -17,6 +17,9 @@ const _uuid = Uuid();
 /// Country whose banks are listed.
 const bankCountry = 'FR';
 
+/// Start of the `state` sent to the bank, read by `docs/bank-callback/`.
+final bankStatePrefixProvider = Provider<String>((ref) => bankAppId);
+
 /// Connecting a bank: consent in the browser, session, account links.
 final bankConnectionProvider = Provider<BankConnection>(
   (ref) => BankConnection(ref),
@@ -108,7 +111,7 @@ class BankConnection {
 
   Future<BankSession> _connect(Aspsp bank, AppLog log) async {
     final client = await this.client();
-    final state = _uuid.v4();
+    final state = '${_ref.read(bankStatePrefixProvider)}.${_uuid.v4()}';
     final auth = await client.startAuth(
       aspspName: bank.name,
       aspspCountry: bank.country,
