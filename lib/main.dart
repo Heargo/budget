@@ -11,6 +11,7 @@ import 'application/providers.dart';
 import 'data/db/database.dart';
 import 'data/demo/demo_bank_source.dart';
 import 'data/demo/demo_data.dart';
+import 'data/files/system_file_gateway.dart';
 import 'domain/auth_browser.dart';
 import 'domain/log_entry.dart';
 import 'ui/app.dart';
@@ -63,5 +64,10 @@ Future<void> main() async {
 
   runApp(
     UncontrolledProviderScope(container: container, child: const BudgetApp()),
+  );
+  // After the first frame: Android has then handed over a pick lost with the
+  // previous run, if any.
+  WidgetsBinding.instance.addPostFrameCallback(
+    (_) => unawaited(const SystemFileGateway().eraseLostCopies()),
   );
 }

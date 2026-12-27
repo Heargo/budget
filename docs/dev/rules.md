@@ -31,7 +31,8 @@ lib/
   l10n/                     app_fr.arb, app_en.arb
 test/                       tests unitaires et widget, miroir de lib/
   fixtures/                 jeux de données de test (DemoData, transactions bancaires simulées)
-tool/                       outils du dépôt, Dart pur (version.dart, logique dans src/)
+tool/                       outils du dépôt (version.dart, captures de la fiche)
+store/                      fiche Play Store : textes, captures, images
 integration_test/           tests E2E (app complète, Linux desktop sous Xvfb)
 docs/
   adr/                      décisions d'architecture
@@ -82,6 +83,7 @@ Le flux va dans un seul sens : **data → domaine → application → UI**, l'ap
 
 - Base Drift (SQLite) dans le dossier de l'app. Migrations versionnées, testées (`drift_dev` schema dumps).
 - Clé privée Enable Banking : générée dans l'Android Keystore, non exportable, signature soumise à l'empreinte ou au code du téléphone ; aucun code n'y accède autrement que par `BankingKey.sign`. Id d'application et jetons de session dans `flutter_secure_storage`. Voir ADR 0004.
+- Sauvegarde Android coupée (`allowBackup`, `dataExtractionRules`) : les données ne sortent que par les sauvegardes de l'app.
 - Aucun secret ni fichier `.env`/`secrets.json`/`*.pem` dans git (`.gitignore`).
 - Les logs n'affichent jamais un montant avec un libellé bancaire complet ni un jeton.
 
@@ -99,6 +101,7 @@ Les tâches passent par [`just`](https://github.com/casey/just). Flutter est att
 - `just version` : sur `develop` et arbre propre seulement, récupère `main`, calcule la version depuis les titres des commits, l'écrit dans `pubspec.yaml` (sans `+N`) et `appVersion`, et commite `chore: version X.Y.Z` ; à lancer avant la PR `develop` → `main` (ADR 0009)
 - `just version-check [--base <réf>] [--no-fetch]` : contrôle la version, `appVersion` et, à partir de la 1.0.0, les titres, sans rien écrire
 - `just apk` : APK release obfusqué, copié en `build/app/outputs/flutter-apk/budget-release-<AAAAMMJJ>.apk` (date du jour). Signé par la clé de release ; sans clé configurée, signé avec la clé debug et un avertissement Gradle.
+- `just store-shots` : captures de la fiche Play Store (`store/<langue>/`), avec les données de démo ; à refaire quand un écran montré change. Fiche et formulaires : [play-store.md](play-store.md), limites vérifiées par `test/store_listing_test.dart`.
 - `just aab` : AAB release obfusqué pour le Play Store, copié en `build/app/outputs/bundle/release/budget-release-<version>-<numéro>.aab`. Sans clé de release, Gradle échoue avant de compiler (toute tâche de bundle release).
 - Symboles d'obscurcissement : `build/symbols/<numéro>/`, à garder pour lire une trace de cette version.
 - Numéro de build (`versionCode`) : le nombre de commits, calculé par `scripts/build-number.sh` seul (recettes et CI) ; un clone superficiel est refusé.

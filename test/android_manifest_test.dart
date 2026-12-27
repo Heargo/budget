@@ -41,4 +41,42 @@ void main() {
   test('the app name comes from the build type', () {
     expect(manifest, contains(r'android:label="${appLabel}"'));
   });
+
+  // docs/privacy/: the data stays on the phone. A new phone is set up from the
+  // backup of the app, not from the one of Android.
+  test('Android backs nothing up, neither to the cloud nor to a new phone', () {
+    expect(manifest, contains('android:allowBackup="false"'));
+    expect(
+      manifest,
+      contains('android:dataExtractionRules="@xml/data_extraction_rules"'),
+    );
+
+    final rules = File('android/app/src/main/res/xml/data_extraction_rules.xml')
+        .readAsStringSync();
+    expect(rules, isNot(contains('<include')));
+    for (final section in ['cloud-backup', 'device-transfer']) {
+      final body = RegExp(
+        '<$section>(.*?)</$section>',
+        dotAll: true,
+      ).firstMatch(rules)?[1];
+      expect(body, isNotNull, reason: section);
+      for (final domain in [
+        'root',
+        'file',
+        'database',
+        'sharedpref',
+        'external',
+        'device_root',
+        'device_file',
+        'device_database',
+        'device_sharedpref',
+      ]) {
+        expect(
+          body,
+          contains('<exclude domain="$domain" path="." />'),
+          reason: '$section: $domain',
+        );
+      }
+    }
+  });
 }

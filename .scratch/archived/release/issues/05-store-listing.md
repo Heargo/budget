@@ -1,6 +1,6 @@
 # Conformité Play Store : données, confidentialité, fiche
 
-Status: ready-for-agent
+Status: resolved
 Type: task
 Blocked by: O02
 UI: non
@@ -16,9 +16,9 @@ UI: non
 
 ## Critères d'acceptation
 
-- [ ] Un test échoue si la sauvegarde Android est réactivée.
-- [ ] Chaque affirmation de la page de confidentialité et du formulaire de données renvoie à un endroit du code ou à la documentation d'un service.
-- [ ] Textes et images aux formats demandés par Google (longueurs, dimensions), vérifiés par une commande.
+- [x] Un test échoue si la sauvegarde Android est réactivée.
+- [x] Chaque affirmation de la page de confidentialité et du formulaire de données renvoie à un endroit du code ou à la documentation d'un service.
+- [x] Textes et images aux formats demandés par Google (longueurs, dimensions), vérifiés par une commande.
 - [ ] L'utilisateur a relu la page de confidentialité et la fiche.
 
 ## Règles relevées dans l'aide de Google (2026-12-27)
@@ -30,3 +30,21 @@ UI: non
 - Fonctionnalités financières : déclaration à remplir par tous, même sans fonctionnalité financière (answer/13849271).
 - Production avec un compte personnel créé après le 13 novembre 2023 : test fermé, 12 testeurs pendant 14 jours d'affilée (answer/14151465).
 - Sauvegarde (developer.android.com/identity/data/autobackup) : `allowBackup` vaut `true` par défaut ; copie dans le Google Drive de l'utilisateur, chiffrée de bout en bout à partir d'Android 9 avec un verrouillage d'écran. À partir d'Android 12, `false` peut laisser actif le transfert entre appareils chez certains fabricants : il faut aussi `dataExtractionRules`, avec des exclusions dans `cloud-backup` **et** `device-transfer`, car une section absente laisse le mode actif.
+
+## Review
+
+Deux passages, « fix first » chacun, points corrigés :
+
+- Le sélecteur de fichiers d'Android laisse une copie du fichier choisi dans le cache de l'app : une clé PEM importée y restait en clair. `SystemFileGateway` l'efface après lecture, après une erreur et après une annulation. Si Android tue l'app pendant le choix, la copie est effacée au lancement suivant (`eraseLostCopies`, depuis `main.dart`).
+- Textes : ce qui part vers Enable Banking, mesures du lecteur de QR code, banques françaises et euros, code de la banque dans l'adresse reçue par GitHub.
+- Captures en PNG 24 bits sans alpha, vérifiées par le test ; l'écran Synchro remplacé par les catégories.
+
+Dernières corrections relues par l'orchestrateur, sans troisième review.
+
+## Answer
+
+- Sauvegarde d'Android coupée, transfert entre appareils compris, avec un test du manifeste.
+- `docs/dev/play-store.md` : réponses pour la Play Console, chacune avec sa preuve. `store/` : textes et captures en français et en anglais, icône, image de présentation ; `just store-shots` refait les captures.
+- Pages de confidentialité et de conditions relues face au code.
+- Non vérifié : l'effacement de la copie sur un vrai téléphone (testé avec un canal simulé). L'ancienne app `dev.budget.app` garde ses copies jusqu'à sa désinstallation.
+- Reste à l'utilisateur : relire la page de confidentialité et la fiche, donner une adresse de contact, trancher la déclaration « Infos financières » (`play-store.md`). Suivi dans O06.

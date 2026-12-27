@@ -10,11 +10,13 @@ UI: non
 ## Étapes
 
 - [ ] Créer le compte développeur Play (frais uniques, vérification d'identité). Regarder quelles informations Google rend publiques.
+- [ ] Relire `docs/privacy/index.html`, `docs/terms/index.html` et `store/` (O05), choisir l'adresse de contact publique.
 - [ ] Créer la clé d'upload hors du dépôt (procédure O02) et la garder, avec ses mots de passe, dans le gestionnaire de mots de passe.
 - [ ] Créer l'app dans la Play Console avec l'identifiant définitif, activer Play App Signing, remplir les formulaires (O05), ajouter nos deux adresses au test interne.
 - [ ] GitHub : environnement `production` avec approbation obligatoire, limité aux tags `v*` ; ses secrets ; protection de `main` (PR et CI obligatoires, commit de fusion seulement) et des tags `v*` ; alertes et blocage des secrets poussés.
 - [ ] Google Cloud : Workload Identity Federation et compte de service limité à cette app, droit de publier en test interne seulement.
 - [ ] `just version` (1.0.0), PR `develop` → `main`, `just aab`, premier envoi à la main dans la Play Console.
+- [ ] Poser le tag de cette première version, puis **refuser** l'approbation du workflow : elle est déjà envoyée à la main (`docs/dev/release.md`).
 - [ ] Version suivante par le workflow, pour vérifier O04 de bout en bout.
 
 ## Passer nos deux téléphones à la version Play
@@ -24,8 +26,8 @@ Sur **chaque** téléphone, l'ancienne app reste installée jusqu'à la fin.
 1. Synchroniser une dernière fois le compte joint, puis exporter une sauvegarde et la copier hors du téléphone.
 2. Noter ou exporter ce qu'il faut pour reconnecter la banque (B08).
 3. Installer la version Play, restaurer, comparer les soldes et le nombre d'opérations avec l'ancienne app.
-4. Reconnecter la banque, puis associer de nouveau les deux téléphones pour le compte joint. Vérifier le nombre d'opérations réunies.
-5. Seulement ensuite, désinstaller l'ancienne app.
+4. La page de retour de la banque n'est publiée que depuis `main` : la PR doit être fusionnée avant. Reconnecter la banque, puis associer de nouveau les deux téléphones pour le compte joint. Vérifier le nombre d'opérations réunies.
+5. Seulement ensuite, désinstaller l'ancienne app : cela efface aussi les copies de fichiers importés restées dans son cache (O05). Puis retirer `dev.budget.app` de `docs/bank-callback/index.html`.
 
 ## Critères d'acceptation
 

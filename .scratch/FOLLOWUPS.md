@@ -170,3 +170,4 @@ Les points « Consider » laissés de côté à la clôture des tickets, pour un
 - [ ] **Y03** Le réglage « Verrouillage biométrique » n'a aucun effet : il est enregistré, mais aucun écran de verrouillage ne le lit. À construire ; le partage du compte joint ne devra alors écouter qu'une fois l'app déverrouillée.
 - [ ] **Y03** Même transaction bancaire liée sur A à une opération ordinaire et sur B à un virement depuis son compte personnel : les deux restent, le compte joint compte la somme deux fois, à corriger à la main. Les réunir demanderait de réécrire le mouvement personnel de B.
 - [ ] **B06** `linkBankTransaction` avec `correctAmount` sur un virement dont les deux mouvements sont ici n'en corrige qu'un (+210,00 / −200,00) : défaut antérieur à Y03, constaté par un essai.
+- [ ] **O05** Police Poppins non embarquée (`budget_theme.dart`) : l'app et les captures de la fiche affichent la police du système. L'embarquer, puis relancer `just store-shots`.

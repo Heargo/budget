@@ -3,9 +3,12 @@
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <!-- mDNS discovery of the other phone (ADR 0008). -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <!-- No Android backup: the data stays on the phone (docs/privacy/). -->
     <application
         android:label="${appLabel}"
         android:name="${applicationName}"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"

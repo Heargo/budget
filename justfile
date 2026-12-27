@@ -75,6 +75,11 @@ apk:
     cp build/app/outputs/flutter-apk/app-release.apk "$out"
     echo "APK : $out"
 
+# Captures de la fiche Play Store (store/), avec les données de démo
+store-shots:
+    flutter test tool/store_shots_test.dart
+    magick mogrify -alpha off -define png:color-type=2 store/fr-FR/*.png store/en-US/*.png
+
 # AAB signé pour le Play Store (clé de release obligatoire)
 aab:
     #!/usr/bin/env bash
