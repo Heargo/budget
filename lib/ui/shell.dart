@@ -94,9 +94,8 @@ class _ShellState extends ConsumerState<Shell> with WidgetsBindingObserver {
     // The Comptes tab lists the yearly habits: load them now, or its content
     // grows (and shifts) once they arrive.
     ref.watch(annualHabitsProvider);
-    // Same for the settings screen's switches.
+    // Same for the settings screen.
     ref.watch(syncOnLaunchProvider);
-    ref.watch(biometricLockProvider);
     ref.watch(autoBackupSettingsProvider);
     final tab = ref.watch(mainTabProvider);
     final associations = ref.watch(associationsOpenProvider);

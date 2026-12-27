@@ -12,7 +12,7 @@ Réponses préparées le 2026-12-27, à relire par l'utilisateur au moment de re
 
 - Catégorie : Finance. Site et confidentialité : `https://heargo.github.io/budget/privacy/`.
 - Google demande une **adresse de contact**, montrée publiquement : à choisir par l'utilisateur.
-- Ne pas annoncer de verrouillage par empreinte : le réglage existe, mais n'a aucun effet aujourd'hui. À construire ou à retirer avant une diffusion publique.
+- Ne pas annoncer de verrouillage par empreinte : il n'est pas construit, et son réglage est caché.
 - Seules les banques françaises sont proposées (`bankCountry`), et les montants sont en euros : la fiche le dit.
 
 ## Sécurité des données

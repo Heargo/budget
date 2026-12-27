@@ -42,7 +42,8 @@ final syncOnLaunchProvider = AsyncNotifierProvider<BoolSettingNotifier, bool>(
   () => BoolSettingNotifier(syncOnLaunchSettingKey, defaultValue: true),
 );
 
-/// Biometric lock (off by default).
+/// Biometric lock (off by default). Not offered in the settings: no lock
+/// screen reads it yet.
 final biometricLockProvider = AsyncNotifierProvider<BoolSettingNotifier, bool>(
   () => BoolSettingNotifier(biometricLockSettingKey, defaultValue: false),
 );
