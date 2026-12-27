@@ -244,7 +244,7 @@ Demande du 2026-12-27 : préparer le dépôt public à publier sur le Play Store
 | - | - | --- | --- | --- |
 | ✓ | 72 | **O01** Version calculée depuis les commits | La base : plus de numéro à la main. | aucun |
 | ✓ | 73 | **O02** Identité de l'app, signature et AAB | L'identifiant est définitif au premier envoi. | O01 |
-|   | 74 | **O03** CI de contrôle sur les PR | Rien ne vérifie une PR aujourd'hui. | O01 |
-|   | 75 | **O04** Workflow de publication vers le test interne | **Un tag, une approbation, une mise à jour.** | O02, O03 |
+| ✓ | 74 | **O03** CI de contrôle sur les PR | Rien ne vérifie une PR aujourd'hui. | O01 |
+| ✓ | 75 | **O04** Workflow de publication vers le test interne | **Un tag, une approbation, une mise à jour.** | O02, O03 |
 |   | 76 | **O05** Conformité Play Store : données, confidentialité, fiche | Demandé par Google ; coupe la sauvegarde Google des données. | O02 |
 |   | 77 | **O06** Mise en service : comptes, clés et premier envoi | **Nos deux téléphones à jour par le Play Store.** Par l'utilisateur. | O04, O05 |

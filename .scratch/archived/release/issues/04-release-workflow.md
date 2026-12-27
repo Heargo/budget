@@ -1,6 +1,6 @@
 # Workflow de publication vers le test interne
 
-Status: ready-for-agent
+Status: resolved
 Type: task
 Blocked by: O02, O03
 UI: non
@@ -20,9 +20,9 @@ Spec: `.scratch/release/spec.md` › « Publication »
 
 ## Critères d'acceptation
 
-- [ ] Un tag différent de la version, ou posé hors de `main`, échoue avant toute lecture de secret (scripts testés en local).
-- [ ] Secret absent : échec explicite, jamais un AAB signé en debug.
-- [ ] Seul le job de l'environnement `production` lit les secrets ; aucune étape ne les affiche.
+- [x] Un tag différent de la version, ou posé hors de `main`, échoue avant toute lecture de secret (scripts testés en local).
+- [x] Secret absent : échec explicite, jamais un AAB signé en debug.
+- [x] Seul le job de l'environnement `production` lit les secrets ; aucune étape ne les affiche.
 - [ ] `actionlint` passe ; toutes les actions sont épinglées par SHA.
 - [ ] Le premier envoi réel est vérifié dans O06 : le noter comme non vérifié ici.
 
@@ -35,3 +35,14 @@ Spec: `.scratch/release/spec.md` › « Publication »
 - Le package doit déjà exister dans la Play Console, avec un premier envoi fait à la main (O06).
 - Restriction du provider : condition d'attribut sur le dépôt et l'environnement (`assertion.repository`, `assertion.environment`). La page d'`auth` ne montre pas le cas de l'environnement : à vérifier dans la doc OIDC de GitHub.
 - Non documenté : si une app encore en brouillon refuse `status: completed`. À constater dans O06.
+
+## Review
+
+Verdict : fix first, corrigé : artefact des symboles remplaçable à la relance, API `iamcredentials` et `sts` à activer, premier AAB construit sur le commit tagué, tests renforcés (base `HEAD^1`, nettoyage de la clé même en cas d'échec). Corrections relues par l'orchestrateur, sans seconde review.
+
+## Answer
+
+- `release.yml` : tag `v*.*.*`, contrôle du tag, `check.yml`, puis publication dans l'environnement `production` par Workload Identity Federation, piste `internal`. Scripts `check-release-tag.sh` et `check-aab-signature.sh`, testés en local. Procédure et liste des secrets : `docs/dev/release.md`.
+- Les contrôles exécutés sont ceux du commit tagué : la vraie barrière est l'approbation et la protection des tags (O06).
+- `apk.yml` est **gardé**, faute de confirmation de l'utilisateur : actions épinglées, `just apk`, historique complet.
+- Non vérifié : tout passage réel sur GitHub, l'envoi à Google (O06), et `actionlint` (il tourne dans la CI).

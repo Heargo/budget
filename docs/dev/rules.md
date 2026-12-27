@@ -35,7 +35,7 @@ tool/                       outils du dépôt, Dart pur (version.dart, logique d
 integration_test/           tests E2E (app complète, Linux desktop sous Xvfb)
 docs/
   adr/                      décisions d'architecture
-  dev/                      règles (ce fichier), workflow
+  dev/                      règles (ce fichier), workflow, publication (release.md)
   product/                  BRAINSTORM.md
 ```
 
@@ -108,6 +108,14 @@ Les tâches passent par [`just`](https://github.com/casey/just). Flutter est att
 - Chaîne Android (une fois par machine) : `yay -S android-studio`, assistant de premier lancement en mode Standard (SDK dans `~/Android/Sdk`, JDK embarqué), puis SDK Manager → SDK Tools → « Android SDK Command-line Tools », puis `flutter doctor --android-licenses`. Gradle télécharge le NDK et la plateforme au premier build.
 - Icône : sources vectorielles `assets/icon/logo.svg` (icône complète) et `logo_foreground.svg` (calque de l'icône adaptative), exportées en `icon.png` et `icon_foreground.png` (`rsvg-convert -w 1024 -h 1024`), puis `dart run flutter_launcher_icons` régénère les icônes Android.
 
+## CI
+
+- `.github/workflows/check.yml`, sur chaque PR vers `develop` ou `main` : lint, tests unitaires et widget, E2E, `actionlint` ; vers `main`, aussi `just version-check` sur le commit de tête de la PR. Tout doit passer avant de fusionner.
+- La version de Flutter de la CI est écrite dans `.github/actions/setup/action.yml` seulement ; la changer avec celle de la machine.
+- Dépôt public : jamais de `pull_request_target`, aucun secret dans `check.yml`, `permissions: contents: read` par défaut, actions tierces épinglées par SHA avec leur version en commentaire (`test/github_workflows_test.dart`). Dependabot propose les nouvelles versions chaque semaine, sur `develop`.
+- `.github/workflows/release.yml` : un tag `vX.Y.Z` sur `main` publie en test interne, après approbation ([release.md](release.md)).
+- `.github/workflows/apk.yml` : APK signé debug, à la demande, publié en pré-release.
+
 ## Tests
 
 - **Domaine** : `test/domain/**`, tests Dart purs, valeurs attendues en littéraux. Aucune horloge réelle : `today` est passé.
@@ -115,6 +123,7 @@ Les tâches passent par [`just`](https://github.com/casey/just). Flutter est att
 - **Application** : `ProviderContainer` avec overrides (base en mémoire, `Clock` fixe).
 - **Widget** : `testWidgets` avec `pumpApp(tester, overrides: …)` (`test/helpers/pump_app.dart` : thème, l10n FR, base en mémoire chargée avec `DemoData`, `Clock` fixe au 2026-11-27).
 - **E2E** : `integration_test/*_test.dart`, l'app complète (`app.main` avec overrides de test), sur Linux desktop sous Xvfb. Un test par parcours principal de ticket d'UI ; on trouve les éléments par texte, par `Semantics` ou par `Key`, jamais par type de widget interne.
+- **Workflows GitHub** : `test/github_workflows_test.dart` en vérifie les règles, pas l'exécution.
 - **Outils** : `test/tool/**` ; les tests de la commande de version tournent dans un dépôt git temporaire, jamais dans celui-ci.
 - **Frontières mockées** (et seulement elles) : HTTP vers Enable Banking (`MockClient`), stockage sécurisé, clé de signature Keystore et biométrie (fakes en mémoire), `Clock`, lancement du navigateur pour le consentement bancaire, sélecteur de fichiers du système (`FileGateway`, `FakeFileGateway`), dossier de sauvegarde automatique (`BackupDestination`, `FakeBackupDestination` : sélecteur de dossier et écriture par le Storage Access Framework). Lien avec le second téléphone (`PhoneLink` : `FakeNetwork` et `FakePhoneLink`, qui coupent avant ou après chaque message) et lecteur de QR code (`QrScanner`, `FakeQrScanner`). Le vrai transport (`lib/data/link/`) a ses propres tests, entre deux nœuds sur `127.0.0.1`. La base est toujours une vraie base Drift (en mémoire).
 - Commandes d'un fichier : `flutter test test/<chemin>_test.dart`, `just e2e-file <fichier>` (jamais `flutter test integration_test` nu : sous Wayland, la fenêtre s'ouvre sur le bureau).
