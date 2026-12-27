@@ -45,7 +45,10 @@ void main() {
   );
 
   test('the export of DemoData is byte for byte the v1 contract', () async {
-    final expected = File('test/fixtures/backup/v1.json').readAsStringSync();
+    // The contract, except the version of the app that writes the file.
+    final expected = File('test/fixtures/backup/v1.json')
+        .readAsStringSync()
+        .replaceFirst('"app": "0.1.0"', '"app": "$appVersion"');
 
     expect(await export(), expected);
   });

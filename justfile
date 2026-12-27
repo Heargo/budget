@@ -54,8 +54,16 @@ shot file:
 
 # Format et analyse
 lint:
-    dart format --output=none --set-exit-if-changed lib test integration_test
+    dart format --output=none --set-exit-if-changed lib test integration_test tool
     flutter analyze --fatal-infos
+
+# Écrit la version calculée depuis les commits et la commite sur develop (ADR 0009)
+version *args:
+    dart run tool/version.dart {{args}}
+
+# Contrôle la version et les titres de commits, sans rien écrire
+version-check *args:
+    dart run tool/version.dart --check {{args}}
 
 # APK Android release (X01), copié en build/app/outputs/flutter-apk/budget-release-<AAAAMMJJ>.apk
 apk:

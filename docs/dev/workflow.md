@@ -109,6 +109,6 @@ Terminé quand : la suite E2E passe, ou le problème est corrigé via `tdd-green
 2. Ajoute `## Answer` au ticket (ce qui a été construit, les décisions prises, ce qui a été vérifié et comment), mets `Status: resolved`, et `git mv` le ticket vers `.scratch/archived/<feature>/issues/`. Coche sa ligne dans `.scratch/ROADMAP.md`.
 3. Commite sur `develop` sous la forme `<type>(<scope>): <résumé>`, terminé par « Resolve `<code du ticket>` ». Ne commite que les fichiers de ce ticket.
 
-Rien n'est poussé sans demande de l'utilisateur. La promotion se fait par une PR `develop` → `main`.
+Rien n'est poussé sans demande de l'utilisateur. La promotion se fait par une PR `develop` → `main`, après `just version`, fusionnée par un commit de fusion (ADR 0009).
 
 Pas de doc utilisateur pour l'instant : l'étape de documentation de relief est retirée.

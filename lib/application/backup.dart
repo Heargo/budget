@@ -21,7 +21,7 @@ import 'sharing.dart';
 import 'stats.dart';
 import 'sync.dart';
 
-/// Version of the app written in the file (keep in step with `pubspec.yaml`).
+/// Version of the app written in the file, written by `just version`.
 const appVersion = '0.1.0';
 
 String _two(int n) => n.toString().padLeft(2, '0');

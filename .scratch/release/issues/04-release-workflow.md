@@ -25,3 +25,13 @@ Spec: `.scratch/release/spec.md` › « Publication »
 - [ ] Seul le job de l'environnement `production` lit les secrets ; aucune étape ne les affiche.
 - [ ] `actionlint` passe ; toutes les actions sont épinglées par SHA.
 - [ ] Le premier envoi réel est vérifié dans O06 : le noter comme non vérifié ici.
+
+## Relevé (2026-12-27)
+
+- `google-github-actions/auth` v3.1.0 `9f7340860df7cdfaba9f643d21e26ff0024a5e77` ; `r0adkll/upload-google-play` v1.1.5 `e738b9dd8f2476ea806d921b64aacd24f34515a5`.
+- WIF pris en charge d'après le README de `upload-google-play` : `serviceAccountJson: ${{ steps.auth.outputs.credentials_file_path }}`. `auth` prend `workload_identity_provider` (avec le **numéro** du projet) et `service_account` ; job en `contents: read`, `id-token: write` ; `checkout` avant `auth`.
+- Le jeton OIDC de GitHub expire en 5 minutes : `auth` juste avant l'envoi, pas avant le build.
+- Envoi : `packageName`, `releaseFiles`, `tracks: internal` (`track` est déprécié, et la piste par défaut est la production), `status` (`completed` par défaut).
+- Le package doit déjà exister dans la Play Console, avec un premier envoi fait à la main (O06).
+- Restriction du provider : condition d'attribut sur le dépôt et l'environnement (`assertion.repository`, `assertion.environment`). La page d'`auth` ne montre pas le cas de l'environnement : à vérifier dans la doc OIDC de GitHub.
+- Non documenté : si une app encore en brouillon refuse `status: completed`. À constater dans O06.

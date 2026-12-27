@@ -31,6 +31,7 @@ lib/
   l10n/                     app_fr.arb, app_en.arb
 test/                       tests unitaires et widget, miroir de lib/
   fixtures/                 jeux de données de test (DemoData, transactions bancaires simulées)
+tool/                       outils du dépôt, Dart pur (version.dart, logique dans src/)
 integration_test/           tests E2E (app complète, Linux desktop sous Xvfb)
 docs/
   adr/                      décisions d'architecture
@@ -94,7 +95,9 @@ Les tâches passent par [`just`](https://github.com/casey/just). Flutter est att
 - `just test` : `flutter test` (unitaires + widget)
 - `just test-summary` : la même chose réduite aux tests en échec (une ligne `FAIL <fichier>: <test>` chacun) et à la ligne de résumé ; sort en erreur si un test échoue. `just e2e-summary` fait de même pour l'E2E (`scripts/test-summary.awk`)
 - `just e2e` / `just e2e-summary` : `flutter test integration_test -d linux` sous `xvfb-run`, `WAYLAND_DISPLAY` retiré et `GDK_BACKEND=x11`
-- `just lint` : `dart format --set-exit-if-changed lib test integration_test` et `flutter analyze --fatal-infos`
+- `just lint` : `dart format --set-exit-if-changed lib test integration_test tool` et `flutter analyze --fatal-infos`
+- `just version` : sur `develop` et arbre propre seulement, récupère `main`, calcule la version depuis les titres des commits, l'écrit dans `pubspec.yaml` (sans `+N`) et `appVersion`, et commite `chore: version X.Y.Z` ; à lancer avant la PR `develop` → `main` (ADR 0009)
+- `just version-check [--base <réf>] [--no-fetch]` : contrôle la version, `appVersion` et, à partir de la 1.0.0, les titres, sans rien écrire
 - `just apk` : APK release obfusqué, copié en `build/app/outputs/flutter-apk/budget-release-<AAAAMMJJ>.apk` (date du jour). Signé par la clé de `android/key.properties` (gitignoré, keystore hors dépôt : `storeFile`, `storePassword`, `keyAlias`, `keyPassword`) ; sans ce fichier, signé avec la clé debug et un avertissement Gradle.
 - Dépendance système (Linux desktop, E2E et build) : `libsecret-1-dev` (`apt install libsecret-1-dev`), requis par `flutter_secure_storage_linux`.
 - Chaîne Android (une fois par machine) : `yay -S android-studio`, assistant de premier lancement en mode Standard (SDK dans `~/Android/Sdk`, JDK embarqué), puis SDK Manager → SDK Tools → « Android SDK Command-line Tools », puis `flutter doctor --android-licenses`. Gradle télécharge le NDK et la plateforme au premier build.
@@ -107,6 +110,7 @@ Les tâches passent par [`just`](https://github.com/casey/just). Flutter est att
 - **Application** : `ProviderContainer` avec overrides (base en mémoire, `Clock` fixe).
 - **Widget** : `testWidgets` avec `pumpApp(tester, overrides: …)` (`test/helpers/pump_app.dart` : thème, l10n FR, base en mémoire chargée avec `DemoData`, `Clock` fixe au 2026-11-27).
 - **E2E** : `integration_test/*_test.dart`, l'app complète (`app.main` avec overrides de test), sur Linux desktop sous Xvfb. Un test par parcours principal de ticket d'UI ; on trouve les éléments par texte, par `Semantics` ou par `Key`, jamais par type de widget interne.
+- **Outils** : `test/tool/**` ; les tests de la commande de version tournent dans un dépôt git temporaire, jamais dans celui-ci.
 - **Frontières mockées** (et seulement elles) : HTTP vers Enable Banking (`MockClient`), stockage sécurisé, clé de signature Keystore et biométrie (fakes en mémoire), `Clock`, lancement du navigateur pour le consentement bancaire, sélecteur de fichiers du système (`FileGateway`, `FakeFileGateway`), dossier de sauvegarde automatique (`BackupDestination`, `FakeBackupDestination` : sélecteur de dossier et écriture par le Storage Access Framework). Lien avec le second téléphone (`PhoneLink` : `FakeNetwork` et `FakePhoneLink`, qui coupent avant ou après chaque message) et lecteur de QR code (`QrScanner`, `FakeQrScanner`). Le vrai transport (`lib/data/link/`) a ses propres tests, entre deux nœuds sur `127.0.0.1`. La base est toujours une vraie base Drift (en mémoire).
 - Commandes d'un fichier : `flutter test test/<chemin>_test.dart`, `just e2e-file <fichier>` (jamais `flutter test integration_test` nu : sous Wayland, la fenêtre s'ouvre sur le bureau).
 - Pas d'aléatoire ni d'horloge réelle dans le code testé ; les ids des données de test sont fixes.
@@ -114,5 +118,5 @@ Les tâches passent par [`just`](https://github.com/casey/just). Flutter est att
 ## Conventions
 
 - `dart format` formate ; `flutter analyze --fatal-infos` est bloquant (`analysis_options.yaml` : `flutter_lints` + règles strictes).
-- Commits `<type>(<scope>): <résumé>` (feat, fix, refactor, test, docs, chore).
+- Commits `<type>(<scope>)!: <résumé>` (feat, fix, refactor, test, docs, chore, build, ci, perf), scope et `!` facultatifs. `!` seulement quand la synchro du compte joint devient incompatible avec la version précédente. Ces titres donnent la version (ADR 0009).
 - Jamais de secret commité.

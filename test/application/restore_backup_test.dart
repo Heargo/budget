@@ -82,7 +82,11 @@ void main() {
 
       await restore(c, _v1());
 
-      expect(await export(c), _v1());
+      // The version of the app is the one that writes the file.
+      expect(
+        await export(c),
+        _v1().replaceFirst('"app": "0.1.0"', '"app": "$appVersion"'),
+      );
     });
 
     test('version 2 is refused (NewerVersion), database '
