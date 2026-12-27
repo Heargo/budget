@@ -111,16 +111,43 @@ void main() {
       expect(pubspecVersion('name: budget\nversion: 12.3.45\n'), '12.3.45');
     });
 
-    test('withPubspecVersion writes it without "+build", keeps the rest', () {
+    test('pubspecBuild reads the number after "+", 0 without it', () {
+      expect(pubspecBuild(yaml), 1);
+      expect(pubspecBuild('version: 12.3.45+678\n'), 678);
+      expect(pubspecBuild('version: 12.3.45\n'), 0);
+    });
+
+    test('withPubspecVersion writes it with "+build", keeps the rest', () {
       expect(
-        withPubspecVersion(yaml, '1.0.0'),
+        withPubspecVersion(yaml, '1.0.0+2'),
         'name: budget\n'
         '# app version\n'
-        'version: 1.0.0\n'
+        'version: 1.0.0+2\n'
         '\n'
         'environment:\n'
         '  sdk: ^3.14.0\n',
       );
+    });
+  });
+
+  group('release tags', () {
+    test('vX.Y.Z only', () {
+      expect(isReleaseTag('v1.12.0'), isTrue);
+      for (final tag in ['build-5', '1.0.0', 'v1.0', 'v1.0.0-rc1', 'v01.0.0']) {
+        expect(isReleaseTag(tag), isFalse, reason: tag);
+      }
+    });
+
+    test('are ordered by version, not by text', () {
+      expect(compareReleases('v1.9.0', 'v1.10.0'), isNegative);
+      expect(compareReleases('v2.0.0', 'v1.10.3'), isPositive);
+      expect(compareReleases('v1.2.3', 'v1.2.3'), 0);
+    });
+
+    test('nextBuild: one more than the highest tagged, 1 to start', () {
+      expect(nextBuild([]), 1);
+      expect(nextBuild([1]), 2);
+      expect(nextBuild([3, 7, 5]), 8);
     });
   });
 

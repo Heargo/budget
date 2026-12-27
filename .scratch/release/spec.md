@@ -8,7 +8,7 @@ Demande du 2026-12-27 : préparer le dépôt, public sur GitHub, à publier Budg
 
 Règle reprise de Nook (ADR-0025 et `docs/dev/release.md` de ce dépôt), adaptée aux commits de Budget.
 
-- `pubspec.yaml` porte `majeur.mineur.correctif`, **sans `+N`**. C'est la version que lit l'utilisateur (`versionName`).
+- `pubspec.yaml` porte `majeur.mineur.correctif+N`. L'utilisateur lit la première partie (`versionName`) ; `N` est le numéro de build.
 - Elle se calcule depuis les titres des commits de `origin/main..HEAD`, hors fusions : version de `main` plus le niveau le plus haut. Partir de `main` évite de l'augmenter deux fois.
 
 | Titre | Niveau |
@@ -18,8 +18,8 @@ Règle reprise de Nook (ADR-0025 et `docs/dev/release.md` de ce dépôt), adapt�
 | `fix`, `refactor`, `test`, `docs`, `chore`, `build`, `ci`, `perf` | correctif |
 
 - Première version : `1.0.0`. Tant que `main` est en `0.x`, c'est la version attendue et les anciens titres ne sont pas contrôlés.
-- **Numéro de build** (`versionCode`) : le nombre de commits, `git rev-list --count HEAD`, passé à Flutter par `--build-number`. Jamais écrit à la main. Android et le Play Store ne comparent que lui ; il doit croître à chaque envoi.
-- Conséquences : la CI a besoin de l'historique complet (`fetch-depth: 0`), et les PR `develop` → `main` se fusionnent par un commit de fusion, jamais en squash ni en rebase, sinon le compte pourrait baisser.
+- **Numéro de build** (`versionCode`) : `+1` à chaque nouveau tag `vX.Y.Z`, comme dans Nook (décidé par l'utilisateur le 2026-12-27, à la place du nombre de commits). Écrit par `just version`, jamais à la main. Android et le Play Store ne comparent que lui ; il doit croître à chaque envoi.
+- Conséquences : le contrôle de version a besoin de l'historique et des tags (`fetch-depth: 0`), et les PR `develop` → `main` se fusionnent par un commit de fusion, jamais en squash ni en rebase : la publication recalcule la version depuis les commits fusionnés.
 
 ## Identifiant
 
@@ -49,5 +49,5 @@ Dépôt public : aucun secret n'est accessible à une PR, jamais de `pull_reques
 
 ## Hors périmètre
 
-- La production. Avant elle : construire le verrouillage biométrique, sans effet aujourd'hui (`.scratch/FOLLOWUPS.md`), vérifier que les conditions d'Enable Banking permettent une diffusion à des tiers, et faire le test fermé si Google le demande pour le compte.
+- La production. Avant elle : vérifier que les conditions d'Enable Banking permettent une diffusion à des tiers, et faire le test fermé si Google le demande pour le compte.
 - iOS, F-Droid, promotion automatique entre pistes, notes de version générées.

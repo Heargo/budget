@@ -56,7 +56,7 @@ void main() {
     git(['add', '-A']);
     git(['commit', '-q', '-m', 'chore: start']);
     git(['checkout', '-q', '-b', 'develop']);
-    version('1.1.0');
+    version('1.1.0+2');
     git(['commit', '-q', '-am', 'feat: a']);
     git(['checkout', '-q', 'main']);
     git(['merge', '-q', '--no-ff', '-m', 'Merge develop', 'develop']);

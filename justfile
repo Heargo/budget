@@ -57,7 +57,7 @@ lint:
     dart format --output=none --set-exit-if-changed lib test integration_test tool
     flutter analyze --fatal-infos
 
-# Écrit la version calculée depuis les commits et la commite sur develop (ADR 0009)
+# Écrit la version calculée depuis les commits, +1 au numéro de build par tag, et la commite sur develop (ADR 0009)
 version *args:
     dart run tool/version.dart {{args}}
 
@@ -69,8 +69,9 @@ version-check *args:
 apk:
     #!/usr/bin/env bash
     set -euo pipefail
-    number=$(scripts/build-number.sh)
-    flutter build apk --release --obfuscate --split-debug-info="build/symbols/$number" --build-number="$number"
+    version=$(sed -nE 's/^version: *([0-9]+\.[0-9]+\.[0-9]+\+[0-9]+).*/\1/p' pubspec.yaml)
+    [ -n "$version" ] || { echo "pas de version X.Y.Z+N dans pubspec.yaml" >&2; exit 1; }
+    flutter build apk --release --obfuscate --split-debug-info="build/symbols/$version-$(git rev-parse --short HEAD)"
     out=build/app/outputs/flutter-apk/budget-release-$(date +%Y%m%d).apk
     cp build/app/outputs/flutter-apk/app-release.apk "$out"
     echo "APK : $out"
@@ -84,10 +85,9 @@ store-shots:
 aab:
     #!/usr/bin/env bash
     set -euo pipefail
-    number=$(scripts/build-number.sh)
-    version=$(sed -nE 's/^version: *([0-9]+\.[0-9]+\.[0-9]+).*/\1/p' pubspec.yaml)
-    [ -n "$version" ] || { echo "pas de version dans pubspec.yaml" >&2; exit 1; }
-    flutter build appbundle --release --obfuscate --split-debug-info="build/symbols/$number" --build-number="$number"
-    out=build/app/outputs/bundle/release/budget-release-$version-$number.aab
+    version=$(sed -nE 's/^version: *([0-9]+\.[0-9]+\.[0-9]+\+[0-9]+).*/\1/p' pubspec.yaml)
+    [ -n "$version" ] || { echo "pas de version X.Y.Z+N dans pubspec.yaml" >&2; exit 1; }
+    flutter build appbundle --release --obfuscate --split-debug-info="build/symbols/$version-$(git rev-parse --short HEAD)"
+    out=build/app/outputs/bundle/release/budget-release-${version/+/-}.aab
     cp build/app/outputs/bundle/release/app-release.aab "$out"
     echo "AAB : $out"

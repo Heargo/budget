@@ -5,7 +5,7 @@ Une version part sur la piste de **test interne** du Play Store quand un tag `vX
 ## Publier une version
 
 1. **Essayer sur un téléphone** ce que les tests ne couvrent pas et que la version touche : connexion à la banque, synchro du compte joint, scan du QR code, sauvegarde et restauration. `just apk` donne un APK du même code ; signé par une autre clé que celle du Play Store, il ne s'installe pas par-dessus la version Play.
-2. **Version** : `just version` sur `develop`, arbre propre. Elle est commitée ; la relancer si des commits s'ajoutent.
+2. **Version** : `just version` sur `develop`, arbre propre. Elle écrit la version et le numéro de build (`1.2.3+4`), qui augmente de 1 à chaque tag, et les commite. La relancer si des commits s'ajoutent, ou si un tag a été posé depuis.
 3. **PR `develop` → `main`** : `check.yml` doit passer. Fusionner par un **commit de fusion**, jamais en squash ni en rebase.
 4. **Tag** sur le commit de fusion :
 
@@ -24,7 +24,7 @@ Une version part sur la piste de **test interne** du Play Store quand un tag `vX
 5. **Approuver** : GitHub, onglet Actions, exécution « Release », environnement `production`. L'AAB est alors construit, signé, contrôlé et envoyé.
 6. **Promouvoir** vers une autre piste : à la main, dans la Play Console.
 
-Le workflow refuse un tag qui n'est pas la version du pubspec ou qui n'est pas sur un commit de fusion de `main`, avant de lire le moindre secret. Ces contrôles viennent du commit tagué lui-même : ils évitent les erreurs, pas une attaque. Ce qui protège vraiment, c'est l'approbation et la règle sur les tags `v*`. **Avant d'approuver, vérifier que l'exécution porte sur le commit de fusion attendu.**
+Le workflow refuse un tag qui n'est pas la version du pubspec, dont le numéro de build ne suit pas celui du tag précédent, ou qui n'est pas sur un commit de fusion de `main`, avant de lire le moindre secret. Ces contrôles viennent du commit tagué lui-même : ils évitent les erreurs, pas une attaque. Ce qui protège vraiment, c'est l'approbation et la règle sur les tags `v*`. **Avant d'approuver, vérifier que l'exécution porte sur le commit de fusion attendu.**
 
 Une exécution en attente d'approbation bloque la suivante : approuver ou refuser avant de poser un autre tag.
 
@@ -60,8 +60,9 @@ Ne jamais créer de clé JSON pour ce compte.
 
 ## En cas de problème
 
+- **Tag refusé avant l'envoi** : le supprimer sur GitHub **et** en local (`git tag -d vX.Y.Z`), sinon il compte encore dans le prochain numéro de build ; corriger sur `develop`, repasser par `main`, puis taguer de nouveau.
 - **Envoi en échec, rien reçu par Google** : relancer le job depuis GitHub, avec une nouvelle approbation.
-- **« Version code already used »** : ce bundle est déjà arrivé. Vérifier dans la Play Console ; pour en renvoyer un, il faut un nouveau commit, donc une nouvelle version.
+- **« Version code already used »** : ce bundle est déjà arrivé. Vérifier dans la Play Console ; pour en renvoyer un, garder le tag, ajouter un commit et faire une nouvelle version, qui prend le numéro suivant.
 - **App encore en brouillon dans la Play Console** : Google peut refuser `status: completed`. Terminer les formulaires, ou passer `status: draft` dans `release.yml` le temps de la première publication.
 - **Clé d'upload perdue ou divulguée** : demander sa réinitialisation dans la Play Console (signature de l'app), créer une nouvelle clé, remplacer les secrets. Google garde la clé de l'app : les téléphones installés ne sont pas touchés.
 - **Accès Google suspect** : désactiver le fournisseur dans Google Cloud et retirer le compte de service de la Play Console.

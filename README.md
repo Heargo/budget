@@ -82,7 +82,7 @@ just apk      # release APK: build/app/outputs/flutter-apk/budget-release-<YYYYM
 just aab      # signed app bundle: build/app/outputs/bundle/release/budget-release-<version>-<build>.aab
 ```
 
-The build number (`versionCode`) of `just apk` and `just aab` is the number of git commits (`scripts/build-number.sh`). A shallow clone is refused: fetch the full history first.
+The build number (`versionCode`) of `just apk` and `just aab` is the number after the `+` in `pubspec.yaml`. It goes up by one at each release tag; `just version` writes it.
 
 The release app is `fr.heargo.budget`. A debug build is `fr.heargo.budget.debug` ("Budget debug") and installs next to it. A debug build does not receive the return from the bank.
 

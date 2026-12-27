@@ -15,9 +15,9 @@ UI: non
 - [ ] Créer l'app dans la Play Console avec l'identifiant définitif, activer Play App Signing, remplir les formulaires (O05), ajouter nos deux adresses au test interne.
 - [ ] GitHub : environnement `production` avec approbation obligatoire, limité aux tags `v*` ; ses secrets ; protection de `main` (PR et CI obligatoires, commit de fusion seulement) et des tags `v*` ; alertes et blocage des secrets poussés.
 - [ ] Google Cloud : Workload Identity Federation et compte de service limité à cette app, droit de publier en test interne seulement.
-- [ ] `just version` (1.0.0), PR `develop` → `main`, `just aab`, premier envoi à la main dans la Play Console.
+- [ ] `just version` (1.0.0+1), PR `develop` → `main`, `just aab`, premier envoi à la main dans la Play Console.
 - [ ] Poser le tag de cette première version, puis **refuser** l'approbation du workflow : elle est déjà envoyée à la main (`docs/dev/release.md`).
-- [ ] Version suivante par le workflow, pour vérifier O04 de bout en bout.
+- [ ] Version suivante (`+2`) par le workflow, pour vérifier O04 de bout en bout.
 
 ## Passer nos deux téléphones à la version Play
 
