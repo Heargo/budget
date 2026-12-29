@@ -1,7 +1,6 @@
 import 'package:budget/application/providers.dart';
 import 'package:budget/domain/clock.dart';
 import 'package:budget/ui/app.dart';
-import 'package:budget/ui/widgets/segmented_toggle.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -35,10 +34,7 @@ void main() {
 
     await tester.tap(find.byKey(const Key('account.edit.acc-joint')));
     await tester.pumpAndSettle();
-    final option = find.descendant(
-      of: find.byType(SegmentedToggle),
-      matching: find.text('Épargne'),
-    );
+    final option = find.byKey(const Key('account.savings'));
     await tester.ensureVisible(option);
     await tester.pumpAndSettle();
     await tester.tap(option);

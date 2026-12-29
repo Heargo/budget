@@ -5,14 +5,17 @@ import 'package:material_ui/material_ui.dart' hide Interval;
 import '../../../application/entry.dart';
 import '../../../application/forecast.dart';
 import '../../../application/providers.dart';
+import '../../../application/sharing.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/scheduled_payment.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
+import '../../widgets/app_toast.dart';
 import '../../widgets/dashed_border_painter.dart';
 import '../../widgets/habit_actions.dart';
 import '../../widgets/operation_dialogs.dart';
 import '../../widgets/scheduled_labels.dart';
+import '../../widgets/shown_label.dart';
 import '../add/add_screen.dart';
 
 /// "Programmés · account": the selected account's scheduled payments, by
@@ -244,10 +247,19 @@ class _ScheduledRow extends ConsumerWidget {
     };
     final frequency = scheduledFrequencyLabel(l10n, payment.recurrence);
     final income = payment.amount.cents > 0;
+    // Its deletion belongs to the other phone while the account is shared.
+    // Locked until the share is known.
+    final lone = isLoneTransfer(payment);
+    final share = lone ? ref.watch(sharingStateProvider).value : null;
+    final locked = lone && lockedByShare(share, payment.accountId);
     return Dismissible(
       key: Key('scheduled.${payment.id}'),
       direction: DismissDirection.endToStart,
-      confirmDismiss: (_) => confirmDeleteScheduled(context),
+      confirmDismiss: (_) async {
+        if (!locked) return confirmDeleteScheduled(context);
+        showAppToast(context, l10n.sharedLockHint, kind: AppToastKind.warning);
+        return false;
+      },
       onDismissed: (_) =>
           ref.read(scheduledPaymentRepositoryProvider).delete(payment.id),
       background: Container(
@@ -290,7 +302,7 @@ class _ScheduledRow extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    payment.label,
+                    shownLabel(AppLocalizations.of(context), payment.label),
                     style: TextStyle(fontSize: 14, color: p.ink),
                   ),
                   Text(

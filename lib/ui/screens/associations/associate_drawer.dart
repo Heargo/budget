@@ -6,6 +6,7 @@ import '../../../application/bank_links.dart';
 import '../../../application/entry.dart';
 import '../../../application/providers.dart';
 import '../../../application/sync.dart';
+import '../../../domain/budget_error.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/category.dart';
 import '../../../domain/model/transaction.dart';
@@ -117,11 +118,25 @@ class _AssociateDrawerState extends ConsumerState<AssociateDrawer> {
     }
     final replaced =
         entry.bankReference != null && entry.bankReference != _bank.reference;
-    final undo = await ref.read(linkBankTransactionProvider)(
-      _bank.reference,
-      entry.id,
-      correctAmount: correct,
-    );
+    final Undo undo;
+    try {
+      undo = await ref.read(linkBankTransactionProvider)(
+        _bank.reference,
+        entry.id,
+        correctAmount: correct,
+      );
+    } on LockedTransfer {
+      if (!mounted) return;
+      final toastContext = widget.toastContext;
+      Navigator.of(context).pop();
+      if (!toastContext.mounted) return;
+      showAppToast(
+        toastContext,
+        l10n.sharedLockHint,
+        kind: AppToastKind.warning,
+      );
+      return;
+    }
     if (!mounted) return;
     final message = StringBuffer(l10n.drawerToastLinked(entry.label));
     if (correct) {

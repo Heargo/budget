@@ -54,9 +54,40 @@ shot file:
 
 # Format et analyse
 lint:
-    dart format --output=none --set-exit-if-changed lib test integration_test
+    dart format --output=none --set-exit-if-changed lib test integration_test tool
     flutter analyze --fatal-infos
 
-# APK Android release (X01)
+# Écrit la version calculée depuis les commits, +1 au numéro de build par tag, et la commite sur develop (ADR 0009)
+version *args:
+    dart run tool/version.dart {{args}}
+
+# Contrôle la version et les titres de commits, sans rien écrire
+version-check *args:
+    dart run tool/version.dart --check {{args}}
+
+# APK Android release (X01), copié en build/app/outputs/flutter-apk/budget-release-<AAAAMMJJ>.apk
 apk:
-    flutter build apk --release --obfuscate --split-debug-info=build/symbols
+    #!/usr/bin/env bash
+    set -euo pipefail
+    version=$(sed -nE 's/^version: *([0-9]+\.[0-9]+\.[0-9]+\+[0-9]+).*/\1/p' pubspec.yaml)
+    [ -n "$version" ] || { echo "pas de version X.Y.Z+N dans pubspec.yaml" >&2; exit 1; }
+    flutter build apk --release --obfuscate --split-debug-info="build/symbols/$version-$(git rev-parse --short HEAD)"
+    out=build/app/outputs/flutter-apk/budget-release-$(date +%Y%m%d).apk
+    cp build/app/outputs/flutter-apk/app-release.apk "$out"
+    echo "APK : $out"
+
+# Captures de la fiche Play Store (store/), avec les données de démo
+store-shots:
+    flutter test tool/store_shots_test.dart
+    magick mogrify -alpha off -define png:color-type=2 store/fr-FR/*.png store/en-US/*.png
+
+# AAB signé pour le Play Store (clé de release obligatoire)
+aab:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    version=$(sed -nE 's/^version: *([0-9]+\.[0-9]+\.[0-9]+\+[0-9]+).*/\1/p' pubspec.yaml)
+    [ -n "$version" ] || { echo "pas de version X.Y.Z+N dans pubspec.yaml" >&2; exit 1; }
+    flutter build appbundle --release --obfuscate --split-debug-info="build/symbols/$version-$(git rev-parse --short HEAD)"
+    out=build/app/outputs/bundle/release/budget-release-${version/+/-}.aab
+    cp build/app/outputs/bundle/release/app-release.aab "$out"
+    echo "AAB : $out"

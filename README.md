@@ -19,6 +19,7 @@ A personal budget app for Android. Track your spending, income and transfers by 
 
 - **Spending, income and transfers**: each with a category, an account, a date and an optional label. Label suggestions are based on the category, amount and date.
 - **Several accounts**: current, joint and savings accounts, each with its balance and an optional monthly budget.
+- **Joint account on two phones**: pair two phones with a QR code, and the joint account stays up to date on both. They talk to each other over the same Wi-Fi, without a server, when the app is open on both. Your other accounts never leave your phone.
 - **Home screen**: what is left on your accounts, this month's spending by category against your budget, and what is coming up.
 - **Scheduled payments**: rent, salary, subscriptions and transfers, repeated on any rhythm. You can pause one, or move its next due date (just that one, or the whole series).
 - **Forecasts**:
@@ -34,9 +35,12 @@ The interface is in French, with an English translation.
 
 ## Your data
 
-Everything stays on your phone. There is no server, no account, no analytics and no ads.
+Your data is stored on your phone. There is no server, no account, no analytics and no ads.
 
-The only network traffic is to the Enable Banking API, and only if you connect a bank. That access is **read-only**: the app cannot make any payment.
+Network traffic happens in two cases only:
+
+- if you connect a bank, to the Enable Banking API. That access is **read-only**: the app cannot make any payment;
+- if you share a joint account, to the other phone, directly over your local network and encrypted. Only that account is sent.
 
 The key that signs these calls is protected by the phone's Android Keystore. It needs your fingerprint or your device code. Details are in the [privacy policy](https://heargo.github.io/budget/privacy/).
 
@@ -53,7 +57,7 @@ The consent you give your bank lasts up to 180 days, depending on the bank. The 
 - Android 11 (API 30) or later.
 - A fingerprint or device lock code, if you connect a bank.
 
-There is no store release. You build the APK yourself (see below) and install it on your own phone.
+There is no store release. Test builds signed with the debug key are published as [GitHub pre-releases](https://github.com/Heargo/budget/releases). Otherwise, build the APK yourself (see below) and install it on your own phone.
 
 ## Running the project
 
@@ -74,14 +78,38 @@ just run      # run the app on Linux desktop with demo data
 just test     # unit and widget tests
 just e2e      # end-to-end tests (Linux desktop, headless under Xvfb)
 just lint     # dart format check and flutter analyze
-just apk      # release APK in build/app/outputs/flutter-apk/app-release.apk
+just apk      # release APK: build/app/outputs/flutter-apk/budget-release-<YYYYMMDD>.apk
+just aab      # signed app bundle: build/app/outputs/bundle/release/budget-release-<version>-<build>.aab
 ```
 
-### Signing the APK
+The build number (`versionCode`) of `just apk` and `just aab` is the number after the `+` in `pubspec.yaml`. It goes up by one at each release tag; `just version` writes it.
 
-`just apk` signs the APK with the keystore described in `android/key.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). This file is ignored by git. Without it, the APK is signed with the debug key and Gradle prints a warning.
+The release app is `fr.heargo.budget`. A debug build is `fr.heargo.budget.debug` ("Budget debug") and installs next to it. A debug build does not receive the return from the bank.
 
-Never commit `key.properties`, a keystore or any other secret.
+### Signing
+
+`just aab` needs a release key and fails without one. `just apk` uses the same key, and falls back to the debug key with a warning when none is configured.
+
+Create the upload key once, **outside the repository**. `keytool` ships with the JDK (for example `/opt/android-studio/jbr/bin/keytool`) and asks for the password itself: never pass it on the command line.
+
+```bash
+mkdir -p ~/keys
+keytool -genkeypair -v -keystore ~/keys/budget-upload.jks \
+  -alias upload -keyalg RSA -keysize 4096 -validity 10000
+```
+
+Then write `android/key.properties` in an editor. It is ignored by git. `storeFile` is an absolute path (`~` is not expanded), and both passwords are the same with the default keystore format:
+
+```properties
+storeFile=/home/<you>/keys/budget-upload.jks
+storePassword=<password>
+keyAlias=upload
+keyPassword=<password>
+```
+
+Without this file (CI), the key is read from the environment variables `BUDGET_KEYSTORE` (path), `BUDGET_KEYSTORE_PASSWORD`, `BUDGET_KEY_ALIAS` and `BUDGET_KEY_PASSWORD`.
+
+Keep a copy of the keystore and its password somewhere safe. Never commit `key.properties`, a keystore or any other secret.
 
 ### Learn more
 

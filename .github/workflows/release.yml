@@ -1,0 +1,94 @@
+# Builds the signed app bundle of a version, to download and send by hand in the
+# Play Console (docs/dev/release.md). Started by a vX.Y.Z tag on main. Nothing is
+# sent to Google. The upload key is only in the "production" environment.
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    if: github.repository == 'Heargo/budget'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: scripts/check-release-tag.sh "$GITHUB_REF_NAME"
+
+  # main before this merge: the version is recomputed from the merged commits.
+  check:
+    needs: tag
+    uses: ./.github/workflows/check.yml
+    with:
+      version-base: HEAD^1
+
+  bundle:
+    needs: check
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: ./.github/actions/setup
+        with:
+          cache: 'false'
+
+      - name: Upload key
+        env:
+          BUDGET_KEYSTORE_BASE64: ${{ secrets.BUDGET_KEYSTORE_BASE64 }}
+        run: |
+          [ -n "$BUDGET_KEYSTORE_BASE64" ] || { echo "::error::BUDGET_KEYSTORE_BASE64 is missing"; exit 1; }
+          umask 077
+          base64 -d <<<"$BUDGET_KEYSTORE_BASE64" > "$RUNNER_TEMP/upload.jks"
+
+      - name: Signed bundle
+        id: bundle
+        env:
+          BUDGET_KEYSTORE: ${{ runner.temp }}/upload.jks
+          BUDGET_KEYSTORE_PASSWORD: ${{ secrets.BUDGET_KEYSTORE_PASSWORD }}
+          BUDGET_KEY_ALIAS: ${{ secrets.BUDGET_KEY_ALIAS }}
+          BUDGET_KEY_PASSWORD: ${{ secrets.BUDGET_KEY_PASSWORD }}
+        run: |
+          just aab
+          aab=$(ls build/app/outputs/bundle/release/budget-release-*.aab)
+          scripts/check-aab-signature.sh "$aab"
+          echo "aab=$aab" >> "$GITHUB_OUTPUT"
+
+      - name: Remove the upload key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
+
+      # To read a stack trace of this version.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: symbols-${{ github.ref_name }}
+          path: build/symbols
+          if-no-files-found: error
+          overwrite: true # the job may be run again
+
+      # The .aab itself, not a zip: ready to drop in the Play Console.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ steps.bundle.outputs.aab }}
+          archive: false
+          if-no-files-found: error
+          overwrite: true

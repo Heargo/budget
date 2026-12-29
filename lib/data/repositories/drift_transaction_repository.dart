@@ -70,6 +70,7 @@ class DriftTransactionRepository implements TransactionRepository {
     required DateTime date,
     required String label,
     String? scheduledPaymentId,
+    String? personId,
   }) => _db.transaction(() async {
     await add(
       Transaction(
@@ -81,6 +82,7 @@ class DriftTransactionRepository implements TransactionRepository {
         source: TransactionSource.manual,
         transferId: transferId,
         scheduledPaymentId: scheduledPaymentId,
+        personId: personId,
       ),
     );
     await add(
@@ -93,6 +95,7 @@ class DriftTransactionRepository implements TransactionRepository {
         source: TransactionSource.manual,
         transferId: transferId,
         scheduledPaymentId: scheduledPaymentId,
+        personId: personId,
       ),
     );
   });
@@ -148,6 +151,7 @@ class DriftTransactionRepository implements TransactionRepository {
         transferId: Value(t.transferId),
         scheduledPaymentId: Value(t.scheduledPaymentId),
         bankReference: Value(t.bankReference),
+        personId: Value(t.personId),
       );
 
   Transaction _toDomain(TransactionRow r) => Transaction(
@@ -161,5 +165,6 @@ class DriftTransactionRepository implements TransactionRepository {
     transferId: r.transferId,
     scheduledPaymentId: r.scheduledPaymentId,
     bankReference: r.bankReference,
+    personId: r.personId,
   );
 }

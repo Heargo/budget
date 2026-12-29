@@ -56,6 +56,7 @@ BankTransaction? mapBankTransaction(
     bookingDate: _date(date),
     amount: amount,
     rawLabel: rawLabel,
+    isEntryReference: _str(json['entry_reference']) != null,
   );
 }
 

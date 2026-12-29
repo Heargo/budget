@@ -71,24 +71,29 @@ void main() {
     expect(find.widgetWithText(TextField, 'Budget mensuel'), findsOneWidget);
   });
 
-  testWidgets('the switches are labelled and persist their value', (
+  testWidgets('the sync switch is labelled and persists its value', (
     tester,
   ) async {
     await pumpApp(tester);
     await _openSettings(tester);
     expect(find.text('Synchro au lancement'), findsOneWidget);
-    expect(find.text('Verrouillage biométrique'), findsOneWidget);
     final container = _container(tester);
     final launchBefore = await container.read(syncOnLaunchProvider.future);
-    final lockBefore = await container.read(biometricLockProvider.future);
 
     await tester.tap(find.byKey(const Key('settings.syncOnLaunch')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('settings.biometricLock')));
-    await tester.pumpAndSettle();
 
     expect(await container.read(syncOnLaunchProvider.future), !launchBefore);
-    expect(await container.read(biometricLockProvider.future), !lockBefore);
+  });
+
+  testWidgets('the biometric lock, not built yet, is not offered', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await _openSettings(tester);
+
+    expect(find.text('Verrouillage biométrique'), findsNothing);
+    expect(find.byKey(const Key('settings.biometricLock')), findsNothing);
   });
 
   testWidgets('there is no "Synchro quotidienne" switch any more', (

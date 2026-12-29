@@ -9,8 +9,10 @@ import '../../../domain/model/transaction.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
 import '../../widgets/category_icons.dart';
+import '../../widgets/done_by.dart';
 import '../../widgets/icon_circle.dart';
 import '../../widgets/section_header.dart';
+import '../../widgets/shown_label.dart';
 import '../../widgets/source_badge.dart';
 import '../add/add_screen.dart';
 
@@ -149,7 +151,7 @@ class UpcomingList extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          u.label,
+                          shownLabel(l10n, u.label),
                           style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
@@ -222,13 +224,16 @@ class RecentOperations extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      IconCircle(
-                        icon: category == null
-                            ? Icons.swap_horiz_rounded
-                            : categoryIcon(category.iconId),
-                        color: category == null
-                            ? p.a3
-                            : p.resolve(category.colorRef),
+                      DoneByBadge(
+                        personId: t.personId,
+                        child: IconCircle(
+                          icon: category == null
+                              ? Icons.swap_horiz_rounded
+                              : categoryIcon(category.iconId),
+                          color: category == null
+                              ? p.a3
+                              : p.resolve(category.colorRef),
+                        ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -236,7 +241,7 @@ class RecentOperations extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              t.label,
+                              shownLabel(AppLocalizations.of(context), t.label),
                               style: const TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w600,

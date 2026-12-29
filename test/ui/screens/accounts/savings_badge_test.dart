@@ -1,5 +1,4 @@
 import 'package:budget/data/demo/demo_data.dart';
-import 'package:budget/ui/widgets/segmented_toggle.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,11 +11,8 @@ Future<void> _openAccounts(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> _pickKind(WidgetTester tester, String label) async {
-  final option = find.descendant(
-    of: find.byType(SegmentedToggle),
-    matching: find.text(label),
-  );
+Future<void> _toggleKind(WidgetTester tester, String mode) async {
+  final option = find.byKey(Key('account.$mode'));
   await tester.ensureVisible(option);
   await tester.pumpAndSettle();
   await tester.tap(option);
@@ -56,12 +52,12 @@ void main() {
     await _openAccounts(tester);
 
     await _editJoint(tester);
-    await _pickKind(tester, 'Épargne');
+    await _toggleKind(tester, 'savings');
     await _save(tester);
     expect(_badge(DemoData.jointAccountId), findsOneWidget);
 
     await _editJoint(tester);
-    await _pickKind(tester, 'Joint');
+    await _toggleKind(tester, 'joint');
     await _save(tester);
     expect(_badge(DemoData.jointAccountId), findsNothing);
   });

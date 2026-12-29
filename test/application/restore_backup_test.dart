@@ -82,7 +82,11 @@ void main() {
 
       await restore(c, _v1());
 
-      expect(await export(c), _v1());
+      // The version of the app is the one that writes the file.
+      expect(
+        await export(c),
+        _v1().replaceFirst('"app": "0.1.0"', '"app": "$appVersion"'),
+      );
     });
 
     test('version 2 is refused (NewerVersion), database '
@@ -148,11 +152,13 @@ void main() {
       );
     });
 
-    test('a transfer with a single leg is refused', () async {
+    test('a transfer with three legs is refused', () async {
       final json = _edited((j) {
-        ((j['transactions'] as List<dynamic>)[0]
-                as Map<String, dynamic>)['transferId'] =
-            'trf-alone';
+        for (var i = 0; i < 3; i++) {
+          ((j['transactions'] as List<dynamic>)[i]
+                  as Map<String, dynamic>)['transferId'] =
+              'trf-three';
+        }
       });
 
       expect(
@@ -161,7 +167,7 @@ void main() {
           isA<IncompleteTransfer>().having(
             (e) => e.transferId,
             'transferId',
-            'trf-alone',
+            'trf-three',
           ),
         ),
       );

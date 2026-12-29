@@ -2,6 +2,7 @@ import 'package:budget/application/bank_connection.dart';
 import 'package:budget/application/providers.dart';
 import 'package:budget/data/db/database.dart';
 import 'package:budget/data/demo/demo_data.dart';
+import 'package:budget/domain/auth_browser.dart';
 import 'package:budget/domain/budget_error.dart';
 import 'package:budget/domain/clock.dart';
 import 'package:budget/domain/secret_store.dart';
@@ -89,6 +90,28 @@ void main() {
       'acc-uid-1': 'acc-current',
       'acc-uid-2': 'acc-joint',
     });
+  });
+
+  // docs/bank-callback/ picks the app to open from this prefix.
+  test('the state sent starts with the application id, and the app listens on '
+      'its scheme', () async {
+    final s = await _setup();
+    final connection = s.container.read(bankConnectionProvider);
+    final banks = await connection.listBanks();
+
+    final session = await connection.connect(banks.first);
+
+    expect(bankCallbackLink, 'fr.heargo.budget://bank-callback');
+    expect(
+      s.server.sentState,
+      matches(
+        RegExp(
+          r'^fr\.heargo\.budget\.[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-'
+          r'[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
+        ),
+      ),
+    );
+    expect(session.sessionId, 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee');
   });
 
   test('a different state on return is refused, no session created', () async {

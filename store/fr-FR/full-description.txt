@@ -1,0 +1,30 @@
+Budget suit vos dépenses, vos revenus et vos virements, sur plusieurs comptes, et vous montre où va le mois.
+
+VOIR L'ESSENTIEL
+• Ce qu'il reste sur vos comptes, dès l'ouverture
+• Les dépenses du mois par catégorie, face à votre budget
+• Ce qui arrive : loyer, salaire, abonnements
+
+PRÉVOIR
+• Les dépenses du mois, d'après vos habitudes et vos paiements programmés
+• Le solde de vos comptes sur les 30 prochains jours
+
+COMPRENDRE
+• Évolution, catégories, saisons, tendances et épargne
+
+UN COMPTE JOINT À DEUX
+• Indiquez qui a fait chaque opération
+• Associez deux téléphones avec un QR code : le compte joint reste à jour sur les deux, directement par votre Wi-Fi, quand l'application est ouverte sur chacun. Vos autres comptes ne partent jamais
+
+AVEC VOTRE BANQUE, SI VOUS LE VOULEZ
+• Banques françaises, montants en euros
+• Lecture seule des comptes, soldes et transactions, par Enable Banking
+• La connexion demande de créer votre propre accès chez Enable Banking ; un guide est dans l'application
+• Sans banque, tout se saisit à la main
+
+VOS DONNÉES
+• Gardées sur votre téléphone : pas de serveur, pas de compte à créer, pas de publicité
+• L'application n'envoie rien à son auteur, ni vos données ni l'usage que vous en faites
+• Sauvegarde dans un fichier lisible, à la demande ou automatique, dans le dossier de votre choix
+
+Les soldes, prévisions et statistiques sont indicatifs : seuls les relevés de votre banque font foi. Budget ne donne pas de conseil financier et n'est affilié ni à Enable Banking ni à une banque.

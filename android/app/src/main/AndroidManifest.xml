@@ -1,9 +1,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- mDNS discovery of the other phone (ADR 0008). -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <!-- No Android backup: the data stays on the phone (docs/privacy/). -->
     <application
-        android:label="Budget"
+        android:label="${appLabel}"
         android:name="${applicationName}"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"
@@ -27,14 +32,21 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
             <!-- Return from the bank consent: bankCallbackLink in
-                 lib/domain/auth_browser.dart (docs/bank-callback/ forwards to it). -->
+                 lib/domain/auth_browser.dart (docs/bank-callback/ forwards to it).
+                 The scheme is the id of the build: the page never opens the
+                 debug one. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="dev.budget.app" android:host="bank-callback"/>
+                <data android:scheme="${applicationId}" android:host="bank-callback"/>
             </intent-filter>
         </activity>
+        <!-- Downloads the Google Code Scanner module at install, not on the
+             first scan. -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="barcode_ui" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

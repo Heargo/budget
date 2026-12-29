@@ -12,6 +12,7 @@ class MainActivity : FlutterFragmentActivity() {
         super.configureFlutterEngine(flutterEngine)
         BankingKeyChannel(this).register(flutterEngine.dartExecutor.binaryMessenger)
         backupFolder.register(flutterEngine.dartExecutor.binaryMessenger)
+        SharingChannel(this).register(flutterEngine.dartExecutor.binaryMessenger)
     }
 
     @Deprecated("Forwarded to the backup folder picker")

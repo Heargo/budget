@@ -5,6 +5,9 @@ Le vocabulaire de budget. Les décisions qui le fondent sont dans `docs/adr/`.
 ## Argent
 
 - **Compte** : un compte bancaire suivi par l'app (courant, joint, livret). Il a un solde, éventuellement lié à un compte Enable Banking.
+- **Compte joint** : un compte en mode joint, dont chaque opération peut indiquer qui l'a faite. Un compte est courant, joint ou d'épargne.
+- **Personne** : l'une des deux personnes d'un compte joint, avec un identifiant stable et un prénom modifiable (vide : « Moi » ou « L'autre »). « Moi » est propre à chaque téléphone.
+- **Fait par** : la personne d'une opération ou d'un paiement programmé, ou rien ; une opération sans personne est « à préciser », on ne la devine jamais.
 - **Opération** : un mouvement sur un compte. Trois types : **dépense** (montant négatif, catégorie de dépense), **revenu** (positif, catégorie de revenu), **virement** (paire de mouvements opposés entre deux comptes de l'utilisateur, exclue des dépenses et des revenus).
 - **Catégorie** : classe d'opérations, de type dépense ou revenu, avec une icône, une couleur et un budget mensuel optionnel (dépense seulement).
 - **Budget** : plafond mensuel de dépenses, par compte ou par catégorie. Le budget global est la somme des budgets des comptes (à défaut, celle des catégories). La **répartition** compare la somme des budgets des catégories à celle des comptes : non réparti, réparti ou dépassement. Rapporté à une **période** (jour, semaine, mois, année) au prorata des jours.
@@ -31,6 +34,14 @@ Le vocabulaire de budget. Les décisions qui le fondent sont dans `docs/adr/`.
 - **Ajustement de solde** : opération de dernier recours qui annule la part d'un écart que l'historique bancaire n'explique pas ; une dépense ou un revenu ordinaire (catégorie au choix) qui compte partout, mais n'est jamais rapproché d'une transaction bancaire.
 - **Règle apprise** : un motif de libellé bancaire (`PAYPAL *SPOTIFY*`) associé à une catégorie ou à une saisie récurrente, appliqué automatiquement aux synchros suivantes.
 - **Libellé** : le nom qu'on donne à une opération (« Pizza Nonna »). Facultatif à la saisie ; vide, c'est le nom de la catégorie. À distinguer du libellé brut de la transaction bancaire.
+
+## Compte joint sur deux téléphones
+
+À ne pas confondre avec la **Synchro**, qui est bancaire : le partage va d'un téléphone à l'autre, sans serveur, sur le même Wi-Fi (ADR 0008).
+
+- **Partage** : la mise en commun d'un compte joint entre deux téléphones. Chacun en garde une copie complète ; les changements passent de l'un à l'autre à l'ouverture, après une modification et à la demande, avec Budget ouvert sur les deux. Seul le compte joint part.
+- **Association** : la mise en relation des deux téléphones, une fois : un QR code affiché par l'un et scanné par l'autre, puis un code à 6 chiffres comparé des deux côtés. Le téléphone qui a scanné choisit ensuite le compte à réunir.
+- **Désaccord** : un même champ changé des deux côtés, ou une opération supprimée d'un côté et modifiée de l'autre. L'utilisateur choisit une version, qui vaut pour les deux téléphones.
 
 ## Données
 

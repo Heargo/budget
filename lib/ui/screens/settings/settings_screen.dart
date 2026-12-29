@@ -134,11 +134,6 @@ class SettingsScreen extends ConsumerWidget {
                           label: l10n.settingsSyncOnLaunch,
                           provider: syncOnLaunchProvider,
                         ),
-                        _SwitchRow(
-                          switchKey: const Key('settings.biometricLock'),
-                          label: l10n.settingsBiometricLock,
-                          provider: biometricLockProvider,
-                        ),
                       ],
                     ),
                   ),

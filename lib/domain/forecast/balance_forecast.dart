@@ -59,7 +59,9 @@ BalanceForecast forecastBalance({
     final isTransfer = p.kind == ScheduledPaymentKind.transfer;
     final Money amount;
     if (p.accountId == account.id) {
-      amount = isTransfer ? -p.amount.abs() : p.amount;
+      // A transfer without destination has its other account on the other
+      // phone: its amount is already signed for this one.
+      amount = isTransfer && p.toAccountId != null ? -p.amount.abs() : p.amount;
     } else if (isTransfer && p.toAccountId == account.id) {
       amount = p.amount.abs();
     } else {

@@ -14,6 +14,7 @@ class Transaction {
     this.transferId,
     this.scheduledPaymentId,
     this.bankReference,
+    this.personId,
   });
 
   final String id;
@@ -26,4 +27,7 @@ class Transaction {
   final String? transferId;
   final String? scheduledPaymentId;
   final String? bankReference;
+
+  /// Who made it, on a joint account; null when unknown.
+  final String? personId;
 }

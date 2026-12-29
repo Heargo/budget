@@ -1,8 +1,11 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 
 import '../../domain/account_repository.dart';
 import '../../domain/model/account.dart';
 import '../../domain/model/color_ref.dart';
+import '../../domain/model/person.dart';
 import '../../domain/money.dart';
 import '../db/database.dart';
 
@@ -62,6 +65,8 @@ class DriftAccountRepository implements AccountRepository {
             bankAccountUid: Value(a.bankAccountUid),
             monthlyBudget: Value(a.monthlyBudget?.cents),
             sortOrder: Value(last.read<int>('m') + 1),
+            people: Value(_encodePeople(a.people)),
+            myPersonId: Value(a.myPersonId),
           ),
         );
   }
@@ -87,6 +92,8 @@ class DriftAccountRepository implements AccountRepository {
           colorArgb: Value(a.colorRef.argb),
           openingBalance: Value(a.openingBalance.cents),
           monthlyBudget: Value(a.monthlyBudget?.cents),
+          people: Value(_encodePeople(a.people)),
+          myPersonId: Value(a.myPersonId),
         ),
       );
 
@@ -102,6 +109,19 @@ class DriftAccountRepository implements AccountRepository {
   Future<T> inTransaction<T>(Future<T> Function() action) =>
       _db.transaction(action);
 
+  String? _encodePeople(List<Person> people) => people.isEmpty
+      ? null
+      : jsonEncode([
+          for (final p in people) {'id': p.id, 'name': p.name},
+        ]);
+
+  List<Person> _decodePeople(String? json) => [
+    if (json != null)
+      for (final p in jsonDecode(json) as List<Object?>)
+        if (p case {'id': final String id, 'name': final String name})
+          Person(id: id, name: name),
+  ];
+
   Account _toDomain(AccountRow r) => Account(
     id: r.id,
     name: r.name,
@@ -114,5 +134,7 @@ class DriftAccountRepository implements AccountRepository {
     openingBalance: Money(r.openingBalance),
     bankAccountUid: r.bankAccountUid,
     monthlyBudget: r.monthlyBudget == null ? null : Money(r.monthlyBudget!),
+    people: _decodePeople(r.people),
+    myPersonId: r.myPersonId,
   );
 }

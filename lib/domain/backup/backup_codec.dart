@@ -92,6 +92,8 @@ abstract final class BackupCodec {
         ('openingBalanceCents', _Type.integer),
         ('bankAccountUid', _Type.stringOrNull),
         ('monthlyBudgetCents', _Type.integerOrNull),
+        ('people', _Type.peopleOrNull),
+        ('myPersonId', _Type.stringOrNull),
       ]),
       categories: _list(root, 'categories', [
         ('id', _Type.string),
@@ -113,6 +115,7 @@ abstract final class BackupCodec {
         ('transferId', _Type.stringOrNull),
         ('scheduledPaymentId', _Type.stringOrNull),
         ('bankReference', _Type.stringOrNull),
+        ('personId', _Type.stringOrNull),
       ]),
       scheduledPayments: _list(root, 'scheduledPayments', [
         ('id', _Type.string),
@@ -127,6 +130,7 @@ abstract final class BackupCodec {
         ('active', _Type.booleanOrNull),
         ('shiftFrom', _Type.dayOrNull),
         ('shiftTo', _Type.dayOrNull),
+        ('personId', _Type.stringOrNull),
       ]),
       annualHabits: _list(root, 'annualHabits', [
         ('key', _Type.string),
@@ -146,6 +150,7 @@ abstract final class BackupCodec {
         ('amountCents', _Type.integer),
         ('rawLabel', _Type.string),
         ('status', _Type.string),
+        ('isEntryReference', _Type.booleanOrNull),
       ]),
       reconciliationItems: _list(root, 'reconciliationItems', [
         ('key', _Type.string),
@@ -249,10 +254,10 @@ abstract final class BackupCodec {
         legs.update(id as String, (n) => n + 1, ifAbsent: () => 1);
       }
     }
+    // One movement only when the other account is on the other phone of a
+    // shared account, whatever the account became since.
     for (final e in legs.entries) {
-      if (e.value != 2) {
-        throw IncompleteTransfer(e.key);
-      }
+      if (e.value > 2) throw IncompleteTransfer(e.key);
     }
     for (final p in d.scheduledPayments) {
       need(accounts, p['accountId'], BackupEntity.account);
@@ -278,6 +283,7 @@ enum _Type {
   day,
   dayOrNull,
   stringsOrNull,
+  peopleOrNull,
   color,
   recurrence;
 
@@ -301,6 +307,15 @@ enum _Type {
         return v == null || (v is String && _isDay(v));
       case stringsOrNull:
         return v == null || (v is List<Object?> && v.every((e) => e is String));
+      case peopleOrNull:
+        return v == null ||
+            (v is List<Object?> &&
+                v.every(
+                  (e) =>
+                      e is Map<String, Object?> &&
+                      e['id'] is String &&
+                      e['name'] is String,
+                ));
       case color:
         return v is Map<String, Object?> &&
             (v['argb'] is int || v['palette'] is int);

@@ -28,6 +28,21 @@ class AssociationsOpenNotifier extends Notifier<bool> {
   void close() => state = false;
 }
 
+/// The shared joint account screen, shown over the current tab; null when
+/// closed. [accountId] is the account to share, when one was chosen.
+final jointOpenProvider =
+    NotifierProvider<JointOpenNotifier, ({String? accountId})?>(
+      JointOpenNotifier.new,
+    );
+
+class JointOpenNotifier extends Notifier<({String? accountId})?> {
+  @override
+  ({String? accountId})? build() => null;
+
+  void open([String? accountId]) => state = (accountId: accountId);
+  void close() => state = null;
+}
+
 enum StatsTab { evolution, categories, savings, season, trend }
 
 /// The statistics sub-tab currently shown.

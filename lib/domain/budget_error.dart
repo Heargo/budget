@@ -249,3 +249,32 @@ final class ShiftOutOfRange extends BudgetError {
   @override
   String toString() => 'ShiftOutOfRange($date)';
 }
+
+/// The amount and date of a transfer whose other account is on the other
+/// phone can only be changed there.
+final class LockedTransfer extends BudgetError {
+  const LockedTransfer(this.id);
+
+  final String id;
+
+  @override
+  String toString() => 'LockedTransfer($id)';
+}
+
+/// A shared account stays a joint account.
+final class SharedAccountLocked extends BudgetError {
+  const SharedAccountLocked(this.id);
+
+  final String id;
+
+  @override
+  String toString() => 'SharedAccountLocked($id)';
+}
+
+/// The account cannot be shared, or one already is.
+final class SharingRefused extends BudgetError {
+  const SharingRefused();
+
+  @override
+  String toString() => 'SharingRefused()';
+}

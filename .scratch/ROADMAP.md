@@ -2,7 +2,7 @@
 
 Status: proposed (2026-11-27)
 
-Tickets répartis en 24 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai), `legacy-backup/` (L, sauvegarde de l'ancienne app), `habits/` (H, habitudes sans double comptage), `icons/` (I, icônes de catégorie), `management/` (G, gérer opérations, paiements programmés et habitudes), `diagnostics/` (J, journal de l'application), `labels/` (K, libellés des opérations), `conformity/` (C, conformité à la maquette), `auto-backup/` (V, sauvegarde automatique), `savings/` (W, économies et comptes d'épargne), `balance-gap/` (Q, correction d'écart), `bank-links/` (N, associations bancaires). `S02` = `.scratch/entry/issues/02-*.md`.
+Tickets répartis en 26 features, chacune avec son code : `foundations/` (F), `model/` (M), `entry/` (S), `dashboard/` (D), `accounts/` (A), `forecast/` (P), `stats/` (T), `settings/` (R), `reconciliation/` (Z), `import-export/` (E), `android/` (X), `open-banking/` (B), `feedback/` (U, retours d'essai), `legacy-backup/` (L, sauvegarde de l'ancienne app), `habits/` (H, habitudes sans double comptage), `icons/` (I, icônes de catégorie), `management/` (G, gérer opérations, paiements programmés et habitudes), `diagnostics/` (J, journal de l'application), `labels/` (K, libellés des opérations), `conformity/` (C, conformité à la maquette), `auto-backup/` (V, sauvegarde automatique), `savings/` (W, économies et comptes d'épargne), `balance-gap/` (Q, correction d'écart), `bank-links/` (N, associations bancaires), `joint-account/` (Y, compte joint), `release/` (O, publication sur le Play Store). `S02` = `.scratch/entry/issues/02-*.md`.
 
 L'ordre suit les lignes `Blocked by:`, et à l'intérieur :
 
@@ -225,3 +225,26 @@ Retours d'usage : décaler la date d'un paiement régulier, et une aide pour con
 | - | - | --- | --- | --- |
 | ✓ | 67 | **G12** Décaler l'échéance d'un paiement programmé | Retour d'usage : la date d'un paiement programmé ne se modifie pas ; une échéance ou toute la série. | aucun |
 | ✓ | 68 | **B09** Aide : connecter votre banque | Retour d'usage : le parcours Enable Banking se fait hors de l'app, sans guide. | aucun |
+
+## Phase 15 : compte joint
+
+Demande du 2026-12-26 : dire qui fait chaque opération d'un compte joint, et garder ce compte à jour sur deux téléphones, sans serveur, comme la synchro de Nook. Spec : `.scratch/archived/joint-account/spec.md`, maquettes validées le 2026-12-26 : `?screen=accts` › crayon du compte joint et `?screen=joint`.
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+| ✓ | 69 | **Y01** Maquettes : qui fait l'opération, compte joint sur deux téléphones | À valider avant de coder. | aucun |
+| ✓ | 70 | **Y02** Compte joint : indiquer qui fait l'opération | **Savoir qui a payé quoi.** | Y01 |
+| ✓ | 71 | **Y03** Synchro du compte joint entre deux téléphones | **Un seul compte joint, tenu à deux.** | Y02 |
+
+## Phase 16 : publication sur le Play Store
+
+Demande du 2026-12-27 : préparer le dépôt public à publier sur le Play Store, avec une version calculée automatiquement comme dans Nook. Première cible : le test interne. Spec : `.scratch/release/spec.md`.
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+| ✓ | 72 | **O01** Version calculée depuis les commits | La base : plus de numéro à la main. | aucun |
+| ✓ | 73 | **O02** Identité de l'app, signature et AAB | L'identifiant est définitif au premier envoi. | O01 |
+| ✓ | 74 | **O03** CI de contrôle sur les PR | Rien ne vérifie une PR aujourd'hui. | O01 |
+| ✓ | 75 | **O04** Workflow de release | **Un tag, un AAB signé à envoyer à la main.** | O02, O03 |
+| ✓ | 76 | **O05** Conformité Play Store : données, confidentialité, fiche | Demandé par Google ; coupe la sauvegarde Google des données. | O02 |
+|   | 77 | **O06** Mise en service : comptes, clés et premier envoi | **Nos deux téléphones à jour par le Play Store.** Par l'utilisateur. | O04, O05 |

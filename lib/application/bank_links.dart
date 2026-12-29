@@ -9,6 +9,7 @@ import '../domain/reconciliation/associations.dart';
 import '../domain/reconciliation/bank_status.dart';
 import '../domain/reconciliation/reconciliation.dart';
 import 'providers.dart';
+import 'sharing.dart';
 
 export '../domain/reconciliation/associations.dart'
     show BankHistoryItem, BankPeriodSelection, selectBankPeriod;
@@ -97,6 +98,7 @@ Transaction _with(
   bankReference: identical(bankReference, _keep)
       ? t.bankReference
       : bankReference as String?,
+  personId: t.personId,
 );
 
 const _keep = Object();
@@ -137,7 +139,9 @@ Future<List<Transaction>> _carriers(Ref ref, String bankReference) async => [
 ];
 
 /// Links the bank transaction [bankReference] to the operation [entryId].
-/// With [allowMismatch] the entry keeps its own amount when they differ.
+/// With [allowMismatch] the entry keeps its own amount when they differ. The
+/// amount of a transfer whose other account is on the other phone is not
+/// corrected while the account is shared ([LockedTransfer]).
 Future<Undo> linkBankTransaction(
   Ref ref,
   String bankReference,
@@ -155,6 +159,14 @@ Future<Undo> linkBankTransaction(
     if (entry == null) throw TransactionNotFound(entryId);
     if (!correctAmount && !allowMismatch && entry.amount != bank.amount) {
       throw AmountMismatch(bankReference);
+    }
+    final transferId = entry.transferId;
+    if (correctAmount &&
+        entry.amount != bank.amount &&
+        transferId != null &&
+        (await entries.getByTransferId(transferId)).length == 1 &&
+        await ref.read(sharingProvider).sharedAccountId() == entry.accountId) {
+      throw LockedTransfer(entry.id);
     }
     // Its previous bank transaction, if any, is left behind.
     final previous = entry.bankReference == null

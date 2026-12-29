@@ -40,7 +40,19 @@ class DriftBankSyncRepository implements BankSyncRepository {
       final known = await (_db.select(
         _db.bankTransactions,
       )..where((r) => r.id.equals(_bankId(b)))).getSingleOrNull();
-      if (known != null) continue;
+      if (known != null) {
+        // A line stored without its provenance takes it when read again.
+        if (known.isEntryReference == null && b.isEntryReference != null) {
+          await (_db.update(
+            _db.bankTransactions,
+          )..where((r) => r.id.equals(known.id))).write(
+            BankTransactionsCompanion(
+              isEntryReference: Value(b.isEntryReference),
+            ),
+          );
+        }
+        continue;
+      }
       await _db
           .into(_db.bankTransactions)
           .insert(
@@ -51,6 +63,7 @@ class DriftBankSyncRepository implements BankSyncRepository {
               bookingDate: b.bookingDate,
               amount: b.amount.cents,
               rawLabel: b.rawLabel,
+              isEntryReference: Value(b.isEntryReference),
             ),
           );
       count++;
@@ -64,6 +77,7 @@ class DriftBankSyncRepository implements BankSyncRepository {
     bookingDate: r.bookingDate,
     amount: Money(r.amount),
     rawLabel: r.rawLabel,
+    isEntryReference: r.isEntryReference,
   );
 
   @override

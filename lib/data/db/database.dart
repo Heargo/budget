@@ -18,6 +18,10 @@ class Accounts extends Table {
   /// Position chosen by the user (ascending).
   IntColumn get sortOrder => integer().withDefault(const Constant(0))();
 
+  /// The persons of a joint account, as JSON `[{"id", "name"}]`.
+  TextColumn get people => text().nullable()();
+  TextColumn get myPersonId => text().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -52,6 +56,7 @@ class Transactions extends Table {
   TextColumn get transferId => text().nullable()();
   TextColumn get scheduledPaymentId => text().nullable()();
   TextColumn get bankReference => text().nullable()();
+  TextColumn get personId => text().nullable()();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -97,6 +102,8 @@ class ScheduledPayments extends Table {
   /// New date of the occurrence moved from [shiftFrom].
   DateTimeColumn get shiftTo => dateTime().nullable()();
 
+  TextColumn get personId => text().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -129,6 +136,9 @@ class BankTransactions extends Table {
   IntColumn get amount => integer()();
   TextColumn get rawLabel => text()();
   TextColumn get status => text().withDefault(const Constant('pending'))();
+
+  /// Null for a line stored before v15.
+  BoolColumn get isEntryReference => boolean().nullable()();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
@@ -183,6 +193,58 @@ class LogEntries extends Table {
   TextColumn get message => text()();
 }
 
+/// The one account shared with a second phone (ADR 0008); `data` is JSON.
+@DataClassName('ShareRow')
+class Shares extends Table {
+  TextColumn get accountId => text()();
+  TextColumn get data => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {accountId};
+}
+
+/// Records of the shared account written since they were last dated: `op:<id>`,
+/// `sp:<id>` or `account`, filled by the triggers of [_shareTriggers]. A null
+/// [at] is still to be dated.
+class ShareTouches extends Table {
+  TextColumn get record => text()();
+  TextColumn get at => text().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {record};
+}
+
+/// Temporary triggers, set at each opening: every write of a record of the
+/// shared account is noted, without reading anything else.
+final _shareTriggers = () {
+  const shared = '(SELECT account_id FROM shares)';
+  String trigger(String table, String event, String row, String record) {
+    final when = switch (table) {
+      'accounts' => '$row.id IN $shared',
+      'transactions' => '$row.account_id IN $shared',
+      _ => '$row.account_id IN $shared OR $row.to_account_id IN $shared',
+    };
+    return 'CREATE TEMP TRIGGER IF NOT EXISTS '
+        'share_touch_${table}_${event.toLowerCase()} '
+        'AFTER $event ON $table WHEN $when BEGIN '
+        // Not OR REPLACE: an upsert firing the trigger would override it.
+        'DELETE FROM share_touches WHERE record = $record; '
+        'INSERT INTO share_touches (record, at) VALUES ($record, NULL); END';
+  }
+
+  return [
+    trigger('accounts', 'UPDATE', 'NEW', "'account'"),
+    for (final (table, prefix) in [
+      ('transactions', 'op:'),
+      ('scheduled_payments', 'sp:'),
+    ]) ...[
+      trigger(table, 'INSERT', 'NEW', "'$prefix' || NEW.id"),
+      trigger(table, 'UPDATE', 'NEW', "'$prefix' || NEW.id"),
+      trigger(table, 'DELETE', 'OLD', "'$prefix' || OLD.id"),
+    ],
+  ];
+}();
+
 @DriftDatabase(
   tables: [
     BankTransactions,
@@ -196,6 +258,8 @@ class LogEntries extends Table {
     ScheduledPayments,
     AnnualHabits,
     LogEntries,
+    Shares,
+    ShareTouches,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -205,7 +269,7 @@ class AppDatabase extends _$AppDatabase {
     : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
-  int get schemaVersion => 13;
+  int get schemaVersion => 15;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -226,6 +290,11 @@ class AppDatabase extends _$AppDatabase {
           );
           await customStatement(
             'ALTER TABLE scheduled_payments DROP COLUMN shift_to',
+          );
+        }
+        if (to < 14) {
+          await customStatement(
+            'ALTER TABLE scheduled_payments DROP COLUMN person_id',
           );
         }
       }
@@ -254,6 +323,11 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(reconciliationItems);
         await m.createTable(learnedRules);
         await m.createTable(syncState);
+        if (to < 15) {
+          await customStatement(
+            'ALTER TABLE bank_transactions DROP COLUMN is_entry_reference',
+          );
+        }
       }
       // From 1 the table is created with the column already.
       if (from >= 2 && from < 6 && to >= 6) {
@@ -311,6 +385,42 @@ class AppDatabase extends _$AppDatabase {
       if (from >= 2 && from < 13 && to >= 13) {
         await m.addColumn(scheduledPayments, scheduledPayments.shiftFrom);
         await m.addColumn(scheduledPayments, scheduledPayments.shiftTo);
+      }
+      if (from < 14 && to >= 14) {
+        await m.addColumn(accounts, accounts.people);
+        await m.addColumn(accounts, accounts.myPersonId);
+        await m.addColumn(transactions, transactions.personId);
+        // From 1 the table is created with the column already.
+        if (from >= 2) {
+          await m.addColumn(scheduledPayments, scheduledPayments.personId);
+        }
+        // A joint account gets its two persons, without names, with the
+        // identifiers of `jointPeopleOf`.
+        await customStatement(
+          'UPDATE accounts SET my_person_id = id || \':me\', '
+          'people = json_array('
+          "json_object('id', id || ':me', 'name', ''), "
+          "json_object('id', id || ':other', 'name', '')) "
+          "WHERE kind = 'joint'",
+        );
+      }
+      if (from < 15 && to >= 15) {
+        await m.createTable(shares);
+        await m.createTable(shareTouches);
+        // From 4 and below the table is created with the column already.
+        if (from >= 5) {
+          await m.addColumn(
+            bankTransactions,
+            bankTransactions.isEntryReference,
+          );
+        }
+      }
+    },
+    beforeOpen: (details) async {
+      // Migration tests stop at versions without the shares.
+      if (details.versionNow < 15) return;
+      for (final statement in _shareTriggers) {
+        await customStatement(statement);
       }
     },
   );

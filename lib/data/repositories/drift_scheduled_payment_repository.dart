@@ -64,6 +64,7 @@ class DriftScheduledPaymentRepository implements ScheduledPaymentRepository {
             active: Value(p.active),
             shiftFrom: Value(p.shift?.from),
             shiftTo: Value(p.shift?.to),
+            personId: Value(p.personId),
           ),
         );
   }
@@ -95,6 +96,7 @@ class DriftScheduledPaymentRepository implements ScheduledPaymentRepository {
     toAccountId: r.toAccountId,
     materializedThrough: r.materializedThrough,
     active: r.active,
+    personId: r.personId,
     shift: r.shiftFrom == null || r.shiftTo == null
         ? null
         : (from: r.shiftFrom!, to: r.shiftTo!),

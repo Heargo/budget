@@ -1,6 +1,12 @@
 import 'package:budget/data/banking/banking_mapping.dart';
+import 'package:budget/data/db/database.dart';
+import 'package:budget/data/repositories/drift_account_repository.dart';
+import 'package:budget/data/repositories/drift_bank_sync_repository.dart';
+import 'package:budget/domain/model/account.dart';
+import 'package:budget/domain/model/color_ref.dart';
 import 'package:budget/domain/money.dart';
 import 'package:budget/domain/reconciliation/reconciliation.dart';
+import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Map<String, dynamic> _tx({
@@ -111,6 +117,46 @@ void main() {
       accountId: 'a',
     );
     expect(t.rawLabel, 'EMPLOYEUR SA');
+  });
+
+  group('the provenance of the reference is kept', () {
+    final cases = {
+      'entry_reference': (_tx(), true),
+      'entry_reference before transaction_id': (
+        _tx(extra: {'transaction_id': 'tid-9'}),
+        true,
+      ),
+      'transaction_id only': (
+        _tx(extra: {'transaction_id': 'tid-9'})..remove('entry_reference'),
+        false,
+      ),
+      'neither': (_withoutReference(_tx()), false),
+    };
+    for (final MapEntry(key: name, value: (json, isEntry)) in cases.entries) {
+      test('$name: read by the mapping, and stored with the line', () async {
+        final line = _map(json, accountId: 'acc-1');
+        expect(line.isEntryReference, isEntry);
+
+        final db = AppDatabase(NativeDatabase.memory());
+        addTearDown(db.close);
+        await DriftAccountRepository(db).add(
+          const Account(
+            id: 'acc-1',
+            name: 'Compte joint',
+            shortName: 'Joint',
+            number: '0000',
+            kind: AccountKind.joint,
+            colorRef: ColorRef.palette(0),
+            openingBalance: Money(0),
+          ),
+        );
+        final repository = DriftBankSyncRepository(db);
+        await repository.importNew([line]);
+
+        final stored = (await repository.known('acc-1')).single;
+        expect(stored.isEntryReference, isEntry);
+      });
+    }
   });
 
   group('without entry_reference nor transaction_id', () {

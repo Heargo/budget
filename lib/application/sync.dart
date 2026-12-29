@@ -11,6 +11,7 @@ import 'app_log.dart';
 import 'bank_connection.dart';
 import 'bank_links.dart';
 import 'providers.dart';
+import 'sharing_data.dart';
 
 const _uuid = Uuid();
 
@@ -113,6 +114,7 @@ Future<SyncResult> _runSync(Ref ref, AppLog log, Stopwatch timer) async {
   var matched = 0;
   await entries.inTransaction(() async {
     imported = await sync.importNew(fetched);
+    await adoptSharedBankLines(ref);
     final manual = (await entries.watchAll().first)
         .where(
           (t) =>

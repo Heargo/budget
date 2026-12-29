@@ -17,11 +17,12 @@ import 'forecast.dart';
 import 'palette.dart';
 import 'providers.dart';
 import 'settings.dart';
+import 'sharing.dart';
 import 'stats.dart';
 import 'sync.dart';
 
-/// Version of the app written in the file (keep in step with `pubspec.yaml`).
-const appVersion = '0.1.0';
+/// Version of the app written in the file, written by `just version`.
+const appVersion = '1.0.0';
 
 String _two(int n) => n.toString().padLeft(2, '0');
 
@@ -96,6 +97,8 @@ Future<BackupData> exportBackup(Ref ref) async {
         'openingBalanceCents': r.openingBalance,
         'bankAccountUid': r.bankAccountUid,
         if (r.monthlyBudget != null) 'monthlyBudgetCents': r.monthlyBudget,
+        if (r.people != null) 'people': jsonDecode(r.people!),
+        if (r.myPersonId != null) 'myPersonId': r.myPersonId,
       },
     ),
     categories: inOrder<CategoryRow, Map<String, Object?>>(
@@ -124,6 +127,7 @@ Future<BackupData> exportBackup(Ref ref) async {
         'transferId': r.transferId,
         'scheduledPaymentId': r.scheduledPaymentId,
         'bankReference': r.bankReference,
+        if (r.personId != null) 'personId': r.personId,
       },
     ),
     scheduledPayments: sortedBy<ScheduledPaymentRow, Map<String, Object?>>(
@@ -151,6 +155,7 @@ Future<BackupData> exportBackup(Ref ref) async {
           'shiftFrom': _day(r.shiftFrom!),
           'shiftTo': _day(r.shiftTo!),
         },
+        if (r.personId != null) 'personId': r.personId,
       },
     ),
     annualHabits: sortedBy<AnnualHabitRow, Map<String, Object?>>(
@@ -178,6 +183,7 @@ Future<BackupData> exportBackup(Ref ref) async {
         'amountCents': r.amount,
         'rawLabel': r.rawLabel,
         'status': r.status,
+        if (r.isEntryReference != null) 'isEntryReference': r.isEntryReference,
       },
     ),
     reconciliationItems: sortedBy<ReconciliationItemRow, Map<String, Object?>>(
@@ -272,7 +278,13 @@ DateTime? _optDay(Object? s) =>
 /// Replaces every table with [data] in one transaction: all or nothing.
 Future<void> restoreBackup(Ref ref, BackupData data) async {
   final db = ref.read(databaseProvider);
+  // Old data must not come back to the other phone.
+  if (await ref.read(sharingRepositoryProvider).read() != null) {
+    await ref.read(sharingProvider).stop();
+  }
   await db.transaction(() async {
+    await db.delete(db.shares).go();
+    await db.delete(db.shareTouches).go();
     await db.delete(db.transactions).go();
     await db.delete(db.scheduledPayments).go();
     await db.delete(db.bankTransactions).go();
@@ -301,6 +313,10 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
               bankAccountUid: Value(a['bankAccountUid'] as String?),
               monthlyBudget: Value(a['monthlyBudgetCents'] as int?),
               sortOrder: Value(index),
+              people: Value(
+                a['people'] == null ? null : jsonEncode(a['people']),
+              ),
+              myPersonId: Value(a['myPersonId'] as String?),
             ),
           );
     }
@@ -336,6 +352,7 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
               transferId: Value(t['transferId'] as String?),
               scheduledPaymentId: Value(t['scheduledPaymentId'] as String?),
               bankReference: Value(t['bankReference'] as String?),
+              personId: Value(t['personId'] as String?),
             ),
           );
     }
@@ -393,6 +410,7 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
               active: Value(p['active'] as bool? ?? true),
               shiftFrom: Value(_optDay(p['shiftFrom'])),
               shiftTo: Value(_optDay(p['shiftTo'])),
+              personId: Value(p['personId'] as String?),
             ),
           );
     }
@@ -433,6 +451,7 @@ Future<void> restoreBackup(Ref ref, BackupData data) async {
               amount: b['amountCents']! as int,
               rawLabel: b['rawLabel']! as String,
               status: Value(b['status']! as String),
+              isEntryReference: Value(b['isEntryReference'] as bool?),
             ),
           );
     }

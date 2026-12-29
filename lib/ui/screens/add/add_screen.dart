@@ -8,10 +8,12 @@ import '../../../application/entry.dart';
 import '../../../application/labels.dart';
 import '../../../application/providers.dart';
 import '../../../application/scheduled.dart';
+import '../../../application/sharing.dart';
 import '../../../domain/budget_error.dart';
 import '../../../domain/labels/label_suggestions.dart';
 import '../../../domain/model/account.dart';
 import '../../../domain/model/category.dart';
+import '../../../domain/model/joint_people.dart';
 import '../../../domain/model/scheduled_payment.dart';
 import '../../../domain/model/transaction.dart';
 import '../../../domain/model/transaction_source.dart';
@@ -23,6 +25,7 @@ import '../../theme/palettes.dart';
 import '../../widgets/account_picker_sheet.dart';
 import '../../widgets/app_toast.dart';
 import '../../widgets/category_grid.dart';
+import '../../widgets/done_by.dart';
 import '../../widgets/new_category_sheet.dart';
 import '../../widgets/operation_dialogs.dart';
 import 'bank_card.dart';
@@ -95,12 +98,51 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   late String? _toAccountId = widget.editingScheduled?.toAccountId;
   bool _saving = false;
 
+  /// The person picked in « Fait par »; null until one is touched.
+  String? _personId;
+
+  /// The joint account « Fait par » is about: the source one, else the
+  /// destination of a transfer; null when neither is joint.
+  Account? _jointAccount(Account? account, Account? toAccount) => [
+    account,
+    if (_type == _EntryType.transfer) toAccount,
+  ].nonNulls.where((a) => a.kind == AccountKind.joint).firstOrNull;
+
+  /// The person shown as selected and saved: « Moi » is preselected on a new
+  /// entry only, an existing one is never guessed.
+  String? _person(Account? joint) {
+    final original =
+        widget.editing?.personId ?? widget.editingScheduled?.personId;
+    final isNew = widget.editing == null && widget.editingScheduled == null;
+    if (joint == null) return original;
+    final persons = jointPeopleOf(joint);
+    final picked = _personId;
+    if (persons.people.any((p) => p.id == picked)) return picked;
+    return isNew ? persons.me : original;
+  }
+
   /// The amount of a bank-sourced entry cannot be changed.
   bool get _fixedByBank =>
       !_unlocked &&
       widget.editing != null &&
       widget.editing!.source != TransactionSource.manual &&
       widget.editing!.source != TransactionSource.imported;
+
+  /// Whether the edited transfer has no other account here: it is on the
+  /// other phone.
+  late bool _lone =
+      widget.editingScheduled?.kind == ScheduledPaymentKind.transfer &&
+      widget.editingScheduled?.toAccountId == null;
+
+  /// A lone transfer of the account shared right now: its amount, date and
+  /// deletion belong to the other phone. Locked until the share is known.
+  bool get _locked {
+    if (!_lone) return false;
+    return lockedByShare(
+      ref.read(sharingStateProvider).value,
+      widget.editing?.accountId ?? widget.editingScheduled?.accountId,
+    );
+  }
 
   /// The user chose to edit a bank-validated entry anyway.
   bool _unlocked = false;
@@ -172,7 +214,9 @@ class _AddScreenState extends ConsumerState<AddScreen> {
   };
 
   void _onAmountFocus() {
-    if (!_amountFocus.hasFocus || !_pristine || _fixedByBank) return;
+    if (!_amountFocus.hasFocus || !_pristine || _fixedByBank || _locked) {
+      return;
+    }
     final cents = _editedAmount!.cents.abs();
     setState(() {
       _pristine = false;
@@ -199,6 +243,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     final out = movements.where((m) => m.amount.cents < 0).firstOrNull;
     final into = movements.where((m) => m.amount.cents >= 0).firstOrNull;
     setState(() {
+      _lone = movements.length == 1;
       _accountId = out?.accountId ?? editing.accountId;
       _toAccountId = into?.accountId;
     });
@@ -215,8 +260,11 @@ class _AddScreenState extends ConsumerState<AddScreen> {
           ? RecurrencePreset.monthly.toRecurrence(start: _date)
           : null);
 
+  /// A lone transfer takes a category too, of the direction of its movement.
   CategoryType get _categoryType =>
-      _type == _EntryType.income ? CategoryType.income : CategoryType.expense;
+      _type == _EntryType.income || (_lone && (_editedAmount?.cents ?? -1) >= 0)
+      ? CategoryType.income
+      : CategoryType.expense;
 
   List<Category> _categories() =>
       (ref.watch(categoriesProvider).value ?? const <Category>[])
@@ -397,7 +445,7 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       return;
     }
     if (account == null) return;
-    if (_type == _EntryType.transfer && toAccount == null) {
+    if (_type == _EntryType.transfer && toAccount == null && !_lone) {
       showAppToast(
         context,
         l10n.transferNeedsTwoAccounts,
@@ -443,12 +491,21 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     required String? categoryName,
   }) async {
     final isTransfer = _type == _EntryType.transfer;
-    final label = resolveLabel(
-      _labelController.text,
-      fallback: isTransfer
-          ? l10n.transferLabel
-          : categoryName ?? l10n.segmentExpense,
-    );
+    final personId = _person(_jointAccount(account, toAccount));
+    final accounts = ref.read(accountRepositoryProvider);
+    // The default label of a transfer received empty stays empty.
+    final keepsEmpty =
+        _lone &&
+        _labelController.text.trim().isEmpty &&
+        (widget.editing?.label ?? widget.editingScheduled?.label) == '';
+    final label = keepsEmpty
+        ? ''
+        : resolveLabel(
+            _labelController.text,
+            fallback: isTransfer
+                ? l10n.transferLabel
+                : categoryName ?? l10n.segmentExpense,
+          );
     final scheduledEdit = widget.editingScheduled;
     if (scheduledEdit != null) {
       await updateScheduledPayment(
@@ -457,8 +514,15 @@ class _AddScreenState extends ConsumerState<AddScreen> {
           ScheduledPayment(
             id: scheduledEdit.id,
             accountId: scheduledEdit.accountId,
-            amount: Money(_type == _EntryType.income ? cents : -cents),
-            categoryId: _type == _EntryType.transfer ? null : categoryId,
+            // A lone transfer keeps its direction: its type does not say it.
+            amount: Money(
+              (_lone
+                      ? scheduledEdit.amount.cents >= 0
+                      : _type == _EntryType.income)
+                  ? cents
+                  : -cents,
+            ),
+            categoryId: isTransfer && !_lone ? null : categoryId,
             label: label,
             kind: scheduledEdit.kind,
             recurrence: _repeat ?? scheduledEdit.recurrence,
@@ -466,8 +530,10 @@ class _AddScreenState extends ConsumerState<AddScreen> {
             materializedThrough: scheduledEdit.materializedThrough,
             active: scheduledEdit.active,
             shift: _repeatEdited ? null : scheduledEdit.shift,
+            personId: personId,
           ),
         ),
+        overrideShared: _lone && !_locked,
       );
       return;
     }
@@ -487,14 +553,17 @@ class _AddScreenState extends ConsumerState<AddScreen> {
           accountId: editing.accountId,
           date: _date,
           amount: _fixedByBank ? editing.amount : Money(signed),
-          categoryId: editing.transferId != null ? null : categoryId,
+          categoryId: editing.transferId != null && !_lone ? null : categoryId,
           label: label,
           source: editing.source,
           transferId: editing.transferId,
           scheduledPaymentId: editing.scheduledPaymentId,
           bankReference: editing.bankReference,
+          personId: personId,
         ),
         overrideBank: _unlocked,
+        overrideShared: _lone && !_locked,
+        accounts: accounts,
       );
       return;
     }
@@ -512,6 +581,8 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         amount: Money(_type == _EntryType.income ? cents : -cents),
         label: label,
         categoryId: isTransfer ? null : categoryId,
+        personId: personId,
+        accounts: accounts,
       );
       return;
     }
@@ -524,6 +595,8 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         amount: Money(cents),
         label: label,
         date: _date,
+        personId: personId,
+        accounts: accounts,
       );
     } else {
       await addTransaction(
@@ -534,6 +607,8 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         label: label,
         categoryId: categoryId,
         date: _date,
+        personId: personId,
+        accounts: accounts,
       );
     }
     if (repeat != null) {
@@ -545,6 +620,8 @@ class _AddScreenState extends ConsumerState<AddScreen> {
         amount: Money(_type == _EntryType.income ? cents : -cents),
         label: label,
         categoryId: isTransfer ? null : categoryId,
+        personId: personId,
+        accounts: accounts,
       );
     }
   }
@@ -562,7 +639,11 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     final repository = ref.read(transactionRepositoryProvider);
     final confirmed = await confirmDeleteOperation(context, widget.editing!);
     if (!confirmed) return;
-    await deleteTransaction(repository: repository, id: widget.editing!.id);
+    await deleteTransaction(
+      repository: repository,
+      id: widget.editing!.id,
+      overrideShared: _lone && !_locked,
+    );
     navigator.pop();
   }
 
@@ -579,7 +660,10 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     final locale = Localizations.localeOf(context).languageCode;
     final accounts = ref.watch(accountsProvider).value ?? const <Account>[];
     final categories = _categories();
-    final category = categories.isEmpty
+    // A lone transfer is not given a category it does not have.
+    final category = _lone
+        ? categories.where((c) => c.id == _categoryId).firstOrNull
+        : categories.isEmpty
         ? null
         : categories.firstWhere(
             (c) => c.id == _categoryId,
@@ -589,7 +673,13 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       accounts,
       _accountId ?? ref.watch(defaultAccountIdProvider),
     );
-    final toAccount = _pick(accounts, _toAccountId, excluding: account?.id);
+    final toAccount = _lone
+        ? null
+        : _pick(accounts, _toAccountId, excluding: account?.id);
+    final joint = _jointAccount(account, toAccount);
+    // Kept alive for the lock of a lone transfer.
+    if (_lone) ref.watch(sharingStateProvider);
+    final locked = _locked;
 
     final editing = widget.editing;
     final scheduledEdit = widget.editingScheduled;
@@ -597,6 +687,9 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       editing: editing != null || scheduledEdit != null,
       showRepeat: editing == null,
       fixedByBank: _fixedByBank,
+      lone: _lone,
+      incoming: (_editedAmount?.cents ?? -1) >= 0,
+      locked: locked,
       bankEntry: editing?.bankReference != null ? editing : null,
       unlocked: _unlocked,
       onUnlock: _unlock,
@@ -614,13 +707,20 @@ class _AddScreenState extends ConsumerState<AddScreen> {
       selectedCategory: category,
       account: account,
       toAccount: toAccount,
+      persons: joint == null ? null : jointPeopleOf(joint),
+      personId: _person(joint),
+      onPerson: (id) => setState(() => _personId = id),
       repeat: _repeat,
       today: _date,
       date: _pendingShiftTo ?? scheduledEdit?.nextDue ?? _date,
       todayDate: _today,
-      onDate: scheduledEdit != null ? _chooseShift : _chooseDate,
+      onDate: locked
+          ? null
+          : scheduledEdit != null
+          ? _chooseShift
+          : _chooseDate,
       dateHint: scheduledEdit == null ? null : _shiftHint(l10n, locale),
-      onRepeat: _chooseRepeat,
+      onRepeat: locked ? null : _chooseRepeat,
       onType: (t) => setState(() => _type = t),
       onCategory: (c) => setState(() => _categoryId = c.id),
       onNewCategory: _newCategory,
@@ -750,6 +850,9 @@ class _TopContent extends StatelessWidget {
     required this.editing,
     required this.showRepeat,
     required this.fixedByBank,
+    required this.lone,
+    required this.incoming,
+    required this.locked,
     required this.bankEntry,
     required this.unlocked,
     required this.onUnlock,
@@ -767,6 +870,9 @@ class _TopContent extends StatelessWidget {
     required this.selectedCategory,
     required this.account,
     required this.toAccount,
+    required this.persons,
+    required this.personId,
+    required this.onPerson,
     required this.repeat,
     required this.today,
     required this.date,
@@ -786,6 +892,13 @@ class _TopContent extends StatelessWidget {
   /// Whether the Répétition row shows (new entry or scheduled payment edit).
   final bool showRepeat;
   final bool fixedByBank;
+
+  /// A transfer with one account only, [incoming] or not.
+  final bool lone;
+  final bool incoming;
+
+  /// Its amount, date and deletion are changed on the other phone.
+  final bool locked;
   final Transaction? bankEntry;
   final bool unlocked;
   final VoidCallback onUnlock;
@@ -806,13 +919,18 @@ class _TopContent extends StatelessWidget {
   final Category? selectedCategory;
   final Account? account;
   final Account? toAccount;
+
+  /// The persons of the joint account; null hides « Fait par ».
+  final JointPeople? persons;
+  final String? personId;
+  final ValueChanged<String> onPerson;
   final Recurrence? repeat;
   final DateTime today;
   final DateTime date;
   final DateTime todayDate;
   final VoidCallback? onDate;
   final String? dateHint;
-  final VoidCallback onRepeat;
+  final VoidCallback? onRepeat;
   final ValueChanged<_EntryType> onType;
   final ValueChanged<Category> onCategory;
   final VoidCallback onNewCategory;
@@ -864,7 +982,7 @@ class _TopContent extends StatelessWidget {
             controller: amountController,
             focusNode: amountFocus,
             autofocus: !editing,
-            readOnly: fixedByBank,
+            readOnly: fixedByBank || locked,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             textAlign: TextAlign.center,
             style: amountStyle,
@@ -896,13 +1014,31 @@ class _TopContent extends StatelessWidget {
                 style: TextStyle(fontSize: 12, color: p.textSecondary),
               ),
             ),
+          if (locked)
+            Padding(
+              key: const Key('add.sharedLock'),
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                l10n.sharedLockHint,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 12, color: p.textSecondary),
+              ),
+            ),
           const SizedBox(height: 12),
-          if (type != _EntryType.transfer) ...[
+          if (persons != null) ...[
+            DoneByPicker(
+              persons: persons!,
+              selected: personId,
+              onSelect: onPerson,
+            ),
+            const SizedBox(height: 12),
+          ],
+          if (type != _EntryType.transfer || lone) ...[
             Row(
               children: [
                 Expanded(
                   child: Text(
-                    type == _EntryType.income
+                    type == _EntryType.income || (lone && incoming)
                         ? l10n.categoryOfIncome
                         : l10n.categoryOfExpense,
                     style: TextStyle(
@@ -936,7 +1072,13 @@ class _TopContent extends StatelessWidget {
           labelSection,
           _OptionsBlock(
             children: [
-              if (type == _EntryType.transfer) ...[
+              if (lone)
+                _AccountRow(
+                  label: incoming ? l10n.optionTo : l10n.optionFrom,
+                  account: account,
+                  onTap: null,
+                )
+              else if (type == _EntryType.transfer) ...[
                 _AccountRow(
                   label: l10n.optionFrom,
                   account: account,
@@ -970,7 +1112,7 @@ class _TopContent extends StatelessWidget {
                 ),
             ],
           ),
-          if (editing)
+          if (editing && !locked)
             Center(
               child: TextButton(
                 onPressed: onDelete,

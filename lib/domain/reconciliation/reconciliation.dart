@@ -10,9 +10,14 @@ class BankTransaction {
     required this.bookingDate,
     required this.amount,
     required this.rawLabel,
+    this.isEntryReference,
   });
 
   final String reference;
+
+  /// Whether [reference] is the bank's `entry_reference`, the same for every
+  /// reader of the account; null for a line stored before this was kept.
+  final bool? isEntryReference;
   final String accountId;
   final DateTime bookingDate;
   final Money amount;

@@ -9,12 +9,16 @@ class RoundIconButton extends StatelessWidget {
     required this.icon,
     required this.color,
     required this.tooltip,
+    this.semanticLabel,
     this.onTap,
   });
 
   final IconData icon;
   final Color color;
   final String tooltip;
+
+  /// Spoken label when it must differ from the [tooltip].
+  final String? semanticLabel;
   final VoidCallback? onTap;
 
   @override
@@ -23,7 +27,7 @@ class RoundIconButton extends StatelessWidget {
       message: tooltip,
       child: Semantics(
         button: true,
-        label: tooltip,
+        label: semanticLabel ?? tooltip,
         excludeSemantics: true,
         onTap: onTap,
         child: GestureDetector(
