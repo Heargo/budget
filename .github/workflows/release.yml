@@ -1,6 +1,6 @@
-# Publishes a version on the internal test track of the Play Store
-# (docs/dev/release.md). Started by a vX.Y.Z tag on main, waits for an approval
-# in the "production" environment, the only place where the secrets are.
+# Builds the signed app bundle of a version, to download and send by hand in the
+# Play Console (docs/dev/release.md). Started by a vX.Y.Z tag on main. Nothing is
+# sent to Google. The upload key is only in the "production" environment.
 name: Release
 
 on:
@@ -33,14 +33,11 @@ jobs:
     with:
       version-base: HEAD^1
 
-  publish:
+  bundle:
     needs: check
     environment: production
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    permissions:
-      contents: read
-      id-token: write # Workload Identity Federation, no Google key
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -86,19 +83,12 @@ jobs:
           name: symbols-${{ github.ref_name }}
           path: build/symbols
           if-no-files-found: error
-          overwrite: true # the job may be run again after a failed upload
+          overwrite: true # the job may be run again
 
-      # Just before sending: the token of GitHub only lives a few minutes.
-      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
-        id: google
+      # The .aab itself, not a zip: ready to drop in the Play Console.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
-
-      - uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
-        with:
-          serviceAccountJson: ${{ steps.google.outputs.credentials_file_path }}
-          packageName: fr.heargo.budget
-          releaseFiles: ${{ steps.bundle.outputs.aab }}
-          tracks: internal
-          status: completed
+          path: ${{ steps.bundle.outputs.aab }}
+          archive: false
+          if-no-files-found: error
+          overwrite: true

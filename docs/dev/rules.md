@@ -116,7 +116,7 @@ Les tâches passent par [`just`](https://github.com/casey/just). Flutter est att
 - `.github/workflows/check.yml`, sur chaque PR vers `develop` ou `main` : lint, tests unitaires et widget, E2E, `actionlint` ; vers `main`, aussi `just version-check` sur le commit de tête de la PR. Tout doit passer avant de fusionner.
 - La version de Flutter de la CI est écrite dans `.github/actions/setup/action.yml` seulement ; la changer avec celle de la machine.
 - Dépôt public : jamais de `pull_request_target`, aucun secret dans `check.yml`, `permissions: contents: read` par défaut, actions tierces épinglées par SHA avec leur version en commentaire (`test/github_workflows_test.dart`). Dependabot propose les nouvelles versions chaque semaine, sur `develop`.
-- `.github/workflows/release.yml` : un tag `vX.Y.Z` sur `main` publie en test interne, après approbation ([release.md](release.md)).
+- `.github/workflows/release.yml` : un tag `vX.Y.Z` sur `main` construit l'AAB signé, à télécharger et à envoyer à la main dans la Play Console ([release.md](release.md)).
 - `.github/workflows/apk.yml` : APK signé debug, à la demande, publié en pré-release.
 
 ## Tests

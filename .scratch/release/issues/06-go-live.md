@@ -13,10 +13,8 @@ UI: non
 - [ ] Relire `docs/privacy/index.html`, `docs/terms/index.html` et `store/` (O05), choisir l'adresse de contact publique.
 - [ ] Créer la clé d'upload hors du dépôt (procédure O02) et la garder, avec ses mots de passe, dans le gestionnaire de mots de passe.
 - [ ] Créer l'app dans la Play Console avec l'identifiant définitif, activer Play App Signing, remplir les formulaires (O05), ajouter nos deux adresses au test interne.
-- [ ] GitHub : environnement `production` avec approbation obligatoire, limité aux tags `v*` ; ses secrets ; protection de `main` (PR et CI obligatoires, commit de fusion seulement) et des tags `v*` ; alertes et blocage des secrets poussés.
-- [ ] Google Cloud : Workload Identity Federation et compte de service limité à cette app, droit de publier en test interne seulement.
-- [ ] `just version` (1.0.0+1), PR `develop` → `main`, `just aab`, premier envoi à la main dans la Play Console.
-- [ ] Poser le tag de cette première version, puis **refuser** l'approbation du workflow : elle est déjà envoyée à la main (`docs/dev/release.md`).
+- [ ] GitHub : environnement `production` limité aux tags `v*` ; ses secrets ; protection de `main` (PR et CI obligatoires, commit de fusion seulement) et des tags `v*` ; alertes et blocage des secrets poussés.
+- [ ] `just version` (1.0.0+1), PR `develop` → `main`, tag `v1.0.0`, puis télécharger l'AAB de l'exécution « Release » et l'envoyer dans la Play Console (`docs/dev/release.md`).
 - [ ] Version suivante (`+2`) par le workflow, pour vérifier O04 de bout en bout.
 
 ## Passer nos deux téléphones à la version Play
@@ -32,5 +30,5 @@ Sur **chaque** téléphone, l'ancienne app reste installée jusqu'à la fin.
 ## Critères d'acceptation
 
 - [ ] Une mise à jour passe par le Play Store sur les deux téléphones, sans perte de données.
-- [ ] Le workflow a attendu l'approbation avant d'envoyer.
+- [ ] L'AAB construit par le workflow est accepté par la Play Console.
 - [ ] La connexion bancaire et la synchro du compte joint marchent avec la version Play.

@@ -108,7 +108,7 @@ void main() {
     const path = '.github/workflows/release.yml';
     final source = File(path).readAsStringSync();
     final jobs = _load(path)['jobs'] as YamlMap;
-    final publish = jobs['publish'] as YamlMap;
+    final bundle = jobs['bundle'] as YamlMap;
 
     test('runs on version tags only', () {
       expect(_load(path)['on'], {
@@ -118,10 +118,9 @@ void main() {
       });
     });
 
-    test('only the approved job reads secrets, after the checks', () {
-      final before = source.substring(0, source.indexOf('  publish:'));
+    test('only the bundle job reads secrets, after the checks', () {
+      final before = source.substring(0, source.indexOf('  bundle:'));
       expect(before, isNot(matches(RegExp(r'secrets\s*[.:\[]'))));
-      expect(before, isNot(contains('id-token')));
       final check = jobs['check'] as YamlMap;
       expect(check['needs'], 'tag');
       expect(check['uses'], './.github/workflows/check.yml');
@@ -130,15 +129,15 @@ void main() {
         before,
         contains(r'scripts/check-release-tag.sh "$GITHUB_REF_NAME"'),
       );
-      expect(publish['needs'], 'check');
-      expect(publish['environment'], 'production');
-      expect(publish['permissions'], {'contents': 'read', 'id-token': 'write'});
-      expect(jobs.keys, ['tag', 'check', 'publish']);
+      expect(bundle['needs'], 'check');
+      expect(bundle['environment'], 'production');
+      expect(bundle.containsKey('permissions'), isFalse);
+      expect(jobs.keys, ['tag', 'check', 'bundle']);
     });
 
     test('a secret only goes to the environment of the steps that use it', () {
-      final steps = (publish['steps'] as YamlList).cast<YamlMap>();
-      expect(publish.containsKey('env'), isFalse);
+      final steps = (bundle['steps'] as YamlList).cast<YamlMap>();
+      expect(bundle.containsKey('env'), isFalse);
       final removal = steps.singleWhere((s) => '${s['run']}'.startsWith('rm '));
       expect(removal['if'], 'always()');
       for (final step in steps) {
@@ -147,15 +146,17 @@ void main() {
       }
     });
 
-    test('sends the bundle to the internal track, without a Google key', () {
-      final upload = (publish['steps'] as YamlList).cast<YamlMap>().firstWhere(
-        (s) => '${s['uses']}'.startsWith('r0adkll/upload-google-play@'),
-      );
-      final options = upload['with'] as YamlMap;
-      expect(options['packageName'], 'fr.heargo.budget');
-      expect(options['tracks'], 'internal');
-      expect(options.containsKey('serviceAccountJsonPlainText'), isFalse);
+    test('keeps the signed bundle as a plain .aab, and sends nothing', () {
+      final uploads = (bundle['steps'] as YamlList)
+          .cast<YamlMap>()
+          .where((s) => '${s['uses']}'.startsWith('actions/upload-artifact@'))
+          .map((s) => s['with'] as YamlMap);
+      final aab = uploads.singleWhere((w) => w['archive'] == false);
+      expect(aab['path'], r'${{ steps.bundle.outputs.aab }}');
+      expect(aab['if-no-files-found'], 'error');
       expect(source, contains('check-aab-signature.sh'));
+      expect(source, isNot(contains('upload-google-play')));
+      expect(source, isNot(contains('id-token')));
     });
   });
 }

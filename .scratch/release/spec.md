@@ -37,10 +37,10 @@ Règle reprise de Nook (ADR-0025 et `docs/dev/release.md` de ce dépôt), adapt�
 1. `develop` : `just version` écrit et commite la version.
 2. PR `develop` → `main` : la CI contrôle version, lint et tests.
 3. Fusion, puis tag `vX.Y.Z` posé sur `main` par le mainteneur.
-4. Le tag lance le workflow : contrôles, **approbation manuelle**, AAB signé, envoi en test interne. L'approbation passe avant la signature : la clé d'upload n'est lisible que dans l'environnement `production`.
+4. Le tag lance le workflow : contrôles, puis AAB signé, gardé en artefact. L'envoi se fait à la main dans la Play Console, comme dans Nook (décidé par l'utilisateur le 2026-12-29, à la place de l'envoi automatique). La clé d'upload n'est lisible que dans l'environnement `production`, limité aux tags `v*`.
 5. Promotion vers une autre piste : à la main, dans la Play Console.
 
-Dépôt public : aucun secret n'est accessible à une PR, jamais de `pull_request_target`, actions tierces épinglées par SHA, `permissions` minimales, pas de clé JSON Google permanente (Workload Identity Federation).
+Dépôt public : aucun secret n'est accessible à une PR, jamais de `pull_request_target`, actions tierces épinglées par SHA, `permissions` minimales.
 
 ## À confirmer par l'utilisateur
 
