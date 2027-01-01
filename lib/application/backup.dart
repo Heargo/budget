@@ -22,7 +22,7 @@ import 'stats.dart';
 import 'sync.dart';
 
 /// Version of the app written in the file, written by `just version`.
-const appVersion = '1.0.0';
+const appVersion = '1.1.0';
 
 String _two(int n) => n.toString().padLeft(2, '0');
 
