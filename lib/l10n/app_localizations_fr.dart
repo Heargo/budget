@@ -3234,4 +3234,82 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeSyncTooltip => 'Synchronisation';
+
+  @override
+  String get statsTabPeople => 'Personnes';
+
+  @override
+  String get statsFilterJointTitle => 'Compte joint affiché';
+
+  @override
+  String get statsPeopleTitle => 'Dépenses par personne';
+
+  @override
+  String statsPeopleCurrentMonth(String month) {
+    return '$month · en cours';
+  }
+
+  @override
+  String get statsPeopleSpentTogether => 'dépensé à deux';
+
+  @override
+  String get statsPeopleUnset => 'À préciser';
+
+  @override
+  String statsPeopleAsk(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Qui a fait ces dépenses ?',
+      one: 'Qui a fait cette dépense ?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsPeopleMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Voir les $count autres',
+      one: 'Voir $count autre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsPeopleAssignSemantics(String label, String name) {
+    return '$label : fait par $name';
+  }
+
+  @override
+  String statsPeopleAssigned(String label, String name) {
+    return '$label · fait par $name';
+  }
+
+  @override
+  String get statsPeopleUndo => 'Annuler';
+
+  @override
+  String get statsPeopleByMonth => 'Mois par mois';
+
+  @override
+  String statsPeopleMonthSemantics(String month, String details) {
+    return '$month : $details';
+  }
+
+  @override
+  String statsPeopleMonthHint(String month) {
+    return 'Touchez un mois pour voir son détail. $month est en cours.';
+  }
+
+  @override
+  String get statsPeopleByCategory => 'Par catégorie';
+
+  @override
+  String get statsPeopleNoCategory => 'Sans catégorie';
+
+  @override
+  String get statsPeopleNote =>
+      'D\'après « Fait par » sur chaque dépense du compte joint. Les virements ne comptent pas. Une dépense sans personne reste « À préciser » : elle n\'est jamais attribuée au hasard.';
 }

@@ -3195,4 +3195,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeSyncTooltip => 'Synchronisation';
+
+  @override
+  String get statsTabPeople => 'People';
+
+  @override
+  String get statsFilterJointTitle => 'Joint account shown';
+
+  @override
+  String get statsPeopleTitle => 'Spending by person';
+
+  @override
+  String statsPeopleCurrentMonth(String month) {
+    return '$month · ongoing';
+  }
+
+  @override
+  String get statsPeopleSpentTogether => 'spent together';
+
+  @override
+  String get statsPeopleUnset => 'To be set';
+
+  @override
+  String statsPeopleAsk(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Who made these expenses?',
+      one: 'Who made this expense?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsPeopleMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show the $count others',
+      one: 'Show $count more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsPeopleAssignSemantics(String label, String name) {
+    return '$label: done by $name';
+  }
+
+  @override
+  String statsPeopleAssigned(String label, String name) {
+    return '$label · done by $name';
+  }
+
+  @override
+  String get statsPeopleUndo => 'Undo';
+
+  @override
+  String get statsPeopleByMonth => 'Month by month';
+
+  @override
+  String statsPeopleMonthSemantics(String month, String details) {
+    return '$month: $details';
+  }
+
+  @override
+  String statsPeopleMonthHint(String month) {
+    return 'Tap a month to see its detail. $month is ongoing.';
+  }
+
+  @override
+  String get statsPeopleByCategory => 'By category';
+
+  @override
+  String get statsPeopleNoCategory => 'Uncategorized';
+
+  @override
+  String get statsPeopleNote =>
+      'Based on \"Done by\" on each expense of the joint account. Transfers do not count. An expense without a person stays \"To be set\": it is never assigned at random.';
 }

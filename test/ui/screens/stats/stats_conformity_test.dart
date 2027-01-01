@@ -109,6 +109,8 @@ Future<void> _settle(WidgetTester tester) async {
 Future<void> _open(WidgetTester tester, String tab) async {
   await tester.tap(find.byTooltip('Statistiques'));
   await tester.pumpAndSettle();
+  await tester.ensureVisible(find.text(tab));
+  await tester.pumpAndSettle();
   await tester.tap(find.text(tab));
   await _settle(tester);
 }

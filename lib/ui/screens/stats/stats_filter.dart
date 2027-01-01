@@ -4,8 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../../application/dashboard/account_filter.dart';
 import '../../../application/entry.dart';
 import '../../../application/navigation.dart';
+import '../../../application/people_stats.dart';
 import '../../../application/savings.dart';
 import '../../../domain/forecast/account_filter.dart';
+import '../../../domain/model/account.dart';
 import '../../../domain/stats/savings.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../theme/palettes.dart';
@@ -23,7 +25,10 @@ class StatsFilterButton extends ConsumerWidget {
     final isSavings = tab == StatsTab.savings;
     final String title;
     final String choice;
-    if (isSavings) {
+    if (tab == StatsTab.people) {
+      title = l10n.statsFilterJointTitle;
+      choice = ref.watch(peopleAccountProvider)?.name ?? '';
+    } else if (isSavings) {
       title = l10n.statsFilterSavingsTitle;
       choice = ref.watch(savingsModeProvider) == SavingsMode.savings
           ? l10n.statsSavingsModeSavings
@@ -93,9 +98,34 @@ class _FilterSheet extends ConsumerWidget {
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
-    final isSavings = ref.watch(statsTabProvider) == StatsTab.savings;
+    final tab = ref.watch(statsTabProvider);
+    final isSavings = tab == StatsTab.savings;
+    final isPeople = tab == StatsTab.people;
     final rows = <Widget>[];
-    if (isSavings) {
+    String? balanceSub(String accountId) {
+      final balance = ref.watch(accountBalanceProvider(accountId)).value;
+      return balance == null
+          ? null
+          : l10n.statsFilterBalance(balance.format(locale));
+    }
+
+    if (isPeople) {
+      final shown = ref.watch(peopleAccountProvider)?.id;
+      for (final a in ref.watch(jointAccountsProvider) ?? const <Account>[]) {
+        rows.add(
+          _FilterRow(
+            rowKey: Key('stats.filter.joint.${a.id}'),
+            label: a.name,
+            sub: balanceSub(a.id),
+            selected: a.id == shown,
+            onTap: () {
+              ref.read(peopleAccountChoiceProvider.notifier).select(a.id);
+              Navigator.of(context).pop();
+            },
+          ),
+        );
+      }
+    } else if (isSavings) {
       final mode = ref.watch(savingsModeProvider);
       void pick(SavingsMode m) {
         ref.read(savingsViewProvider.notifier).setMode(m);
@@ -139,14 +169,11 @@ class _FilterSheet extends ConsumerWidget {
         ),
       );
       for (final a in accounts) {
-        final balance = ref.watch(accountBalanceProvider(a.id)).value;
         rows.add(
           _FilterRow(
             rowKey: Key('stats.filter.account.${a.id}'),
             label: a.name,
-            sub: balance == null
-                ? null
-                : l10n.statsFilterBalance(balance.format(locale)),
+            sub: balanceSub(a.id),
             selected: filter == AccountFilter.account(a.id),
             onTap: () => pick(AccountFilter.account(a.id)),
           ),
@@ -154,7 +181,9 @@ class _FilterSheet extends ConsumerWidget {
       }
     }
     return BottomSheetScaffold(
-      title: isSavings
+      title: isPeople
+          ? l10n.statsFilterJointTitle
+          : isSavings
           ? l10n.statsFilterSavingsTitle
           : l10n.statsFilterAccountsTitle,
       child: SingleChildScrollView(

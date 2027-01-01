@@ -248,3 +248,11 @@ Demande du 2026-12-27 : préparer le dépôt public à publier sur le Play Store
 | ✓ | 75 | **O04** Workflow de release | **Un tag, un AAB signé à envoyer à la main.** | O02, O03 |
 | ✓ | 76 | **O05** Conformité Play Store : données, confidentialité, fiche | Demandé par Google ; coupe la sauvegarde Google des données. | O02 |
 |   | 77 | **O06** Mise en service : comptes, clés et premier envoi | **Nos deux téléphones à jour par le Play Store.** Par l'utilisateur. | O04, O05 |
+
+## Phase 17 : dépenses par personne
+
+Demande du 2027-01-01 : voir combien chacun dépense sur le compte joint. Spec : `.scratch/archived/stats/spec-people.md`, maquette validée le 2027-01-01 (`?screen=stats&tab=who`).
+
+| ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
+| - | - | --- | --- | --- |
+| ✓ | 78 | **T07** Statistiques › Personnes : les dépenses du compte joint par personne | **Voir qui dépense combien.** | Y02 |

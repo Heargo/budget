@@ -16,11 +16,18 @@ import '../../../helpers/pump_app.dart';
 import '../../../helpers/savings_fixtures.dart';
 
 // Contract of ticket stats/05: scrollable tabs Key('stats.tab.<evolution|
-// categories|savings|season|trend>'), header filter button Key('stats.filter'),
+// categories|people|savings|season|trend>'), header filter button Key('stats.filter'),
 // sheet rows Key('stats.filter.account.<all|id>') and
 // Key('stats.filter.savings.<all|savings>'). No more account chips.
 
-const _tabs = ['evolution', 'categories', 'savings', 'season', 'trend'];
+const _tabs = [
+  'evolution',
+  'categories',
+  'people',
+  'savings',
+  'season',
+  'trend',
+];
 
 Future<AppDatabase> _historyDb(WidgetTester tester) async =>
     (await tester.runAsync(() async {
@@ -139,12 +146,13 @@ void main() {
       const labels = [
         'Évolution',
         'Catégories',
+        'Personnes',
         'Épargne',
         'Saison',
         'Tendance',
       ];
       var previous = -1.0;
-      for (var i = 0; i < 5; i++) {
+      for (var i = 0; i < 6; i++) {
         final tab = find.byKey(Key('stats.tab.${_tabs[i]}'));
         expect(
           find.descendant(of: tab, matching: find.text(labels[i])),
