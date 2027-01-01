@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../application/navigation.dart';
@@ -10,8 +11,11 @@ class StatsTabBar extends StatelessWidget {
     super.key,
     required this.selected,
     required this.onSelect,
+    required this.showPeople,
   });
 
+  /// Whether there is a joint account, hence a People tab.
+  final bool showPeople;
   final StatsTab selected;
   final ValueChanged<StatsTab> onSelect;
 
@@ -22,6 +26,7 @@ class StatsTabBar extends StatelessWidget {
     final labels = {
       StatsTab.evolution: (l10n.statsTabEvolution, Icons.show_chart_rounded),
       StatsTab.categories: (l10n.statsTabCategories, Icons.pie_chart_rounded),
+      StatsTab.people: (l10n.statsTabPeople, Icons.group_rounded),
       StatsTab.savings: (l10n.statsTabSavings, Icons.savings_rounded),
       StatsTab.season: (l10n.statsTabSeason, Icons.calendar_month_rounded),
       StatsTab.trend: (l10n.statsTabTrend, Icons.bar_chart_rounded),
@@ -38,13 +43,14 @@ class StatsTabBar extends StatelessWidget {
             child: Row(
               children: [
                 for (final t in StatsTab.values)
-                  _Tab(
-                    tab: t,
-                    label: labels[t]!.$1,
-                    icon: labels[t]!.$2,
-                    selected: t == selected,
-                    onSelect: onSelect,
-                  ),
+                  if (showPeople || t != StatsTab.people)
+                    _Tab(
+                      tab: t,
+                      label: labels[t]!.$1,
+                      icon: labels[t]!.$2,
+                      selected: t == selected,
+                      onSelect: onSelect,
+                    ),
               ],
             ),
           ),
@@ -84,6 +90,23 @@ class _Tab extends StatelessWidget {
   final bool selected;
   final ValueChanged<StatsTab> onSelect;
 
+  /// Brings the tab to the middle, unless it already shows entirely.
+  void _centerIfCut(BuildContext context) {
+    final box = context.findRenderObject()!;
+    final viewport = RenderAbstractViewport.of(box);
+    final shown = Scrollable.of(context).position.pixels;
+    if (shown <= viewport.getOffsetToReveal(box, 0).offset &&
+        shown >= viewport.getOffsetToReveal(box, 1).offset) {
+      return;
+    }
+    Scrollable.ensureVisible(
+      context,
+      alignment: 0.5,
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeOut,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
@@ -96,12 +119,7 @@ class _Tab extends StatelessWidget {
       child: InkWell(
         onTap: () {
           onSelect(tab);
-          Scrollable.ensureVisible(
-            context,
-            alignment: 0.5,
-            duration: const Duration(milliseconds: 200),
-            curve: Curves.easeOut,
-          );
+          _centerIfCut(context);
         },
         child: Container(
           constraints: const BoxConstraints(minHeight: 48),

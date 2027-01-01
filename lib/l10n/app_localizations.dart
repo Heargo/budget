@@ -5176,6 +5176,108 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Synchronisation'**
   String get homeSyncTooltip;
+
+  /// No description provided for @statsTabPeople.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnes'**
+  String get statsTabPeople;
+
+  /// No description provided for @statsFilterJointTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte joint affiché'**
+  String get statsFilterJointTitle;
+
+  /// No description provided for @statsPeopleTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses par personne'**
+  String get statsPeopleTitle;
+
+  /// No description provided for @statsPeopleCurrentMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'{month} · en cours'**
+  String statsPeopleCurrentMonth(String month);
+
+  /// No description provided for @statsPeopleSpentTogether.
+  ///
+  /// In fr, this message translates to:
+  /// **'dépensé à deux'**
+  String get statsPeopleSpentTogether;
+
+  /// No description provided for @statsPeopleUnset.
+  ///
+  /// In fr, this message translates to:
+  /// **'À préciser'**
+  String get statsPeopleUnset;
+
+  /// No description provided for @statsPeopleAsk.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{Qui a fait cette dépense ?} other{Qui a fait ces dépenses ?}}'**
+  String statsPeopleAsk(int count);
+
+  /// No description provided for @statsPeopleMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{Voir {count} autre} other{Voir les {count} autres}}'**
+  String statsPeopleMore(int count);
+
+  /// No description provided for @statsPeopleAssignSemantics.
+  ///
+  /// In fr, this message translates to:
+  /// **'{label} : fait par {name}'**
+  String statsPeopleAssignSemantics(String label, String name);
+
+  /// No description provided for @statsPeopleAssigned.
+  ///
+  /// In fr, this message translates to:
+  /// **'{label} · fait par {name}'**
+  String statsPeopleAssigned(String label, String name);
+
+  /// No description provided for @statsPeopleUndo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get statsPeopleUndo;
+
+  /// No description provided for @statsPeopleByMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois par mois'**
+  String get statsPeopleByMonth;
+
+  /// No description provided for @statsPeopleMonthSemantics.
+  ///
+  /// In fr, this message translates to:
+  /// **'{month} : {details}'**
+  String statsPeopleMonthSemantics(String month, String details);
+
+  /// No description provided for @statsPeopleMonthHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez un mois pour voir son détail. {month} est en cours.'**
+  String statsPeopleMonthHint(String month);
+
+  /// No description provided for @statsPeopleByCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par catégorie'**
+  String get statsPeopleByCategory;
+
+  /// No description provided for @statsPeopleNoCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans catégorie'**
+  String get statsPeopleNoCategory;
+
+  /// No description provided for @statsPeopleNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'D\'après « Fait par » sur chaque dépense du compte joint. Les virements ne comptent pas. Une dépense sans personne reste « À préciser » : elle n\'est jamais attribuée au hasard.'**
+  String get statsPeopleNote;
 }
 
 class _AppLocalizationsDelegate

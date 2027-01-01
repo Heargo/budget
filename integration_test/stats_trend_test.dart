@@ -35,6 +35,9 @@ void main() {
 
     await tester.tap(find.byTooltip('Statistiques'));
     await tester.pumpAndSettle();
+    // The last tab of the bar may be off the 640 px Xvfb screen.
+    await tester.ensureVisible(find.byKey(const Key('stats.tab.trend')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('stats.tab.trend')));
     await tester.pumpAndSettle();
 

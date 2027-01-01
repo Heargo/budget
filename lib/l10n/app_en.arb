@@ -1346,5 +1346,22 @@
   "jointChoiceKept": "Choice saved · it will be sent at the next sync",
   "sharedLockHint": "The other account of this transfer is not on this phone: the amount, the date and the deletion are changed on the other one.",
   "backupRestoreSharing": "Restoring stops sharing the joint account with {name}. Each phone keeps its copy.",
-  "homeSyncTooltip": "Synchronisation"
+  "homeSyncTooltip": "Synchronisation",
+  "statsTabPeople": "People",
+  "statsFilterJointTitle": "Joint account shown",
+  "statsPeopleTitle": "Spending by person",
+  "statsPeopleCurrentMonth": "{month} · ongoing",
+  "statsPeopleSpentTogether": "spent together",
+  "statsPeopleUnset": "To be set",
+  "statsPeopleAsk": "{count, plural, one{Who made this expense?} other{Who made these expenses?}}",
+  "statsPeopleMore": "{count, plural, one{Show {count} more} other{Show the {count} others}}",
+  "statsPeopleAssignSemantics": "{label}: done by {name}",
+  "statsPeopleAssigned": "{label} · done by {name}",
+  "statsPeopleUndo": "Undo",
+  "statsPeopleByMonth": "Month by month",
+  "statsPeopleMonthSemantics": "{month}: {details}",
+  "statsPeopleMonthHint": "Tap a month to see its detail. {month} is ongoing.",
+  "statsPeopleByCategory": "By category",
+  "statsPeopleNoCategory": "Uncategorized",
+  "statsPeopleNote": "Based on \"Done by\" on each expense of the joint account. Transfers do not count. An expense without a person stays \"To be set\": it is never assigned at random."
 }

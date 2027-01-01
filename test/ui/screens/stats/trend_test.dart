@@ -59,6 +59,8 @@ void main() {
     await _pump(tester);
     await tester.tap(find.byTooltip('Statistiques'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Tendance'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Tendance'));
     await _settle(tester);
 
@@ -73,6 +75,8 @@ void main() {
   testWidgets('month labels are French', (tester) async {
     await _pump(tester);
     await tester.tap(find.byTooltip('Statistiques'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Tendance'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tendance'));
     await _settle(tester);

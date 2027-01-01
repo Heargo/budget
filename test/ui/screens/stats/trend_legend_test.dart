@@ -29,6 +29,8 @@ Future<void> _pump(
   await pumpApp(tester, database: db);
   await tester.tap(find.byTooltip('Statistiques'));
   await tester.pumpAndSettle();
+  await tester.ensureVisible(find.text('Tendance'));
+  await tester.pumpAndSettle();
   await tester.tap(find.text('Tendance'));
   await tester.runAsync(
     () => Future<void>.delayed(const Duration(milliseconds: 500)),

@@ -43,7 +43,7 @@ class JointOpenNotifier extends Notifier<({String? accountId})?> {
   void close() => state = null;
 }
 
-enum StatsTab { evolution, categories, savings, season, trend }
+enum StatsTab { evolution, categories, people, savings, season, trend }
 
 /// The statistics sub-tab currently shown.
 final statsTabProvider = NotifierProvider<StatsTabNotifier, StatsTab>(

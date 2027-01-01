@@ -6,9 +6,12 @@ import '../../domain/model/joint_people.dart';
 import '../../l10n/app_localizations.dart';
 import '../theme/palettes.dart';
 
-/// The name shown for a person: « Moi » or « L'autre » when it has none.
-String _shownName(AppLocalizations l10n, String name, {required bool isMe}) =>
-    name.isNotEmpty ? name : (isMe ? l10n.personMe : l10n.personOther);
+/// [name], or « Moi » / « L'autre » when it is empty.
+String shownPersonName(
+  AppLocalizations l10n,
+  String name, {
+  required bool isMe,
+}) => name.isNotEmpty ? name : (isMe ? l10n.personMe : l10n.personOther);
 
 /// The initial of a person on a round background.
 class PersonDot extends StatelessWidget {
@@ -64,7 +67,7 @@ class DoneByBadge extends ConsumerWidget {
     if (person == null) return child;
     final p = context.palette;
     final l10n = AppLocalizations.of(context);
-    final name = _shownName(l10n, person.name, isMe: person.isMe);
+    final name = shownPersonName(l10n, person.name, isMe: person.isMe);
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -152,7 +155,7 @@ class DoneByPicker extends StatelessWidget {
                   key: Key(
                     person.id == persons.me ? 'add.who.me' : 'add.who.other',
                   ),
-                  name: _shownName(
+                  name: shownPersonName(
                     l10n,
                     person.name,
                     isMe: person.id == persons.me,

@@ -251,8 +251,8 @@ Demande du 2026-12-27 : préparer le dépôt public à publier sur le Play Store
 
 ## Phase 17 : dépenses par personne
 
-Demande du 2027-01-01 : voir combien chacun dépense sur le compte joint. Spec : `.scratch/stats/spec-people.md`, maquette validée le 2027-01-01 (`?screen=stats&tab=who`).
+Demande du 2027-01-01 : voir combien chacun dépense sur le compte joint. Spec : `.scratch/archived/stats/spec-people.md`, maquette validée le 2027-01-01 (`?screen=stats&tab=who`).
 
 | ✓ | # | Ticket | Pourquoi maintenant | Bloqué par |
 | - | - | --- | --- | --- |
-|   | 78 | **T07** Statistiques › Personnes : les dépenses du compte joint par personne | **Voir qui dépense combien.** | Y02 |
+| ✓ | 78 | **T07** Statistiques › Personnes : les dépenses du compte joint par personne | **Voir qui dépense combien.** | Y02 |
