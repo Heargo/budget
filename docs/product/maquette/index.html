@@ -26,7 +26,7 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <div class="meta">
   <h1>Budget · maquette interactive</h1>
-  Navigation par la barre du bas ; palette, sauvegarde et import dans Réglages (icône curseurs) ; <code>?screen=settings&amp;sheet=export|restore|import</code> ouvre une feuille ; <code>?screen=ops</code> (opérations) et <code>?screen=sched</code> (paiements programmés), <code>?screen=budget</code> (budget mensuel), <code>?screen=assoc</code> (associations : historique de la banque, aussi depuis Synchro), <code>?screen=bankhelp</code> (aide : connecter la banque, aussi depuis Réglages), paiements programmés › touchez un paiement › date (décaler une échéance ou la série), <code>?screen=add</code> (saisie, avec libellé et suggestions), Statistiques › Épargne, Comptes › crayon (compte d'épargne, compte joint), <code>?screen=joint</code> (compte joint sur deux téléphones ; <code>&amp;share=on</code> ou <code>offline</code> : déjà partagé). Données fictives, date figée au 27/11/2026.
+  Navigation par la barre du bas ; palette, sauvegarde et import dans Réglages (icône curseurs) ; <code>?screen=settings&amp;sheet=export|restore|import</code> ouvre une feuille ; <code>?screen=ops</code> (opérations) et <code>?screen=sched</code> (paiements programmés), <code>?screen=budget</code> (budget mensuel), <code>?screen=assoc</code> (associations : historique de la banque, aussi depuis Synchro), <code>?screen=bankhelp</code> (aide : connecter la banque, aussi depuis Réglages), paiements programmés › touchez un paiement › date (décaler une échéance ou la série), <code>?screen=add</code> (saisie, avec libellé et suggestions), Statistiques › Épargne, <code>?screen=stats&amp;tab=who</code> (Statistiques › Personnes : dépenses du compte joint par personne ; <code>&amp;who=none</code> : rien n'est encore attribué), Comptes › crayon (compte d'épargne, compte joint), <code>?screen=joint</code> (compte joint sur deux téléphones ; <code>&amp;share=on</code> ou <code>offline</code> : déjà partagé). Données fictives, date figée au 27/11/2026.
   Source : <code>docs/product/maquette/index.html</code> (généré depuis le canevas de design, logique d'origine conservée).
 </div>
 <div class="frame"><div id="app"></div></div>
@@ -497,6 +497,111 @@ button{font-family:inherit;cursor:pointer}
             </div>
           </sc-for>
         </div>
+      </div>
+    </sc-if>
+
+    <!-- Compte joint : qui a dépensé combien -->
+    <sc-if value="{{tab.who}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="background: #FFFFFF; border-radius: 26px; padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+            <span style="font-size: 12px; font-weight: 500;">Dépenses par personne</span>
+            <span style="font-size: 11px; color: #45454D; white-space: nowrap;">{{wh.month}}</span>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 8px;">
+            <span style="font-size: 30px; font-weight: 600; letter-spacing: -0.8px;">{{wh.totalTxt}}</span>
+            <span style="font-size: 12px; color: #45454D;">dépensé à deux</span>
+          </div>
+          <div role="list" aria-label="Dépenses par personne" style="display: flex; flex-direction: column; gap: 14px;">
+            <sc-for list="{{wh.rows}}" as="r" hint-placeholder-count="3">
+              <div role="listitem" style="display: flex; align-items: center; gap: 10px;">
+                <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 16px; background: {{r.dot}}; color: {{r.iniFg}}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: none; box-sizing: border-box; border: {{r.dotBorder}};">{{r.ini}}</span>
+                <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px;">
+                  <span style="display: flex; align-items: baseline; gap: 8px; font-size: 13px;">
+                    <span style="flex: 1; min-width: 0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{r.name}}</span>
+                    <span style="font-size: 11px; color: #66666E;">{{r.pct}}</span>
+                    <b style="font-weight: 600; min-width: 70px; text-align: right; font-variant-numeric: tabular-nums;">{{r.v}}</b>
+                  </span>
+                  <span style="display: block; height: 10px; border-radius: 4px; background: #EFEFF2;"><span style="display: block; height: 10px; border-radius: 4px; background: {{r.bg}}; width: {{r.w}};"></span></span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{wh.hasTodo}}" hint-placeholder-val="{{true}}">
+            <div style="background: {{p.bg}}; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px;">
+              <span style="font-size: 12px; font-weight: 600;">{{wh.todoTitle}}</span>
+              <sc-for list="{{wh.todo}}" as="t" hint-placeholder-count="1">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="flex: 1; min-width: 0; display: flex; flex-direction: column;">
+                    <span style="font-size: 12px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{t.label}}</span>
+                    <span style="font-size: 11px; color: #55555D;">{{t.sub}}</span>
+                  </span>
+                  <sc-for list="{{t.who}}" as="w" hint-placeholder-count="2">
+                    <button onClick="{{w.pick}}" aria-label="{{w.aria}}" style="min-height: 44px; max-width: 92px; padding: 0 12px 0 8px; border-radius: 22px; border: 1px solid #D5D5DB; background: #FFFFFF; color: #141416; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;">
+                      <span style="width: 20px; height: 20px; border-radius: 10px; background: {{w.dot}}; color: #FFFFFF; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none;">{{w.ini}}</span>
+                      <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{w.name}}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="background: #FFFFFF; border-radius: 26px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 12px; font-weight: 500;">Mois par mois</span>
+            <span style="font-size: 11px; color: #45454D;">juin → nov. 2026</span>
+          </div>
+          <div style="position: relative;">
+            <sc-for list="{{wh.grid}}" as="g" hint-placeholder-count="3">
+              <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: {{g.top}}; border-top: 1px solid #EFEFF2;"><span style="position: absolute; left: 0; top: -14px; font-size: 10px; color: #66666E;">{{g.txt}}</span></div>
+            </sc-for>
+            <div role="group" aria-label="Choisir un mois" style="position: relative; display: flex; gap: 2px; padding-left: 34px;">
+              <sc-for list="{{wh.months}}" as="m6" hint-placeholder-count="6">
+                <button onClick="{{m6.pick}}" aria-pressed="{{m6.on}}" aria-label="{{m6.aria}}" title="{{m6.aria}}" style="flex: 1; min-width: 0; height: 182px; border: none; border-radius: 12px; background: {{m6.bg}}; padding: 0 0 6px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; color: #141416;">
+                  <span style="display: flex; align-items: flex-end; gap: 2px; height: 150px;">
+                    <sc-for list="{{m6.bars}}" as="b" hint-placeholder-count="3">
+                      <span style="width: 10px; height: {{b.h}}; border-radius: 4px 4px 0 0; background: {{b.bg}};"></span>
+                    </sc-for>
+                  </span>
+                  <span style="font-size: 10px; line-height: 14px; font-weight: {{m6.weight}}; color: {{m6.fg}};">{{m6.label}}</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+          <div role="list" aria-label="Légende" style="display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 11px; color: #2E2E34; padding-top: 10px; border-top: 1px solid #EFEFF2;">
+            <sc-for list="{{wh.legend}}" as="l" hint-placeholder-count="3">
+              <span role="listitem" style="display: flex; align-items: center; gap: 6px; min-width: 0;"><span style="width: 10px; height: 12px; border-radius: 3px; background: {{l.bg}}; flex: none;"></span>{{l.label}}</span>
+            </sc-for>
+          </div>
+          <span style="font-size: 10px; color: #66666E;">Touchez un mois pour voir son détail. Novembre est en cours.</span>
+        </div>
+
+        <div style="background: #FFFFFF; border-radius: 26px; padding: 18px 18px 6px; display: flex; flex-direction: column; gap: 4px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 12px; font-weight: 500;">Par catégorie</span>
+            <span style="font-size: 11px; color: #45454D;">{{wh.month}}</span>
+          </div>
+          <sc-for list="{{wh.cats}}" as="c" hint-placeholder-count="4">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: {{c.border}};">
+              <span style="display: flex; align-items: center; gap: 10px; font-size: 13px;">
+                <span style="width: 30px; height: 30px; border-radius: 15px; background: {{c.bg}}; display: flex; align-items: center; justify-content: center; flex: none;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg>
+                </span>
+                <span style="flex: 1; font-weight: 500;">{{c.name}}</span>
+                <b style="font-weight: 600; font-variant-numeric: tabular-nums;">{{c.v}}</b>
+              </span>
+              <span aria-hidden="true" style="display: flex; gap: 2px; height: 10px; width: {{c.w}};">
+                <sc-for list="{{c.parts}}" as="s" hint-placeholder-count="2"><span style="flex: {{s.n}} 0 0; min-width: 3px; border-radius: 3px; background: {{s.bg}};"></span></sc-for>
+              </span>
+              <span style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: #45454D;">
+                <sc-for list="{{c.parts}}" as="s" hint-placeholder-count="2"><span>{{s.name}} <b style="font-weight: 600; color: #141416; font-variant-numeric: tabular-nums;">{{s.v}}</b></span></sc-for>
+              </span>
+            </div>
+          </sc-for>
+        </div>
+        <span style="font-size: 11px; color: #55555D; line-height: 1.45;">D'après « Fait par » sur chaque dépense du compte joint. Les virements ne comptent pas. Une dépense sans personne reste « À préciser » : elle n'est jamais attribuée au hasard.</span>
       </div>
     </sc-if>
 
@@ -2579,6 +2684,12 @@ var ACCTS = [
 var BUDGET = { all: 2600, cc: 2000, joint: 600, la: 0 };
 var DAILY = { cc: 38, joint: 12, la: 0 };
 var PREV = { all: [2210, 2405, 2290, 2180, 2330], cc: [1790, 1950, 1860, 1770, 1905], joint: [420, 455, 430, 410, 425], la: [0, 0, 0, 0, 0] };
+// Dépenses du compte joint par personne [moi, l'autre, à préciser], juin → octobre : mêmes totaux que PREV.joint
+var WHO_PREV = [[190, 140, 90], [225, 170, 60], [200, 185, 45], [215, 175, 20], [205, 190, 30]];
+var WHO_MIX = { me: { courses: 0.6, resto: 0.28, loisirs: 0.12 }, ot: { courses: 0.62, resto: 0.2, sante: 0.18 }, none: { courses: 0.5, loisirs: 0.5 } };
+// Novembre : ce qui n'est pas dans les opérations de démonstration
+var WHO_REST = { me: { courses: 56.9, resto: 38 }, ot: { courses: 96.3, resto: 24 } };
+var WHO_MONTHS = [['juin', 'Juin'], ['juil.', 'Juillet'], ['août', 'Août'], ['sept.', 'Septembre'], ['oct.', 'Octobre'], ['nov.', 'Novembre']];
 var NOV_SCHED = { cc: 54.2, joint: 0, la: 0 };
 var FUTURE = {
   cc: [
@@ -2749,7 +2860,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = {
-      screen: null, palette: null, acct: 'all', statsTab: 'evo', fAcct: 'cc',
+      screen: null, palette: null, acct: 'all', statsTab: this.props.tab || 'evo', whoSel: null, fAcct: 'cc',
       toast: null, dashSlide: 0, syncing: false, lastSync: "aujourd'hui 06:02", autoCount: 14,
       tg: { inclVar: true, daily: true, launch: true, bio: true, recurring: false },
       bal: { cc: 2148.62, joint: 964.10, la: 8420 },
@@ -2798,6 +2909,8 @@ class Component extends DCLogic {
       form: { type: 'exp', amt: '', cat: 'courses', acct: 'cc', to: 'la', freq: 'once', every: 10, unit: 0, endMode: 'never', endCount: 12, endMonths: 12, day: 0, lbl: '', by: 'me' },
       nextId: 100
     };
+    // ?who=none : compte joint dont aucune opération n'indique encore qui l'a faite
+    if (this.props.who === 'none') this.state.txs.forEach(function (t) { delete t.by; });
   }
 
   toastMsg(msg, undo, warn) {
@@ -3460,9 +3573,73 @@ class Component extends DCLogic {
       goAccts: function () { self.go('accts'); }
     };
 
-    var TAB_IC = { evo: 'M3 17l6-6 4 4 8-8M15 7h6v6', cats: 'M12 3v9h9M21 12a9 9 0 1 1-9-9', save: 'M5 8h14v12H5zM9 4h6v4H9zM12 12v4', season: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', trend: 'M5 20V11M12 20V5M19 20v-6' };
-    var tabs = [['evo', 'Évolution'], ['cats', 'Catégories'], ['save', 'Épargne'], ['season', 'Saison'], ['trend', 'Tendance']].map(function (t) {
-      var on = st.statsTab === t[0];
+    // ---- statistiques par personne (compte joint)
+    var whId = Object.keys(st.joint).filter(function (k) { return st.joint[k]; })[0];
+    var statsTab = st.statsTab === 'who' && !whId ? 'evo' : st.statsTab;
+    var WK = ['me', 'ot', 'none'];
+    var WHO_NONE = 'repeating-linear-gradient(45deg, #8A8A92 0 2px, #E2E2E7 2px 5px)';
+    var whP = function (k) {
+      if (k === 'none') return { name: 'À préciser', ini: '?', dot: '#FFFFFF', iniFg: '#55555D', dotBorder: '1.5px dashed #8A8A92', bg: WHO_NONE };
+      var w = st.people.filter(function (x) { return x.id === k; })[0], nm = (w && w.name.trim()) || (k === 'me' ? 'Moi' : 'L’autre'), c = k === 'me' ? INK : p.accent;
+      return { name: nm, ini: nm.charAt(0).toUpperCase(), dot: c, iniFg: '#FFFFFF', dotBorder: 'none', bg: c };
+    };
+    var whTodo = st.txs.filter(function (t) { return t.acct === whId && t.amt < 0 && t.cat !== 'transfer' && t.day >= -26 && t.day <= 0; });
+    // novembre = opérations visibles + reste du mois ; total identique à celui des autres onglets
+    var whNow = { me: clone(WHO_REST.me), ot: clone(WHO_REST.ot), none: {} };
+    if (this.props.who === 'none') {
+      whNow = { me: {}, ot: {}, none: clone(WHO_REST.me) };
+      for (var wc in WHO_REST.ot) whNow.none[wc] = (whNow.none[wc] || 0) + WHO_REST.ot[wc];
+    }
+    whTodo.forEach(function (t) { var k = t.by || 'none'; whNow[k][t.cat] = (whNow[k][t.cat] || 0) - t.amt; });
+    whTodo = whTodo.filter(function (t) { return !t.by; });
+    var whMonths = WHO_PREV.map(function (m6) {
+      var o = {};
+      WK.forEach(function (k, i) { o[k] = {}; for (var c in WHO_MIX[k]) o[k][c] = m6[i] * WHO_MIX[k][c]; });
+      return o;
+    }).concat([whNow]);
+    var whSum = function (o) { var t = 0; for (var c in o) t += o[c]; return t; };
+    var whTot = whMonths.map(function (o) { return WK.map(function (k) { return whSum(o[k]); }); });
+    var whI = st.whoSel == null ? 5 : st.whoSel, whS = whTot[whI], whAll = whS[0] + whS[1] + whS[2];
+    var whMax = Math.max.apply(null, whS.concat([1]));
+    var whStep = niceStep(Math.max.apply(null, [].concat.apply([], whTot)), 3), whTop = Math.max.apply(null, [].concat.apply([], whTot)) * 1.1;
+    var whShown = function (i) { return i < 2 || whS[2] > 0.004; };
+    var whCats = CATS.map(function (c) { return { c: c, v: WK.map(function (k) { return whMonths[whI][k][c.id] || 0; }) }; })
+      .map(function (x) { x.t = x.v[0] + x.v[1] + x.v[2]; return x; }).filter(function (x) { return x.t > 0.004; }).sort(function (a, b) { return b.t - a.t; });
+    var whGrid = [];
+    for (var wv = whStep; wv < whTop; wv += whStep) whGrid.push({ top: (150 - wv / whTop * 150 + 6).toFixed(0) + 'px', txt: fmt(wv, 0) });
+    var wh = {
+      month: WHO_MONTHS[whI][1] + ' 2026' + (whI === 5 ? ' · en cours' : ''), totalTxt: fmt(whAll),
+      rows: WK.map(function (k, i) { var o = whP(k); o.v = fmt(whS[i]); o.pct = whAll ? Math.round(whS[i] / whAll * 100) + ' %' : '0 %'; o.w = (whS[i] / whMax * 100).toFixed(1) + '%'; return o; }).filter(function (_, i) { return whShown(i); }),
+      hasTodo: whI === 5 && whTodo.length > 0, todoTitle: 'Qui a fait ' + (whTodo.length > 1 ? 'ces dépenses ?' : 'cette dépense ?'),
+      todo: whTodo.slice(0, 3).map(function (t) {
+        return { label: t.label, sub: dayLabel(t.day) + ' · ' + fmt(-t.amt), who: ['me', 'ot'].map(function (k) {
+          var o = whP(k);
+          o.aria = t.label + ' : fait par ' + o.name;
+          o.pick = function () {
+            var set = function (by) { self.setState({ toast: null, undo: null, txs: self.state.txs.map(function (x) { if (x.id !== t.id) return x; var y = clone(x); y.by = by; return y; }) }); };
+            set(k); self.toastMsg(t.label + ' · fait par ' + o.name, function () { set(undefined); });
+          };
+          return o;
+        }) };
+      }),
+      grid: whGrid,
+      months: whTot.map(function (v, i) {
+        var on = i === whI;
+        return { label: WHO_MONTHS[i][0], on: on, bg: on ? p.bg : 'transparent', weight: on ? 600 : 500, fg: on ? INK : '#55555D',
+          aria: WHO_MONTHS[i][1] + ' : ' + WK.map(function (k, j) { return whP(k).name + ' ' + fmt(v[j], 0); }).filter(function (_, j) { return j < 2 || v[2] > 0.004; }).join(', '),
+          bars: WK.map(function (k, j) { return { h: (v[j] / whTop * 150).toFixed(1) + 'px', bg: whP(k).bg, v: v[j] }; }).filter(function (b) { return b.v > 0.004; }),
+          pick: function () { self.setState({ whoSel: i }); } };
+      }),
+      legend: WK.map(function (k) { var o = whP(k); return { label: o.name, bg: o.bg }; }),
+      cats: whCats.map(function (x, i) {
+        return { name: x.c.name, icon: x.c.icon, bg: tone(x.c.tone), v: fmt(x.t), w: Math.max(6, x.t / whCats[0].t * 100).toFixed(1) + '%', border: i === whCats.length - 1 ? 'none' : '1px solid #EFEFF2',
+          parts: WK.map(function (k, j) { var o = whP(k); return { name: o.name, bg: o.bg, n: x.v[j].toFixed(2), v: fmt(x.v[j]), raw: x.v[j] }; }).filter(function (s2) { return s2.raw > 0.004; }) };
+      })
+    };
+
+    var TAB_IC = { evo: 'M3 17l6-6 4 4 8-8M15 7h6v6', cats: 'M12 3v9h9M21 12a9 9 0 1 1-9-9', save: 'M5 8h14v12H5zM9 4h6v4H9zM12 12v4', season: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', trend: 'M5 20V11M12 20V5M19 20v-6', who: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 3.3a4 4 0 0 1 0 7.4M22 21v-2a5 5 0 0 0-4-4.9' };
+    var tabs = [['evo', 'Évolution'], ['cats', 'Catégories']].concat(whId ? [['who', 'Personnes']] : [], [['save', 'Épargne'], ['season', 'Saison'], ['trend', 'Tendance']]).map(function (t) {
+      var on = statsTab === t[0];
       return { label: t[1], on: on, icon: TAB_IC[t[0]], line: on ? INK : 'transparent', weight: on ? 600 : 500, fg: on ? INK : '#66666E',
         pick: function () {
           self.setState({ statsTab: t[0] });
@@ -3470,22 +3647,24 @@ class Component extends DCLogic {
         } };
     });
     // ---- filtre des statistiques : un seul sélecteur dans l'en-tête, contextuel à l'onglet
-    var sfSave = st.statsTab === 'save';
+    var sfSave = statsTab === 'save', sfWho = statsTab === 'who';
     var sfOpts = sfSave
       ? [['epargne', "Comptes d'épargne", 'Seulement ce qui a été versé sur vos comptes d’épargne'], ['brut', 'Tous les comptes', 'Revenus − dépenses, quel que soit le compte']]
       : chipsSrc.map(function (c) { var a = c.id === 'all' ? null : acctById(c.id); return [c.id, a ? a.name : c.label, a ? 'Solde ' + fmt(st.bal[c.id]) : 'Tous les comptes réunis']; });
-    var sfCur = sfSave ? savMode : st.acct;
+    // Personnes : comptes joints seulement, sans toucher au filtre partagé avec l'accueil
+    if (sfWho) sfOpts = sfOpts.filter(function (o) { return st.joint[o[0]]; });
+    var sfCur = sfSave ? savMode : sfWho ? whId : st.acct;
     var sfCurLbl = sfOpts.filter(function (o) { return o[0] === sfCur; })[0][1];
     var sf = {
       label: sfCurLbl, sheet: st.sfSheet,
-      title: sfSave ? 'Épargne calculée sur' : 'Comptes affichés',
-      aria: (sfSave ? 'Épargne calculée sur : ' : 'Comptes affichés : ') + sfCurLbl + '. Changer',
+      title: sfSave ? 'Épargne calculée sur' : sfWho ? 'Compte joint affiché' : 'Comptes affichés',
+      aria: (sfSave ? 'Épargne calculée sur : ' : sfWho ? 'Compte joint affiché : ' : 'Comptes affichés : ') + sfCurLbl + '. Changer',
       open: function () { self.setState({ sfSheet: true }); },
       close: function () { self.setState({ sfSheet: false }); },
       items: sfOpts.map(function (o, i) {
         var on = o[0] === sfCur;
         return { label: o[1], sub: o[2], on: on, weight: on ? 600 : 500, checkBg: on ? INK : 'transparent', border: i < sfOpts.length - 1 ? '1px solid #E2E2E7' : 'none',
-          pick: function () { self.setState(sfSave ? { savMode: o[0], savSel: null, sfSheet: false } : { acct: o[0], sfSheet: false }); } };
+          pick: function () { self.setState(sfWho ? { sfSheet: false } : sfSave ? { savMode: o[0], savSel: null, sfSheet: false } : { acct: o[0], sfSheet: false }); } };
       })
     };
 
@@ -4345,7 +4524,7 @@ class Component extends DCLogic {
       hasUndo: !!st.undo, undo: st.undo || function () {},
       upAssur: !st.paused.cc0 && FUTURE.cc.some(function (e) { return e.id === 'cc0'; }), noUpAssur: !(!st.paused.cc0 && FUTURE.cc.some(function (e) { return e.id === 'cc0'; })),
       show: { dash: screen === 'dash', stats: screen === 'stats', accts: screen === 'accts', sync: screen === 'sync', settings: screen === 'settings', add: screen === 'add', ops: screen === 'ops', sched: screen === 'sched', budget: screen === 'budget', assoc: screen === 'assoc', bankhelp: screen === 'bankhelp', joint: screen === 'joint' },
-      tab: { evo: st.statsTab === 'evo', cats: st.statsTab === 'cats', season: st.statsTab === 'season', trend: st.statsTab === 'trend', save: st.statsTab === 'save' },
+      tab: { evo: statsTab === 'evo', cats: statsTab === 'cats', who: statsTab === 'who', season: statsTab === 'season', trend: statsTab === 'trend', save: statsTab === 'save' }, wh: wh,
       trendPredTxt: trendPredTxt, trendHasBudget: !!M.budget, seasonBars: seasonBars, seasonBaseY: seasonBaseY, annual: annual, decPredTxt: decPredTxt, decLyTxt: decLyTxt,
       cs: cs, catGroups: catGroups, newCat: function () { self.openCat(f.type === 'inc' ? 'inc' : 'exp'); },
       showNav: screen !== 'add',
@@ -4370,6 +4549,7 @@ class Component extends DCLogic {
 }
 start({ palette: new URLSearchParams(location.search).get('palette') || 'pastel',
          start: new URLSearchParams(location.search).get('screen') || 'dash',
+         tab: new URLSearchParams(location.search).get('tab'), who: new URLSearchParams(location.search).get('who'),
          share: new URLSearchParams(location.search).get('share'),
          sheet: new URLSearchParams(location.search).get('sheet') });
 </script>

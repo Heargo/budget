@@ -78,4 +78,4 @@ Propre à Budget :
 
 - Plus de deux personnes ou de deux téléphones, la synchro hors du Wi-Fi commun, la synchro en arrière-plan.
 - Partager une dépense en deux ou calculer qui doit combien à qui.
-- Filtrer les opérations et les statistiques par personne.
+- Filtrer les opérations et les statistiques par personne. Depuis le 2027-01-01, l'onglet Statistiques › Personnes montre les dépenses de chacun : `.scratch/stats/spec-people.md`.
